@@ -1,0 +1,19 @@
+---
+import Tela from './Tela.astro';
+import { prepararSegmentosCorpo } from '../data/conteudo';
+
+interface Props {
+  html: string;
+}
+
+const { html } = Astro.props;
+const segmentos = prepararSegmentosCorpo(html);
+---
+
+{segmentos.map((seg) =>
+  seg.tipo === 'tela' ? (
+    <Tela nome={seg.nome} legenda={seg.legenda} />
+  ) : (
+    <Fragment set:html={seg.html} />
+  ),
+)}
