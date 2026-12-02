@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="Página não encontrada | GEO"
+  description="Esta página não existe ou mudou de endereço."
+  classeBody="pg-404"
+  noindex={true}
+>
+  <section class="sec sec-topo">
+    <div class="wrap e404">
+      <p class="e404-n">Ponto 404</p>
+      <h1>Este ponto não está no projeto.</h1>
+      <p class="lede">
+        A página que você procurou não existe ou mudou de endereço. Use a busca da central de ajuda ou volte para um destes lugares.
+      </p>
+      <div class="e404-l">
+        <a class="rel" href="/">
+          <i>
+            <svg class="ico-s" viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M3 9.5 10 4l7 5.5V16a1 1 0 0 1-1 1h-3.5v-4.5h-5V17H4a1 1 0 0 1-1-1z" />
+            </svg>
+          </i>
+          <b>Início</b>
+          <span>A página principal do GEO</span>
+        </a>
+        <a class="rel" href="/plataforma/">
+          <i>
+            <svg class="ico-s" viewBox="0 0 20 20" aria-hidden="true">
+              <rect x="3" y="3" width="6" height="8" rx="1.5" />
+              <rect x="11" y="3" width="6" height="5" rx="1.5" />
+              <rect x="11" y="10" width="6" height="7" rx="1.5" />
+              <rect x="3" y="13" width="6" height="4" rx="1.5" />
+            </svg>
+          </i>
+          <b>Plataforma</b>
+          <span>Todas as áreas do sistema</span>
+        </a>
+        <a class="rel" href="/ajuda/">
+          <i>
+            <svg class="ico-s" viewBox="0 0 20 20" aria-hidden="true">
+              <circle cx="10" cy="10" r="7" />
+              <path d="M8 8a2 2 0 1 1 2.8 1.8c-.5.3-.8.7-.8 1.2M10 13.5v.1" />
+            </svg>
+          </i>
+          <b>Central de ajuda</b>
+          <span>Passo a passo das telas</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</Base>

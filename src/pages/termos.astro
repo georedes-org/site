@@ -1,0 +1,285 @@
+---
+import Base from '../layouts/Base.astro';
+import Migalha from '../components/Migalha.astro';
+---
+
+<Base
+  title="Termos de uso | GEO"
+  description="As regras de uso do GEO para a empresa que contrata e para as pessoas que usam o sistema web, o app de campo e a Bússola."
+  classeBody="pg-legal"
+>
+  <section class="pg-cab">
+    <div class="wrap">
+      <Migalha itens={[{ rotulo: 'Termos de uso' }]} />
+      <div class="pg-cab-g">
+        <div>
+          <h1>Termos de uso</h1>
+        </div>
+        <div>
+          <p class="lede">
+            Estas regras valem para a empresa que contrata o GEO e para as pessoas que usam o sistema web, o app de campo e a Bússola. Vigente desde 1º de novembro de 2026.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-topo">
+    <div class="wrap art-g legal">
+      <aside class="art-indice">
+        <p>Nesta página</p>
+        <nav aria-label="Seções">
+          <a href="#s1">1. Definições</a>
+          <a href="#s2">2. Objeto e contratação</a>
+          <a href="#s3">3. Contas, usuários e perfis</a>
+          <a href="#s4">4. Uso permitido e proibido</a>
+          <a href="#s5">5. App de campo e funcionamento sem sinal</a>
+          <a href="#s6">6. Bússola e inteligência artificial</a>
+          <a href="#s7">7. Dados do cliente</a>
+          <a href="#s8">8. Disponibilidade e manutenção programada</a>
+          <a href="#s9">9. Suporte</a>
+          <a href="#s10">10. Propriedade intelectual</a>
+          <a href="#s11">11. Suspensão e encerramento</a>
+          <a href="#s12">12. Limitação de responsabilidade</a>
+          <a href="#s13">13. Alterações destes termos</a>
+          <a href="#s14">14. Lei aplicável e foro</a>
+        </nav>
+      </aside>
+
+      <div class="prosa">
+        <aside class="nota">
+          <p>
+            Modelo de texto para revisão jurídica antes da publicação. Os trechos entre colchetes dependem de dados da empresa e ainda precisam ser preenchidos.
+          </p>
+        </aside>
+
+        <h2 id="s1">1. Definições</h2>
+        <p>Neste texto, as palavras abaixo têm sempre o mesmo sentido.</p>
+        <ul>
+          <li>
+            <strong>GEO</strong>: o software de Gestão de Equipes e Operações, oferecido como serviço (SaaS), com o sistema web, o app de campo e a Bússola.
+          </li>
+          <li>
+            <strong>Nós</strong>: [razão social a definir], CNPJ [CNPJ a definir], com sede em [endereço a definir], empresa que oferece o GEO.
+          </li>
+          <li><strong>Cliente</strong>: a empresa que contrata o GEO.</li>
+          <li>
+            <strong>Usuário</strong>: a pessoa que acessa o GEO por conta do cliente, como usuário Administrativo (sistema web) ou de Campo (app). Cada usuário está ligado a um colaborador do cliente.
+          </li>
+          <li>
+            <strong>Administrador</strong>: o usuário que o cliente indica para cadastrar usuários, definir perfis de acesso e desativar acessos.
+          </li>
+          <li>
+            <strong>Instalação dedicada</strong>: a instalação do GEO que pertence a um só cliente, com os dados separados dos de qualquer outra empresa.
+          </li>
+          <li>
+            <strong>Dados do cliente</strong>: tudo o que o cliente e os usuários lançam, enviam ou geram no GEO, como obras, apontamentos, fotos, cadastros de colaboradores e registros de frota e de segurança do trabalho.
+          </li>
+          <li><strong>Bússola</strong>: a assistente de inteligência artificial do GEO.</li>
+          <li><strong>Contrato</strong>: o contrato que nós e o cliente assinamos para o fornecimento do GEO.</li>
+        </ul>
+
+        <h2 id="s2">2. Objeto e contratação</h2>
+        <p>
+          Estes termos regulam o uso do GEO. Durante a vigência do contrato, o cliente pode usar o GEO na operação da própria empresa.
+        </p>
+        <p>
+          Os detalhes comerciais ficam no contrato, como os módulos contratados, o preço, a forma de pagamento, o prazo e a implantação. Quando o contrato e estes termos tratarem do mesmo ponto de maneira diferente, vale o que o contrato disser.
+        </p>
+        <p>
+          O cliente aceita estes termos ao assinar o contrato, e cada usuário concorda com eles ao usar o GEO. Estes termos ficam publicados no próprio sistema, e o cliente deve avisar os usuários de que eles existem.
+        </p>
+
+        <h2 id="s3">3. Contas, usuários e perfis</h2>
+        <p>
+          Cada usuário tem um acesso pessoal, ligado a um colaborador do cliente. O administrador cadastra os usuários e escolhe o perfil de cada um. O perfil define o que a pessoa pode ler, escrever, executar e aprovar em cada módulo.
+        </p>
+        <p>A responsabilidade pelas contas é do cliente. Cabe a ele:</p>
+        <ul>
+          <li>cadastrar só pessoas autorizadas e dar a cada uma apenas as permissões de que precisa;</li>
+          <li>manter os dados de cadastro corretos e atualizados;</li>
+          <li>orientar os usuários a não compartilhar o acesso;</li>
+          <li>desativar o usuário quando a pessoa deixar a empresa, mudar de função ou perder o aparelho.</li>
+        </ul>
+        <p>
+          Cada usuário deve guardar as próprias credenciais de acesso e não deve usar a conta de outra pessoa. O histórico do GEO registra as mudanças importantes com quem as fez, quando e por quê, e o que for feito com uma conta é atribuído ao usuário a quem ela pertence.
+        </p>
+        <p>
+          Quem suspeitar de uso indevido de uma conta deve avisar o administrador na hora. Ele pode desativar o acesso e abrir um chamado para nós.
+        </p>
+
+        <h2 id="s4">4. Uso permitido e proibido</h2>
+        <p>
+          O GEO serve para o cliente planejar, executar e acompanhar o trabalho das próprias equipes, e cada usuário age dentro do perfil que recebeu. Para manter o sistema seguro, é proibido:
+        </p>
+        <ul>
+          <li>tentar acessar dados de outra empresa, de outra instalação ou de áreas que o perfil não permite;</li>
+          <li>compartilhar credenciais, usar a conta de outra pessoa ou contornar o controle de acesso, inclusive por meio de automações, integrações ou assistentes externos;</li>
+          <li>lançar informações falsas, como apontamentos, fotos, horários ou localizações alterados ou simulados;</li>
+          <li>enviar conteúdo ilegal, que viole direitos de terceiros ou que contenha programa malicioso;</li>
+          <li>copiar, modificar, descompilar ou tentar obter o código do GEO, salvo quando a lei permitir;</li>
+          <li>revender, sublicenciar ou ceder o acesso ao GEO a quem não seja o cliente;</li>
+          <li>sobrecarregar o sistema de propósito ou testar a sua segurança sem autorização nossa, por escrito.</li>
+        </ul>
+        <p>
+          O cliente responde pelo que os seus usuários fazem no GEO. Se uma dessas regras for descumprida, podemos agir como descreve a <a href="#s11">seção 11</a>.
+        </p>
+
+        <h2 id="s5">5. App de campo e funcionamento sem sinal</h2>
+        <p>
+          O app de campo é instalado pelo navegador (PWA), sem loja de aplicativos, em tablet ou celular Android e iPhone. Ele funciona sem sinal: guarda no aparelho o que a equipe precisa para o dia e o que ela lança, e envia tudo quando a conexão volta, na ordem e com a hora em que cada registro foi feito.
+        </p>
+        <p>Como os dados ficam no aparelho, parte da responsabilidade por eles é do cliente e do usuário. Cabe a eles:</p>
+        <ul>
+          <li>usar bloqueio de tela e manter o aparelho e o navegador atualizados;</li>
+          <li>não deixar outra pessoa usar o app com o acesso do usuário e sair do app em aparelho compartilhado;</li>
+          <li>conectar o aparelho assim que houver sinal, para que os registros sejam enviados;</li>
+          <li>não limpar os dados do navegador nem desinstalar o app enquanto houver registros sem enviar;</li>
+          <li>avisar o administrador se o aparelho for perdido, roubado ou danificado, para que ele desative o usuário.</li>
+        </ul>
+        <p>
+          Enquanto um registro não é enviado, ele existe só no aparelho. Se o aparelho for perdido ou danificado, ou se os dados do navegador forem apagados antes do envio, o registro pode ser perdido.
+        </p>
+        <p>
+          Quando o servidor recusa um registro, por exemplo porque a programação foi cancelada enquanto a equipe estava sem sinal, o app mostra o motivo, e o caso segue para o escritório do cliente tratar na tela de sincronismo.
+        </p>
+
+        <h2 id="s6">6. Bússola e inteligência artificial</h2>
+        <p>
+          A Bússola responde perguntas com os dados que o usuário pode ver, de acordo com o perfil dele, e monta tabelas, gráficos e relatórios a partir desses dados.
+        </p>
+        <p>
+          A Bússola pode errar ou deixar de considerar algum dado. O usuário deve conferir as respostas antes de agir sobre elas, principalmente números, valores, medições e informações de segurança do trabalho, de folha e de medidas disciplinares. Cada resposta mostra as etapas percorridas até o resultado, e elas ajudam na conferência. A decisão final é sempre do usuário e do cliente.
+        </p>
+        <p>
+          A Bússola só grava algo no GEO depois que o usuário confirma num cartão de confirmação. Quem confirma responde pelo que foi gravado, então o cartão deve ser lido antes.
+        </p>
+        <p>
+          O usuário também pode autorizar um assistente de inteligência artificial externo compatível a consultar o GEO por ele. O assistente usa as mesmas permissões do usuário, e o usuário pode desconectá-lo quando quiser. Depois da autorização, o que o assistente faz com as informações que recebe segue as regras do fornecedor dele, que nós não controlamos. Por isso, o usuário deve autorizar apenas assistentes em que confia e que o cliente permita usar.
+        </p>
+        <p>
+          Para saber como os dados pessoais são tratados nessas consultas, veja a <a href="/privacidade/">política de privacidade</a>.
+        </p>
+
+        <h2 id="s7">7. Dados do cliente</h2>
+        <p>
+          Os dados do cliente pertencem ao cliente. Estes termos não transferem a nós a propriedade de nada que ele lança no GEO.
+        </p>
+        <p>
+          O cliente nos autoriza a tratar esses dados somente para prestar o serviço contratado, o que inclui armazenar, processar e exibir os dados, sincronizar o app e atender chamados. Cada cliente tem a sua instalação dedicada, com os dados separados dos de outras empresas.
+        </p>
+        <p>
+          O cliente responde pela origem e pela legalidade dos dados que lança, inclusive os dados pessoais de colaboradores, condutores e outras pessoas. Nesse tratamento, o cliente é o controlador e nós somos o operador, como explica a <a href="/privacidade/">política de privacidade</a>.
+        </p>
+        <p>
+          Enquanto o contrato estiver vigente, o cliente pode exportar os dados de cada tela em planilha (CSV ou XLSX), dentro das permissões de cada usuário. O que acontece com os dados quando o contrato termina está na <a href="#s11">seção 11</a>.
+        </p>
+
+        <h2 id="s8">8. Disponibilidade e manutenção programada</h2>
+        <p>
+          Trabalhamos para manter o GEO no ar, mas não garantimos que ele funcione sem interrupção, e estes termos não fixam percentual de disponibilidade. Compromissos específicos de nível de serviço só valem se estiverem no contrato.
+        </p>
+        <p>
+          Às vezes precisamos parar o sistema para manutenção. Quando ela é programada, avisamos antes pelo mural de comunicados do GEO, num comunicado do tipo manutenção programada. Se a manutenção não puder esperar, avisamos assim que for possível.
+        </p>
+        <p>
+          A página de <a href="/status/">status do sistema</a> é alimentada por um monitor independente. Ela mostra a situação do sistema web, do app de campo, da Bússola, das automações e dos e-mails, com o histórico de incidentes e manutenções. A mesma situação aparece na tela de entrada do GEO.
+        </p>
+        <p>
+          Durante uma interrupção, o app de campo continua guardando o que a equipe lança e envia os registros quando a conexão volta, como descreve a <a href="#s5">seção 5</a>.
+        </p>
+
+        <h2 id="s9">9. Suporte</h2>
+        <p>
+          O suporte é feito por chamados abertos no próprio sistema, no tópico de suporte. Cada chamado recebe um protocolo e aceita anexos. Os prazos de primeira resposta e de resolução seguem o que o contrato previr.
+        </p>
+        <p>
+          Dúvidas sobre quem pode ver ou fazer o quê dentro da empresa vão primeiro ao administrador do cliente, porque só ele define os perfis de acesso. Antes de abrir um chamado, vale consultar o <a href="/status/">status do sistema</a>.
+        </p>
+        <p>
+          Quem ainda não é cliente pode falar conosco pela <a href="/contato/">página de contato</a>.
+        </p>
+
+        <h2 id="s10">10. Propriedade intelectual</h2>
+        <p>
+          O GEO e tudo o que o compõe, como programas, telas, textos, documentação, nome e logo, pertencem a nós ou a quem nos licenciou. O contrato dá ao cliente o direito de usar o GEO enquanto estiver vigente. Esse direito é limitado, não é exclusivo e não pode ser transferido a outra empresa.
+        </p>
+        <p>
+          O cliente não pode usar o nome nem o logo do GEO em publicidade ou em outros materiais sem a nossa autorização, por escrito.
+        </p>
+        <p>
+          Os dados do cliente continuam sendo do cliente, como diz a <a href="#s7">seção 7</a>. Se o cliente enviar sugestões para melhorar o GEO, podemos usá-las sem obrigação de pagamento, e a sugestão não dá ao cliente direito sobre o produto.
+        </p>
+
+        <h2 id="s11">11. Suspensão e encerramento</h2>
+        <h3>Suspensão</h3>
+        <p>Podemos suspender o acesso de um usuário, ou de todo o cliente, quando houver:</p>
+        <ul>
+          <li>descumprimento destes termos ou do contrato;</li>
+          <li>risco à segurança do GEO, dos dados ou de outros clientes;</li>
+          <li>ordem judicial ou exigência legal;</li>
+          <li>falta de pagamento, nos termos do contrato.</li>
+        </ul>
+        <p>
+          Sempre que possível, avisamos o administrador antes e explicamos o motivo. A suspensão se limita ao necessário e termina quando o motivo deixa de existir. O cliente também pode desativar usuários a qualquer momento, pelo próprio sistema.
+        </p>
+        <h3>Encerramento</h3>
+        <p>
+          O contrato termina nas hipóteses e pelas regras que ele prevê. Com o fim do contrato, o acesso ao GEO é encerrado. O cliente pode exportar os dados de que precisa enquanto tiver acesso. A devolução e a eliminação dos dados do cliente, e o prazo para isso, seguem o contrato e a lei.
+        </p>
+        <p>
+          Continuam valendo depois do encerramento as partes destes termos que, pela natureza, precisam continuar, como as de propriedade intelectual, limitação de responsabilidade e foro.
+        </p>
+
+        <h2 id="s12">12. Limitação de responsabilidade</h2>
+        <p>
+          O GEO apoia a gestão da operação e não substitui o julgamento de quem decide. O cliente continua responsável pelas decisões que toma com o GEO e pela conferência de medições, valores e descontos em folha. O GEO ajuda a registrar e acompanhar a segurança do trabalho, mas não substitui os procedimentos, os treinamentos e as decisões que as normas exigem do cliente.
+        </p>
+        <p>Nos limites da lei, não respondemos por:</p>
+        <ul>
+          <li>danos causados por uso do GEO em desacordo com estes termos ou com o contrato;</li>
+          <li>credenciais compartilhadas ou mal guardadas e aparelhos perdidos, roubados ou sem proteção;</li>
+          <li>dados lançados de forma incorreta ou incompleta pelo cliente ou pelos usuários;</li>
+          <li>decisões tomadas com base em respostas da Bússola que o usuário não conferiu;</li>
+          <li>o uso que o fornecedor de um assistente externo faz das informações que o usuário autorizou esse assistente a consultar;</li>
+          <li>falhas de internet, de energia, de aparelhos ou de serviços de terceiros que não controlamos.</li>
+        </ul>
+        <p>
+          Também não respondemos por danos indiretos, como lucros que o cliente deixou de ter. A nossa responsabilidade total perante o cliente se limita ao que o contrato previr. Nada neste texto exclui uma responsabilidade que a lei não permita excluir.
+        </p>
+
+        <h2 id="s13">13. Alterações destes termos</h2>
+        <p>
+          Podemos atualizar estes termos para acompanhar mudanças no GEO ou na lei. A versão vigente fica publicada nesta página e no próprio sistema, com a data em que começou a valer.
+        </p>
+        <p>
+          Quando a mudança afetar de forma relevante os direitos ou as obrigações do cliente, avisamos pelo mural de comunicados do GEO, com antecedência razoável. Quem continuar usando o GEO depois da data de vigência aceita a nova versão. O cliente que não concordar pode falar conosco para tratar do contrato, e a mudança nestes termos não altera as condições do contrato sem a concordância dele.
+        </p>
+
+        <h2 id="s14">14. Lei aplicável e foro</h2>
+        <p>
+          Estes termos seguem as leis do Brasil. Para resolver qualquer questão sobre eles, fica eleito o foro da comarca de [cidade a definir], salvo se o contrato do cliente indicar outro.
+        </p>
+        <p>
+          Quem já é cliente pode tirar dúvidas sobre estes termos abrindo um chamado no próprio sistema. Quem ainda não é cliente pode usar a <a href="/contato/">página de contato</a>.
+        </p>
+      </div>
+
+      <aside class="art-lado">
+        <div class="art-rel">
+          <b>Também</b>
+          <ul>
+            <li><a href="/privacidade/">Política de privacidade</a></li>
+            <li><a href="/seguranca-e-dados/">Segurança e dados</a></li>
+            <li><a href="/contato/">Contato</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { iniciarIndiceLeitura } from '../scripts/indice-leitura';
+  iniciarIndiceLeitura();
+</script>

@@ -1,0 +1,242 @@
+---
+import Base from '../layouts/Base.astro';
+import Migalha from '../components/Migalha.astro';
+import CTA from '../components/CTA.astro';
+
+const FAQS = [
+  {
+    pergunta: 'Outra empresa pode ver os nossos dados?',
+    resposta:
+      'Não. Cada empresa tem a sua própria instalação do GEO, com os dados separados. Não é um ambiente compartilhado entre empresas.',
+  },
+  {
+    pergunta: 'A Bússola pode alterar dados sozinha?',
+    resposta:
+      'Não. Ela só grava algo depois que a pessoa confirma num cartão de confirmação, e só vê o que o perfil da pessoa permite.',
+  },
+  {
+    pergunta: 'Quem decide o que cada pessoa vê?',
+    resposta:
+      'O administrador do GEO na sua empresa, nos perfis de acesso, com permissões por módulo e ação. Usuários de campo usam o app; usuários administrativos usam o sistema web.',
+  },
+  {
+    pergunta: 'O que acontece se o tablet for perdido?',
+    resposta:
+      'O acesso é por usuário. O administrador pode desativar o usuário no GEO. O que já tinha sido sincronizado está no servidor da empresa.',
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: FAQS.map((item) => ({
+    '@type': 'Question',
+    name: item.pergunta,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.resposta,
+    },
+  })),
+};
+---
+
+<Base
+  title="Segurança e dados | GEO"
+  description="Instalação dedicada por empresa, acesso por perfil, Bússola que só grava depois da confirmação, sincronismo sem perda e histórico de quem fez o quê."
+  classeBody="pg-seguranca"
+  jsonLd={faqSchema}
+>
+  <section class="pg-cab">
+    <div class="wrap">
+      <Migalha itens={[{ rotulo: 'Segurança e dados' }]} />
+      <div class="pg-cab-g">
+        <div>
+          <h1>Os dados de cada empresa ficam com ela.</h1>
+        </div>
+        <div>
+          <p class="lede">
+            Cada prestadora tem a sua própria instalação do GEO, com os dados separados. Dentro dela, cada pessoa vê só o que o perfil permite, inclusive quando pergunta à Bússola.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-topo" aria-labelledby="h-ded">
+    <div class="wrap">
+      <div class="ded">
+        <div class="ded-txt">
+          <h2 class="h2" id="h-ded">Instalação dedicada, não um ambiente dividido.</h2>
+          <p class="lede">
+            O GEO é oferecido como serviço, mas não é um ambiente compartilhado entre empresas. Cada cliente tem a sua instalação, com o seu banco de dados, os seus usuários e o seu endereço.
+          </p>
+        </div>
+        <div
+          class="ded-diag"
+          role="img"
+          aria-label="Duas prestadoras, cada uma com a sua instalação do GEO e o seu banco de dados, sem nada em comum entre elas."
+        >
+          <div class="ded-col">
+            <b>Sua prestadora</b>
+            <span class="ded-caixa"><i class="g"></i>Instalação do GEO</span>
+            <span class="ded-caixa"><i class="b"></i>Banco de dados</span>
+            <span class="ded-caixa"><i class="u"></i>Usuários e perfis</span>
+          </div>
+          <div class="ded-muro" aria-hidden="true"><span>Nada em comum</span></div>
+          <div class="ded-col outra">
+            <b>Outra prestadora</b>
+            <span class="ded-caixa"><i class="g"></i>Instalação do GEO</span>
+            <span class="ded-caixa"><i class="b"></i>Banco de dados</span>
+            <span class="ded-caixa"><i class="u"></i>Usuários e perfis</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-justa" aria-labelledby="h-perfil">
+    <div class="wrap g-5-7">
+      <div>
+        <h2 class="h2" id="h-perfil">Cada pessoa vê só o que o perfil permite.</h2>
+        <p class="lede">
+          Permissões finas por módulo e por ação. Recortes como base operacional e centro de custo servem de filtro de consulta. O menu, a busca de telas e a Bússola respeitam o mesmo perfil.
+        </p>
+        <p class="lede">
+          <a class="sub" href="/administracao/">Administração de usuários e perfis</a>
+        </p>
+      </div>
+      <div
+        class="matriz"
+        role="img"
+        aria-label="Exemplo de perfil de acesso: o perfil Programação lê e escreve na programação, lê obras e medição, não vê o financeiro."
+      >
+        <div class="mz-cab">
+          <b>Perfil: Programação</b>
+          <span>12 pessoas</span>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Módulo</th>
+              <th>Ler</th>
+              <th>Escrever</th>
+              <th>Executar</th>
+              <th>Aprovar</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Obras e planejamento</td><td class="s">sim</td><td class="n">não</td><td class="n">não</td><td class="n">não</td></tr>
+            <tr><td>Programação</td><td class="s">sim</td><td class="s">sim</td><td class="s">sim</td><td class="n">não</td></tr>
+            <tr><td>Boletim das equipes</td><td class="s">sim</td><td class="n">não</td><td class="n">não</td><td class="n">não</td></tr>
+            <tr><td>Medição</td><td class="s">sim</td><td class="n">não</td><td class="n">não</td><td class="n">não</td></tr>
+            <tr><td>Almoxarifado</td><td class="s">sim</td><td class="s">sim</td><td class="n">não</td><td class="n">não</td></tr>
+            <tr><td>Financeiro</td><td class="n">não</td><td class="n">não</td><td class="n">não</td><td class="n">não</td></tr>
+          </tbody>
+        </table>
+        <div class="mz-pe">Exemplo de configuração. Cada empresa monta os seus perfis.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-justa" aria-labelledby="h-bus">
+    <div class="wrap">
+      <div class="cab-s">
+        <h2 class="h2" id="h-bus">Regras de confiança da Bússola.</h2>
+        <p class="lede">
+          A assistente de IA do GEO trabalha com os dados da operação. Por isso ela segue três regras, sempre.
+        </p>
+      </div>
+      <div class="dif-g tres">
+        <div>
+          <b>Vê só o que a pessoa pode ver</b>
+          <p>A Bússola respeita o perfil de acesso de quem pergunta. Se a pessoa não vê o financeiro, a Bússola também não vê.</p>
+        </div>
+        <div>
+          <b>Só grava depois da confirmação</b>
+          <p>Ela sugere, e a pessoa confirma num cartão de confirmação. Sem isso, nada é gravado no GEO.</p>
+        </div>
+        <div>
+          <b>Mostra de onde veio o número</b>
+          <p>Os números vêm das consultas aos dados, não de suposição. Cada resposta mostra as etapas que ela percorreu.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-justa" aria-labelledby="h-sinc">
+    <div class="wrap g-6-6">
+      <div>
+        <h2 class="h2" id="h-sinc">Sem sinal, sem perda.</h2>
+        <p class="lede">
+          O app guarda no aparelho o que precisa para o dia e o que a equipe lança. Quando a conexão volta, envia uma vez só, na ordem, com a hora em que foi feito. A sessão não cai por falta de rede: só termina quando a pessoa sai.
+        </p>
+      </div>
+      <div>
+        <h2 class="h2 h2-p">E quando o servidor recusa algo?</h2>
+        <p class="lede">
+          Por exemplo, a programação foi cancelada enquanto a equipe estava sem sinal. O app mostra o motivo e o caso vai para o backoffice resolver na tela de sincronismo, com o que aconteceu, o que fazer e o reenvio. Nenhum dado se perde.
+        </p>
+        <p class="lede">
+          <a class="sub" href="/ajuda/registro-recusado-no-sincronismo/">Como tratar um registro recusado</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-justa" aria-labelledby="h-aud">
+    <div class="wrap">
+      <div class="dif-g">
+        <div>
+          <b id="h-aud">Histórico e auditoria</b>
+          <p>
+            As mudanças importantes ficam registradas com quem fez, quando e por quê. Na programação, cada criação, edição, reprogramação e cancelamento guarda a equipe de origem e de destino e o motivo.
+          </p>
+        </div>
+        <div>
+          <b>Registro feito em campo, em campo</b>
+          <p>
+            Supervisores não abrem turno nem preenchem APR pela web. A foto sai com carimbo de obra, ponto, data e GPS.
+          </p>
+        </div>
+        <div>
+          <b>Status do sistema</b>
+          <p>
+            Alimentado por um monitor independente e visível até na tela de entrada.{' '}
+            <a class="sub" href="/status/">Ver o status</a>
+          </p>
+        </div>
+        <div>
+          <b>Termos e privacidade</b>
+          <p>
+            O GEO é oferecido como serviço, com termos de uso e política de privacidade publicados no próprio sistema.{' '}
+            <a class="sub" href="/privacidade/">Política de privacidade</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-justa" aria-labelledby="h-int">
+    <div class="wrap g-5-7">
+      <div>
+        <h2 class="h2" id="h-int">Integrações sob controle.</h2>
+        <p class="lede">
+          Os dados entram e saem por planilha. Automações chamam outros sistemas por HTTP. Assistentes de IA externos podem ser autorizados pela pessoa a consultar o GEO, com as mesmas permissões dela, e desconectados quando ela quiser.
+        </p>
+      </div>
+      <div class="faq">
+        {FAQS.map((item) => (
+          <details>
+            <summary>
+              {item.pergunta}
+              <i aria-hidden="true"></i>
+            </summary>
+            <p>{item.resposta}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTA />
+</Base>

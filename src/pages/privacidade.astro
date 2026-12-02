@@ -1,0 +1,358 @@
+---
+import Base from '../layouts/Base.astro';
+import Migalha from '../components/Migalha.astro';
+---
+
+<Base
+  title="Política de privacidade | GEO"
+  description="Quais dados pessoais passam pelo GEO, para que servem, por quanto tempo ficam guardados e como você exerce os seus direitos, conforme a LGPD."
+  classeBody="pg-legal"
+>
+  <section class="pg-cab">
+    <div class="wrap">
+      <Migalha itens={[{ rotulo: 'Política de privacidade' }]} />
+      <div class="pg-cab-g">
+        <div>
+          <h1>Política de privacidade</h1>
+        </div>
+        <div>
+          <p class="lede">
+            Aqui você vê quais dados pessoais passam pelo GEO, para que servem e como exercer os seus direitos, conforme a Lei Geral de Proteção de Dados (Lei 13.709/2018). Vigente desde 1º de novembro de 2026.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-topo">
+    <div class="wrap art-g legal">
+      <aside class="art-indice">
+        <p>Nesta página</p>
+        <nav aria-label="Seções">
+          <a href="#s1">1. Quem é quem no tratamento dos dados</a>
+          <a href="#s2">2. Quais dados são tratados</a>
+          <a href="#s3">3. Finalidades e bases legais</a>
+          <a href="#s4">4. Com quem os dados são compartilhados</a>
+          <a href="#s5">5. Bússola e inteligência artificial</a>
+          <a href="#s6">6. Dados guardados no aparelho</a>
+          <a href="#s7">7. Por quanto tempo guardamos os dados</a>
+          <a href="#s8">8. Como protegemos os dados</a>
+          <a href="#s9">9. Seus direitos</a>
+          <a href="#s10">10. Como exercer seus direitos</a>
+          <a href="#s11">11. Cookies e armazenamento no site</a>
+          <a href="#s12">12. Transferência internacional de dados</a>
+          <a href="#s13">13. Alterações desta política</a>
+          <a href="#s14">14. Encarregado e contato</a>
+        </nav>
+      </aside>
+
+      <div class="prosa">
+        <aside class="nota">
+          <p>
+            Modelo de texto para revisão jurídica antes da publicação. As bases legais indicadas são as mais comuns e precisam ser confirmadas com o jurídico e com a realidade de cada tratamento. Os trechos entre colchetes dependem de dados da empresa e ainda precisam ser preenchidos.
+          </p>
+        </aside>
+
+        <h2 id="s1">1. Quem é quem no tratamento dos dados</h2>
+        <p>
+          O GEO é usado por empresas, e quem decide sobre os seus dados depende de onde eles foram informados. Três palavras da LGPD ajudam a entender isso: <strong>titular</strong> é a pessoa a quem os dados se referem, <strong>controlador</strong> é quem decide por que e como os dados são tratados, e <strong>operador</strong> é quem trata os dados em nome do controlador.
+        </p>
+        <p>
+          Quando este texto diz nós, fala de [razão social a definir], CNPJ [CNPJ a definir], com sede em [endereço a definir], empresa que oferece o GEO.
+        </p>
+        <h3>Dados lançados no GEO</h3>
+        <p>
+          Cada empresa cliente tem a sua própria instalação do GEO e é a controladora dos dados que ela e os seus usuários lançam ali, como cadastros de colaboradores, obras, apontamentos, fotos, frota, segurança do trabalho e descontos em folha. Nós somos operadores: tratamos esses dados em nome do cliente, conforme o contrato e as instruções dele.
+        </p>
+        <p>
+          Se você trabalha para uma empresa cliente, é com ela que você fala sobre os seus dados no GEO. Esta política mostra como o sistema funciona, e as decisões sobre esses dados são da empresa.
+        </p>
+        <h3>Dados do formulário do site</h3>
+        <p>
+          Quando você pede uma demonstração pelo formulário do site, nós somos os controladores dos dados que você informa. A responsabilidade por eles é nossa, e você fala direto com o nosso encarregado, como explica a <a href="#s14">seção 14</a>.
+        </p>
+
+        <h2 id="s2">2. Quais dados são tratados</h2>
+        <p>
+          O GEO trata dados pessoais de usuários, de colaboradores e de outras pessoas que aparecem na operação do cliente. Cada empresa decide quais dados registra, dentro do que o sistema permite. A tabela mostra as categorias mais comuns.
+        </p>
+        <div class="tabela-rola">
+          <table class="tabela">
+            <thead>
+              <tr>
+                <th>Categoria</th>
+                <th>O que pode incluir</th>
+                <th>Origem</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Cadastro de usuários e colaboradores</td>
+                <td>Nome, função, equipe, base operacional, e-mail, tipo de usuário (Administrativo ou Campo) e perfil de acesso.</td>
+                <td>Lançado pelo cliente</td>
+              </tr>
+              <tr>
+                <td>Operação em obra</td>
+                <td>Obras, programação, apontamentos de cada ponto, assinaturas feitas na tela, horários de chegada e saída, fotos com carimbo de obra, ponto, data e coordenadas GPS, e a localização do aparelho quando usada no cadastro da obra.</td>
+                <td>App de campo e sistema web</td>
+              </tr>
+              <tr>
+                <td>Localização e telemetria de veículos</td>
+                <td>Última posição e velocidade, eventos de condução por veículo e por condutor, e dados de condutores, como a habilitação (CNH).</td>
+                <td>Rastreadores dos veículos e lançamentos do cliente</td>
+              </tr>
+              <tr>
+                <td>Segurança do trabalho</td>
+                <td>Inspeções, desvios, acidentes, incidentes, doenças ocupacionais e CAT, com as pessoas envolvidas e o impacto, como lesões e dias perdidos. Pode incluir dados de saúde.</td>
+                <td>Lançado pelo cliente</td>
+              </tr>
+              <tr>
+                <td>Descontos em folha e medidas disciplinares</td>
+                <td>Descontos solicitados, validados e baixados, com itens, evidências e termo assinado, e medidas disciplinares, com tipo e motivo.</td>
+                <td>Lançado pelo cliente</td>
+              </tr>
+              <tr>
+                <td>Registros de acesso e auditoria</td>
+                <td>Histórico das mudanças importantes (quem fez, quando e por quê), execução das automações, confirmação de leitura de comunicados e registros de acesso ao sistema.</td>
+                <td>Gerado pelo sistema</td>
+              </tr>
+              <tr>
+                <td>Formulário do site</td>
+                <td>Nome, cargo, empresa, e-mail, telefone, número de equipes, assunto, mensagem e o consentimento dado.</td>
+                <td>Informado por você</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>O navegador pede a sua permissão antes de o app usar a localização do aparelho.</p>
+        <h3>Dados sensíveis</h3>
+        <p>
+          A LGPD chama de sensíveis os dados que trazem mais risco de discriminação, como os de saúde. No GEO, eles aparecem sobretudo nos registros de acidentes, incidentes e doenças ocupacionais da segurança do trabalho. A LGPD dá a esses dados bases legais próprias (art. 11), e cada empresa controla pelos perfis de acesso quem pode lançá-los e vê-los.
+        </p>
+
+        <h2 id="s3">3. Finalidades e bases legais</h2>
+        <p>
+          Todo tratamento de dados pessoais precisa de uma finalidade e de uma base legal prevista na LGPD. Nas linhas em que o cliente é o controlador, é ele quem escolhe e registra a base legal, e a tabela mostra as mais comuns. Na última linha, o controlador somos nós.
+        </p>
+        <div class="tabela-rola">
+          <table class="tabela">
+            <thead>
+              <tr>
+                <th>Finalidade</th>
+                <th>Dados</th>
+                <th>Base legal</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Cadastrar usuários e controlar o acesso por perfil</td>
+                <td>Cadastro de usuários e colaboradores; registros de acesso</td>
+                <td>Execução de contrato (art. 7º, V) ou legítimo interesse (art. 7º, IX)</td>
+              </tr>
+              <tr>
+                <td>Planejar, programar, executar e medir as obras</td>
+                <td>Operação em obra, com fotos e coordenadas</td>
+                <td>Execução de contrato (art. 7º, V) ou legítimo interesse (art. 7º, IX)</td>
+              </tr>
+              <tr>
+                <td>Gerir a frota, a localização e a telemetria dos veículos</td>
+                <td>Localização e telemetria de veículos; dados de condutores</td>
+                <td>Legítimo interesse (art. 7º, IX) ou execução de contrato (art. 7º, V)</td>
+              </tr>
+              <tr>
+                <td>Registrar e acompanhar a segurança do trabalho</td>
+                <td>Segurança do trabalho, inclusive dados de saúde ligados a acidentes</td>
+                <td>Cumprimento de obrigação legal ou regulatória (art. 7º, II, e art. 11, II, a); proteção da vida ou da incolumidade física (art. 11, II, e)</td>
+              </tr>
+              <tr>
+                <td>Processar descontos em folha e medidas disciplinares</td>
+                <td>Descontos em folha; medidas disciplinares</td>
+                <td>Cumprimento de obrigação legal (art. 7º, II); execução de contrato (art. 7º, V); exercício regular de direitos (art. 7º, VI)</td>
+              </tr>
+              <tr>
+                <td>Manter a segurança, o histórico e a auditoria do sistema</td>
+                <td>Registros de acesso e auditoria</td>
+                <td>Legítimo interesse (art. 7º, IX) e, quando a lei exigir a guarda, cumprimento de obrigação legal (art. 7º, II)</td>
+              </tr>
+              <tr>
+                <td>Responder ao pedido de demonstração (controlador: nós)</td>
+                <td>Formulário do site</td>
+                <td>Consentimento (art. 7º, I), dado ao marcar a caixa do formulário, e procedimentos preliminares ligados a contrato, a pedido do titular (art. 7º, V)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Como operadores, tratamos os dados do cliente apenas para prestar o serviço contratado e seguindo as instruções dele.</p>
+        <p>
+          Usamos os dados do formulário para entrar em contato sobre a demonstração e para entender a operação da sua empresa, como o número de equipes e o assunto de interesse. Se você retirar o consentimento, deixamos de usá-los para essa finalidade.
+        </p>
+
+        <h2 id="s4">4. Com quem os dados são compartilhados</h2>
+        <p>
+          Os dados lançados no GEO ficam na instalação do cliente, e quem os vê dentro da empresa depende do perfil de cada usuário. Fora disso, o compartilhamento acontece nestes casos:
+        </p>
+        <ul>
+          <li>
+            <strong>Fornecedores de infraestrutura (suboperadores).</strong> Contratamos fornecedores para serviços técnicos de que o GEO depende, como hospedagem, armazenamento e envio de e-mails. Eles só podem tratar dados para nos ajudar a prestar o serviço, nos termos de contrato. Não listamos aqui os nomes desses fornecedores. Você pode pedir informações sobre eles ao encarregado ou à empresa cliente.
+          </li>
+          <li>
+            <strong>Assistentes de inteligência artificial externos.</strong> Só quando o usuário autoriza um assistente a consultar o GEO por ele. O assistente passa a ver os dados que o perfil do usuário permite, e o usuário pode desconectá-lo quando quiser.
+          </li>
+          <li>
+            <strong>Autoridades.</strong> Quando a lei ou uma ordem de autoridade competente exigir.
+          </li>
+        </ul>
+        <p>
+          Os dados do formulário do site são usados por nós e, quando necessário, pelos fornecedores de infraestrutura citados acima.
+        </p>
+        <p>
+          Quando o cliente monta automações que chamam outros sistemas por HTTP ou enviam e-mails, os dados seguem para os destinos que o próprio cliente configurou. A escolha desses destinos, e a responsabilidade por ela, são do cliente.
+        </p>
+
+        <h2 id="s5">5. Bússola e inteligência artificial</h2>
+        <p>
+          A Bússola responde com os dados que a pessoa que pergunta pode ver. Ela respeita o perfil de acesso: quem não vê o módulo financeiro também não o vê pela Bússola.
+        </p>
+        <p>
+          Os dados que a Bússola consulta para responder, e o que o usuário escreve para ela, são dados do cliente. Esse uso faz parte do serviço contratado, e o tratamento segue o contrato do cliente.
+        </p>
+        <p>
+          A Bússola só grava algo no GEO depois que o usuário confirma num cartão de confirmação. Ela sugere, e a pessoa decide. Se você achar que uma decisão que afeta os seus interesses foi tomada apenas por tratamento automatizado, pode pedir a revisão dela (art. 20 da LGPD), como explica a <a href="#s9">seção 9</a>.
+        </p>
+        <p>
+          Se o usuário autorizar um assistente de inteligência artificial externo a consultar o GEO, o assistente acessa os dados com as mesmas permissões do perfil dele. A partir daí, o que o assistente faz com as informações que recebe segue as regras do fornecedor dele. O usuário pode desconectar o assistente quando quiser.
+        </p>
+
+        <h2 id="s6">6. Dados guardados no aparelho</h2>
+        <p>
+          O app de campo funciona sem sinal porque guarda no aparelho o que a equipe precisa para o dia de trabalho e o que ela lança, como apontamentos e fotos.
+        </p>
+        <p>
+          O que a equipe lança fica no aparelho até ser sincronizado, ou seja, enviado ao servidor da empresa, o que acontece quando a conexão volta. Os dados que apoiam o dia de trabalho ficam enquanto a sessão estiver ativa, e a sessão só termina quando a pessoa sai do app, mesmo sem sinal.
+        </p>
+        <p>
+          Como os dados ficam no aparelho, cuide dele: use bloqueio de tela, não empreste o seu acesso e saia do app em aparelho compartilhado. Limpar os dados do navegador antes do envio pode apagar registros que ainda não foram sincronizados. Se o aparelho for perdido, o administrador pode desativar o usuário no GEO, e o que já foi sincronizado está no servidor da empresa.
+        </p>
+
+        <h2 id="s7">7. Por quanto tempo guardamos os dados</h2>
+        <p>
+          Os dados lançados pelo cliente ficam no GEO pelo tempo que o contrato do cliente previr e pelos prazos que a lei exigir, como os de obrigações trabalhistas, fiscais e de segurança do trabalho. Quem define por quanto tempo cada tipo de dado deve ser guardado é o cliente, com base na lei e na própria política dele.
+        </p>
+        <p>
+          Quando o contrato termina, a devolução e a eliminação dos dados do cliente seguem o contrato. Se a lei exigir a guarda de alguns dados por mais tempo, eles ficam guardados só para esse fim.
+        </p>
+        <p>
+          Os dados do formulário do site ficam conosco pelo tempo necessário para falar com você sobre a demonstração e, se houver contrato, pelo tempo que a lei e o contrato exigirem. Você pode pedir a eliminação deles, salvo nos casos em que a lei exige a guarda.
+        </p>
+
+        <h2 id="s8">8. Como protegemos os dados</h2>
+        <p>
+          Adotamos medidas técnicas e administrativas para proteger os dados contra acesso não autorizado, perda, alteração e divulgação indevida. Fazem parte delas:
+        </p>
+        <ul>
+          <li>
+            <strong>Instalação dedicada.</strong> Cada cliente tem a sua instalação do GEO, com os dados separados. O GEO não é um ambiente compartilhado entre empresas.
+          </li>
+          <li>
+            <strong>Acesso por perfil.</strong> Cada pessoa vê e faz só o que o perfil permite, com permissões por módulo e ação. O menu, a busca de telas e a Bússola seguem o mesmo perfil.
+          </li>
+          <li>
+            <strong>Histórico e auditoria.</strong> As mudanças importantes ficam registradas com quem fez, quando e por quê.
+          </li>
+          <li>
+            <strong>Controle de usuários.</strong> O administrador do cliente pode desativar um usuário a qualquer momento.
+          </li>
+        </ul>
+        <p>
+          A proteção também depende do cliente e dos usuários, que cuidam dos perfis de acesso, das credenciais e dos aparelhos.
+        </p>
+        <p>
+          Se ocorrer um incidente de segurança que possa causar risco ou dano relevante aos titulares, informamos o cliente para que ele faça as comunicações previstas na LGPD. Quando o incidente envolver os dados do formulário do site, nós mesmos fazemos essas comunicações.
+        </p>
+        <p>
+          Há mais informações na página <a href="/seguranca-e-dados/">Segurança e dados</a>.
+        </p>
+
+        <h2 id="s9">9. Seus direitos</h2>
+        <p>A LGPD (art. 18) dá a você, como titular, estes direitos em relação aos seus dados pessoais:</p>
+        <ul>
+          <li>confirmar que existe tratamento dos seus dados;</li>
+          <li>acessar os seus dados;</li>
+          <li>corrigir dados incompletos, inexatos ou desatualizados;</li>
+          <li>pedir a anonimização, o bloqueio ou a eliminação de dados desnecessários, excessivos ou tratados em desacordo com a lei;</li>
+          <li>pedir a portabilidade dos dados a outro fornecedor, nos termos da regulamentação da Autoridade Nacional de Proteção de Dados (ANPD);</li>
+          <li>pedir a eliminação dos dados tratados com base no seu consentimento, salvo nos casos em que a lei permite guardá-los;</li>
+          <li>saber com quais entidades públicas e privadas os seus dados foram compartilhados;</li>
+          <li>saber que pode não dar o consentimento e quais as consequências disso;</li>
+          <li>retirar o consentimento a qualquer momento;</li>
+          <li>se opor a um tratamento feito sem o seu consentimento, quando ele descumprir a lei;</li>
+          <li>pedir a revisão de decisões tomadas apenas por tratamento automatizado que afetem os seus interesses (art. 20);</li>
+          <li>apresentar petição à ANPD.</li>
+        </ul>
+
+        <h2 id="s10">10. Como exercer seus direitos</h2>
+        <p>O caminho depende de quem é o controlador dos seus dados.</p>
+        <ul>
+          <li>
+            <strong>Seus dados estão no GEO porque você trabalha ou presta serviço para uma empresa cliente.</strong> Faça o pedido à empresa, que é a controladora. Se o pedido chegar até nós, repassamos à empresa responsável, porque só ela pode decidir sobre esses dados.
+          </li>
+          <li>
+            <strong>Você enviou dados pelo formulário do site.</strong> Escreva ao encarregado, em [e-mail do encarregado a definir]. Para proteger você, podemos pedir informações que confirmem a sua identidade antes de atender o pedido.
+          </li>
+        </ul>
+        <p>Respondemos nos prazos previstos na LGPD e na regulamentação da ANPD.</p>
+
+        <h2 id="s11">11. Cookies e armazenamento no site</h2>
+        <p>
+          O site usa apenas os cookies e os registros necessários ao funcionamento, sem fins de publicidade. O aviso do topo da página guarda uma preferência na sessão do navegador: ao fechá-lo, o navegador registra essa escolha para que o aviso não volte em cada página. O registro vale só durante a sessão e deixa de existir quando ela termina.
+        </p>
+        <p>
+          O sistema web e o app de campo também mantêm a sessão do usuário e, no app, os dados no aparelho descritos na <a href="#s6">seção 6</a>. O GEO precisa disso para funcionar.
+        </p>
+        <p>
+          Você pode apagar ou bloquear esses registros nas configurações do navegador, mas partes do site e do sistema podem deixar de funcionar.
+        </p>
+
+        <h2 id="s12">12. Transferência internacional de dados</h2>
+        <p>
+          Se algum tratamento de dados ocorrer fora do Brasil, ele seguirá as regras da LGPD sobre transferência internacional (arts. 33 a 36). Para isso, a lei admite hipóteses como o envio a país com grau de proteção adequado, o uso de cláusulas contratuais específicas ou o consentimento específico do titular.
+        </p>
+
+        <h2 id="s13">13. Alterações desta política</h2>
+        <p>
+          Podemos atualizar esta política para acompanhar mudanças no GEO ou na lei. A versão vigente fica nesta página e no próprio sistema, com a data em que começou a valer.
+        </p>
+        <p>
+          Quando a mudança afetar de forma relevante o tratamento dos seus dados, avisamos pelo mural de comunicados do GEO e destacamos a mudança nesta página.
+        </p>
+
+        <h2 id="s14">14. Encarregado e contato</h2>
+        <p>O encarregado pelo tratamento de dados pessoais é o canal de comunicação entre você, nós e a ANPD.</p>
+        <ul>
+          <li><strong>Encarregado:</strong> [nome do encarregado a definir]</li>
+          <li><strong>E-mail:</strong> [e-mail do encarregado a definir]</li>
+          <li><strong>Empresa:</strong> [razão social a definir], CNPJ [CNPJ a definir], [endereço a definir]</li>
+        </ul>
+        <p>
+          Se você usa o GEO por uma empresa cliente, fale primeiro com ela, como explica a <a href="#s10">seção 10</a>. Para outros assuntos, use a <a href="/contato/">página de contato</a>.
+        </p>
+      </div>
+
+      <aside class="art-lado">
+        <div class="art-rel">
+          <b>Também</b>
+          <ul>
+            <li><a href="/termos/">Termos de uso</a></li>
+            <li><a href="/seguranca-e-dados/">Segurança e dados</a></li>
+            <li><a href="/contato/">Contato</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { iniciarIndiceLeitura } from '../scripts/indice-leitura';
+  iniciarIndiceLeitura();
+</script>
