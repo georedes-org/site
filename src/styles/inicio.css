@@ -201,7 +201,11 @@ body.inicio #areas-todas { content-visibility: auto; contain-intrinsic-size: aut
   body.inicio .cab2 .lede { justify-self: start; }
   body.inicio .passos { grid-template-columns: 1fr 1fr; gap: 32px 16px; }
   .palco-tablet { padding: 20px 8px 32px; margin: 0 -16px; border-radius: 0; background-size: 260% auto; }
-  .fecho-g { padding: 36px 16px 40px; margin: 0 -16px; border-radius: 0; background-size: 240% auto; }
+  /* .fecho-g e o proprio .wrap: largura total da tela, sem margem negativa que o desloca para a esquerda */
+  .fecho-g { padding: 36px 16px 40px; width: auto; margin: 0; border-radius: 0; background-size: 240% auto; }
+  body.inicio .form-demo input, body.inicio .form-demo select { font-size: 16px; }
+  .bh-mais { gap: 0 24px; }
+  .bh-mais a { padding: 10px 0; }
   .como { padding: 80px 0; }
   .fecho { padding: 24px 0 80px; }
   .abas-como { grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 28px; }

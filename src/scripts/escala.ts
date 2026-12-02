@@ -1,18 +1,34 @@
 // Ajusta a escala das telas do produto para caber na largura disponivel.
 // No celular, evita reduzir demais: mantem tamanho legivel e habilita arraste horizontal.
 
+const SETAS =
+  '<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M6 6 2 10l4 4M14 6l4 4-4 4M2 10h16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
 function atualizarDica(caixa: HTMLElement, visivel: boolean): void {
   let d = caixa.nextElementSibling as HTMLElement | null;
   if (!d || !d.classList.contains('arrasta-dica')) {
     if (!visivel) return;
     d = document.createElement('p');
     d.className = 'arrasta-dica';
-    d.textContent = 'Arraste a tela para os lados para ver tudo.';
-    d.style.cssText =
-      'margin:8px 16px 0;font:500 13px/1.4 "Inter",system-ui,sans-serif;color:#5E6661';
+    d.innerHTML = `${SETAS}<span>Arraste a tela para os lados para ver tudo.</span>`;
     caixa.after(d);
   }
   d.hidden = !visivel;
+  d.classList.toggle('visto', caixa.classList.contains('arrastou'));
+}
+
+// O aviso some depois que a pessoa arrasta de verdade; o posicionamento inicial feito aqui nao conta.
+function observarArraste(caixa: HTMLElement): void {
+  if (caixa.dataset.inicio) return;
+  caixa.dataset.inicio = String(caixa.scrollLeft);
+  const visto = () => {
+    if (Math.abs(caixa.scrollLeft - Number(caixa.dataset.inicio)) < 24) return;
+    caixa.removeEventListener('scroll', visto);
+    caixa.classList.add('arrastou');
+    const d = caixa.nextElementSibling;
+    if (d?.classList.contains('arrasta-dica')) d.classList.add('visto');
+  };
+  caixa.addEventListener('scroll', visto, { passive: true });
 }
 
 const largurasVistas = new WeakMap<HTMLElement, number>();
@@ -41,18 +57,22 @@ function ajustarCaixa(caixa: HTMLElement): void {
     k = kMin;
     esc.style.transform = `scale(${k})`;
     esc.style.marginLeft = '0px';
+    // scale() nao encolhe a caixa de layout: sem a margem negativa, a rolagem termina numa faixa vazia
+    esc.style.marginRight = `${W * (k - 1)}px`;
     caixa.style.height = `${H * k + 14}px`;
     const fim = caixa.scrollWidth - caixa.clientWidth;
     if (!caixa.dataset.posto) {
       caixa.scrollLeft = esc.dataset.ancora === 'esq' ? 0 : fim;
       caixa.dataset.posto = '1';
     }
+    observarArraste(caixa);
     atualizarDica(caixa, true);
     return;
   }
 
   esc.style.transform = `scale(${k})`;
   esc.style.marginLeft = `${(cw - W * k) / 2}px`;
+  esc.style.marginRight = '';
   caixa.style.height = `${H * k}px`;
   atualizarDica(caixa, false);
 }

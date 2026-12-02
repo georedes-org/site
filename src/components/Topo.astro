@@ -14,6 +14,10 @@ const ultimoPost = POSTS_INICIO[0];
 function eAtual(href: string): 'page' | undefined {
   return atual === href ? 'page' : undefined;
 }
+
+// No menu do celular, a secao Plataforma ja abre quando a pagina atual e a visao geral ou um modulo
+const emPlataforma =
+  atual === '/plataforma/' || MODULOS_MENU.some((m) => atual === `/${m.slug}/`);
 ---
 
 <header class="topo">
@@ -46,7 +50,25 @@ function eAtual(href: string): 'page' | undefined {
           <path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
         </svg>
       </button>
-      <a class="so-cel" href="/plataforma/" aria-current={eAtual('/plataforma/')}>Plataforma</a>
+      <div class="mods-cel">
+        <button class="mods-gat" type="button" aria-expanded={emPlataforma ? 'true' : 'false'} aria-controls="mods-cel">
+          Plataforma
+          <svg viewBox="0 0 10 10" aria-hidden="true">
+            <path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+        </button>
+        <div class="mods-painel" id="mods-cel" hidden={!emPlataforma}>
+          <a class="mod" href="/plataforma/" aria-current={eAtual('/plataforma/')}>Visão geral</a>
+          {GRUPOS_MODULOS.map((grupo) => (
+            <>
+              <p class="mods-titulo">{grupo}</p>
+              {MODULOS_MENU.filter((m) => m.grupo === grupo).map((m) => (
+                <a class="mod" href={`/${m.slug}/`} aria-current={eAtual(`/${m.slug}/`)}>{m.nome}</a>
+              ))}
+            </>
+          ))}
+        </div>
+      </div>
       <a href="/app-de-campo/" aria-current={eAtual('/app-de-campo/')}>App de campo</a>
       <a href="/para-quem-e/" aria-current={eAtual('/para-quem-e/')}>Para quem é</a>
       <a href="/implantacao/" aria-current={eAtual('/implantacao/')}>Implantação</a>
@@ -60,6 +82,10 @@ function eAtual(href: string): 'page' | undefined {
       <a class="so-cel" href="/ajuda/" aria-current={eAtual('/ajuda/')}>Central de ajuda</a>
       <a class="so-cel" href="/novidades/" aria-current={eAtual('/novidades/')}>Novidades</a>
       <a class="so-cel" href="/contato/" aria-current={eAtual('/contato/')}>Contato</a>
+      <div class="menu-pe">
+        <a class="pill cla" href="/entrar/">Entrar</a>
+        <a class="pill esc" href="/contato/">Agendar demonstração</a>
+      </div>
     </nav>
     <div class="dir">
       <a class="entrar" href="/entrar/" aria-current={eAtual('/entrar/')}>Entrar</a>
@@ -149,18 +175,46 @@ function eAtual(href: string): 'page' | undefined {
   // Menu mobile e estado ao rolar
   const topo = document.querySelector<HTMLElement>('.topo');
   const botaoMenu = document.querySelector<HTMLButtonElement>('.topo .menu');
-  if (topo && botaoMenu) {
-    const alternar = (abrir?: boolean) => {
-      const aberto = topo.classList.toggle('aberto', abrir);
-      botaoMenu.setAttribute('aria-expanded', String(aberto));
-      botaoMenu.textContent = aberto ? 'Fechar' : 'Menu';
+  const navPrincipal = document.getElementById('nav-principal');
+  if (topo && botaoMenu && navPrincipal) {
+    const calmo = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const estaAberto = () => topo.classList.contains('aberto') && !topo.classList.contains('fechando');
+    // Abre com o mesmo movimento do menu Plataforma do desktop; ao fechar, espera a animacao terminar
+    const alternar = (abrir: boolean) => {
+      if (!abrir && topo.classList.contains('aberto') && !calmo.matches) {
+        topo.classList.add('fechando');
+        const terminar = () => {
+          if (topo.classList.contains('fechando')) topo.classList.remove('aberto', 'fechando');
+        };
+        navPrincipal.addEventListener('animationend', terminar, { once: true });
+        // Se a animacao nao rodar (aba em segundo plano, por exemplo), fecha do mesmo jeito
+        window.setTimeout(terminar, 260);
+      } else {
+        topo.classList.toggle('aberto', abrir);
+        topo.classList.remove('fechando');
+      }
+      botaoMenu.setAttribute('aria-expanded', String(abrir));
+      botaoMenu.textContent = abrir ? 'Fechar' : 'Menu';
     };
-    botaoMenu.addEventListener('click', () => alternar());
+    botaoMenu.addEventListener('click', () => alternar(!estaAberto()));
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && topo.classList.contains('aberto')) {
+      if (e.key === 'Escape' && estaAberto()) {
         alternar(false);
         botaoMenu.focus();
       }
+    });
+    // Fecha ao tocar fora do cabecalho
+    document.addEventListener('click', (e) => {
+      if (estaAberto() && !topo.contains(e.target as Node)) alternar(false);
+    });
+
+    // Secao Plataforma do menu do celular: abre os modulos nos mesmos grupos do desktop
+    const gatilhoMods = topo.querySelector<HTMLButtonElement>('.mods-gat');
+    const painelMods = document.getElementById('mods-cel');
+    gatilhoMods?.addEventListener('click', () => {
+      if (!painelMods) return;
+      painelMods.hidden = !painelMods.hidden;
+      gatilhoMods.setAttribute('aria-expanded', String(!painelMods.hidden));
     });
     window.addEventListener('scroll', () => topo.classList.toggle('rolou', window.scrollY > 8), {
       passive: true,

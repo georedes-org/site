@@ -449,7 +449,8 @@ ul.ok li::before { content: ""; position: absolute; left: 0; top: 4px; width: 17
   .art-g { grid-template-columns: minmax(0, 1fr); }
   .art-indice { display: none; }
   .art-lado { position: static; grid-template-columns: 1fr 1fr; }
-  .prosa { --fig: calc(100vw - 32px); }
+  /* 100vw inclui a barra de rolagem e fazia a figura passar da borda; 100% acompanha o texto */
+  .prosa { --fig: calc(100% + 32px); }
   .docs { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .docs-lado { position: static; }
   .docs-lado nav { display: none; }
@@ -494,7 +495,7 @@ ul.ok li::before { content: ""; position: absolute; left: 0; top: 4px; width: 17
   .art-capa { margin-bottom: 36px; }
   .art-g { padding-bottom: 64px; }
   .art-lado { grid-template-columns: minmax(0, 1fr); }
-  .prosa { font-size: 17px; }
+  .prosa { --fig: 100%; font-size: 17px; }
   .prosa .abre { font-size: 18.5px; }
   .prosa h2 { font-size: 25px; margin-top: 44px; }
   .aj-g { grid-template-columns: minmax(0, 1fr); gap: 40px; }

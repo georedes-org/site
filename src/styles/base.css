@@ -177,11 +177,43 @@ body.inicio .rodape .marca p { max-width: 32ch; }
   .topo nav, .topo .dir .entrar { display: none; }
   .topo .menu { display: inline-flex; align-items: center; }
   .topo.aberto nav { display: flex; flex-direction: column; align-items: stretch; gap: 0; position: absolute; z-index: 60; left: 16px; right: 16px; top: calc(100% - 6px); max-height: calc(100vh - 120px); overflow-y: auto; padding: 8px; border-radius: 16px; background: #fff; box-shadow: 0 0 0 1px var(--linha), 0 20px 40px -20px rgba(0, 0, 0, 0.3); }
-  .topo.aberto nav a { padding: 13px 14px; font-size: 16px; color: var(--tinta); border-radius: 8px; box-shadow: none; }
-  .topo.aberto nav a:hover { background: var(--nevoa); }
+  .topo.aberto nav a:not(.pill) { padding: 13px 14px; font-size: 16px; color: var(--tinta); border-radius: 8px; box-shadow: none; }
+  .topo.aberto nav a:not(.pill):hover { background: var(--nevoa); }
   .topo nav .mm-gatilho { display: none; }
   .topo.aberto nav .so-cel { display: block; }
   .mm { display: none !important; }
+
+  /* Menu do celular: abre e fecha com o mesmo movimento do menu Plataforma do desktop */
+  .topo.aberto nav { animation: menu-abre 0.22s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .topo.aberto.fechando nav { animation: menu-fecha 0.18s ease forwards; pointer-events: none; }
+  .topo .menu { position: relative; transition: background 0.2s, color 0.2s; }
+  .topo .menu::after { content: ""; position: absolute; inset: -3px; }
+  .topo .menu[aria-expanded="true"] { background: var(--tinta); color: #fff; }
+
+  /* Secao Plataforma: os modulos nos mesmos grupos do desktop */
+  .topo.aberto nav .mods-cel { display: block; }
+  .mods-gat { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 13px 14px; border: 0; border-radius: 8px; background: none; font: inherit; font-size: 16px; color: var(--tinta); text-align: left; cursor: pointer; }
+  .mods-gat:hover { background: var(--nevoa); }
+  .mods-gat svg { width: 12px; height: 12px; opacity: 0.6; transition: transform 0.2s; }
+  .mods-gat[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .mods-painel { padding: 0 0 6px; animation: menu-abre 0.22s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .mods-titulo { margin: 12px 14px 2px 26px; font-size: 12px; font-weight: 600; color: #6E756F; }
+  .topo.aberto nav .mods-painel a.mod { padding: 10px 14px 10px 26px; font-size: 15px; }
+  .topo.aberto nav .mods-painel a.mod[aria-current="page"] { background: var(--nevoa); }
+
+  /* Fim do menu: Entrar e Agendar demonstracao */
+  .topo.aberto nav .menu-pe { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; margin-top: 6px; padding: 12px 6px 6px; border-top: 1px solid var(--linha); }
+  .topo.aberto nav .menu-pe .pill { height: 44px; padding: 0 14px; font-size: 15px; }
+  .topo.aberto nav .menu-pe .pill.esc, .topo.aberto nav .menu-pe .pill.esc:hover { color: #fff; }
+}
+.topo nav .mods-cel, .topo nav .menu-pe { display: none; }
+/* Acima de 560 px o cabecalho ja mostra Agendar demonstracao */
+@media (min-width: 561px) { .topo nav .menu-pe .pill.esc { display: none; } }
+@keyframes menu-abre { from { opacity: 0; transform: translateY(8px); } }
+@keyframes menu-fecha { to { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) {
+  .topo.aberto nav, .topo.aberto.fechando nav, .mods-painel { animation: none; }
+  .mods-gat svg, .topo .menu { transition: none; }
 }
 
 @media (max-width: 960px) {
@@ -201,3 +233,28 @@ body.inicio .rodape .marca p { max-width: 32ch; }
 @media (max-width: 560px) {
   .topo .dir .pill { display: none; }
 }
+
+/* Faixa de novidade: o texto longo so volta quando cabe numa linha */
+@media (max-width: 800px) {
+  .aviso .lg { display: none; }
+}
+
+/* Toque no celular: alvos maiores sem mudar o desenho, e campos com 16 px para o iPhone nao dar zoom */
+@media (max-width: 960px), (hover: none) {
+  .rodape ul a { padding: 4px 0; }
+  .aviso a { padding: 10px 6px; margin: -10px -6px; }
+  .aviso button { width: 44px; height: 44px; margin-top: -22px; right: 2px; }
+  .form input, .form select, .form textarea { font-size: 16px; }
+}
+
+/* Aviso embaixo das telas que se arrastam; some depois que a pessoa arrasta */
+.arrasta-dica { display: flex; align-items: center; gap: 8px; margin: 8px 16px 0; font: 500 13px/1.4 "Inter", system-ui, sans-serif; color: #5E6661; transition: opacity 0.3s; }
+.arrasta-dica svg { flex: none; }
+.arrasta-dica.visto { opacity: 0; }
+
+/* Voltar ao topo, no celular, depois de rolar uma tela e meia */
+.topo-volta { position: fixed; z-index: 30; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 44px; height: 44px; padding: 0; border: 0; border-radius: var(--r-ctl); display: grid; place-items: center; background: var(--tinta); color: #fff; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 12px 28px -12px rgba(16, 21, 18, 0.55); cursor: pointer; opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity 0.18s ease, transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s linear 0.22s; }
+.topo-volta.on { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.topo-volta svg { width: 18px; height: 18px; }
+@media (min-width: 961px) { .topo-volta { display: none; } }
+@media (prefers-reduced-motion: reduce) { .topo-volta, .arrasta-dica { transition: none; } }

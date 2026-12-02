@@ -73,3 +73,24 @@ import Logo from './Logo.astro';
     </div>
   </div>
 </footer>
+
+<button class="topo-volta" type="button" aria-label="Voltar ao topo da página">
+  <svg viewBox="0 0 20 20" aria-hidden="true">
+    <path d="M10 16V4M4.5 9.5 10 4l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+  </svg>
+</button>
+
+<script>
+  // Voltar ao topo, no celular: aparece depois de rolar uma tela e meia
+  const volta = document.querySelector<HTMLButtonElement>('.topo-volta');
+  if (volta) {
+    const ver = () => volta.classList.toggle('on', window.scrollY > window.innerHeight * 1.5);
+    window.addEventListener('scroll', ver, { passive: true });
+    ver();
+    volta.addEventListener('click', () => {
+      const calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: calmo ? 'auto' : 'smooth' });
+      document.querySelector<HTMLElement>('.topo .logo')?.focus({ preventScroll: true });
+    });
+  }
+</script>
