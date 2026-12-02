@@ -1,0 +1,522 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Migalha from '../components/Migalha.astro';
+import CTA from '../components/CTA.astro';
+import { MINIATURAS_TELAS, type NomeMiniaturaTela } from '../data/telas';
+import '../styles/prumo.css';
+import mockTourAreas from '../mocks/tour-areas.html?raw';
+
+interface AreaCard {
+  slug: string;
+  tela: NomeMiniaturaTela;
+  nome: string;
+  descricao: string;
+}
+
+const AREAS_OBRAS: AreaCard[] = [
+  {
+    slug: 'planejamento',
+    tela: 'app-planejamento',
+    nome: 'Planejamento',
+    descricao:
+      'Pontos, vãos e kits construtivos sobre o PDF do projeto, com o orçamento formado na hora.',
+  },
+  {
+    slug: 'programacao',
+    tela: 'app-programacao',
+    nome: 'Programação',
+    descricao:
+      'Agenda por equipe, conflitos sinalizados, projeção da meta e valor congelado ao programar.',
+  },
+  {
+    slug: 'acompanhamento',
+    tela: 'app-boletim',
+    nome: 'Acompanhamento de campo',
+    descricao: 'Boletim das equipes, turnos com APR e o dashboard operacional contra a meta.',
+  },
+  {
+    slug: 'documentacao',
+    tela: 'app-fotos',
+    nome: 'Fotos e As Built',
+    descricao: 'Book de fotos por ponto, revisão antes de medir, As Built e equipamentos.',
+  },
+  {
+    slug: 'medicao',
+    tela: 'app-medicao',
+    nome: 'Medição e fechamento',
+    descricao:
+      'Fila a medir, medição parcial ou por ciclo, estorno com justificativa e relatório detalhado.',
+  },
+  {
+    slug: 'painel',
+    tela: 'app-painel',
+    nome: 'Painéis da diretoria',
+    descricao: 'Produção contra meta, carteira, medição, frota, segurança e financeiro.',
+  },
+];
+
+const AREAS_GESTAO: AreaCard[] = [
+  {
+    slug: 'almoxarifado',
+    tela: 'app-almox',
+    nome: 'Almoxarifado',
+    descricao: 'Solicitação, separação, entrega com número de série, devolução e saldo por obra.',
+  },
+  {
+    slug: 'frota',
+    tela: 'app-frota',
+    nome: 'Frota',
+    descricao: 'Checklist diário, ordens de serviço, preventiva, abastecimento aprovado e telemetria.',
+  },
+  {
+    slug: 'seguranca-do-trabalho',
+    tela: 'app-seguranca',
+    nome: 'Segurança do trabalho',
+    descricao: 'Inspeções, desvios com prazo e responsável, eventos e painéis de acidentalidade.',
+  },
+  {
+    slug: 'financeiro',
+    tela: 'app-financeiro',
+    nome: 'Financeiro',
+    descricao: 'Pedidos com aprovação e valor autorizado, documentos fiscais e contratos.',
+  },
+  {
+    slug: 'departamento-pessoal',
+    tela: 'app-pessoal',
+    nome: 'Departamento Pessoal',
+    descricao: 'Quadro de pessoal e descontos em folha do lançamento ao termo assinado.',
+  },
+  {
+    slug: 'chamados',
+    tela: 'app-chamados',
+    nome: 'Chamados',
+    descricao: 'Atendimento interno por tópico, com filas e prazos de resposta e resolução.',
+  },
+  {
+    slug: 'comunicacao',
+    tela: 'app-comunicacao',
+    nome: 'Comunicação',
+    descricao: 'Mural com “Li e entendi”, notificações no sino e regras de aviso.',
+  },
+  {
+    slug: 'administracao',
+    tela: 'app-admin',
+    nome: 'Administração',
+    descricao: 'Usuários, perfis com permissões finas, sincronismo do app e saúde do sistema.',
+  },
+];
+
+const AREAS_CAMPO_IA: AreaCard[] = [
+  {
+    slug: 'app-de-campo',
+    tela: 'tablet-hoje',
+    nome: 'App de campo',
+    descricao:
+      'O dia da equipe: turno, APR, pontos do projeto, fotos com carimbo e relatório, sem sinal.',
+  },
+  {
+    slug: 'bussola',
+    tela: 'bussola-chat',
+    nome: 'Bússola',
+    descricao: 'Conversa com os dados, analisa painéis, gera relatórios e lê o projeto em PDF.',
+  },
+  {
+    slug: 'automacoes',
+    tela: 'app-automacao',
+    nome: 'Automações',
+    descricao: 'Editor visual de fluxos com gatilhos, consultas, IA, e-mails e aprovações.',
+  },
+];
+
+const softwareApplicationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'GEO',
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Web, Android',
+  url: 'https://georedes.com.br/plataforma/',
+  description:
+    'As dez áreas do GEO, o app de campo e a Bússola: obra, equipes, material, frota, segurança, financeiro e pessoas no mesmo login.',
+  publisher: {
+    '@type': 'Organization',
+    name: 'georedes',
+    url: 'https://georedes.com.br/',
+  },
+};
+---
+
+<Base
+  classeBody="pg-plataforma"
+  title="Plataforma | GEO"
+  description="As dez áreas do GEO, o app de campo e a Bússola: obra, equipes, material, frota, segurança, financeiro e pessoas no mesmo login."
+  jsonLd={softwareApplicationSchema}
+>
+  <section class="pg-cab">
+    <div class="wrap">
+      <Migalha itens={[{ rotulo: 'Plataforma' }]} />
+      <div class="pg-cab-g">
+        <div><h1>A obra no centro, a empresa inteira em volta dela.</h1></div>
+        <div>
+          <p class="lede">
+            O GEO reúne a obra, as equipes, o material, a frota, a segurança, o dinheiro e as pessoas. Quase tudo no sistema existe para que a obra seja planejada, executada, documentada e medida com o menor retrabalho possível.
+          </p>
+          <div class="acoes">
+            <a class="pill esc" href="/contato/">Agendar demonstração</a>
+            <a class="pill cla" href="#caminho">O caminho da obra</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pg-tela">
+    <div class="wrap">
+      <div class="tour-moldura">
+        <Fragment set:html={mockTourAreas} />
+      </div>
+      <p class="tour-nota">
+        A busca de telas (<kbd>Ctrl</kbd> <kbd>K</kbd>) leva a qualquer área. Clique numa área para ver a tela dela. Dados fictícios.
+      </p>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-faces">
+    <div class="wrap">
+      <div class="cab-s">
+        <h2 class="h2" id="h-faces">Duas faces do mesmo produto.</h2>
+        <p class="lede">
+          O escritório trabalha no computador. A equipe trabalha no tablet ou no celular, com ou sem sinal. Os dois olham para a mesma obra.
+        </p>
+      </div>
+      <div class="faces">
+        <a class="face" href="/planejamento/">
+          <span class="face-img">
+            <Image
+              class="mini"
+              src={MINIATURAS_TELAS['app-programacao']}
+              format="webp"
+              widths={[480, 800, 1160]}
+              sizes="(max-width: 960px) calc(100vw - 64px), 580px"
+              alt=""
+              loading="lazy"
+            />
+          </span>
+          <span class="face-txt">
+            <small>Sistema web, no escritório</small>
+            <b>
+              Cadastra e acompanha obras, planeja sobre o projeto, programa as equipes, atende o material, mede e fecha.
+            </b>
+            <span>
+              Também cuida da frota, da segurança, do financeiro e do pessoal. A tela é densa e rápida, feita para quem passa o dia nela.
+            </span>
+          </span>
+        </a>
+        <a class="face" href="/app-de-campo/">
+          <span class="face-img tablet">
+            <Image
+              class="mini"
+              src={MINIATURAS_TELAS['tablet-hoje']}
+              format="webp"
+              widths={[480, 800, 1080]}
+              sizes="(max-width: 960px) calc(100vw - 96px), 520px"
+              alt=""
+              loading="lazy"
+            />
+          </span>
+          <span class="face-txt">
+            <small>App de campo, com a equipe</small>
+            <b>
+              Mostra o dia de trabalho, guia o turno e a APR, o que fazer em cada poste, as fotos e o relatório do dia.
+            </b>
+            <span>
+              Funciona sem sinal e envia tudo sozinho quando a conexão volta. É instalado pelo navegador, sem loja, em Android e iPhone.
+            </span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-justa" id="caminho" aria-labelledby="h-caminho">
+    <div class="wrap">
+      <div class="cab-s">
+        <h2 class="h2" id="h-caminho">O caminho da obra: onze etapas em quatro fases.</h2>
+        <p class="lede">
+          Cada etapa conversa com a próxima. A ficha da obra mostra o próximo passo, os pontos de atenção e atalhos já filtrados para ela.
+        </p>
+      </div>
+      <ol class="fases-11">
+        <li class="fase">
+          <h3><span>1</span>Preparar</h3>
+          <ol start="1">
+            <li>
+              <b>Cadastros de obras</b>
+              <span>Kits construtivos, status, agentes, tipos de anexo e checklists.</span>
+              <em>Administrativo</em>
+            </li>
+            <li>
+              <b>Carteira e ficha da obra</b>
+              <span>A obra com responsáveis, prazo, valor, contrato e localização.</span>
+              <em>Administrativo e gestor</em>
+            </li>
+          </ol>
+        </li>
+        <li class="fase">
+          <h3><span>2</span>Planejar</h3>
+          <ol start="3">
+            <li>
+              <b>Visita prévia</b>
+              <span>Checklist do local com fotos e PDFs, e o documento em PDF.</span>
+              <em>Supervisor</em>
+            </li>
+            <li>
+              <b><a href="/planejamento/">Planejamento sobre o projeto</a></b>
+              <span>Pontos, vãos e kits sobre o PDF: o previsto da obra, com valor.</span>
+              <em>Levantador</em>
+            </li>
+            <li>
+              <b>Pré-fechamento do levantamento</b>
+              <span>Levantamento conferido: nenhum ponto ou vão sem kit.</span>
+              <em>Gestor</em>
+            </li>
+            <li>
+              <b><a href="/almoxarifado/">Materiais da obra</a></b>
+              <span>Material entregue e saldo da obra.</span>
+              <em>Supervisor e almoxarife</em>
+            </li>
+          </ol>
+        </li>
+        <li class="fase">
+          <h3><span>3</span>Executar</h3>
+          <ol start="7">
+            <li>
+              <b><a href="/programacao/">Programação das equipes</a></b>
+              <span>Equipe, período, condições da intervenção e valor congelado.</span>
+              <em>Programador</em>
+            </li>
+            <li>
+              <b><a href="/app-de-campo/">Campo: turno, APR e apontamento</a></b>
+              <span>Turno, APR, apontamentos, fotos, ocorrências e relatório diário.</span>
+              <em>Equipe, pelo app</em>
+            </li>
+            <li>
+              <b><a href="/documentacao/">Documentação técnica</a></b>
+              <span>Book de fotos por ponto, fichas As Built e equipamentos instalados.</span>
+              <em>Equipe, supervisor e administrativo</em>
+            </li>
+          </ol>
+        </li>
+        <li class="fase">
+          <h3><span>4</span>Fechar</h3>
+          <ol start="10">
+            <li>
+              <b><a href="/medicao/">Medição</a></b>
+              <span>Serviços concluídos levados à cobrança, pelo valor congelado.</span>
+              <em>Medição</em>
+            </li>
+            <li>
+              <b>Fechamento e relatório detalhado</b>
+              <span>Consolidado da obra e pacote orçado × executado × faturado.</span>
+              <em>Gestor e medição</em>
+            </li>
+          </ol>
+        </li>
+      </ol>
+      <div class="situacoes">
+        <p>
+          <b>Como cada serviço avança.</b> No planejamento e no app, cada local do projeto mostra em que ponto está, com uma cor por situação.
+        </p>
+        <ul>
+          <li><i class="anel" style="--c:#A9AFAA"></i>Sem kit</li>
+          <li><i class="anel" style="--c:#C9771A"></i>Pendente</li>
+          <li><i style="--c:#3F6FD8"></i>Programado</li>
+          <li><i style="--c:#F2A900"></i>Em andamento</li>
+          <li><i style="--c:#2F9E5B"></i>Concluído</li>
+          <li class="at"><i style="--c:#D2503F"></i>Atrasado</li>
+        </ul>
+      </div>
+      <div class="regra regra-p">
+        <span class="regra-rot">Princípio do produto</span>
+        <h2>Orientar, nunca travar.</h2>
+        <p>
+          A ficha da obra mostra pontos de atenção, como “Visita prévia não realizada”, “Sem equipe alocada” e “Nenhum material solicitado”, e o próximo passo. Quase nada bloqueia a operação. A exceção é de segurança: sem APR concluída no dia, a equipe não aponta serviço.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-justa" id="areas" aria-labelledby="h-areas">
+    <div class="wrap">
+      <div class="cab-s">
+        <h2 class="h2" id="h-areas">Todas as áreas, uma por uma.</h2>
+        <p class="lede">
+          Cada área tem a sua página, com as telas, as regras e a lista completa do que dá para fazer.
+        </p>
+      </div>
+
+      <h3 class="grupo-t">Obras</h3>
+      <div class="mods-g">
+        {AREAS_OBRAS.map((area) => (
+          <a class="mod" href={`/${area.slug}/`}>
+            <span class="mod-img">
+              <Image
+                class="mini"
+                src={MINIATURAS_TELAS[area.tela]}
+                format="webp"
+                widths={[480, 800]}
+                sizes="(max-width: 960px) 160vw, 640px"
+                alt=""
+                loading="lazy"
+              />
+            </span>
+            <b>{area.nome}</b>
+            <span>{area.descricao}</span>
+          </a>
+        ))}
+      </div>
+
+      <h3 class="grupo-t">Gestão da empresa</h3>
+      <div class="mods-g">
+        {AREAS_GESTAO.map((area) => (
+          <a class="mod" href={`/${area.slug}/`}>
+            <span class="mod-img">
+              <Image
+                class="mini"
+                src={MINIATURAS_TELAS[area.tela]}
+                format="webp"
+                widths={[480, 800]}
+                sizes="(max-width: 960px) 160vw, 640px"
+                alt=""
+                loading="lazy"
+              />
+            </span>
+            <b>{area.nome}</b>
+            <span>{area.descricao}</span>
+          </a>
+        ))}
+      </div>
+
+      <h3 class="grupo-t">Campo e inteligência</h3>
+      <div class="mods-g">
+        {AREAS_CAMPO_IA.map((area) => (
+          <a class="mod" href={`/${area.slug}/`}>
+            <span class="mod-img">
+              <Image
+                class="mini"
+                src={MINIATURAS_TELAS[area.tela]}
+                format="webp"
+                widths={[480, 800]}
+                sizes="(max-width: 960px) 160vw, 640px"
+                alt=""
+                loading="lazy"
+              />
+            </span>
+            <b>{area.nome}</b>
+            <span>{area.descricao}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-justa" aria-labelledby="h-rec">
+    <div class="wrap g-5-7">
+      <div>
+        <h2 class="h2" id="h-rec">Recursos que valem em todas as telas.</h2>
+        <p class="lede">
+          Aprendeu numa área, sabe usar as outras. As telas seguem os mesmos padrões do almoxarifado à medição.
+        </p>
+      </div>
+      <dl class="recursos-l">
+        <div>
+          <dt>Busca de telas</dt>
+          <dd>Digite parte do nome com <kbd>Ctrl</kbd> <kbd>K</kbd> e vá direto à tela. Favoritos com a estrela.</dd>
+        </div>
+        <div>
+          <dt>Filtros que viram link</dt>
+          <dd>Cada filtro ativo vira um chip e fica no endereço da página. Copiar o link compartilha a mesma visão.</dd>
+        </div>
+        <div>
+          <dt>Indicadores clicáveis</dt>
+          <dd>Cartões com números no topo das telas. Clicar filtra a lista.</dd>
+        </div>
+        <div>
+          <dt>Exportar e importar</dt>
+          <dd>Exporta o recorte filtrado em CSV ou XLSX. Importa planilhas conferidas linha a linha, com os erros antes de gravar.</dd>
+        </div>
+        <div>
+          <dt>Atalhos de teclado</dt>
+          <dd><kbd>/</kbd> busca na lista, <kbd>F</kbd> abre os filtros, <kbd>N</kbd> cria um registro.</dd>
+        </div>
+        <div>
+          <dt>Guia da tela</dt>
+          <dd>Ajuda contextual que explica regras de cálculo, filtros e botões.</dd>
+        </div>
+        <div>
+          <dt>Voltar inteligente</dt>
+          <dd>“Voltar” devolve ao ponto exato de onde a pessoa veio, com os mesmos filtros.</dd>
+        </div>
+        <div>
+          <dt>Relatórios no mesmo padrão</dt>
+          <dd>Todos saem com o mesmo layout de folha e o cabeçalho da empresa, prontos para PDF ou papel.</dd>
+        </div>
+        <div>
+          <dt>Tema claro e escuro</dt>
+          <dd>Alternância no topo. O escuro está em beta, e a impressão sai sempre clara.</dd>
+        </div>
+        <div>
+          <dt>Histórico e auditoria</dt>
+          <dd>As mudanças importantes ficam registradas com quem fez, quando e por quê.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="sec sec-justa" aria-labelledby="h-dif">
+    <div class="wrap">
+      <div class="cab-s">
+        <h2 class="h2" id="h-dif">O que diferencia o GEO.</h2>
+        <p class="lede">
+          Ponto, vão, kit, linha viva, manobra, APR, As Built e medição por competência são conceitos do sistema, não adaptações de uma ferramenta genérica.
+        </p>
+      </div>
+      <div class="dif-g">
+        <div>
+          <b>Feito para o setor elétrico</b>
+          <p>Pontos, vãos, kits construtivos, desligamento, book de fotos e medição por competência já vêm no sistema.</p>
+        </div>
+        <div>
+          <b>Campo sem sinal de verdade</b>
+          <p>O dia inteiro da equipe funciona sem conexão. O que foi lançado sobe uma vez só, na ordem, com a hora em que foi feito.</p>
+        </div>
+        <div>
+          <b>O ciclo da obra ligado</b>
+          <p>A ficha mostra o próximo passo e os pontos de atenção. O sistema orienta, mas não trava a operação.</p>
+        </div>
+        <div>
+          <b>Planejar sobre o projeto</b>
+          <p>O previsto nasce em cima do PDF, com kits e valores. A mesma folha vai para a equipe no app, com os pontos coloridos.</p>
+        </div>
+        <div>
+          <b>IA que trabalha com os dados</b>
+          <p>A Bússola consulta e analisa a operação, lê projetos e fotos e só grava algo depois que a pessoa confirma.</p>
+        </div>
+        <div>
+          <b>Evidência para cobrar</b>
+          <p>Foto com carimbo, revisão antes de medir, As Built e relatório detalhado diminuem a discussão na hora de cobrar.</p>
+        </div>
+        <div>
+          <b>Uma plataforma, muitas áreas</b>
+          <p>Almoxarifado, frota, segurança, financeiro, pessoal, chamados e comunicação no mesmo login.</p>
+        </div>
+        <div>
+          <b>Implantação dedicada</b>
+          <p>Cada empresa tem a sua própria instalação, com os dados separados. <a class="sub" href="/seguranca-e-dados/">Como funciona</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CTA />
+</Base>

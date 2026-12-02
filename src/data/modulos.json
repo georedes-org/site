@@ -1,0 +1,2459 @@
+[
+  {
+    "slug": "planejamento",
+    "nome": "Planejamento",
+    "grupo": "Obras",
+    "tela": "app-planejamento",
+    "icone": "map",
+    "titulo": "Planeje a obra em cima do PDF do projeto",
+    "lede": "O levantador abre o PDF do projeto e marca pontos, vãos e kits construtivos direto na folha. O previsto da obra, com kits e valores, nasce dali, e a equipe usa a mesma folha no app.",
+    "resumo": "Pontos, vãos e kits marcados no PDF do projeto, com orçamento na hora.",
+    "legenda_tela": "Planejamento sobre o PDF do projeto, com pontos, vãos e a árvore de kits ao lado. Dados fictícios.",
+    "blocos": [
+      {
+        "titulo": "O PDF do projeto é a área de trabalho",
+        "texto": "O PDF do projeto abre na tela e o levantador marca tudo em cima dele. Cada poste vira um ponto numerado em sequência, e cada trecho entre dois pontos vira um vão com a metragem.",
+        "itens": [
+          "Ferramentas de folha: mão, ponto, vão, anotar, selecionar, área e ler texto do PDF",
+          "Troca de página, giro, zoom e esmaecer o desenho",
+          "Ponto numerado em sequência, um por poste",
+          "Vão com metragem entre dois pontos"
+        ]
+      },
+      {
+        "titulo": "Cada ponto leva o que a execução exige",
+        "texto": "No ponto, o levantador registra o tipo, o barramento e se a execução é com ou sem desligamento. Poda e aterramento também ficam registrados ali.",
+        "itens": [
+          "Tipo e barramento do ponto",
+          "Execução com ou sem desligamento",
+          "Poda",
+          "Aterramento"
+        ]
+      },
+      {
+        "titulo": "Kits construtivos aplicados a pontos e vãos",
+        "texto": "O kit construtivo é um conjunto padrão de serviços e materiais, para instalar ou retirar, aplicado com a quantidade necessária. O valor do kit soma os serviços, e os itens em metro acompanham a metragem do vão.",
+        "itens": [
+          "Instalar ou retirar, com quantidade",
+          "Itens em metro acompanham a metragem do vão",
+          "Árvore lateral com pontos, kits e vãos",
+          "Orçamento da obra formado na hora, enquanto se marca"
+        ]
+      },
+      {
+        "titulo": "Planejar com a Bússola",
+        "texto": "A Bússola lê os pontos numerados da página do projeto e sugere o levantamento. A pessoa revisa a leitura, aceita ou descarta cada ponto e cada vão e informa as metragens.",
+        "itens": [
+          "Leitura dos pontos numerados da página",
+          "Aceitar ou descartar ponto a ponto e vão a vão",
+          "Metragens informadas por quem levanta",
+          "Planejamento aberto direto pelo botão Planejar da ficha da obra"
+        ]
+      },
+      {
+        "titulo": "Pré-fechamento do levantamento",
+        "texto": "A tela de pré-fechamento confere todas as obras de uma vez: quais têm levantamento pendente, quais estão prontas para concluir e quantos pontos e vãos ainda estão sem kit. O gestor conclui o levantamento e pode reabri-lo.",
+        "itens": [
+          "Obras com levantamento pendente",
+          "Obras prontas para concluir",
+          "Pontos e vãos sem kit, por obra",
+          "Quem fez o levantamento",
+          "Filtros por situação, base, município, supervisor, prioridade e tipo de execução"
+        ]
+      },
+      {
+        "titulo": "Visita prévia antes de planejar",
+        "texto": "A visita prévia é o checklist feito no local antes da execução: acesso, interferências e necessidades. Parte de modelos configuráveis e gera um PDF. Pode ser lançada pela web ou pelo supervisor no app.",
+        "itens": [
+          "Grupos de perguntas de escolha, múltipla escolha, texto, número e data",
+          "Resposta “conforme” e “não se aplica”",
+          "Evidências por pergunta ou gerais, anexadas ou tiradas na hora",
+          "Fotos e PDFs como evidência",
+          "Relatório técnico da visita em PDF"
+        ]
+      }
+    ],
+    "fluxo": {
+      "titulo": "Da visita prévia à programação",
+      "etapas": [
+        {
+          "titulo": "Visita prévia",
+          "texto": "O supervisor faz o checklist do local, com fotos e PDFs como evidência, e gera o PDF da visita."
+        },
+        {
+          "titulo": "Planejamento sobre o projeto",
+          "texto": "O levantador marca pontos, vãos e kits no PDF do projeto. O previsto da obra sai com valor."
+        },
+        {
+          "titulo": "Pré-fechamento",
+          "texto": "O gestor confere se algum ponto ou vão ficou sem kit e conclui o levantamento."
+        },
+        {
+          "titulo": "Programação",
+          "texto": "O programador escolhe os pontos e vãos planejados e define equipe e período."
+        }
+      ]
+    },
+    "quem": [
+      {
+        "papel": "Levantador / projetista",
+        "onde": "Web",
+        "faz": "Marca pontos, vãos e kits sobre o PDF do projeto, com ajuda da Bússola na leitura."
+      },
+      {
+        "papel": "Gestor",
+        "onde": "Web",
+        "faz": "Confere o levantamento no pré-fechamento, conclui e reabre quando preciso."
+      },
+      {
+        "papel": "Programador e supervisor",
+        "onde": "Web e app",
+        "faz": "Lança a visita prévia, pela web ou pelo app, e programa as equipes a partir do planejamento."
+      }
+    ],
+    "detalhes": [
+      "Ponto numerado em sequência para cada poste",
+      "Vão com metragem entre dois pontos",
+      "Tipo, barramento, poda e aterramento por ponto",
+      "Execução com ou sem desligamento",
+      "Kits para instalar ou retirar, com quantidade",
+      "Itens em metro acompanham a metragem do vão",
+      "Árvore lateral com pontos, kits e vãos",
+      "Orçamento da obra formado na hora",
+      "Leitura dos pontos do projeto pela Bússola, com revisão",
+      "Ferramentas de folha: mão, anotar, selecionar, área, ler texto",
+      "Troca de página, giro, zoom e esmaecer o desenho",
+      "Pré-fechamento com pendências de levantamento por obra",
+      "Concluir e reabrir o levantamento",
+      "Visita prévia com modelos configuráveis e PDF",
+      "Pontos coloridos por situação, também no app da equipe"
+    ],
+    "regra": {
+      "titulo": "Ponto lido pela Bússola só entra depois da sua revisão",
+      "texto": "A Bússola identifica os pontos numerados da página do projeto. A pessoa revisa a leitura, aceita ou descarta cada ponto e cada vão, e informa as metragens."
+    },
+    "relacionados": [
+      "programacao",
+      "bussola"
+    ],
+    "perguntas": [
+      {
+        "p": "Preciso redesenhar o projeto dentro do sistema?",
+        "r": "Não. O planejamento é feito em cima do próprio PDF do projeto: você marca pontos, vãos e kits na folha."
+      },
+      {
+        "p": "A Bússola faz o levantamento sozinha?",
+        "r": "Ela lê os pontos numerados da página e sugere o levantamento. Você revisa, aceita ou descarta cada ponto e cada vão e informa as metragens."
+      },
+      {
+        "p": "De onde sai o orçamento da obra?",
+        "r": "Dos kits aplicados aos pontos e vãos. O valor do kit soma os serviços, e a árvore lateral mostra o orçamento se formando enquanto você marca."
+      },
+      {
+        "p": "A equipe em campo vê o mesmo planejamento?",
+        "r": "Vê a mesma folha no app, com os pontos coloridos por situação: a fazer, parcial e feito."
+      },
+      {
+        "p": "Dá para conferir se ficou ponto sem kit?",
+        "r": "Dá. O pré-fechamento mostra, por obra, quantos pontos e vãos estão sem kit e quem fez o levantamento."
+      }
+    ],
+    "descricao": "Marque pontos, vãos e kits construtivos direto no PDF do projeto. O orçamento nasce na hora e a equipe usa a mesma folha no app."
+  },
+  {
+    "slug": "programacao",
+    "nome": "Programação",
+    "grupo": "Obras",
+    "tela": "app-programacao",
+    "icone": "calendar-check",
+    "titulo": "Programe a semana das equipes e veja quem está livre",
+    "lede": "A agenda mostra cada equipe por semana ou mês, com os conflitos sinalizados e as equipes livres em destaque. Ao programar, o valor dos serviços fica congelado e a equipe recebe o dia no app.",
+    "resumo": "Agenda por equipe, projeção da meta e valor congelado ao programar.",
+    "legenda_tela": "Agenda de Programação na semana, com conflitos e equipes livres marcados. Dados fictícios.",
+    "blocos": [
+      {
+        "titulo": "Nova programação pela agenda ou pelo planejamento",
+        "texto": "A pessoa escolhe a obra, marca os pontos e vãos, define o período e a equipe. Também registra as condições da intervenção, que a equipe vê no app.",
+        "itens": [
+          "Linha viva ou desligamento, com horário e número da manobra",
+          "Finaliza obra, turno e situação",
+          "Programação aberta direto do planejamento",
+          "Pontos e vãos da obra escolhidos um a um"
+        ]
+      },
+      {
+        "titulo": "Projeção de cada equipe antes de confirmar",
+        "texto": "Antes de confirmar, o sistema mostra a projeção de cada equipe para o período. Dá para ver se a programação cabe na capacidade antes de ela seguir para o campo.",
+        "itens": [
+          "Capacidade por dia e dias úteis",
+          "Meta do período",
+          "Já programado e esta programação",
+          "Percentual da meta com esta programação"
+        ]
+      },
+      {
+        "titulo": "Agenda que se arrasta e se estica",
+        "texto": "A agenda abre em tabela, semana ou mês. Arrastar a barra muda o dia ou a equipe, e esticar pelas pontas muda a duração, com desfazer.",
+        "itens": [
+          "Marca de conflito: duas programações nos mesmos dias e turnos",
+          "Equipe livre no período em destaque",
+          "Indicadores de programações, atrasadas, equipes livres e obras a programar",
+          "Obras a programar com as de prazo mais curto primeiro"
+        ]
+      },
+      {
+        "titulo": "Detalhe, reprogramação e histórico",
+        "texto": "O detalhe mostra programado × realizado e permite editar, reprogramar, cancelar e copiar para outra equipe. Reprogramar e cancelar pedem motivo, e o histórico registra cada mudança.",
+        "itens": [
+          "Reprogramar com novo período ou equipe, sem mudar o valor congelado",
+          "Cancelar com motivo: os itens voltam a pendentes",
+          "Copiar a programação para outra equipe",
+          "Histórico em linha do tempo ou tabela, com quem alterou, período antigo e novo e o motivo"
+        ]
+      },
+      {
+        "titulo": "A equipe recebe no app, mesmo sem sinal",
+        "texto": "Ao programar, a equipe recebe a programação no app, também sem sinal, com aviso quando ela muda. Na tela Hoje, as obras do dia aparecem na ordem da programação, com as condições de cada uma.",
+        "itens": [
+          "Desligamento com horário e manobra na ficha do dia",
+          "Linha viva e finaliza obra sinalizados",
+          "Aviso quando a programação muda",
+          "Obras do dia na ordem programada"
+        ]
+      },
+      {
+        "titulo": "Painel de Programação",
+        "texto": "O painel mostra o cumprimento da agenda e por que ela muda. Os próximos 14 dias aparecem com equipes ocupadas e livres, desligamentos e linha viva.",
+        "itens": [
+          "Cumprimento e realizado × programado",
+          "Reprogramações e os motivos",
+          "Ocupação das equipes",
+          "Obras que mais mudaram",
+          "Atrasadas e planejadas sem programação, por base"
+        ]
+      }
+    ],
+    "fluxo": {
+      "titulo": "Da obra a programar ao dia da equipe",
+      "etapas": [
+        {
+          "titulo": "Escolher",
+          "texto": "O programador escolhe a obra, marca os pontos e vãos e define período, condições da intervenção e equipe."
+        },
+        {
+          "titulo": "Conferir a projeção",
+          "texto": "O sistema mostra capacidade por dia, dias úteis, meta do período, já programado, esta programação e o percentual da meta de cada equipe."
+        },
+        {
+          "titulo": "Confirmar",
+          "texto": "O valor dos serviços fica congelado e a equipe recebe a programação no app."
+        },
+        {
+          "titulo": "Ajustar",
+          "texto": "Se o plano muda, o programador reprograma ou cancela com motivo. O histórico guarda cada mudança."
+        }
+      ]
+    },
+    "quem": [
+      {
+        "papel": "Programador e supervisor",
+        "onde": "Web e app",
+        "faz": "Programa as equipes na agenda, reprograma com motivo e acompanha o dia pelo boletim."
+      },
+      {
+        "papel": "Encarregado da equipe",
+        "onde": "App",
+        "faz": "Recebe a programação no tablet, mesmo sem sinal, e é avisado quando ela muda."
+      }
+    ],
+    "detalhes": [
+      "Agenda em tabela, semana ou mês",
+      "Arrastar a barra muda o dia ou a equipe",
+      "Esticar pelas pontas muda a duração, com desfazer",
+      "Conflito marcado: duas programações nos mesmos dias e turnos",
+      "Equipes livres no período em destaque",
+      "Obras a programar, as de prazo mais curto primeiro",
+      "Projeção por equipe: capacidade, dias úteis e % da meta",
+      "Condições: linha viva, desligamento, finaliza obra e turno",
+      "Horário do desligamento e número da manobra",
+      "Valor dos serviços congelado ao programar",
+      "Reprogramar com novo período ou equipe e motivo",
+      "Cancelar com motivo: itens voltam a pendentes",
+      "Copiar a programação para outra equipe",
+      "Histórico de programação em linha do tempo ou tabela",
+      "Painel com os próximos 14 dias de ocupação",
+      "Aviso no app quando a programação muda"
+    ],
+    "regra": {
+      "titulo": "O valor fica congelado ao programar",
+      "texto": "O valor dos serviços é fixado no momento da programação. É esse valor que conta no realizado e na medição, mesmo se a programação mudar de equipe ou de data."
+    },
+    "relacionados": [
+      "planejamento",
+      "acompanhamento",
+      "app-de-campo"
+    ],
+    "perguntas": [
+      {
+        "p": "O que acontece com o valor se eu reprogramar?",
+        "r": "Nada. Reprogramar muda o período ou a equipe, com motivo, e o valor congelado continua o mesmo."
+      },
+      {
+        "p": "Como evito equipe ociosa num dia e sobrecarregada no outro?",
+        "r": "A agenda destaca as equipes livres no período e marca os conflitos. Antes de confirmar, o sistema mostra a projeção de cada equipe: capacidade por dia, dias úteis, meta do período, já programado e percentual da meta."
+      },
+      {
+        "p": "A equipe recebe a programação mesmo sem sinal?",
+        "r": "Recebe. A equipe recebe a programação no app, também sem sinal, e é avisada quando ela muda."
+      },
+      {
+        "p": "Dá para saber por que a agenda muda tanto?",
+        "r": "O painel de Programação mostra os motivos das reprogramações e as obras que mais mudaram. O histórico registra quem alterou, o período antigo e o novo, e o motivo."
+      },
+      {
+        "p": "O GEO já pede material a partir da programação?",
+        "r": "Canteiros de postes e solicitação de material a partir da programação estão em desenvolvimento. Hoje a solicitação de material pode nascer da ficha da obra."
+      }
+    ],
+    "descricao": "Agenda por equipe por semana ou mês, com conflitos sinalizados, projeção da meta e valor dos serviços congelado ao programar."
+  },
+  {
+    "slug": "acompanhamento",
+    "nome": "Acompanhamento de campo",
+    "grupo": "Obras",
+    "tela": "app-boletim",
+    "icone": "activity",
+    "titulo": "Veja o que cada equipe está fazendo agora",
+    "lede": "O Boletim das Equipes é a foto do dia: quem está em turno, executando, parado ou sem condição de executar. O escritório vê o realizado contra a meta enquanto o dia acontece, sem esperar o papel chegar.",
+    "resumo": "Boletim das equipes, turnos com APR e produção × meta.",
+    "legenda_tela": "Boletim das Equipes no sistema web: um cartão por equipe com a situação agora e a meta do dia. Dados fictícios.",
+    "blocos": [
+      {
+        "titulo": "Boletim das Equipes, a foto do dia",
+        "texto": "O boletim mostra os turnos, o executado no dia, as APRs pendentes e as equipes programadas que não abriram turno. Traz também o executado × programado de cada equipe.",
+        "itens": [
+          "Turnos do dia",
+          "Executado no dia",
+          "APR pendente",
+          "Equipe programada que não abriu turno",
+          "Executado × programado por equipe"
+        ]
+      },
+      {
+        "titulo": "Um cartão por equipe, com a situação de agora",
+        "texto": "Cada cartão diz se a equipe está executando, a caminho, na obra, parada ou sem condição de executar. A meta do dia aparece como “Faltam R$ …” ou “Meta do dia batida”.",
+        "itens": [
+          "Situação agora",
+          "Meta do dia",
+          "Programado e executado",
+          "Componentes da equipe"
+        ]
+      },
+      {
+        "titulo": "Turnos com a APR completa",
+        "texto": "Cada turno de cada equipe aparece com o realizado contra a meta, os serviços do dia e a situação da APR. A APR vem completa, com atividade, riscos, medidas e participantes.",
+        "itens": [
+          "Composição da equipe",
+          "Ocorrências do turno",
+          "Relatório diário e fotos",
+          "Alerta de turno esquecido",
+          "Alerta de turno encerrado pelo sistema e de execução sem APR"
+        ]
+      },
+      {
+        "titulo": "Dashboard Operacional",
+        "texto": "O dashboard compara a produção de cada equipe no período com a meta e diz se o ritmo atual fecha o mês. Mostra também a produção × meta por dia, mês e equipe.",
+        "itens": [
+          "Produção × meta por dia, mês e equipe",
+          "Se o ritmo atual fecha o mês",
+          "Obras atendidas no período",
+          "Equipes abaixo do ritmo"
+        ]
+      },
+      {
+        "titulo": "Metas de faturamento por equipe",
+        "texto": "A meta de cada equipe vale por mês ou por ciclo, de 26 a 25. O histórico das metas anteriores fica preservado, e a meta do período entra na projeção feita ao programar.",
+        "itens": [
+          "Meta por equipe, por mês",
+          "Meta por equipe, por ciclo de 26 a 25",
+          "Histórico preservado",
+          "Meta do período usada na projeção da programação"
+        ]
+      },
+      {
+        "titulo": "Lançamento de campo com a hora certa",
+        "texto": "A equipe lança no app durante o dia, e o escritório acompanha sem esperar o papel. O que foi lançado sem sinal sobe com a hora em que foi feito.",
+        "itens": [
+          "O primeiro apontamento de campo coloca a obra em execução",
+          "Lançamento sem sinal sobe uma vez só, na ordem",
+          "Se o servidor recusar algo, o caso vai para o backoffice, sem perda de dado"
+        ]
+      }
+    ],
+    "fluxo": null,
+    "quem": [
+      {
+        "papel": "Programador e supervisor",
+        "onde": "Web e app",
+        "faz": "Acompanha o dia pelo boletim e, no app, vê a situação de cada equipe agora."
+      },
+      {
+        "papel": "Diretoria e gestão",
+        "onde": "Web",
+        "faz": "Acompanha a produção contra a meta de cada equipe no Dashboard Operacional."
+      }
+    ],
+    "detalhes": [
+      "Boletim das Equipes, a foto do dia",
+      "Um cartão por equipe com a situação agora",
+      "Situações: executando, a caminho, na obra, parada, sem condição",
+      "Meta do dia: “Faltam R$ …” ou “Meta do dia batida”",
+      "Executado × programado por equipe",
+      "APR pendente em destaque",
+      "Equipe programada que não abriu turno",
+      "Turno com APR completa: atividade, riscos, medidas, participantes",
+      "Composição da equipe, ocorrências, relatório diário e fotos",
+      "Alerta de turno esquecido",
+      "Alerta de turno encerrado pelo sistema",
+      "Alerta de execução sem APR",
+      "Dashboard Operacional: produção × meta por dia, mês e equipe",
+      "Se o ritmo atual fecha o mês",
+      "Equipes abaixo do ritmo",
+      "Metas de faturamento por equipe, por mês ou por ciclo de 26 a 25"
+    ],
+    "regra": {
+      "titulo": "Turno e APR são da equipe, no app",
+      "texto": "Supervisores não abrem turno nem preenchem APR pela web. O escritório acompanha e analisa, e o registro de campo é feito em campo."
+    },
+    "relacionados": [
+      "programacao",
+      "app-de-campo",
+      "painel"
+    ],
+    "perguntas": [
+      {
+        "p": "Uma equipe programada que não abriu turno aparece em algum lugar?",
+        "r": "Aparece. O boletim lista a equipe programada que não abriu turno, junto das APRs pendentes."
+      },
+      {
+        "p": "Dá para ver se a equipe vai bater a meta do mês?",
+        "r": "O Dashboard Operacional compara a produção de cada equipe com a meta e diz se o ritmo atual fecha o mês. Também lista as equipes abaixo do ritmo."
+      },
+      {
+        "p": "A meta é sempre por mês corrido?",
+        "r": "A meta de faturamento vale por equipe, por mês ou por ciclo, de 26 a 25. O histórico das metas fica preservado."
+      },
+      {
+        "p": "O supervisor pode abrir o turno pela web?",
+        "r": "Não. Turno e APR são da equipe, no app. O supervisor acompanha pelo boletim e, no app, vê a situação de cada equipe agora."
+      },
+      {
+        "p": "O que acontece com o que a equipe lança sem sinal?",
+        "r": "Fica no aparelho e sobe sozinho, uma vez só, na ordem e com a hora em que foi feito. Se o servidor recusar algo, o app mostra o motivo e o caso vai para o backoffice resolver."
+      }
+    ],
+    "descricao": "Boletim das Equipes com a foto do dia: turnos, APRs pendentes e realizado contra a meta em tempo real, sem esperar o papel."
+  },
+  {
+    "slug": "documentacao",
+    "nome": "Fotos e As Built",
+    "grupo": "Obras",
+    "tela": "app-fotos",
+    "icone": "camera",
+    "titulo": "Foto com carimbo e As Built como evidência para cobrar",
+    "lede": "Cada ponto executado tem seu book de fotos, com carimbo de obra, ponto, data e GPS. A medição aprova ou reprova as fotos antes de medir, e o As Built registra como a obra foi construída, ponto a ponto.",
+    "resumo": "Book de fotos por ponto, revisão antes de medir e ficha As Built.",
+    "legenda_tela": "Revisão de fotos: só as aprovadas entram no relatório de medição, e a reprovada volta como pendência para a equipe. Dados fictícios.",
+    "blocos": [
+      {
+        "titulo": "Book de fotos por ponto",
+        "texto": "As fotos de cada ponto seguem o modelo pedido: antes, durante e depois. Chegam pelo app da equipe ou são lançadas pela web.",
+        "itens": [
+          "Carimbo na foto com obra, ponto, data e GPS",
+          "Quando foi tirada e quando foi lançada",
+          "Quem tirou e em que coordenadas",
+          "Item, legenda e etapa de cada foto"
+        ]
+      },
+      {
+        "titulo": "Revisão de fotos antes de medir",
+        "texto": "A fila lista as fotos enviadas pelas equipes para aprovar ou reprovar. Quem reprova informa a inconformidade e o motivo, e a foto sai da medição.",
+        "itens": [
+          "Inconformidades: fora de foco, item errado, ângulo, ponto errado, sem carimbo",
+          "Motivo informado na reprovação",
+          "A reprovada volta como pendência no app da equipe, com o motivo",
+          "Ranking da qualidade das fotos por equipe, nos últimos 30 dias"
+        ]
+      },
+      {
+        "titulo": "As Built por ponto",
+        "texto": "O As Built registra como a obra foi efetivamente construída, ponto a ponto. O GEO mantém uma ficha por ponto executado e gera versões do documento a partir do projeto mestre.",
+        "itens": [
+          "Ficha por ponto executado",
+          "Versões do documento geradas a partir do projeto mestre",
+          "Histórico das versões geradas",
+          "Pedido de As Built pelo supervisor, no app",
+          "Fichas completadas pelo administrativo de obras"
+        ]
+      },
+      {
+        "titulo": "Equipamentos instalados",
+        "texto": "Para cada ponto, o GEO registra o equipamento instalado, como religador ou regulador, o trafo auxiliar e a série. No app, a série é lida por QR.",
+        "itens": [
+          "Religador e regulador",
+          "Trafo auxiliar",
+          "Série do equipamento lida por QR no app",
+          "Registro por ponto"
+        ]
+      },
+      {
+        "titulo": "Relatórios técnicos no padrão do sistema",
+        "texto": "Visita prévia, As Built e book saem como relatório técnico, com carimbo técnico nas fotos. O relatório segue o layout de folha e o cabeçalho da empresa, pronto para PDF ou papel.",
+        "itens": [
+          "Relatório técnico de visita prévia",
+          "Relatório técnico de As Built",
+          "Relatório técnico de book",
+          "Carimbo técnico nas fotos"
+        ]
+      },
+      {
+        "titulo": "Foto pendente volta para a equipe",
+        "texto": "Foto pedida que ficou faltando vira pendência e não bloqueia o serviço. A foto reprovada também volta como pendência, com o motivo, e aparece como “refazer foto” na tela Hoje.",
+        "itens": [
+          "Pendência “refazer foto” na tela Hoje",
+          "Motivo da reprovação junto da pendência",
+          "Foto pedida sai com carimbo de obra, ponto, data e GPS"
+        ]
+      }
+    ],
+    "fluxo": {
+      "titulo": "Do clique da foto ao relatório de medição",
+      "etapas": [
+        {
+          "titulo": "A equipe fotografa",
+          "texto": "No app, as fotos pedidas saem com carimbo de obra, ponto, data e GPS. Foto faltando vira pendência."
+        },
+        {
+          "titulo": "A medição revisa",
+          "texto": "A fila de revisão pede aprovar ou reprovar cada foto. Reprovar exige a inconformidade e o motivo."
+        },
+        {
+          "titulo": "A reprovada volta ao campo",
+          "texto": "A equipe vê a pendência no app, com o motivo, e refaz a foto."
+        },
+        {
+          "titulo": "A aprovada entra no relatório",
+          "texto": "Só as fotos aprovadas entram no relatório de medição."
+        }
+      ]
+    },
+    "quem": [
+      {
+        "papel": "Encarregado da equipe",
+        "onde": "App",
+        "faz": "Tira as fotos pedidas, com carimbo, e refaz as reprovadas."
+      },
+      {
+        "papel": "Medição",
+        "onde": "Web",
+        "faz": "Revisa as fotos antes de medir, aprovando ou reprovando cada uma."
+      },
+      {
+        "papel": "Administrativo de obras",
+        "onde": "Web",
+        "faz": "Completa as fichas As Built e gera os documentos."
+      },
+      {
+        "papel": "Programador e supervisor",
+        "onde": "Web e app",
+        "faz": "Pede As Built e book pelo app."
+      }
+    ],
+    "detalhes": [
+      "Book de fotos por ponto: antes, durante e depois",
+      "Foto com carimbo de obra, ponto, data e GPS",
+      "Cada foto guarda quem tirou, quando, coordenadas e etapa",
+      "Fotos pelo app ou lançadas pela web",
+      "Fila de revisão para aprovar ou reprovar fotos",
+      "Reprovação com inconformidade e motivo",
+      "Inconformidade: foco, item, ângulo, ponto errado ou sem carimbo",
+      "Foto reprovada volta ao app da equipe como pendência",
+      "Ranking da qualidade das fotos por equipe, em 30 dias",
+      "Ficha As Built por ponto executado",
+      "Versões do As Built geradas a partir do projeto mestre",
+      "Histórico das versões geradas",
+      "Equipamento por ponto: religador, regulador, trafo auxiliar",
+      "Série do equipamento lida por QR no app",
+      "Relatórios técnicos de visita prévia, As Built e book",
+      "Carimbo técnico nas fotos dos relatórios"
+    ],
+    "regra": {
+      "titulo": "Só foto aprovada entra no relatório de medição",
+      "texto": "Reprovar uma foto a tira da medição e a devolve à equipe como pendência, com o motivo. Só as fotos aprovadas entram no relatório de medição."
+    },
+    "relacionados": [
+      "medicao",
+      "app-de-campo"
+    ],
+    "perguntas": [
+      {
+        "p": "O que a foto de campo carrega além da imagem?",
+        "r": "O carimbo mostra obra, ponto, data e GPS. O sistema também guarda quando a foto foi tirada e lançada, quem tirou, as coordenadas, o item, a legenda e a etapa."
+      },
+      {
+        "p": "O que acontece com uma foto reprovada?",
+        "r": "Ela sai da medição e volta como pendência no app da equipe, com a inconformidade e o motivo. A equipe refaz a foto."
+      },
+      {
+        "p": "O As Built é gerado a partir de quê?",
+        "r": "Cada ponto executado tem sua ficha, e o sistema gera versões do documento a partir do projeto mestre. O histórico das versões geradas fica guardado."
+      },
+      {
+        "p": "A equipe fica travada se faltar uma foto?",
+        "r": "Não. Foto faltando vira pendência e não bloqueia nada."
+      },
+      {
+        "p": "Já existe a tela do book com a entrega completa da obra?",
+        "r": "Ela está em desenvolvimento: a situação de cada obra, previsto × realizado e o book fotográfico em PDF. Hoje já funcionam o book de fotos por ponto e os relatórios técnicos."
+      }
+    ],
+    "descricao": "Book de fotos por ponto com carimbo de obra, data e GPS, revisão antes de medir e ficha As Built de cada ponto executado."
+  },
+  {
+    "slug": "medicao",
+    "nome": "Medição e fechamento",
+    "grupo": "Obras",
+    "tela": "app-medicao",
+    "icone": "ruler",
+    "titulo": "Meça a obra por ciclo e cobre com evidência",
+    "lede": "A medição leva à cobrança os serviços concluídos, parcial ou por ciclo, pelo valor congelado na programação. O relatório detalhado monta o pacote orçado × executado × faturado, com as fotos aprovadas.",
+    "resumo": "Fila A medir, medição parcial ou por ciclo, estorno e relatório detalhado.",
+    "legenda_tela": "Fila A medir, com as obras que têm serviço concluído e ainda não medido. Dados fictícios.",
+    "blocos": [
+      {
+        "titulo": "Fila A medir, a mais valiosa primeiro",
+        "texto": "A fila lista as obras que têm serviço concluído e ainda não medido, a mais valiosa primeiro, e mostra há quanto tempo cada uma espera. Depois de medido, o serviço sai da fila.",
+        "itens": [
+          "Obras com serviço concluído e não medido",
+          "Ordem pelo valor, a mais valiosa primeiro",
+          "Tempo de espera de cada obra",
+          "O serviço medido sai da fila A medir"
+        ]
+      },
+      {
+        "titulo": "Medição parcial ou por ciclo",
+        "texto": "A medição pode ser parcial, até hoje, ou por ciclo, até o fim da competência. Cada uma mostra o valor de projeto, o já medido, o saldo e o pendente.",
+        "itens": [
+          "Parcial: serviços concluídos até hoje",
+          "Por ciclo: até o fim da competência",
+          "Valor de projeto, já medido, saldo e pendente",
+          "Valor pela soma dos apontamentos ao valor congelado"
+        ]
+      },
+      {
+        "titulo": "Estorno devolve o serviço para nova medição",
+        "texto": "Quando uma medição precisa ser desfeita, o estorno pede justificativa e devolve os serviços para uma nova medição. O histórico fica mantido.",
+        "itens": [
+          "Estorno com justificativa",
+          "Serviços devolvidos para nova medição",
+          "Histórico mantido"
+        ]
+      },
+      {
+        "titulo": "Fechamento de obras",
+        "texto": "A pessoa cola os códigos de várias obras e recebe o consolidado de cada uma. O resultado sai exportável em Excel.",
+        "itens": [
+          "Execução e kits",
+          "Planejado, executado e já medido",
+          "Serviços, materiais e medições",
+          "Exportável em Excel"
+        ]
+      },
+      {
+        "titulo": "Relatório detalhado de medição",
+        "texto": "A partir de uma planilha de orçado e faturado, o GEO monta o pacote orçado × executado × faturado por serviço. O pacote leva assinaturas, data de corte e, se a pessoa quiser, as fotos aprovadas do book.",
+        "itens": [
+          "Orçado × executado × faturado por serviço",
+          "Assinaturas e data de corte",
+          "Fotos aprovadas do book, se quiser",
+          "Saída em Excel, PDF e fotos"
+        ]
+      },
+      {
+        "titulo": "Evidência antes da cobrança",
+        "texto": "Antes de medir, a medição revisa as fotos de cada ponto, que têm carimbo de obra, ponto, data e GPS. O As Built por ponto e o relatório detalhado completam a evidência e reduzem a discussão na hora de cobrar o serviço.",
+        "itens": [
+          "Revisão de fotos antes de medir",
+          "As Built por ponto",
+          "Relatório detalhado com as fotos aprovadas",
+          "Só foto aprovada entra no relatório"
+        ]
+      }
+    ],
+    "fluxo": {
+      "titulo": "Da fila A medir ao relatório detalhado",
+      "etapas": [
+        {
+          "titulo": "Revisar as fotos",
+          "texto": "A medição aprova ou reprova as fotos de cada ponto antes de medir."
+        },
+        {
+          "titulo": "Escolher na fila A medir",
+          "texto": "A obra com serviço concluído e não medido aparece na fila, a mais valiosa primeiro."
+        },
+        {
+          "titulo": "Gerar a medição",
+          "texto": "A medição é parcial, até hoje, ou por ciclo, até o fim da competência, pelo valor congelado."
+        },
+        {
+          "titulo": "Estornar, se for preciso",
+          "texto": "O estorno pede justificativa e devolve os serviços para nova medição, com o histórico mantido."
+        },
+        {
+          "titulo": "Fechar e montar o relatório",
+          "texto": "O fechamento consolida a obra, e o relatório detalhado traz o orçado × executado × faturado."
+        }
+      ]
+    },
+    "quem": [
+      {
+        "papel": "Medição",
+        "onde": "Web",
+        "faz": "Revisa fotos, gera medições parciais ou por ciclo, estorna com justificativa e monta o relatório detalhado e o fechamento."
+      },
+      {
+        "papel": "Gestor",
+        "onde": "Web",
+        "faz": "Conduz o fechamento da obra junto com a medição."
+      }
+    ],
+    "detalhes": [
+      "Fila A medir com a obra mais valiosa primeiro",
+      "Tempo de espera de cada obra na fila",
+      "Medição parcial: até hoje",
+      "Medição por ciclo: até o fim da competência",
+      "Valor de projeto, já medido, saldo e pendente",
+      "Valor pela soma dos apontamentos ao valor congelado",
+      "Estorno com justificativa e histórico mantido",
+      "Serviços estornados voltam para nova medição",
+      "Fechamento de várias obras por código colado",
+      "Consolidado de execução, kits, planejado e executado",
+      "Serviços, materiais e medições por obra",
+      "Fechamento exportável em Excel",
+      "Relatório detalhado: orçado × executado × faturado por serviço",
+      "Assinaturas e data de corte no relatório",
+      "Fotos aprovadas do book, se quiser",
+      "Relatório em Excel, PDF e fotos"
+    ],
+    "regra": {
+      "titulo": "Estorno pede justificativa e mantém o histórico",
+      "texto": "O estorno devolve os serviços para uma nova medição e exige justificativa. A medição anterior continua no histórico."
+    },
+    "relacionados": [
+      "documentacao",
+      "programacao",
+      "financeiro"
+    ],
+    "perguntas": [
+      {
+        "p": "Que valor entra na medição?",
+        "r": "A soma dos apontamentos pelo valor congelado na programação. Mudar a equipe ou a data da programação depois não altera esse valor."
+      },
+      {
+        "p": "Qual a diferença entre medição parcial e por ciclo?",
+        "r": "A parcial vai até hoje. A por ciclo vai até o fim da competência, que é o mês de referência da medição."
+      },
+      {
+        "p": "Dá para desfazer uma medição?",
+        "r": "Dá, por estorno com justificativa. Os serviços voltam para nova medição e o histórico fica mantido."
+      },
+      {
+        "p": "Como me preparo para uma cobrança com menos discussão?",
+        "r": "O GEO monta a evidência: foto de cada ponto com carimbo de obra, ponto, data e GPS, revisão de fotos antes de medir, As Built por ponto e o relatório detalhado com as fotos aprovadas."
+      },
+      {
+        "p": "Dá para fechar várias obras de uma vez?",
+        "r": "Dá. Você cola os códigos das obras e recebe o consolidado de execução, kits, planejado, executado, já medido, serviços, materiais e medições, exportável em Excel."
+      }
+    ],
+    "descricao": "Medição parcial ou por ciclo pelo valor congelado na programação, fila A medir, estorno com justificativa e relatório detalhado."
+  },
+  {
+    "slug": "app-de-campo",
+    "nome": "App de campo",
+    "grupo": "Campo",
+    "tela": "tablet-hoje",
+    "icone": "tablet",
+    "titulo": "O dia da equipe no tablet, com ou sem sinal",
+    "lede": "O encarregado abre o turno, faz a APR, aponta o que foi feito em cada ponto, tira as fotos pedidas e fecha o dia com o relatório já montado. O app é instalado pelo navegador e guarda tudo no aparelho quando não há sinal.",
+    "resumo": "Turno, APR, pontos, fotos e relatório do dia, com ou sem sinal.",
+    "legenda_tela": "App no tablet: a tela Hoje com o próximo passo, as obras do dia, o turno, o veículo e as pendências. Dados fictícios.",
+    "blocos": [
+      {
+        "titulo": "Hoje: um botão com o próximo passo",
+        "texto": "A tela Hoje tem um único botão com o próximo passo e as obras do dia, na ordem da programação. Cada obra mostra as condições e as pendências, como “refazer foto”.",
+        "itens": [
+          "Desligamento com horário e manobra",
+          "Linha viva",
+          "Finaliza obra",
+          "Pendências, como “refazer foto”"
+        ]
+      },
+      {
+        "titulo": "APR em passos, assinada na tela",
+        "texto": "Os riscos e as medidas das condições do dia já vêm marcados para a equipe conferir, e todos assinam na tela. Uma APR concluída libera os serviços do dia.",
+        "itens": [
+          "Riscos e medidas das condições do dia já marcados",
+          "Todos assinam na tela",
+          "APR concluída libera os serviços do dia",
+          "“Sem condição de executar” registra o motivo e passa ao próximo serviço"
+        ]
+      },
+      {
+        "titulo": "Pontos coloridos sobre o projeto",
+        "texto": "O PDF do projeto aparece com os pontos coloridos: a fazer, parcial e feito. “Tudo feito” aponta o ponto inteiro, e “Parcial” pede as quantidades.",
+        "itens": [
+          "Fotos pedidas saem com carimbo de obra, ponto, data e GPS",
+          "Foto faltando vira pendência e não bloqueia nada",
+          "Série do equipamento lida por QR",
+          "A mesma folha do planejamento, com os pontos coloridos por situação"
+        ]
+      },
+      {
+        "titulo": "Sem sinal, o app guarda tudo no aparelho",
+        "texto": "Abrir turno, fazer a APR, apontar e fotografar funcionam sem conexão. O que foi lançado fica no aparelho e sobe sozinho, uma vez só, na ordem, com a hora em que foi feito.",
+        "itens": [
+          "PWA instalado pelo navegador, sem loja de aplicativos",
+          "Android e iPhone, com uso maior em tablet",
+          "A sessão não cai por falta de rede e só termina quando a pessoa sai",
+          "Se o servidor recusar algo, o app mostra o motivo e o caso vai para o backoffice"
+        ]
+      },
+      {
+        "titulo": "Execução avulsa e ir além do programado",
+        "texto": "Para emergência ou pedido da supervisão, a equipe busca a obra pelo número, escolhe o motivo e começa. O que for apontado vai para a medição.",
+        "itens": [
+          "Busca pelo número da obra",
+          "Motivo escolhido ao começar",
+          "Apontamento da execução avulsa vai para a medição",
+          "Ir além do programado mostra outros pontos da obra sem programação, mesmo sem sinal"
+        ]
+      },
+      {
+        "titulo": "Frota e supervisão no mesmo app",
+        "texto": "A equipe faz o checklist diário do veículo com fotos e pede abastecimento com a foto do painel. O supervisor, no app, vê a situação de cada equipe agora, lança a visita prévia e pede As Built e book.",
+        "itens": [
+          "Checklist diário do veículo com fotos",
+          "Pedido de abastecimento com a foto do painel",
+          "Situação de cada equipe: a caminho, na obra, executando, parada, sem condição",
+          "Visita prévia e pedido de As Built e de book"
+        ]
+      }
+    ],
+    "fluxo": {
+      "titulo": "O dia da equipe, passo a passo",
+      "etapas": [
+        {
+          "titulo": "Hoje",
+          "texto": "O botão do próximo passo e as obras do dia aparecem na ordem da programação, com condições e pendências."
+        },
+        {
+          "titulo": "Abrir turno",
+          "texto": "Veículo e pessoas já vêm do último turno, e a equipe confere e abre, também sem sinal. Quando a frota exige, o checklist do veículo vem antes."
+        },
+        {
+          "titulo": "Ficha da obra",
+          "texto": "A equipe vê o endereço, o Como chegar, o Cheguei/Saí e o material previsto contra o saldo do caminhão."
+        },
+        {
+          "titulo": "APR",
+          "texto": "Riscos e medidas já vêm marcados, e todos assinam na tela. Uma APR concluída libera os serviços do dia."
+        },
+        {
+          "titulo": "Pontos e fotos",
+          "texto": "A equipe aponta cada ponto, tira as fotos pedidas com carimbo e registra as ocorrências."
+        },
+        {
+          "titulo": "Fechar o dia",
+          "texto": "O relatório diário vem montado com obras, pontos feitos, ocorrências e pendências. A equipe revisa e fecha o turno."
+        }
+      ]
+    },
+    "quem": [
+      {
+        "papel": "Encarregado da equipe",
+        "onde": "App",
+        "faz": "Abre o turno, faz a APR, segue o próximo passo, aponta por ponto, tira as fotos, registra ocorrências e fecha o dia."
+      },
+      {
+        "papel": "Programador e supervisor",
+        "onde": "Web e app",
+        "faz": "No app, vê a situação de cada equipe agora e lança a visita prévia."
+      }
+    ],
+    "detalhes": [
+      "PWA instalado pelo navegador, sem loja, em Android e iPhone",
+      "Tela Hoje com um botão para o próximo passo",
+      "Obras do dia na ordem da programação",
+      "Veículo e pessoas já vêm do último turno",
+      "Abrir turno sem sinal",
+      "Checklist do veículo antes do turno, quando a frota exige",
+      "Como chegar abre o app de mapas; Cheguei e Saí",
+      "Material previsto contra o saldo do caminhão",
+      "APR em passos, com assinatura de todos na tela",
+      "“Sem condição de executar” com motivo",
+      "PDF do projeto com pontos coloridos: a fazer, parcial, feito",
+      "Foto com carimbo de obra, ponto, data e GPS",
+      "Série do equipamento lida por QR",
+      "Relatório diário montado, pronto para revisar",
+      "Execução avulsa para obra fora da agenda",
+      "Sincronização na ordem, com a hora de cada lançamento"
+    ],
+    "regra": {
+      "titulo": "O app guia o dia e só trava na segurança",
+      "texto": "Foto faltando vira pendência e não bloqueia nada. A exceção é a segurança: sem APR concluída no dia, a equipe não aponta serviço."
+    },
+    "relacionados": [
+      "acompanhamento",
+      "seguranca-do-trabalho",
+      "documentacao"
+    ],
+    "perguntas": [
+      {
+        "p": "O app funciona sem sinal?",
+        "r": "Funciona o dia inteiro: abre turno, faz APR, aponta e fotografa offline. Os dados sobem sozinhos, na ordem, quando a conexão volta."
+      },
+      {
+        "p": "Preciso instalar o app pela loja de aplicativos?",
+        "r": "Não. O app é um PWA, instalado pelo navegador em Android e iPhone. A maior parte do uso é em tablet."
+      },
+      {
+        "p": "O que acontece se o servidor recusar algo lançado sem sinal?",
+        "r": "O app mostra o motivo e o caso vai para o backoffice resolver, sem perda de dado. Um exemplo é a programação cancelada enquanto a equipe estava sem sinal."
+      },
+      {
+        "p": "Quem usa o app?",
+        "r": "O encarregado da equipe. O supervisor usa uma parte, para ver a situação das equipes, lançar a visita prévia e pedir As Built e book."
+      },
+      {
+        "p": "E se a equipe precisar atender uma obra fora da agenda?",
+        "r": "Ela usa a execução avulsa: busca a obra pelo número, escolhe o motivo e começa. O que for apontado vai para a medição."
+      }
+    ],
+    "descricao": "Turno, APR assinada na tela, apontamentos por ponto, fotos com carimbo e relatório do dia no tablet, funcionando sem sinal."
+  },
+  {
+    "slug": "almoxarifado",
+    "nome": "Almoxarifado",
+    "grupo": "Campo",
+    "tela": "app-almox",
+    "icone": "package",
+    "titulo": "Saiba quanto material foi para a obra e quanto voltou",
+    "lede": "A solicitação de material nasce da obra e passa por planejamento, separação e entrega com número de série. O que volta entra como novo ou sucata, e o saldo de cada obra mostra entregue − aplicado − devolvido.",
+    "resumo": "Solicitação, entrega com série, devolução e saldo por obra.",
+    "legenda_tela": "Solicitações de material em quadro kanban, da separação à entrega. Dados fictícios.",
+    "blocos": [
+      {
+        "titulo": "Solicitação técnica de material",
+        "texto": "A solicitação atende obra corretiva, preventiva ou LPT e traz o almoxarifado de atendimento, a equipe, o responsável pelo saque, a data prevista e os itens. Pode nascer da ficha da obra.",
+        "itens": [
+          "Data prevista: 48 h recomendadas, com sinalização quando é menos",
+          "OC/OS e itens da solicitação",
+          "Almoxarifado de atendimento e equipe",
+          "Responsável pelo saque"
+        ]
+      },
+      {
+        "titulo": "Tabela, quadro kanban ou calendário",
+        "texto": "O acompanhamento abre em tabela, em calendário ou em quadro kanban, com as colunas Planejamento, Separação, Entrega & Campo e Recusado. Marcadores mostram o que está atrasado, com pendência, sem reserva ou com saque fora da equipe.",
+        "itens": [
+          "Colunas do kanban: Planejamento, Separação, Entrega & Campo e Recusado",
+          "Marcadores de atrasada e com pendência",
+          "Marcadores de sem reserva e saque fora da equipe",
+          "Visão em tabela ou calendário, além do quadro"
+        ]
+      },
+      {
+        "titulo": "Atendimento em etapas, com número de série",
+        "texto": "O almoxarife planeja, separa e entrega, total ou parcialmente, registrando os números de série. A retirada é confirmada, e a pendência pede motivo, assim como a rejeição pede justificativa.",
+        "itens": [
+          "Entrega total ou parcial",
+          "Retirada confirmada",
+          "Pendência com motivo",
+          "Rejeição justificada",
+          "Proteção contra duas pessoas alterando a mesma solicitação"
+        ]
+      },
+      {
+        "titulo": "Devolução como novo ou sucata",
+        "texto": "O material que volta da obra entra como novo ou como sucata, com as séries e a conferência contra o saldo da obra. O saldo da obra é o que foi entregue, menos o aplicado e menos o devolvido.",
+        "itens": [
+          "Devolução como novo ou sucata",
+          "Séries conferidas",
+          "Conferência contra o saldo da obra",
+          "Alerta de sucata nos saldos"
+        ]
+      },
+      {
+        "titulo": "Transferências, entradas e baixas",
+        "texto": "O GEO registra transferências entre bases e almoxarifados, entrada avulsa e baixa avulsa. A baixa pede motivo e justificativa, e cada movimentação tem detalhe imprimível com campos de assinatura.",
+        "itens": [
+          "Transferência entre bases e almoxarifados",
+          "Entrada avulsa",
+          "Baixa avulsa com motivo e justificativa",
+          "Detalhe imprimível com campos de assinatura"
+        ]
+      },
+      {
+        "titulo": "Saldos, relatórios e painel",
+        "texto": "Os saldos aparecem por estoque ou por equipe, com alertas de saldo negativo e de sucata. O painel de solicitações mostra ciclo mediano, percentual atendido, atrasos, gargalos e demanda por material.",
+        "itens": [
+          "Saldos por estoque ou por equipe",
+          "Alertas de saldo negativo e de sucata",
+          "Relatórios de consumo, estoque, movimentações e fechamento",
+          "Painel: ciclo mediano, % atendido, atrasos, gargalos e demanda"
+        ]
+      }
+    ],
+    "fluxo": {
+      "titulo": "Do pedido ao saldo da obra",
+      "etapas": [
+        {
+          "titulo": "Planejamento",
+          "texto": "A solicitação entra com almoxarifado de atendimento, equipe, responsável pelo saque, data prevista e itens."
+        },
+        {
+          "titulo": "Separação",
+          "texto": "O almoxarife separa os itens. Marcadores sinalizam atraso, pendência e falta de reserva, e uma rejeição pede justificativa."
+        },
+        {
+          "titulo": "Entrega e campo",
+          "texto": "A entrega, total ou parcial, leva os números de série, e a retirada é confirmada."
+        },
+        {
+          "titulo": "Devolução",
+          "texto": "O que volta da obra entra como novo ou sucata e é conferido contra o saldo da obra."
+        }
+      ]
+    },
+    "quem": [
+      {
+        "papel": "Almoxarife",
+        "onde": "Web",
+        "faz": "Atende solicitações em quadro kanban, entrega com números de série, registra devoluções e ajustes e confere saldos."
+      },
+      {
+        "papel": "Programador e supervisor",
+        "onde": "Web e app",
+        "faz": "Pede e devolve material pela ficha da obra."
+      },
+      {
+        "papel": "Encarregado da equipe",
+        "onde": "App",
+        "faz": "Vê o material previsto contra o saldo do caminhão, por exemplo “faltam 2”."
+      }
+    ],
+    "detalhes": [
+      "Solicitação para obra corretiva, preventiva ou LPT",
+      "Data prevista: 48 h recomendadas, com sinal quando é menos",
+      "OC/OS e itens na solicitação",
+      "Solicitação criada direto da ficha da obra",
+      "Tabela, quadro kanban ou calendário",
+      "Kanban: Planejamento, Separação, Entrega & Campo, Recusado",
+      "Marcadores: atrasada, com pendência, sem reserva, saque fora da equipe",
+      "Entrega total ou parcial com números de série",
+      "Rejeição justificada e pendência com motivo",
+      "Proteção contra duas pessoas alterando a mesma solicitação",
+      "Devolução como novo ou sucata, com séries",
+      "Transferências entre bases e almoxarifados",
+      "Entrada avulsa e baixa avulsa com motivo e justificativa",
+      "Saldos por estoque ou por equipe, com alerta de saldo negativo",
+      "Relatórios de consumo, estoque, movimentações e fechamento",
+      "Painel: ciclo mediano, % atendido, atrasos e gargalos"
+    ],
+    "regra": {
+      "titulo": "Saldo da obra: entregue − aplicado − devolvido",
+      "texto": "O saldo de cada obra é o que foi entregue, menos o aplicado e menos o devolvido. A devolução entra como novo ou sucata, com as séries conferidas contra esse saldo."
+    },
+    "relacionados": [
+      "app-de-campo",
+      "planejamento"
+    ],
+    "perguntas": [
+      {
+        "p": "Com quanta antecedência devo pedir o material?",
+        "r": "O GEO recomenda 48 h e sinaliza quando a data prevista é menor que isso."
+      },
+      {
+        "p": "Dá para entregar só parte do pedido?",
+        "r": "Dá. A entrega pode ser total ou parcial, sempre com os números de série. Uma pendência pede motivo, e uma rejeição pede justificativa."
+      },
+      {
+        "p": "Como sei quanto material está na obra?",
+        "r": "Pelo saldo por obra: entregue − aplicado − devolvido. A ficha da obra mostra os materiais com o saldo em campo, e o app mostra o material previsto contra o saldo do caminhão."
+      },
+      {
+        "p": "O que acontece com o material que volta da obra?",
+        "r": "A devolução entra como novo ou sucata, com as séries e a conferência contra o saldo da obra. Os saldos têm alerta de sucata."
+      },
+      {
+        "p": "Existem relatórios de consumo e estoque?",
+        "r": "Existem relatórios de consumo, estoque, movimentações e fechamento. O painel de solicitações mostra ciclo mediano, percentual atendido, atrasos, gargalos e demanda por material."
+      }
+    ],
+    "descricao": "Solicitação de material a partir da obra, separação, entrega com número de série, devolução e saldo por obra no mesmo sistema."
+  },
+  {
+    "slug": "frota",
+    "nome": "Frota",
+    "grupo": "Campo",
+    "tela": "app-frota",
+    "icone": "truck",
+    "titulo": "Do checklist do dia à ordem de serviço do veículo",
+    "lede": "A equipe faz o checklist diário do veículo no app, e na web cada pendência vira ordem de serviço, é resolvida na hora ou é descartada com justificativa. O abastecimento passa pela aprovação do gestor da placa, e a preventiva segue um plano.",
+    "resumo": "Checklist, ordens de serviço, abastecimento, preventiva e telemetria.",
+    "legenda_tela": "Frota no sistema web: veículos, atalhos para problemas e ordens de serviço. Dados fictícios.",
+    "blocos": [
+      {
+        "titulo": "Ficha completa de cada veículo",
+        "texto": "Cada veículo tem uma ficha com manutenções, preventiva, pneus, despesas, seguro, sinistros, condutores, implementos, documentos, odômetro e uso. Atalhos levam direto aos problemas.",
+        "itens": [
+          "Atalho para veículo que roda pouco",
+          "Atalho para veículo sem rastreador ou sem leitura",
+          "Atalho para veículo sem condutor ou sem checklist hoje",
+          "Condutores, implementos e documentos na mesma ficha"
+        ]
+      },
+      {
+        "titulo": "Checklist diário e pendências",
+        "texto": "O checklist diário é feito no app, com fotos. Na web, cada pendência vira OS, é resolvida na hora ou é descartada com justificativa. A Bússola aponta problemas nas fotos, e quem decide é a pessoa.",
+        "itens": [
+          "Checklist do veículo com fotos, feito no app",
+          "Pendência que vira OS, é resolvida na hora ou descartada com justificativa",
+          "A Bússola só aponta; quem decide é você",
+          "Liberação de condutor por um dia, com justificativa"
+        ]
+      },
+      {
+        "titulo": "Ordens de serviço com criticidade e origem",
+        "texto": "Cada OS tem criticidade, tipo, origem e motivo. O veículo parado conta para a disponibilidade, e a manutenção repetida gera alerta. Quando o motivo é mau uso, a OS pode virar desconto do condutor.",
+        "itens": [
+          "Lista, quadro com arrastar entre etapas e agenda da frota",
+          "Veículo parado conta para a disponibilidade",
+          "Alerta de manutenção repetida",
+          "Orçamentos enviados ao financeiro"
+        ]
+      },
+      {
+        "titulo": "Abastecimento em fluxo",
+        "texto": "O pedido sai do app com a foto do painel. O gestor da placa aprova, o GEO libera e avisa o posto, e as faturas do posto são conferidas depois.",
+        "itens": [
+          "Pedido no app com a foto do painel",
+          "Aprovação do gestor da placa",
+          "Liberação e aviso ao posto",
+          "Alertas de consumo e preço fora do padrão",
+          "Conferência das faturas do posto"
+        ]
+      },
+      {
+        "titulo": "Preventiva, pneus e documentos",
+        "texto": "A preventiva segue um plano e separa vencidas, próximas e em dia. Os pneus têm montagem, rodízio e inspeções, e o sistema controla condutores e CNH, documentos e vencimentos, seguros e sinistros.",
+        "itens": [
+          "Preventiva por plano: vencidas, próximas e em dia",
+          "Estoque da oficina",
+          "Despesas, com envio ao financeiro e importação",
+          "Conferência de km"
+        ]
+      },
+      {
+        "titulo": "Telemetria e relatórios",
+        "texto": "O mapa da frota mostra a última posição e a velocidade de cada veículo, com eventos de condução por veículo, condutor e local. Os relatórios cobrem custos, manutenção, combustível, uso, conformidade e corretivas por serviço.",
+        "itens": [
+          "Mapa com última posição e velocidade",
+          "Eventos de condução por veículo, condutor e local",
+          "Relatórios de custos, manutenção, combustível e uso",
+          "Corretivas por serviço: o que mais quebra e é candidato a preventiva"
+        ]
+      }
+    ],
+    "fluxo": {
+      "titulo": "Abastecimento, do pedido à fatura",
+      "etapas": [
+        {
+          "titulo": "Pedido no app",
+          "texto": "A equipe pede o abastecimento e anexa a foto do painel."
+        },
+        {
+          "titulo": "Aprovação",
+          "texto": "O gestor da placa aprova. Alertas sinalizam consumo e preço fora do padrão."
+        },
+        {
+          "titulo": "Liberação",
+          "texto": "O GEO libera o abastecimento e avisa o posto."
+        },
+        {
+          "titulo": "Conferência",
+          "texto": "As faturas do posto são conferidas contra o que foi liberado."
+        }
+      ]
+    },
+    "quem": [
+      {
+        "papel": "Gestor de frota",
+        "onde": "Web",
+        "faz": "Trata pendências do checklist, conduz ordens de serviço, aprova abastecimentos e controla preventiva, pneus, documentos e seguros."
+      },
+      {
+        "papel": "Encarregado da equipe",
+        "onde": "App",
+        "faz": "Faz o checklist diário do veículo com fotos e pede abastecimento com a foto do painel."
+      },
+      {
+        "papel": "Financeiro",
+        "onde": "Web e e-mail",
+        "faz": "Recebe os orçamentos e as despesas enviados pela frota."
+      }
+    ],
+    "detalhes": [
+      "Ficha do veículo com odômetro, uso, condutores e implementos",
+      "Atalhos: roda pouco, sem rastreador, sem leitura, sem condutor",
+      "Checklist diário no app, com fotos",
+      "Pendência vira OS, é resolvida na hora ou descartada",
+      "Liberação de condutor por um dia, com justificativa",
+      "OS com criticidade, tipo, origem e motivo",
+      "Mau uso pode virar desconto do condutor",
+      "Veículo parado conta para a disponibilidade",
+      "Alerta de manutenção repetida",
+      "OS em lista, quadro com arrastar entre etapas e agenda",
+      "Abastecimento aprovado pelo gestor da placa",
+      "Alertas de consumo e preço fora do padrão",
+      "Preventiva por plano: vencidas, próximas e em dia",
+      "Pneus: montagem, rodízio e inspeções",
+      "Mapa da frota com última posição e velocidade",
+      "Relatórios de custos, manutenção, combustível e uso"
+    ],
+    "regra": {
+      "titulo": "Mau uso pode virar desconto do condutor",
+      "texto": "Ao abrir uma OS, a pessoa informa criticidade, tipo, origem e motivo. Quando o motivo é mau uso, a OS pode virar desconto do condutor."
+    },
+    "relacionados": [
+      "app-de-campo",
+      "financeiro",
+      "bussola"
+    ],
+    "perguntas": [
+      {
+        "p": "O que acontece com a pendência do checklist?",
+        "r": "Na web, ela vira OS, é resolvida na hora ou é descartada com justificativa."
+      },
+      {
+        "p": "A Bússola decide alguma coisa sobre o veículo?",
+        "r": "Não. Ela analisa as fotos do checklist e do abastecimento e aponta o que merece atenção. Quem decide é você."
+      },
+      {
+        "p": "Como o abastecimento é controlado?",
+        "r": "O pedido sai do app com a foto do painel, o gestor da placa aprova, e o GEO libera e avisa o posto. Há alertas de consumo e preço fora do padrão, e as faturas do posto são conferidas."
+      },
+      {
+        "p": "O GEO tem telemetria?",
+        "r": "Tem. O mapa da frota mostra a última posição e a velocidade de cada veículo, e os eventos de condução aparecem por veículo, condutor e local."
+      },
+      {
+        "p": "Dá para liberar um condutor por um dia?",
+        "r": "Dá, com justificativa. Essa liberação aparece junto do checklist diário."
+      }
+    ],
+    "descricao": "Checklist diário do veículo no app, ordens de serviço a partir das pendências, abastecimento aprovado, preventiva e telemetria."
+  },
+  {
+    "slug": "seguranca-do-trabalho",
+    "nome": "Segurança do trabalho",
+    "grupo": "Campo",
+    "tela": "app-seguranca",
+    "icone": "shield-check",
+    "titulo": "APR antes do serviço, e cada desvio com responsável e prazo",
+    "lede": "A equipe faz a APR no app antes do serviço, e sem APR concluída no dia nada é apontado. O técnico de SST faz inspeções, trata desvios com responsável e prazo e acompanha os painéis de acidentalidade.",
+    "resumo": "APR no app, inspeções, desvios com prazo e painéis de acidentalidade.",
+    "legenda_tela": "Painéis de segurança: inspeções, desvios e acidentalidade. Dados fictícios.",
+    "blocos": [
+      {
+        "titulo": "APR, a primeira barreira",
+        "texto": "A equipe faz a APR no app, antes de executar, com atividade, riscos, medidas de controle e assinaturas. Sem APR concluída no dia, nada é apontado.",
+        "itens": [
+          "Riscos e medidas das condições do dia já marcados para conferir",
+          "Todos assinam na tela",
+          "APR completa visível no turno, no acompanhamento de campo",
+          "Alerta de execução sem APR"
+        ]
+      },
+      {
+        "titulo": "Inspeções por equipe ou por pessoa",
+        "texto": "As inspeções usam formulários configuráveis. Na inspeção por equipe, os integrantes entram sozinhos, e a inspeção também pode ser por pessoa. Cada resposta pode gerar um desvio com gravidade.",
+        "itens": [
+          "Inspeção por equipe, com os integrantes incluídos automaticamente",
+          "Inspeção por pessoa",
+          "Formulários configuráveis",
+          "Resposta que gera desvio com gravidade"
+        ]
+      },
+      {
+        "titulo": "Desvios com responsável e prazo",
+        "texto": "Cada desvio tem descrição, evidência, responsável e prazo. Quem trata o desvio usa “meus desvios”, inclusive em lote, e a gestão vê o que está sem responsável, sem prazo ou vencido.",
+        "itens": [
+          "Descrição e evidência",
+          "“Meus desvios” para quem trata, inclusive em lote",
+          "Visão de gestão: sem responsável, sem prazo e vencidos",
+          "Gravidade vinda da resposta da inspeção"
+        ]
+      },
+      {
+        "titulo": "Eventos de segurança em etapas",
+        "texto": "Acidente, incidente e doença ocupacional são eventos de segurança. O registro segue quatro etapas: ocorrência, contexto, pessoas e impacto, e revisão.",
+        "itens": [
+          "Acidente",
+          "Incidente",
+          "Doença ocupacional",
+          "Registro em quatro etapas"
+        ]
+      },
+      {
+        "titulo": "Metas de inspeção",
+        "texto": "As metas de inspeção valem por função ou por pessoa. O acompanhamento mostra quem cumpriu, quem está a caminho e quem ficou para trás.",
+        "itens": [
+          "Meta por função",
+          "Meta por pessoa",
+          "Quem cumpriu",
+          "Quem está a caminho",
+          "Quem ficou para trás"
+        ]
+      },
+      {
+        "titulo": "Painéis de acidentalidade",
+        "texto": "Os painéis cobrem inspeções, desvios e acidentalidade. Mostram lesões, dias perdidos, CAT, pirâmide de Bird e dias sem lesão por base.",
+        "itens": [
+          "Lesões e dias perdidos",
+          "CAT",
+          "Pirâmide de Bird",
+          "Dias sem lesão por base",
+          "Painéis de inspeções e de desvios"
+        ]
+      }
+    ],
+    "fluxo": {
+      "titulo": "Registro de um evento de segurança",
+      "etapas": [
+        {
+          "titulo": "Ocorrência",
+          "texto": "O técnico registra o que aconteceu: acidente, incidente ou doença ocupacional."
+        },
+        {
+          "titulo": "Contexto",
+          "texto": "O registro inclui o contexto em que o evento aconteceu."
+        },
+        {
+          "titulo": "Pessoas e impacto",
+          "texto": "O técnico informa as pessoas envolvidas e o impacto do evento."
+        },
+        {
+          "titulo": "Revisão",
+          "texto": "O registro passa pela revisão, a última etapa."
+        }
+      ]
+    },
+    "quem": [
+      {
+        "papel": "Técnico de segurança (SST)",
+        "onde": "Web",
+        "faz": "Faz inspeções, trata desvios, registra eventos e acompanha metas e painéis de acidentalidade."
+      },
+      {
+        "papel": "Encarregado da equipe",
+        "onde": "App",
+        "faz": "Faz a APR no app antes do serviço, com todos assinando na tela."
+      },
+      {
+        "papel": "Diretoria e gestão",
+        "onde": "Web",
+        "faz": "Acompanha a segurança em painéis, junto da produção, da carteira e do financeiro."
+      }
+    ],
+    "detalhes": [
+      "APR no app, antes do serviço, com assinatura de todos",
+      "Sem APR concluída no dia, nada é apontado",
+      "Inspeção por equipe, com integrantes já incluídos",
+      "Inspeção por pessoa",
+      "Formulários de inspeção configuráveis",
+      "Cada resposta pode gerar um desvio com gravidade",
+      "Desvio com descrição, evidência, responsável e prazo",
+      "“Meus desvios” para quem trata, inclusive em lote",
+      "Gestão: desvios sem responsável, sem prazo e vencidos",
+      "Eventos: acidente, incidente e doença ocupacional",
+      "Registro do evento em quatro etapas",
+      "Metas de inspeção por função ou por pessoa",
+      "Acompanhamento: cumpriu, a caminho ou para trás",
+      "Painel de acidentalidade: lesões, dias perdidos e CAT",
+      "Pirâmide de Bird",
+      "Dias sem lesão por base"
+    ],
+    "regra": {
+      "titulo": "Sem APR concluída no dia, nada é apontado",
+      "texto": "Na obra, a APR feita pela equipe no app é a primeira barreira de segurança. Enquanto não houver uma APR concluída no dia, a equipe não aponta serviço."
+    },
+    "relacionados": [
+      "app-de-campo",
+      "automacoes",
+      "painel"
+    ],
+    "perguntas": [
+      {
+        "p": "A equipe pode apontar serviço sem APR?",
+        "r": "Não. Sem uma APR concluída no dia, nada pode ser apontado."
+      },
+      {
+        "p": "Quem preenche a APR?",
+        "r": "A equipe, no app, antes de executar. Supervisores não preenchem APR pela web."
+      },
+      {
+        "p": "Como acompanho os desvios vencidos?",
+        "r": "A visão de gestão mostra os desvios sem responsável, sem prazo e vencidos. Quem trata usa “meus desvios”, inclusive em lote."
+      },
+      {
+        "p": "Que indicadores de acidentalidade o GEO mostra?",
+        "r": "Lesões, dias perdidos, CAT, pirâmide de Bird e dias sem lesão por base."
+      },
+      {
+        "p": "Que eventos de segurança dá para registrar?",
+        "r": "Acidente, incidente e doença ocupacional, em etapas: ocorrência, contexto, pessoas e impacto, e revisão."
+      }
+    ],
+    "descricao": "APR no app antes do serviço, inspeções de campo, desvios com responsável e prazo, eventos e painéis de acidentalidade."
+  },
+  {
+    "slug": "financeiro",
+    "nome": "Financeiro",
+    "grupo": "Gestão",
+    "tela": "app-financeiro",
+    "icone": "wallet",
+    "titulo": "Compra e pagamento com aprovação, inclusive pelo e-mail",
+    "lede": "Pedidos de compra e de pagamento seguem em etapas até a aprovação, e o aprovador pode decidir pelo link do e-mail, sem entrar no sistema. O módulo guarda também o preço de cada serviço por contrato, que alimenta kits, orçamento e medição.",
+    "resumo": "Pedidos de compra e pagamento, aprovação por e-mail e contratos.",
+    "legenda_tela": "Painel do financeiro: pedido × autorizado e fila de decisão. Dados fictícios.",
+    "blocos": [
+      {
+        "titulo": "Pedidos de compra e de pagamento em etapas",
+        "texto": "O pedido passa pelas etapas de modelo, dados, revisão e documentos, com rascunho antes de seguir para aprovação. Os formulários são montados pela própria empresa num construtor.",
+        "itens": [
+          "Etapas: modelo, dados, revisão e documentos",
+          "Rascunho e envio para aprovação",
+          "Construtor de formulários da própria empresa"
+        ]
+      },
+      {
+        "titulo": "Aprovação com valor autorizado",
+        "texto": "Quem aprova autoriza um valor que pode ser menor que o pedido, nunca maior. Também pode rejeitar, dizendo o que precisa mudar, cancelar ou desfazer a decisão. O aprovador decide pelo link do e-mail, sem entrar no sistema.",
+        "itens": [
+          "Valor autorizado menor ou igual ao pedido",
+          "Rejeição com o que precisa mudar",
+          "Cancelamento",
+          "Desfazer decisão",
+          "Decisão pelo link do e-mail"
+        ]
+      },
+      {
+        "titulo": "Documentos fiscais e fornecedores",
+        "texto": "Os documentos fiscais passam por conferência, com filtros para vencidos, aguardando conferência, sem número e sem solicitação. Os fornecedores têm homologação e bloqueio.",
+        "itens": [
+          "Documentos vencidos",
+          "Documentos aguardando conferência",
+          "Documentos sem número ou sem solicitação",
+          "Fornecedor com homologação",
+          "Fornecedor com bloqueio"
+        ]
+      },
+      {
+        "titulo": "Painel do financeiro",
+        "texto": "O painel mostra o pedido × autorizado e a fila de decisão. Mostra também quanto tempo as decisões levam.",
+        "itens": [
+          "Pedido × autorizado",
+          "Fila de decisão",
+          "Tempo até decidir"
+        ]
+      },
+      {
+        "titulo": "Contratos, ações e valores",
+        "texto": "Cada serviço tem um preço por contrato e vigência. Esse preço alimenta os kits, o orçamento da obra e a medição.",
+        "itens": [
+          "Preço de cada serviço por contrato e vigência",
+          "Alimenta os kits construtivos",
+          "Alimenta o orçamento da obra",
+          "Alimenta a medição"
+        ]
+      }
+    ],
+    "fluxo": {
+      "titulo": "Do pedido à decisão",
+      "etapas": [
+        {
+          "titulo": "Montar o pedido",
+          "texto": "O pedido de compra ou de pagamento passa por modelo, dados, revisão e documentos, e fica em rascunho até o envio."
+        },
+        {
+          "titulo": "Enviar para aprovação",
+          "texto": "O pedido chega ao financeiro e entra na fila de decisão."
+        },
+        {
+          "titulo": "Decidir",
+          "texto": "O aprovador autoriza um valor até o do pedido, rejeita dizendo o que precisa mudar ou cancela. Pode decidir pelo link do e-mail e desfazer a decisão depois."
+        }
+      ]
+    },
+    "quem": [
+      {
+        "papel": "Financeiro",
+        "onde": "Web e e-mail",
+        "faz": "Recebe pedidos de compra e de pagamento, aprova ou rejeita, inclusive pelo link no e-mail, e confere documentos fiscais."
+      },
+      {
+        "papel": "Gestor de frota",
+        "onde": "Web",
+        "faz": "Envia ao financeiro os orçamentos das ordens de serviço e as despesas da frota."
+      }
+    ],
+    "detalhes": [
+      "Pedidos de compra e de pagamento em etapas",
+      "Etapas: modelo, dados, revisão e documentos",
+      "Rascunho e envio para aprovação",
+      "Construtor de formulários montado pela própria empresa",
+      "Valor autorizado: pode ser menor que o pedido, nunca maior",
+      "Rejeição com o que precisa mudar",
+      "Cancelamento e desfazer decisão",
+      "Decisão pelo link do e-mail, sem entrar no sistema",
+      "Documentos fiscais: vencidos, sem número, sem solicitação",
+      "Conferência de documentos fiscais",
+      "Fornecedores com homologação e bloqueio",
+      "Painel: pedido × autorizado",
+      "Fila de decisão e tempo até decidir",
+      "Contratos com o preço de cada serviço e a vigência",
+      "Preço do contrato alimenta kits, orçamento da obra e medição",
+      "Recebe orçamentos e despesas enviados pela frota"
+    ],
+    "regra": {
+      "titulo": "Valor autorizado nunca passa do pedido",
+      "texto": "Quem aprova pode autorizar um valor menor que o pedido, nunca maior. Ao rejeitar, informa o que precisa mudar, e a decisão pode ser desfeita."
+    },
+    "relacionados": [
+      "frota",
+      "medicao"
+    ],
+    "perguntas": [
+      {
+        "p": "O aprovador precisa entrar no sistema?",
+        "r": "Não. Ele pode decidir pelo link no e-mail."
+      },
+      {
+        "p": "Dá para aprovar um valor diferente do pedido?",
+        "r": "Dá, para menos. O valor autorizado pode ser menor que o pedido, nunca maior."
+      },
+      {
+        "p": "Quem define os formulários de pedido?",
+        "r": "A própria empresa, num construtor de formulários."
+      },
+      {
+        "p": "De onde vem o preço de cada serviço?",
+        "r": "Dos contratos, ações e valores: o preço de cada serviço por contrato e vigência. Esse preço alimenta os kits, o orçamento da obra e a medição."
+      },
+      {
+        "p": "Como acompanho o tempo que as decisões levam?",
+        "r": "O painel do financeiro mostra o pedido × autorizado, a fila de decisão e o tempo até decidir."
+      }
+    ],
+    "descricao": "Pedidos de compra e pagamento em etapas com aprovação pelo sistema ou por e-mail, documentos fiscais e contratos de serviços."
+  },
+  {
+    "slug": "departamento-pessoal",
+    "nome": "Departamento Pessoal",
+    "grupo": "Gestão",
+    "tela": "app-pessoal",
+    "icone": "users",
+    "titulo": "Quadro de pessoal e desconto em folha com termo assinado",
+    "lede": "O quadro de pessoal, com colaboradores, funções e processos, é o que forma as equipes. O desconto em folha anda em quatro etapas, do lançamento ao termo assinado anexado.",
+    "resumo": "Quadro de pessoal, descontos em folha e medidas disciplinares.",
+    "legenda_tela": "Descontos em folha: etapas, valor em aberto e termo assinado. Dados fictícios.",
+    "blocos": [
+      {
+        "titulo": "Colaboradores, funções e processos",
+        "texto": "O cadastro de colaboradores, funções e processos é o quadro de pessoal. As equipes são formadas a partir dele, e cada usuário do sistema é ligado a um colaborador.",
+        "itens": [
+          "Colaboradores",
+          "Funções",
+          "Processos",
+          "Quadro que forma as equipes"
+        ]
+      },
+      {
+        "titulo": "Desconto em folha em quatro etapas",
+        "texto": "O desconto passa por quatro etapas: solicitado, validado, baixado e finalizado. Cada desconto tem itens e evidências, e cada etapa pode ser desfeita com motivo.",
+        "itens": [
+          "Itens e evidências no desconto",
+          "Desfazer com motivo em cada etapa",
+          "Termo impresso",
+          "Termo assinado anexado"
+        ]
+      },
+      {
+        "titulo": "Consulta e painel de descontos",
+        "texto": "A consulta lista os descontos, e o painel acompanha o que está em aberto. Mostra o valor em aberto, o tempo até validar e a concentração por motivo e base.",
+        "itens": [
+          "Valor em aberto",
+          "Tempo até validar",
+          "Concentração por motivo",
+          "Concentração por base"
+        ]
+      },
+      {
+        "titulo": "Medidas disciplinares configuráveis",
+        "texto": "O módulo também cuida das medidas disciplinares. Tipos, motivos e parâmetros são configuráveis.",
+        "itens": [
+          "Tipos configuráveis",
+          "Motivos configuráveis",
+          "Parâmetros configuráveis"
+        ]
+      }
+    ],
+    "fluxo": {
+      "titulo": "Desconto em folha, do lançamento ao termo",
+      "etapas": [
+        {
+          "titulo": "Solicitado",
+          "texto": "O desconto é lançado com os itens e as evidências."
+        },
+        {
+          "titulo": "Validado",
+          "texto": "O lançamento passa pela validação, e o painel mostra o tempo até validar."
+        },
+        {
+          "titulo": "Baixado",
+          "texto": "O desconto segue para a baixa. Em qualquer etapa, desfazer exige motivo."
+        },
+        {
+          "titulo": "Finalizado",
+          "texto": "O desconto é finalizado, com o termo impresso e o termo assinado anexado."
+        }
+      ]
+    },
+    "quem": [
+      {
+        "papel": "Departamento Pessoal",
+        "onde": "Web",
+        "faz": "Mantém o quadro de pessoal e conduz descontos em folha do lançamento ao termo assinado."
+      }
+    ],
+    "detalhes": [
+      "Cadastro de colaboradores, funções e processos",
+      "Quadro de pessoal que forma as equipes",
+      "Desconto em folha em quatro etapas",
+      "Etapas: solicitado, validado, baixado e finalizado",
+      "Itens e evidências em cada desconto",
+      "Desfazer com motivo em cada etapa",
+      "Termo impresso",
+      "Termo assinado anexado ao desconto",
+      "Consulta de descontos",
+      "Painel: valor em aberto",
+      "Painel: tempo até validar",
+      "Painel: concentração por motivo e base",
+      "Medidas disciplinares com tipos e motivos",
+      "Parâmetros das medidas disciplinares configuráveis"
+    ],
+    "regra": {
+      "titulo": "Desfazer um desconto pede motivo",
+      "texto": "Em cada etapa do desconto, seja solicitado, validado, baixado ou finalizado, desfazer exige informar o motivo. O termo assinado fica anexado ao desconto."
+    },
+    "relacionados": [
+      "administracao",
+      "frota"
+    ],
+    "perguntas": [
+      {
+        "p": "Quais são as etapas de um desconto em folha?",
+        "r": "Solicitado, validado, baixado e finalizado. Dá para desfazer em cada etapa, com motivo."
+      },
+      {
+        "p": "O termo do desconto fica no sistema?",
+        "r": "Fica. O GEO imprime o termo, e o termo assinado é anexado ao desconto."
+      },
+      {
+        "p": "Que números o painel de descontos mostra?",
+        "r": "O valor em aberto, o tempo até validar e a concentração por motivo e por base."
+      },
+      {
+        "p": "O que o Departamento Pessoal controla além do desconto?",
+        "r": "O quadro de pessoal, com colaboradores, funções e processos, que forma as equipes, e as medidas disciplinares, com tipos, motivos e parâmetros configuráveis."
+      }
+    ],
+    "descricao": "Quadro de pessoal ligado às equipes, medidas disciplinares e descontos em folha em quatro etapas, do lançamento ao termo assinado."
+  },
+  {
+    "slug": "chamados",
+    "nome": "Chamados",
+    "grupo": "Gestão",
+    "tela": "app-chamados",
+    "icone": "life-buoy",
+    "titulo": "Atendimento interno com protocolo e prazo de resposta",
+    "lede": "Quem precisa de ajuda abre um chamado por tópico, e o tópico define a equipe que atende e os prazos de primeira resposta e de resolução. A central acompanha a fila com os prazos em cores, do no prazo ao vencido.",
+    "resumo": "Chamados por tópico, com protocolo, fila da central e SLA.",
+    "legenda_tela": "Fila da central de chamados, com os prazos em cores. Dados fictícios.",
+    "blocos": [
+      {
+        "titulo": "Abertura por tópico",
+        "texto": "Quem abre o chamado escolhe um tópico. O tópico define a equipe que atende e os prazos de primeira resposta e de resolução.",
+        "itens": [
+          "Equipe que atende definida pelo tópico",
+          "Prazo de primeira resposta",
+          "Prazo de resolução",
+          "Protocolo e anexos",
+          "“Meus chamados” para quem abriu"
+        ]
+      },
+      {
+        "titulo": "Prazos de SLA em cores",
+        "texto": "O SLA é o prazo de primeira resposta e de resolução de um chamado. Na fila, cada chamado aparece com o prazo em cor.",
+        "itens": [
+          "No prazo",
+          "Perto de vencer",
+          "Vencido",
+          "Pausado"
+        ]
+      },
+      {
+        "titulo": "Fila da central",
+        "texto": "A central trabalha a fila com filtros, entre eles o de vencidos. Dá para atualizar, reabrir e cancelar chamados.",
+        "itens": [
+          "Filtro de vencidos",
+          "Atualizar chamado",
+          "Reabrir chamado",
+          "Cancelar chamado"
+        ]
+      },
+      {
+        "titulo": "Painel de desempenho",
+        "texto": "A central tem um painel de desempenho do atendimento. Os prazos vêm do tópico de cada chamado.",
+        "itens": [
+          "Painel de desempenho da central",
+          "Prazos definidos por tópico",
+          "Filtro de vencidos na fila"
+        ]
+      }
+    ],
+    "fluxo": null,
+    "quem": [
+      {
+        "papel": "Todos",
+        "onde": "Web",
+        "faz": "Abrem chamados e acompanham o que abriram em “meus chamados”."
+      }
+    ],
+    "detalhes": [
+      "Abertura de chamado por tópico",
+      "Tópico define a equipe que atende",
+      "Prazo de primeira resposta por tópico",
+      "Prazo de resolução por tópico",
+      "Protocolo em cada chamado",
+      "Anexos no chamado",
+      "“Meus chamados” para quem abriu",
+      "Fila da central com prazos em cores",
+      "Prazos: no prazo, perto de vencer, vencido, pausado",
+      "Filtro de chamados vencidos",
+      "Atualizar chamado",
+      "Reabrir chamado",
+      "Cancelar chamado",
+      "Painel de desempenho"
+    ],
+    "regra": {
+      "titulo": "O tópico define a equipe e os prazos",
+      "texto": "Cada tópico define a equipe que atende e os prazos de primeira resposta e de resolução. O tópico escolhido na abertura determina quem recebe o chamado e em quanto tempo ele deve ser respondido e resolvido."
+    },
+    "relacionados": [
+      "comunicacao",
+      "administracao"
+    ],
+    "perguntas": [
+      {
+        "p": "Quem atende o meu chamado?",
+        "r": "A equipe definida pelo tópico que você escolheu ao abrir."
+      },
+      {
+        "p": "O que é SLA no GEO?",
+        "r": "É o prazo de primeira resposta e de resolução de um chamado, definido pelo tópico."
+      },
+      {
+        "p": "Como acompanho o que abri?",
+        "r": "Em “meus chamados”. Cada chamado tem protocolo e aceita anexos."
+      },
+      {
+        "p": "A central enxerga o que está vencido?",
+        "r": "Enxerga. A fila mostra os prazos em cores (no prazo, perto de vencer, vencido e pausado) e tem filtro de vencidos."
+      }
+    ],
+    "descricao": "Atendimento interno por tópico com protocolo, fila da central e prazos de primeira resposta e resolução em cores."
+  },
+  {
+    "slug": "comunicacao",
+    "nome": "Comunicação",
+    "grupo": "Gestão",
+    "tela": "app-comunicacao",
+    "icone": "megaphone",
+    "titulo": "Comunicado com prova de leitura e aviso em tempo real",
+    "lede": "O mural publica comunicados por tipo, com vídeo e anexos, e cada pessoa confirma a leitura com “Li e entendi”. O relatório mostra quem confirmou, quem abriu sem confirmar e quem nunca abriu.",
+    "resumo": "Mural com “Li e entendi”, público por perfil e notificações em tempo real.",
+    "legenda_tela": "Mural de comunicados com o relatório de leitura. Dados fictícios.",
+    "blocos": [
+      {
+        "titulo": "Mural de comunicados por tipo",
+        "texto": "Cada comunicado tem um tipo: dica de uso, novidades, aviso, manutenção programada ou urgente. O comunicado aceita vídeo e anexos.",
+        "itens": [
+          "Dica de uso e novidades",
+          "Aviso e manutenção programada",
+          "Urgente",
+          "Vídeo e anexos"
+        ]
+      },
+      {
+        "titulo": "“Li e entendi”: a prova de leitura",
+        "texto": "A pessoa confirma a leitura com “Li e entendi”. O relatório mostra quem confirmou, quem abriu sem confirmar e quem nunca abriu.",
+        "itens": [
+          "Confirmação com “Li e entendi”",
+          "Quem confirmou",
+          "Quem abriu sem confirmar",
+          "Quem nunca abriu"
+        ]
+      },
+      {
+        "titulo": "Publicação em etapas, com público-alvo",
+        "texto": "A publicação segue em etapas, e o público-alvo é escolhido por perfil, por tipo de usuário ou por pessoas. Dá para agendar a vigência, fixar o comunicado no topo e definir a prioridade.",
+        "itens": [
+          "Público por perfil",
+          "Público por tipo de usuário",
+          "Público por pessoas",
+          "Agendamento de vigência",
+          "Fixar no topo e prioridade"
+        ]
+      },
+      {
+        "titulo": "Notificações em tempo real",
+        "texto": "As notificações chegam em tempo real no sino, com link para o registro de origem. Cada pessoa define por assunto se quer o aviso no sistema, por e-mail ou nos dois.",
+        "itens": [
+          "Notificação no sino, em tempo real",
+          "Link para o registro de origem",
+          "Preferências por assunto, no sistema e/ou por e-mail",
+          "Regras de notificação e políticas de roteamento configuráveis"
+        ]
+      }
+    ],
+    "fluxo": null,
+    "quem": [
+      {
+        "papel": "Todos",
+        "onde": "Web",
+        "faz": "Leem e confirmam comunicados e recebem notificações."
+      }
+    ],
+    "detalhes": [
+      "Tipos: dica de uso, novidades, aviso, manutenção, urgente",
+      "Vídeo e anexos no comunicado",
+      "“Li e entendi” como prova de leitura",
+      "Relatório: confirmou, abriu sem confirmar, nunca abriu",
+      "Público-alvo por perfil, tipo de usuário ou pessoas",
+      "Publicação em etapas",
+      "Agendamento de vigência",
+      "Fixar no topo e definir prioridade",
+      "Notificações em tempo real no sino",
+      "Link para o registro de origem",
+      "Preferências de aviso por assunto",
+      "Aviso no sistema e/ou por e-mail",
+      "Regras de notificação configuráveis",
+      "Políticas de roteamento configuráveis"
+    ],
+    "regra": {
+      "titulo": "A prova de leitura é a confirmação",
+      "texto": "O relatório separa quem confirmou com “Li e entendi”, quem abriu sem confirmar e quem nunca abriu. Só a confirmação vale como prova de leitura."
+    },
+    "relacionados": [
+      "chamados",
+      "automacoes"
+    ],
+    "perguntas": [
+      {
+        "p": "Como sei quem leu um comunicado?",
+        "r": "O relatório mostra quem confirmou com “Li e entendi”, quem abriu sem confirmar e quem nunca abriu."
+      },
+      {
+        "p": "Posso mandar um comunicado só para um grupo?",
+        "r": "Pode. O público-alvo é escolhido por perfil, por tipo de usuário ou por pessoas."
+      },
+      {
+        "p": "Dá para agendar e destacar um comunicado?",
+        "r": "Dá para agendar a vigência, fixar o comunicado no topo e definir a prioridade."
+      },
+      {
+        "p": "As notificações chegam por e-mail?",
+        "r": "Cada pessoa define por assunto se quer o aviso no sistema, por e-mail ou nos dois. As notificações em tempo real aparecem no sino, com link para o registro de origem."
+      }
+    ],
+    "descricao": "Mural de comunicados com prova de leitura em Li e entendi, público por perfil, notificações no sino e regras de aviso."
+  },
+  {
+    "slug": "automacoes",
+    "nome": "Automações",
+    "grupo": "Inteligência",
+    "tela": "app-automacao",
+    "icone": "workflow",
+    "titulo": "Monte rotinas automáticas sem programar",
+    "lede": "O editor liga blocos num canvas: gatilho, condição, consulta aos dados do GEO, IA, e-mail e aprovação. Dá para montar, por exemplo, uma rotina que toda segunda, às 7h, lista os desvios em aberto, resume com IA e envia por e-mail aos supervisores.",
+    "resumo": "Editor visual de fluxos com gatilhos, consultas, IA, e-mail e aprovações.",
+    "legenda_tela": "Editor visual de automações: blocos ligados num canvas. Dados fictícios.",
+    "blocos": [
+      {
+        "titulo": "Gatilhos: quando a rotina começa",
+        "texto": "Uma automação começa por um gatilho: uma agenda com recorrência, a execução manual ou a falha de outra automação. O editor liga os blocos num canvas, e o gatilho é onde o fluxo começa.",
+        "itens": [
+          "Agenda com recorrência",
+          "Executar manualmente",
+          "Quando outra automação falha"
+        ]
+      },
+      {
+        "titulo": "Controle do fluxo",
+        "texto": "Os blocos de controle decidem o caminho da rotina. Dá para ramificar por condição ou por caso, repetir para cada item ou até uma condição, abrir ramos paralelos, esperar e encerrar.",
+        "itens": [
+          "Condição e escolher caso",
+          "Para cada e repetir até",
+          "Ramos paralelos",
+          "Esperar e encerrar"
+        ]
+      },
+      {
+        "titulo": "Dados do GEO e tratamento",
+        "texto": "A automação consulta dados do GEO, como desvios em aberto e metas de inspeção da semana, ou busca um colaborador e lista pessoas. Depois trata o resultado: filtra, ordena, agrupa, calcula total, cria tabela, compõe texto, lê JSON e formata.",
+        "itens": [
+          "Consultar dados do GEO",
+          "Desvios em aberto e metas de inspeção da semana",
+          "Buscar colaborador e listar pessoas",
+          "Filtrar, ordenar, agrupar e calcular total",
+          "Criar tabela, compor texto, ler JSON e formatar"
+        ]
+      },
+      {
+        "titulo": "Inteligência artificial no meio do fluxo",
+        "texto": "A Bússola analisa, resume, classifica e extrai informações dentro do fluxo. Também há um bloco para executar um prompt.",
+        "itens": [
+          "Bússola analisa",
+          "Resumir",
+          "Classificar",
+          "Extrair informações",
+          "Executar prompt"
+        ]
+      },
+      {
+        "titulo": "Pessoas, avisos e aprovações",
+        "texto": "A rotina escolhe os destinatários por regra, avisa as pessoas, envia e-mail e pede aprovação. Esses blocos fecham a rotina, como no exemplo do resumo de desvios enviado por e-mail aos supervisores.",
+        "itens": [
+          "Escolher destinatários por regra",
+          "Avisar pessoas",
+          "Enviar e-mail",
+          "Pedir aprovação"
+        ]
+      },
+      {
+        "titulo": "Integrações e registro de cada execução",
+        "texto": "Um bloco de integração chama um endereço HTTP de outro sistema. Cada execução fica registrada com o caminho percorrido, para conferir o que aconteceu.",
+        "itens": [
+          "Chamar um endereço HTTP de outro sistema",
+          "Registro do caminho percorrido em cada execução",
+          "Conferência do que aconteceu"
+        ]
+      }
+    ],
+    "fluxo": {
+      "titulo": "Exemplo: resumo semanal de desvios",
+      "etapas": [
+        {
+          "titulo": "Gatilho de agenda",
+          "texto": "Toda segunda, às 7h, a automação dispara sozinha."
+        },
+        {
+          "titulo": "Consulta aos dados do GEO",
+          "texto": "O fluxo busca os desvios em aberto."
+        },
+        {
+          "titulo": "Resumo com IA",
+          "texto": "A Bússola resume os desvios em aberto."
+        },
+        {
+          "titulo": "E-mail aos supervisores",
+          "texto": "O resumo segue por e-mail para os supervisores."
+        }
+      ]
+    },
+    "quem": [
+      {
+        "papel": "Programador e supervisor",
+        "onde": "Web e app",
+        "faz": "Recebe as rotinas por e-mail, como o resumo semanal de desvios em aberto."
+      }
+    ],
+    "detalhes": [
+      "Editor visual: blocos ligados num canvas",
+      "Gatilho de agenda, com recorrência",
+      "Execução manual",
+      "Gatilho quando outra automação falha",
+      "Condição, escolher caso, para cada e repetir até",
+      "Ramos paralelos, esperar e encerrar",
+      "Consulta aos dados do GEO: desvios em aberto, metas de inspeção",
+      "Buscar colaborador e listar pessoas",
+      "Filtrar, ordenar, agrupar e calcular total",
+      "Criar tabela, compor texto, ler JSON e formatar",
+      "Bússola analisa, resume, classifica e extrai informações",
+      "Executar prompt",
+      "Escolher destinatários por regra e avisar pessoas",
+      "Enviar e-mail e pedir aprovação",
+      "Chamar um endereço HTTP de outro sistema",
+      "Registro de cada execução, com o caminho percorrido"
+    ],
+    "regra": {
+      "titulo": "Toda execução deixa o caminho registrado",
+      "texto": "Cada execução de uma automação fica registrada com o caminho percorrido. Dá para conferir o que aconteceu."
+    },
+    "relacionados": [
+      "bussola",
+      "comunicacao"
+    ],
+    "perguntas": [
+      {
+        "p": "Preciso saber programar para montar uma automação?",
+        "r": "Não. O editor é visual: você liga blocos num canvas."
+      },
+      {
+        "p": "Que exemplo de automação dá para montar?",
+        "r": "Toda segunda, às 7h, listar os desvios em aberto, resumir com IA e enviar por e-mail aos supervisores."
+      },
+      {
+        "p": "A automação pode chamar outro sistema?",
+        "r": "Pode, com um bloco que chama um endereço HTTP de outro sistema."
+      },
+      {
+        "p": "Como confiro o que a automação fez?",
+        "r": "Cada execução fica registrada com o caminho percorrido."
+      },
+      {
+        "p": "A IA funciona dentro da automação?",
+        "r": "Funciona. A Bússola pode analisar, resumir, classificar e extrair informações no meio do fluxo."
+      }
+    ],
+    "descricao": "Editor visual de fluxos sem programar: ligue gatilhos, consultas aos dados do GEO, IA, e-mails e aprovações num canvas."
+  },
+  {
+    "slug": "bussola",
+    "nome": "Bússola",
+    "grupo": "Inteligência",
+    "tela": "bussola-chat",
+    "icone": "compass",
+    "titulo": "Pergunte à Bússola em vez de pedir relatório",
+    "lede": "A Bússola é a assistente de IA do GEO. Ela entende perguntas em português simples e responde com os dados reais da operação, em tabela, gráfico ou painel.",
+    "resumo": "Assistente de IA que responde com os dados da operação.",
+    "legenda_tela": "Conversa com a Bússola: pergunta em linguagem simples, resposta com tabela exportável e próximos passos. Dados fictícios.",
+    "blocos": [
+      {
+        "titulo": "Pergunta em português simples",
+        "texto": "A Bússola entende perguntas como “quantas obras estão paralisadas e por quê?” ou “quais equipes estão abaixo do ritmo este mês?”. Responde com os dados reais da operação, em tabela, gráfico ou painel, e sugere os próximos passos.",
+        "itens": [
+          "Dados de todas as áreas que a pessoa pode ver",
+          "Resposta com tabela, gráfico ou painel",
+          "Próximos passos sugeridos",
+          "Comparações, como o consumo de combustível da base Norte com o do mês passado"
+        ]
+      },
+      {
+        "titulo": "Artefatos abertos ao lado da conversa",
+        "texto": "A Bússola gera tabelas exportáveis em CSV, gráficos, painéis e relatórios em PDF e planilhas. Tudo abre num painel ao lado da conversa.",
+        "itens": [
+          "Tabelas exportáveis em CSV",
+          "Gráficos e painéis",
+          "Relatórios em PDF",
+          "Planilhas"
+        ]
+      },
+      {
+        "titulo": "Lê arquivos, projetos e fotos",
+        "texto": "Ela lê arquivos anexados: PDF, planilhas, CSV, documentos de texto e imagens. No planejamento, identifica os pontos numerados do PDF do projeto para a pessoa revisar, e na frota analisa as fotos do checklist e do abastecimento.",
+        "itens": [
+          "PDF, planilhas, CSV, documentos de texto e imagens",
+          "Pontos numerados do projeto, para revisar",
+          "Fotos do checklist do veículo",
+          "Fotos do abastecimento"
+        ]
+      },
+      {
+        "titulo": "Analisar com a Bússola, já com o recorte",
+        "texto": "O botão “Analisar com a Bússola” nos painéis leva o período e os filtros da tela. Na ficha da obra, leva a obra.",
+        "itens": [
+          "Período da tela",
+          "Filtros ativos",
+          "Obra da ficha",
+          "Conversa aberta já no contexto do painel ou da obra"
+        ]
+      },
+      {
+        "titulo": "Dentro das automações e de outros assistentes",
+        "texto": "A Bússola funciona dentro das automações, para resumir, classificar e analisar no meio de um fluxo. A pessoa também pode autorizar um assistente de IA externo compatível a consultar o GEO por ela, com as mesmas permissões, e desconectar quando quiser.",
+        "itens": [
+          "Resumir, classificar e analisar dentro de um fluxo",
+          "Assistente de IA externo compatível, autorizado pela pessoa",
+          "Mesmas permissões da pessoa",
+          "Desconectar quando quiser"
+        ]
+      },
+      {
+        "titulo": "Respostas que dá para conferir",
+        "texto": "Os números vêm das consultas aos dados, e cada resposta mostra as etapas que a Bússola percorreu. Ela só vê o que o perfil da pessoa permite.",
+        "itens": [
+          "Etapas percorridas visíveis em cada resposta",
+          "Respeita o perfil de acesso",
+          "Cartão de confirmação antes de gravar algo no GEO"
+        ]
+      }
+    ],
+    "fluxo": null,
+    "quem": [
+      {
+        "papel": "Diretoria e gestão",
+        "onde": "Web",
+        "faz": "Pergunta à Bússola em vez de pedir relatório."
+      },
+      {
+        "papel": "Levantador / projetista",
+        "onde": "Web",
+        "faz": "Marca pontos, vãos e kits sobre o PDF do projeto, com ajuda da Bússola na leitura."
+      },
+      {
+        "papel": "Todos",
+        "onde": "Web",
+        "faz": "Conversam com a Bússola sobre os dados que o perfil deles permite ver."
+      }
+    ],
+    "detalhes": [
+      "Perguntas em português simples sobre os dados da operação",
+      "Resposta com tabela, gráfico ou painel",
+      "Próximos passos sugeridos",
+      "Tabelas exportáveis em CSV",
+      "Gráficos, painéis e relatórios em PDF e planilhas",
+      "Artefatos abertos num painel ao lado da conversa",
+      "Lê anexos: PDF, planilhas, CSV, texto e imagens",
+      "Lê os pontos numerados do projeto da obra",
+      "Analisa fotos do checklist do veículo e do abastecimento",
+      "“Analisar com a Bússola” leva período e filtros do painel",
+      "Na ficha da obra, leva a obra para a conversa",
+      "Funciona dentro das automações",
+      "Assistente de IA externo autorizado consulta o GEO pela pessoa",
+      "Respeita o perfil de acesso",
+      "Cartão de confirmação antes de gravar",
+      "Cada resposta mostra as etapas percorridas"
+    ],
+    "regra": {
+      "titulo": "A Bússola só grava depois da sua confirmação",
+      "texto": "Ela só vê o que a pessoa pode ver e respeita o perfil de acesso. Qualquer gravação no GEO só acontece depois que a pessoa confirma num cartão de confirmação."
+    },
+    "relacionados": [
+      "painel",
+      "planejamento",
+      "automacoes"
+    ],
+    "perguntas": [
+      {
+        "p": "A Bússola mostra dados de tudo?",
+        "r": "Só do que a pessoa pode ver. Ela respeita o perfil de acesso."
+      },
+      {
+        "p": "Ela altera dados sozinha?",
+        "r": "Não. Só grava algo no GEO depois que a pessoa confirma num cartão de confirmação."
+      },
+      {
+        "p": "De onde vêm os números das respostas?",
+        "r": "Das consultas aos dados. Cada resposta mostra as etapas que a Bússola percorreu."
+      },
+      {
+        "p": "Que arquivos ela lê?",
+        "r": "PDF, planilhas, CSV, documentos de texto e imagens. No planejamento, ela lê os pontos numerados do projeto."
+      },
+      {
+        "p": "Posso usar outro assistente de IA com o GEO?",
+        "r": "A pessoa pode autorizar um assistente de IA externo compatível a consultar o GEO por ela, com as mesmas permissões, e desconectar quando quiser."
+      }
+    ],
+    "descricao": "A Bússola é a assistente de IA do GEO. Ela entende perguntas em português simples e responde com os dados reais da operação."
+  },
+  {
+    "slug": "administracao",
+    "nome": "Administração",
+    "grupo": "Gestão",
+    "tela": "app-admin",
+    "icone": "settings",
+    "titulo": "Defina quem vê e faz o quê em cada tela",
+    "lede": "Cada usuário é ligado a um colaborador e recebe um perfil com permissões por módulo e ação. O menu, a busca de telas e a Bússola mostram só o que o perfil permite.",
+    "resumo": "Usuários, perfis de acesso, sincronismo do app e status do sistema.",
+    "legenda_tela": "Perfis de acesso: permissões por módulo e ação. Dados fictícios.",
+    "blocos": [
+      {
+        "titulo": "Usuários ligados a colaboradores",
+        "texto": "Cada usuário é ligado a um colaborador e tem um tipo: Administrativo, para a web, ou Campo, para o app. A importação por planilha cadastra vários usuários de uma vez.",
+        "itens": [
+          "Administrativo, para a web",
+          "Campo, para o app",
+          "Ligação ao colaborador",
+          "Importação por planilha"
+        ]
+      },
+      {
+        "titulo": "Perfis com permissões finas",
+        "texto": "Cada perfil define permissões por módulo e ação: ler, escrever, executar e aprovar. O menu, a busca de telas e a Bússola mostram só o que o perfil permite.",
+        "itens": [
+          "Permissões por módulo e ação",
+          "Ler, escrever, executar e aprovar",
+          "Menu e busca de telas filtrados pelo perfil",
+          "Base operacional e centro de custo como filtro de consulta"
+        ]
+      },
+      {
+        "titulo": "Sincronismo do app",
+        "texto": "A tela de sincronismo lista os registros do app que o servidor recusou. Para cada um, mostra o que aconteceu, o que fazer e o reenvio.",
+        "itens": [
+          "Registro recusado pelo servidor",
+          "O que aconteceu",
+          "O que fazer",
+          "Reenvio"
+        ]
+      },
+      {
+        "titulo": "Status, histórico e auditoria",
+        "texto": "O status do sistema vem de um monitor independente e aparece até na tela de entrada. As mudanças importantes ficam registradas com quem fez, quando e por quê.",
+        "itens": [
+          "Status alimentado por monitor independente",
+          "Status visível na tela de entrada",
+          "Histórico das mudanças importantes",
+          "Quem fez, quando e por quê"
+        ]
+      },
+      {
+        "titulo": "Instalação própria por empresa",
+        "texto": "Cada empresa cliente tem a sua própria instalação do GEO, com os dados separados. Nenhum ambiente é compartilhado entre empresas.",
+        "itens": [
+          "Instalação dedicada por empresa",
+          "Dados separados entre empresas",
+          "GEO oferecido como serviço (SaaS)",
+          "Termos de uso e política de privacidade no próprio sistema"
+        ]
+      }
+    ],
+    "fluxo": null,
+    "quem": [
+      {
+        "papel": "Todos",
+        "onde": "Web",
+        "faz": "Veem no menu e na busca de telas só o que o perfil permite."
+      },
+      {
+        "papel": "Encarregado da equipe",
+        "onde": "App",
+        "faz": "Usa um usuário do tipo Campo, e o que o servidor recusar aparece no sincronismo."
+      }
+    ],
+    "detalhes": [
+      "Usuários ligados a colaboradores",
+      "Tipos de usuário: Administrativo (web) e Campo (app)",
+      "Importação de usuários por planilha",
+      "Perfis de acesso com permissões por módulo e ação",
+      "Ações: ler, escrever, executar e aprovar",
+      "Menu e busca de telas mostram só o que o perfil permite",
+      "A Bússola respeita o perfil de acesso",
+      "Base operacional e centro de custo como filtro de consulta",
+      "Sincronismo: registros do app recusados pelo servidor",
+      "Cada recusa mostra o que aconteceu, o que fazer e o reenvio",
+      "Status do sistema por monitor independente",
+      "Status visível até na tela de entrada",
+      "Histórico e auditoria: quem fez, quando e por quê",
+      "Instalação dedicada por empresa, com dados separados",
+      "Termos de uso e política de privacidade no próprio sistema"
+    ],
+    "regra": {
+      "titulo": "O perfil define o que cada pessoa vê e faz",
+      "texto": "O menu, a busca de telas e a Bússola mostram só o que o perfil permite. Recortes como base operacional e centro de custo servem de filtro de consulta."
+    },
+    "relacionados": [
+      "departamento-pessoal",
+      "app-de-campo"
+    ],
+    "perguntas": [
+      {
+        "p": "Que tipos de usuário existem?",
+        "r": "Administrativo, para a web, e Campo, para o app. Cada usuário é ligado a um colaborador, e dá para importar usuários por planilha."
+      },
+      {
+        "p": "Dá para limitar o que cada pessoa faz?",
+        "r": "Dá. Os perfis têm permissões por módulo e ação: ler, escrever, executar e aprovar."
+      },
+      {
+        "p": "O que acontece com um registro do app que o servidor recusa?",
+        "r": "Ele aparece no sincronismo, com o que aconteceu, o que fazer e o reenvio."
+      },
+      {
+        "p": "Os dados de uma empresa ficam separados dos de outra?",
+        "r": "Ficam. Cada empresa tem a sua própria instalação do GEO, com os dados separados."
+      },
+      {
+        "p": "Como sei se o sistema está funcionando?",
+        "r": "O status do sistema vem de um monitor independente e aparece até na tela de entrada."
+      }
+    ],
+    "descricao": "Usuários ligados ao quadro, perfis com permissões por módulo e ação, acompanhamento do sincronismo do app e saúde do sistema."
+  },
+  {
+    "slug": "painel",
+    "nome": "Painéis da diretoria",
+    "grupo": "Inteligência",
+    "tela": "app-painel",
+    "icone": "layout-dashboard",
+    "titulo": "Produção × meta, carteira e medição em painéis",
+    "lede": "A diretoria acompanha produção contra meta, carteira de obras, medição, frota, segurança e financeiro em painéis. Em cada painel, o botão “Analisar com a Bússola” leva o período e os filtros para a conversa.",
+    "resumo": "Painéis da diretoria: produção × meta, carteira, medição, frota e segurança.",
+    "legenda_tela": "Painel da diretoria: produção × meta, com recorte por período. Dados fictícios.",
+    "blocos": [
+      {
+        "titulo": "Produção × meta por dia, mês e equipe",
+        "texto": "O Dashboard Operacional compara a produção de cada equipe no período com a meta e diz se o ritmo atual fecha o mês. Lista também as obras atendidas e as equipes abaixo do ritmo.",
+        "itens": [
+          "Produção × meta por dia, mês e equipe",
+          "Se o ritmo atual fecha o mês",
+          "Obras atendidas no período",
+          "Equipes abaixo do ritmo"
+        ]
+      },
+      {
+        "titulo": "Metas por mês ou por ciclo",
+        "texto": "As metas de faturamento são definidas por equipe, por mês ou por ciclo, de 26 a 25. O histórico das metas fica preservado.",
+        "itens": [
+          "Meta por equipe e por mês",
+          "Meta por equipe e por ciclo de 26 a 25",
+          "Histórico preservado"
+        ]
+      },
+      {
+        "titulo": "Carteira de obras e totais do recorte",
+        "texto": "O painel de obras filtra por status, base, município, responsáveis, datas e valor. Os totais do recorte mostram valor de projeto, material previsto e serviço previsto, e o recorte pode ser exportado.",
+        "itens": [
+          "Filtros por status, base, município, responsáveis, datas e valor",
+          "Total do valor de projeto",
+          "Total de material e de serviço previstos",
+          "Exportação do recorte"
+        ]
+      },
+      {
+        "titulo": "Um painel em cada área",
+        "texto": "Há painéis prontos em cada área, como o de Programação, o de solicitações do Almoxarifado e o do financeiro. A diretoria acompanha produção contra meta, carteira de obras, medição, frota, segurança e financeiro.",
+        "itens": [
+          "Programação: cumprimento, realizado × programado e reprogramações",
+          "Almoxarifado: ciclo mediano, % atendido, atrasos e gargalos",
+          "Financeiro: pedido × autorizado, fila de decisão e tempo até decidir",
+          "Segurança: inspeções, desvios e acidentalidade",
+          "Departamento Pessoal e Chamados: descontos e desempenho do atendimento"
+        ]
+      },
+      {
+        "titulo": "Analisar com a Bússola",
+        "texto": "O botão “Analisar com a Bússola” leva o período e os filtros da tela para a conversa. Na ficha da obra, leva a obra. A diretoria pergunta à Bússola em vez de pedir relatório.",
+        "itens": [
+          "Período da tela",
+          "Filtros ativos",
+          "Resposta com tabela, gráfico ou relatório",
+          "Respeita o perfil de acesso de quem pergunta"
+        ]
+      },
+      {
+        "titulo": "Recorte que se compartilha por link",
+        "texto": "Cada filtro ativo vira um chip, e o recorte fica no endereço da página. Copiar o link compartilha a mesma visão.",
+        "itens": [
+          "Indicadores clicáveis: clicar filtra a lista",
+          "Filtros que viram link",
+          "Exportar o recorte em CSV ou XLSX",
+          "Voltar devolve ao ponto exato, com os mesmos filtros"
+        ]
+      }
+    ],
+    "fluxo": null,
+    "quem": [
+      {
+        "papel": "Diretoria e gestão",
+        "onde": "Web",
+        "faz": "Acompanha produção contra meta, carteira de obras, medição, frota, segurança e financeiro em painéis."
+      },
+      {
+        "papel": "Programador e supervisor",
+        "onde": "Web e app",
+        "faz": "Acompanha o painel de Programação: cumprimento, ocupação das equipes e reprogramações."
+      },
+      {
+        "papel": "Técnico de segurança (SST)",
+        "onde": "Web",
+        "faz": "Acompanha metas e painéis de acidentalidade."
+      }
+    ],
+    "detalhes": [
+      "Dashboard Operacional: produção × meta por dia, mês e equipe",
+      "Se o ritmo atual fecha o mês",
+      "Equipes abaixo do ritmo",
+      "Obras atendidas no período",
+      "Metas de faturamento por equipe, por mês ou ciclo de 26 a 25",
+      "Painel de obras com totais do recorte e exportação",
+      "Painel de Programação: cumprimento e realizado × programado",
+      "Painel de solicitações de material do Almoxarifado",
+      "Painel do financeiro: pedido × autorizado e tempo até decidir",
+      "Painéis de inspeções, desvios e acidentalidade",
+      "Painel de descontos em folha",
+      "Painel de desempenho de chamados",
+      "“Analisar com a Bússola” leva período e filtros da tela",
+      "Filtros que viram link, para compartilhar a mesma visão",
+      "Indicadores clicáveis que filtram a lista",
+      "Exportar o recorte filtrado em CSV ou XLSX"
+    ],
+    "regra": {
+      "titulo": "O recorte da tela vai junto para a Bússola",
+      "texto": "O botão “Analisar com a Bússola” leva o período e os filtros ativos da tela. A Bússola responde dentro do que o perfil da pessoa permite e só grava depois da confirmação."
+    },
+    "relacionados": [
+      "bussola",
+      "acompanhamento",
+      "medicao"
+    ],
+    "perguntas": [
+      {
+        "p": "Que painéis a diretoria acompanha?",
+        "r": "Produção contra meta, carteira de obras, medição, frota, segurança e financeiro."
+      },
+      {
+        "p": "Como compartilho um recorte com outra pessoa?",
+        "r": "Cada filtro ativo fica no endereço da página. Copiar o link compartilha a mesma visão."
+      },
+      {
+        "p": "O que o botão “Analisar com a Bússola” faz?",
+        "r": "Leva o período e os filtros da tela para a conversa. Na ficha da obra, leva a obra."
+      },
+      {
+        "p": "Existe central de operações com mapa de obras?",
+        "r": "Está em desenvolvimento, junto dos relatórios gerenciais de Obras: carteira, prazos e produtividade. Hoje valem os painéis de cada área e o Dashboard Operacional."
+      },
+      {
+        "p": "Dá para exportar o que aparece na tela?",
+        "r": "Dá. O recorte filtrado sai em CSV ou XLSX."
+      }
+    ],
+    "descricao": "Painéis da diretoria com produção contra meta, carteira, medição, frota, segurança e financeiro, integrados à análise da Bússola."
+  }
+]

@@ -1,0 +1,246 @@
+---
+import Base from '../layouts/Base.astro';
+import Migalha from '../components/Migalha.astro';
+import CTA from '../components/CTA.astro';
+
+const FAQS = [
+  {
+    p: 'Quanto tempo leva?',
+    r: 'Depende do tamanho da operação: quantas bases, equipes, contratos e obras em carteira. O prazo é combinado no diagnóstico, antes de começar.',
+  },
+  {
+    p: 'Precisamos de alguém de TI?',
+    r: 'Não para usar. O sistema web roda no navegador e o app é instalado pelo navegador. A instalação dedicada da empresa fica com o nosso time.',
+  },
+  {
+    p: 'O que acontece com as nossas planilhas?',
+    r: 'Obras, carteira, orçamento previsto e usuários entram por importação, conferida linha a linha. Depois disso, os dados entram e saem do GEO por planilha quando precisar.',
+  },
+  {
+    p: 'Dá para começar por uma base ou um contrato?',
+    r: 'Sim. É comum começar por uma parte da operação na fase acompanhada e ampliar depois. Isso é combinado no diagnóstico.',
+  },
+  {
+    p: 'Como os encarregados aprendem o app?',
+    r: 'O app foi desenhado para guiar: a tela Hoje mostra um botão com o próximo passo. No treinamento, os encarregados fazem um dia completo com uma obra da própria empresa.',
+  },
+];
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: FAQS.map((item) => ({
+    '@type': 'Question',
+    name: item.p,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.r,
+    },
+  })),
+};
+---
+
+<Base
+  classeBody="pg-implantacao"
+  title="Implantação | GEO"
+  description="Como o GEO entra na operação: diagnóstico, configuração com seus kits e contratos, importação por planilha, treinamento e operação acompanhada."
+  jsonLd={faqJsonLd}
+>
+  <section class="pg-cab">
+    <div class="wrap">
+      <Migalha itens={[{ rotulo: 'Implantação' }]} />
+      <div class="pg-cab-g">
+        <div><h1>Implantação acompanhada, com a sua operação.</h1></div>
+        <div>
+          <p class="lede">
+            Cada empresa recebe a sua própria instalação do GEO, configurada com os seus kits construtivos, contratos, perfis e equipes. As primeiras obras rodam com o nosso time junto.
+          </p>
+          <div class="acoes">
+            <a class="pill esc" href="/contato/">Agendar demonstração</a>
+            <a class="pill cla" href="/seguranca-e-dados/">Segurança e dados</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-topo" aria-labelledby="h-etapas">
+    <div class="wrap">
+      <h2 class="sr" id="h-etapas">Etapas da implantação</h2>
+      <ol class="etapas-imp">
+        <li>
+          <div class="et-cab"><span>1</span><h3>Diagnóstico</h3></div>
+          <p>Entendemos como a operação funciona hoje: contratos, bases, equipes, planilhas de obras e o caminho do projeto à medição.</p>
+          <ul>
+            <li>Conversa com operação, medição, almoxarifado e segurança</li>
+            <li>Levantamento das planilhas e dos relatórios usados hoje</li>
+            <li>Prazo da implantação combinado aqui, conforme o tamanho da operação</li>
+          </ul>
+        </li>
+        <li>
+          <div class="et-cab"><span>2</span><h3>Configuração</h3></div>
+          <p>Montamos a instalação da empresa com os cadastros que fazem o sistema falar a língua dela.</p>
+          <ul>
+            <li>Kits construtivos, status, agentes, tipos de anexo e checklists</li>
+            <li>Contratos com o valor de cada serviço e a vigência</li>
+            <li>Perfis de acesso por módulo e ação</li>
+            <li>Obras e carteira importadas por planilha</li>
+          </ul>
+        </li>
+        <li>
+          <div class="et-cab"><span>3</span><h3>Treinamento</h3></div>
+          <p>Escritório e encarregados aprendem com as obras da própria empresa, cada um na sua parte do sistema.</p>
+          <ul>
+            <li>Escritório: planejamento, programação, boletim e medição</li>
+            <li>Encarregados: o dia no tablet, da abertura do turno ao relatório</li>
+            <li>Áreas de apoio: almoxarifado, frota, segurança e financeiro</li>
+          </ul>
+        </li>
+        <li>
+          <div class="et-cab"><span>4</span><h3>Operação acompanhada</h3></div>
+          <p>As primeiras obras rodam com o nosso time junto, do planejamento à primeira medição.</p>
+          <ul>
+            <li>Ajustes nos cadastros conforme a obra real pede</li>
+            <li>Acompanhamento do sincronismo do app nos primeiros dias</li>
+            <li>Revisão da primeira medição com a equipe de medição</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec sec-justa" aria-labelledby="h-cfg">
+    <div class="wrap g-5-7">
+      <div>
+        <h2 class="h2" id="h-cfg">O que fica configurado com você.</h2>
+        <p class="lede">
+          São os cadastros que fazem cada tela mostrar o que importa para a sua empresa, e não um modelo genérico.
+        </p>
+      </div>
+      <dl class="recursos-l">
+        <div>
+          <dt>Cadastros de obras</dt>
+          <dd>Kits construtivos (conjuntos padrão de serviços e materiais), status, agentes, tipos de anexo e checklists.</dd>
+        </div>
+        <div>
+          <dt>Contratos e valores</dt>
+          <dd>O preço de cada serviço por contrato e vigência, que alimenta os kits, o orçamento da obra e a medição.</dd>
+        </div>
+        <div>
+          <dt>Perfis de acesso</dt>
+          <dd>Permissões por módulo e ação: ler, escrever, executar e aprovar. O menu, a busca e a Bússola mostram só o que o perfil permite.</dd>
+        </div>
+        <div>
+          <dt>Modelos de visita prévia</dt>
+          <dd>Grupos de perguntas de escolha, múltipla escolha, texto, número e data, com “conforme” e “não se aplica”.</dd>
+        </div>
+        <div>
+          <dt>Formulários de inspeção</dt>
+          <dd>Cada resposta pode gerar um desvio com gravidade, para a equipe de segurança tratar.</dd>
+        </div>
+        <div>
+          <dt>Formulários do financeiro</dt>
+          <dd>Pedidos de compra e de pagamento montados pela própria empresa num construtor.</dd>
+        </div>
+        <div>
+          <dt>Metas de faturamento</dt>
+          <dd>Por equipe, por mês ou por ciclo (26 a 25), com o histórico preservado.</dd>
+        </div>
+        <div>
+          <dt>Avisos e notificações</dt>
+          <dd>Preferências por assunto, regras de notificação e políticas de roteamento.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="sec sec-justa" aria-labelledby="h-imp">
+    <div class="wrap g-6-6 imp-g">
+      <div>
+        <h2 class="h2" id="h-imp">Os seus dados entram por planilha.</h2>
+        <p class="lede">
+          Cadastro de obras, carteira do contrato, serviços e orçamento previstos e usuários entram por importação. A planilha é conferida linha a linha e os erros aparecem antes de gravar. Obras que já existem são atualizadas pelo número.
+        </p>
+        <p class="lede">
+          <a class="sub" href="/ajuda/importar-obras-por-planilha/">Passo a passo da importação</a>
+        </p>
+      </div>
+      <div
+        class="imp-mock"
+        role="img"
+        aria-label="Exemplo de conferência de importação: 148 linhas lidas, 145 prontas e 3 com erro, cada uma com o motivo."
+      >
+        <div class="im-cab">
+          <b>Importar obras</b>
+          <span>carteira-novembro.xlsx</span>
+        </div>
+        <div class="im-res">
+          <div><small>Linhas lidas</small><b>148</b></div>
+          <div><small>Prontas</small><b class="ok">145</b></div>
+          <div><small>Com erro</small><b class="er">3</b></div>
+        </div>
+        <table>
+          <thead>
+            <tr><th>Linha</th><th>Obra</th><th>O que corrigir</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>12</td><td>7000041</td><td>Município “Sta Rita” não encontrado</td></tr>
+            <tr><td>57</td><td>7000086</td><td>Prazo antes da data de início</td></tr>
+            <tr><td>131</td><td>—</td><td>Número da obra em branco</td></tr>
+          </tbody>
+        </table>
+        <div class="im-pe">
+          <span>Nada foi gravado ainda.</span>
+          <span class="bt">Gravar 145 obras</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-justa" aria-labelledby="h-app">
+    <div class="wrap">
+      <div class="cab-s">
+        <h2 class="h2" id="h-app">O app da equipe é instalado pelo navegador.</h2>
+        <p class="lede">
+          Sem loja de aplicativos e sem aprovação de loja. Funciona em Android e iPhone, otimizado para tablet, que é onde a maior parte das equipes trabalha.
+        </p>
+      </div>
+      <ol class="passos n3">
+        <li>
+          <b>Abrir o endereço do GEO</b>
+          <span>O endereço é o da instalação da sua empresa, no navegador do tablet ou do celular.</span>
+        </li>
+        <li>
+          <b>Adicionar à tela inicial</b>
+          <span>O GEO vira um ícone como qualquer aplicativo e abre em tela cheia.</span>
+        </li>
+        <li>
+          <b>Entrar e baixar o dia</b>
+          <span>Com o primeiro acesso, o app guarda no aparelho o que a equipe precisa, inclusive para quando não houver sinal.</span>
+        </li>
+      </ol>
+      <p class="mais-l">
+        <a class="sub" href="/ajuda/instalar-o-app/">Instalar o app, com as telas de Android e iPhone</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="sec sec-justa" aria-labelledby="h-faq">
+    <div class="wrap g-5-7">
+      <div><h2 class="h2" id="h-faq">Perguntas sobre a implantação</h2></div>
+      <div class="faq">
+        {FAQS.map((q) => (
+          <details>
+            <summary>
+              {q.p}
+              <i aria-hidden="true"></i>
+            </summary>
+            <p>{q.r}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTA />
+</Base>

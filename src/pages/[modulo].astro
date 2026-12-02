@@ -1,0 +1,19 @@
+---
+import PaginaModulo from '../components/PaginaModulo.astro';
+import { MODULOS, SLUGS_MODULOS_DINAMICOS, type Modulo } from '../data/modulos';
+
+export function getStaticPaths() {
+  return MODULOS.filter((modulo) => SLUGS_MODULOS_DINAMICOS.has(modulo.slug)).map((modulo) => ({
+    params: { modulo: modulo.slug },
+    props: { modulo },
+  }));
+}
+
+interface Props {
+  modulo: Modulo;
+}
+
+const { modulo } = Astro.props;
+---
+
+<PaginaModulo modulo={modulo} />

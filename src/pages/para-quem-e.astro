@@ -1,0 +1,268 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Migalha from '../components/Migalha.astro';
+import CTA from '../components/CTA.astro';
+import { MINIATURAS_TELAS, type NomeMiniaturaTela } from '../data/telas';
+
+interface PapelItem {
+  slug: string;
+  tela: NomeMiniaturaTela;
+  titulo: string;
+  onde: string;
+  texto: string;
+  linkTexto: string;
+}
+
+const PAPEIS: PapelItem[] = [
+  {
+    slug: 'painel',
+    tela: 'app-painel',
+    titulo: 'Diretoria e gestão',
+    onde: 'Web',
+    texto:
+      'Acompanha produção contra meta, carteira de obras, medição, frota, segurança e financeiro em painéis. Pergunta à Bússola em vez de pedir relatório.',
+    linkTexto: 'Painéis da diretoria',
+  },
+  {
+    slug: 'planejamento',
+    tela: 'app-planejamento',
+    titulo: 'Levantador e projetista',
+    onde: 'Web',
+    texto:
+      'Marca pontos, vãos e kits sobre o PDF do projeto, com ajuda da Bússola na leitura dos pontos numerados.',
+    linkTexto: 'Planejamento',
+  },
+  {
+    slug: 'programacao',
+    tela: 'app-programacao',
+    titulo: 'Programador e supervisor',
+    onde: 'Web e app',
+    texto:
+      'Programa as equipes na agenda, reprograma com motivo e acompanha o dia pelo boletim. No app, vê a situação de cada equipe agora e lança a visita prévia.',
+    linkTexto: 'Programação',
+  },
+  {
+    slug: 'app-de-campo',
+    tela: 'tablet-hoje',
+    titulo: 'Encarregado da equipe',
+    onde: 'App',
+    texto:
+      'Abre o turno, faz a APR, segue o próximo passo, aponta o que foi feito por ponto, tira as fotos pedidas, registra ocorrências e fecha o dia com o relatório já montado.',
+    linkTexto: 'App de campo',
+  },
+  {
+    slug: 'medicao',
+    tela: 'app-medicao',
+    titulo: 'Medição',
+    onde: 'Web',
+    texto:
+      'Revisa fotos, gera medições parciais ou por ciclo, estorna com justificativa, monta o relatório detalhado e o fechamento.',
+    linkTexto: 'Medição e fechamento',
+  },
+  {
+    slug: 'almoxarifado',
+    tela: 'app-almox',
+    titulo: 'Almoxarife',
+    onde: 'Web',
+    texto:
+      'Atende solicitações em quadro, entrega com números de série, registra devoluções e ajustes e confere saldos.',
+    linkTexto: 'Almoxarifado',
+  },
+  {
+    slug: 'frota',
+    tela: 'app-frota',
+    titulo: 'Gestor de frota',
+    onde: 'Web',
+    texto:
+      'Trata pendências do checklist, conduz ordens de serviço, aprova abastecimentos e controla preventiva, pneus, documentos e seguros.',
+    linkTexto: 'Frota',
+  },
+  {
+    slug: 'seguranca-do-trabalho',
+    tela: 'app-seguranca',
+    titulo: 'Técnico de segurança',
+    onde: 'Web',
+    texto:
+      'Faz inspeções, trata desvios, registra eventos e acompanha metas e painéis de acidentalidade.',
+    linkTexto: 'Segurança do trabalho',
+  },
+  {
+    slug: 'financeiro',
+    tela: 'app-financeiro',
+    titulo: 'Financeiro',
+    onde: 'Web e e-mail',
+    texto:
+      'Recebe pedidos de compra e pagamento, aprova ou rejeita, inclusive pelo link no e-mail, e confere documentos fiscais.',
+    linkTexto: 'Financeiro',
+  },
+  {
+    slug: 'departamento-pessoal',
+    tela: 'app-pessoal',
+    titulo: 'Departamento Pessoal',
+    onde: 'Web',
+    texto:
+      'Mantém o quadro de pessoal e conduz descontos em folha do lançamento ao termo assinado.',
+    linkTexto: 'Departamento Pessoal',
+  },
+  {
+    slug: 'documentacao',
+    tela: 'app-fotos',
+    titulo: 'Administrativo de obras',
+    onde: 'Web',
+    texto:
+      'Cadastra obras, uma a uma ou por planilha, anexa documentos, completa fichas As Built e gera documentos.',
+    linkTexto: 'Fotos e As Built',
+  },
+  {
+    slug: 'comunicacao',
+    tela: 'app-comunicacao',
+    titulo: 'Todos',
+    onde: 'Web',
+    texto:
+      'Abrem chamados, leem e confirmam comunicados, recebem notificações e conversam com a Bússola.',
+    linkTexto: 'Comunicação',
+  },
+];
+---
+
+<Base
+  classeBody="pg-quem"
+  title="Para quem é | GEO"
+  description="O GEO é para as prestadoras que constroem e mantêm redes de distribuição de energia. Veja o que cada área da empresa faz nele."
+>
+  <section class="pg-cab">
+    <div class="wrap">
+      <Migalha itens={[{ rotulo: 'Para quem é' }]} />
+      <div class="pg-cab-g">
+        <div><h1>Para quem constrói e mantém a rede elétrica.</h1></div>
+        <div>
+          <p class="lede">
+            Prestadoras que executam obras de distribuição para as concessionárias, com dezenas ou centenas de eletricistas em equipes de campo, cada uma com um veículo, muitas vezes onde não pega celular.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-topo" aria-labelledby="h-dia">
+    <div class="wrap">
+      <div class="empresa">
+        <div class="empresa-txt">
+          <h2 class="h2" id="h-dia">No escritório, todo mundo precisa saber da mesma obra.</h2>
+          <p class="lede">
+            Gestores, programadores, almoxarifes, técnicos de segurança e o financeiro precisam saber o que cada equipe vai fazer, o que fez, com que material, com que segurança e quanto daquilo pode ser cobrado da concessionária.
+          </p>
+        </div>
+        <ul class="perguntas-esc">
+          <li><span>A programação</span>pergunta quem está livre na semana.</li>
+          <li><span>O almoxarifado</span>pergunta quanto material foi para a obra e quanto voltou.</li>
+          <li><span>A segurança</span>pergunta se a APR foi feita antes do serviço.</li>
+          <li><span>A medição</span>pergunta qual foto prova o ponto 14.</li>
+          <li><span>A diretoria</span>pergunta se o ritmo de cada equipe fecha o mês.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-justa" aria-labelledby="h-papeis">
+    <div class="wrap">
+      <div class="cab-s">
+        <h2 class="h2" id="h-papeis">Cada perfil tem a sua parte do sistema.</h2>
+        <p class="lede">
+          Quem decide a compra costuma ser a diretoria e a gestão de operações. Quem usa é quase a empresa inteira.
+        </p>
+      </div>
+      <div class="papeis-g">
+        {PAPEIS.map((papel) => (
+          <article class="papel">
+            <a class="papel-img" href={`/${papel.slug}/`} aria-label={papel.linkTexto}>
+              <Image
+                class="mini"
+                src={MINIATURAS_TELAS[papel.tela]}
+                format="webp"
+                widths={[480, 800]}
+                sizes="(max-width: 960px) 230vw, 480px"
+                alt=""
+                loading="lazy"
+              />
+            </a>
+            <div class="papel-txt">
+              <h3>{papel.titulo} <em>{papel.onde}</em></h3>
+              <p>{papel.texto}</p>
+              <a class="sub" href={`/${papel.slug}/`}>{papel.linkTexto}</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-justa">
+    <div class="wrap">
+      <div class="regra">
+        <span class="regra-rot">Uma regra de desenho do produto</span>
+        <h2>Quem está no escritório programa e analisa. Quem está em campo executa e registra.</h2>
+        <p>
+          Supervisores não abrem turno nem preenchem APR pela web: isso é da equipe, no app. Essa divisão deixa cada tela simples para quem a usa e garante que o registro de campo foi feito em campo.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-justa" aria-labelledby="h-prob">
+    <div class="wrap">
+      <div class="cab-s">
+        <h2 class="h2" id="h-prob">Problemas comuns no setor, e o que o GEO faz com cada um.</h2>
+      </div>
+      <div class="prob-l">
+        <div>
+          <s>Informação espalhada em planilhas, grupos de mensagem, papel e sistemas que não conversam.</s>
+          <p>Um só sistema para obra, equipe, material, frota, segurança, financeiro e pessoal. A ficha da obra liga tudo o que diz respeito a ela.</p>
+        </div>
+        <div>
+          <s>O escritório só sabe o que foi feito dias depois, quando o papel chega.</s>
+          <p>A equipe registra no app na hora, mesmo sem sinal. O boletim do dia mostra quem está em turno, executando, parado ou sem condição.</p>
+        </div>
+        <div>
+          <s>Sem sinal na obra, o aplicativo trava e a equipe volta ao papel.</s>
+          <p>O app abre turno, faz APR, aponta e fotografa offline. Os dados sobem sozinhos, na ordem, quando a conexão volta.</p>
+        </div>
+        <div>
+          <s>Planejamento no papel ou refeito à mão a partir do PDF do projeto.</s>
+          <p>Pontos, vãos e kits marcados na própria folha do projeto. A Bússola pode ler os pontos numerados e sugerir o levantamento.</p>
+        </div>
+        <div>
+          <s>Equipe ociosa num dia e sobrecarregada no outro.</s>
+          <p>Agenda por equipe com semana e mês, conflitos sinalizados, equipes livres destacadas e projeção da meta antes de programar.</p>
+        </div>
+        <div>
+          <s>O preço do serviço muda entre o planejado e o cobrado.</s>
+          <p>Ao programar, o valor fica congelado. É ele que conta no realizado e na medição, mesmo se a programação mudar de equipe ou de data.</p>
+        </div>
+        <div>
+          <s>Medição lenta e glosa por falta de evidência.</s>
+          <p>Foto de cada ponto com carimbo, revisão antes de medir, As Built por ponto e relatório orçado × executado × faturado com as fotos aprovadas.</p>
+        </div>
+        <div>
+          <s>Não se sabe quanto material foi para a obra, quanto foi aplicado e quanto voltou.</s>
+          <p>Solicitação, separação, entrega com número de série, devolução como novo ou sucata, e saldo por obra.</p>
+        </div>
+        <div>
+          <s>Análise de risco feita depois, ou não feita.</s>
+          <p>A APR é feita no app antes do serviço. Sem APR concluída no dia, nada pode ser apontado.</p>
+        </div>
+        <div>
+          <s>Veículo parado sem ninguém saber por quê.</s>
+          <p>Checklist diário no app, pendências que viram ordem de serviço, preventiva por plano e abastecimento aprovado e conferido.</p>
+        </div>
+        <div>
+          <s>Relatórios feitos à mão no fim do mês.</s>
+          <p>Painéis prontos em cada área e a Bússola, que responde em linguagem simples e gera tabelas, gráficos e relatórios.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CTA />
+</Base>
