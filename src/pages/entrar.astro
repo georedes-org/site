@@ -1,0 +1,88 @@
+---
+import Base from '../layouts/Base.astro';
+import Migalha from '../components/Migalha.astro';
+import Logo from '../components/Logo.astro';
+---
+
+<Base
+  title="Entrar no GEO"
+  description="Cada empresa tem o seu próprio endereço do GEO. Veja como entrar no sistema web e no app de campo."
+  classeBody="pg-entrar"
+>
+  <section class="sec sec-topo">
+    <div class="wrap entrar-g">
+      <div>
+        <Migalha itens={[{ rotulo: 'Entrar' }]} />
+        <h1>Entrar no GEO</h1>
+        <p class="lede">
+          Cada empresa tem a sua própria instalação do GEO, com um endereço só dela. Entre pelo endereço que a sua empresa recebeu na implantação.
+        </p>
+        <ul class="entrar-l">
+          <li>
+            <b>No escritório</b>
+            <span>Abra o endereço da sua empresa no navegador do computador e entre com o seu usuário.</span>
+          </li>
+          <li>
+            <b>No tablet ou no celular da equipe</b>
+            <span>
+              Abra o mesmo endereço no navegador e adicione o GEO à tela inicial.{' '}
+              <a class="sub" href="/ajuda/instalar-o-app/">Como instalar o app</a>
+            </span>
+          </li>
+          <li>
+            <b>Não sabe o endereço?</b>
+            <span>
+              Peça ao administrador do GEO na sua empresa. É ele quem cria usuários e define o que cada perfil vê.
+            </span>
+          </li>
+        </ul>
+      </div>
+
+      <div
+        class="entrar-tela"
+        role="img"
+        aria-label="Tela de entrada do GEO com o mapa de campo ao fundo e o status do sistema visível."
+      >
+        <div class="et-mapa">
+          <svg viewBox="0 0 400 300" aria-hidden="true">
+            <g fill="none" stroke="#D8DCD5" stroke-width="1">
+              <path d="M-10 230c60-40 110-30 160-60s90-80 150-70 80 40 120 30" />
+              <path d="M-10 250c60-36 120-26 170-54s90-74 150-62 80 38 110 30" />
+              <path d="M-10 270c70-30 130-20 180-46s100-66 150-54 70 34 100 26" />
+              <path d="M-10 190c50-30 100-30 140-56s80-70 130-66 90 30 150 20" />
+              <path d="M-10 150c40-20 90-20 130-46s70-60 120-60 80 20 170 10" />
+            </g>
+            <path d="M40 220 110 182 170 168 230 120 300 100" fill="none" stroke="#3F6FD8" stroke-width="2.2" />
+            <path d="M300 100 360 74" fill="none" stroke="#3F6FD8" stroke-width="2.2" stroke-dasharray="5 5" />
+            <g fill="#fff" stroke="#3F6FD8" stroke-width="2">
+              <circle cx="40" cy="220" r="4" />
+              <circle cx="110" cy="182" r="4" />
+              <circle cx="170" cy="168" r="4" />
+              <circle cx="230" cy="120" r="4" />
+              <circle cx="300" cy="100" r="4" />
+              <circle cx="360" cy="74" r="4" />
+            </g>
+            <circle class="pulsa" cx="230" cy="120" r="7" fill="#F2A900" />
+          </svg>
+        </div>
+        <div class="et-form">
+          <div class="et-logo" aria-label="georedes.com.br">
+            <Logo maskId="geo-marca-mascara-entrar" />
+          </div>
+          <p>A operação inteira, do campo ao escritório.</p>
+          <span class="et-in">Usuário</span>
+          <span class="et-in">Senha</span>
+          <span class="et-bt">Entrar</span>
+          <span class="et-st"><i></i>Todos os sistemas operando</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .et-logo :global(svg.geo-ass) {
+    width: 128px;
+    height: 21px;
+  }
+</style>

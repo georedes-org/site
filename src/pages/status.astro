@@ -1,0 +1,156 @@
+---
+import Base from '../layouts/Base.astro';
+import Migalha from '../components/Migalha.astro';
+
+interface ComponenteStatus {
+  nome: string;
+  descricao: string;
+  ocorrencias: Record<number, 'a' | 'm'>;
+}
+
+const COMPONENTES: ComponenteStatus[] = [
+  {
+    nome: 'Sistema web',
+    descricao: 'Escritório: obras, programação, medição e demais áreas',
+    ocorrencias: { 87: 'm' },
+  },
+  {
+    nome: 'App de campo e sincronismo',
+    descricao: 'Envio dos registros feitos em campo',
+    ocorrencias: { 12: 'a', 87: 'm' },
+  },
+  {
+    nome: 'Bússola',
+    descricao: 'Assistente de IA',
+    ocorrencias: { 34: 'a' },
+  },
+  {
+    nome: 'Automações',
+    descricao: 'Execução dos fluxos agendados',
+    ocorrencias: { 87: 'm' },
+  },
+  {
+    nome: 'E-mails e notificações',
+    descricao: 'Avisos, aprovações pelo e-mail e sino',
+    ocorrencias: { 49: 'a', 87: 'm' },
+  },
+];
+
+const DIAS = Array.from({ length: 90 }, (_, i) => i);
+
+const HISTORICO = [
+  {
+    dataIso: '2026-11-21',
+    dataTexto: '21 nov. 2026',
+    titulo: 'Manutenção programada concluída',
+    texto:
+      'O GEO ficou fora do ar no sábado, das 22h às 23h, como avisado no mural de comunicados. O app de campo continuou registrando sem conexão e enviou tudo ao voltar.',
+    tagClasse: 'm',
+    tagTexto: 'Manutenção',
+  },
+  {
+    dataIso: '2026-10-14',
+    dataTexto: '14 out. 2026',
+    titulo: 'Atraso no envio de e-mails de aprovação',
+    texto:
+      'Por 40 minutos, os e-mails de aprovação do financeiro chegaram com atraso. As aprovações feitas pelo sistema web não foram afetadas.',
+    tagClasse: 'a',
+    tagTexto: 'Resolvido',
+  },
+  {
+    dataIso: '2026-09-29',
+    dataTexto: '29 set. 2026',
+    titulo: 'Respostas lentas da Bússola',
+    texto:
+      'Perguntas com muitos dados demoraram mais que o normal por cerca de uma hora. Nenhuma resposta foi perdida.',
+    tagClasse: 'a',
+    tagTexto: 'Resolvido',
+  },
+  {
+    dataIso: '2026-09-07',
+    dataTexto: '7 set. 2026',
+    titulo: 'Fila de sincronismo mais lenta',
+    texto:
+      'Registros enviados pelo app levaram até 15 minutos para aparecer no boletim. Os registros chegaram completos e na ordem.',
+    tagClasse: 'a',
+    tagTexto: 'Resolvido',
+  },
+];
+---
+
+<Base
+  title="Status do sistema | GEO"
+  description="A situação agora do sistema web, do app de campo, da Bússola, das automações e dos e-mails do GEO, e o histórico de incidentes."
+  classeBody="pg-status"
+>
+  <section class="pg-cab">
+    <div class="wrap">
+      <Migalha itens={[{ rotulo: 'Status do sistema' }]} />
+      <div class="pg-cab-g">
+        <div>
+          <h1>Status do sistema</h1>
+        </div>
+        <div>
+          <p class="lede">
+            Alimentado por um monitor independente. A mesma situação aparece na tela de entrada do GEO.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-topo">
+    <div class="wrap st-g">
+      <div class="st-agora">
+        <i></i>
+        <div>
+          <b>Todos os sistemas operando</b>
+          <span>Atualizado há 1 minuto</span>
+        </div>
+      </div>
+
+      <div class="st-comps">
+        {COMPONENTES.map((comp) => (
+          <div class="st-comp">
+            <div class="st-l1">
+              <b>{comp.nome}</b>
+              <span class="st-ok">Operando</span>
+            </div>
+            <small>{comp.descricao}</small>
+            <div class="st-barras" aria-hidden="true">
+              {DIAS.map((dia) => (
+                <i class={comp.ocorrencias[dia] ?? ''}></i>
+              ))}
+            </div>
+            <div class="st-eixo">
+              <span>90 dias atrás</span>
+              <span>Hoje</span>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <p class="st-leg">
+        <span><i></i>Sem ocorrência</span>
+        <span><i class="a"></i>Lentidão ou falha parcial</span>
+        <span><i class="m"></i>Manutenção programada</span>
+      </p>
+
+      <h2 class="h2 h2-p">Histórico</h2>
+      <ol class="st-hist">
+        {HISTORICO.map((item) => (
+          <li>
+            <time datetime={item.dataIso}>{item.dataTexto}</time>
+            <div>
+              <b>{item.titulo}</b>
+              <p>{item.texto}</p>
+              <span class={`tag ${item.tagClasse}`}>{item.tagTexto}</span>
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <p class="nov-nota">Página de exemplo: situação, barras e histórico são fictícios.</p>
+    </div>
+  </section>
+</Base>

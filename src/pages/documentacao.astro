@@ -1,0 +1,372 @@
+---
+import Base from '../layouts/Base.astro';
+import Migalha from '../components/Migalha.astro';
+import Tela from '../components/Tela.astro';
+import CTA from '../components/CTA.astro';
+import { ICONES } from '../data/navegacao';
+
+const BLOCOS = [
+  {
+    id: 'b1',
+    titulo: 'Book de fotos por ponto',
+    texto:
+      'As fotos de cada ponto seguem o modelo pedido: antes, durante e depois. Chegam pelo app da equipe ou são lançadas pela web.',
+    itens: [
+      'Carimbo na foto com obra, ponto, data e GPS',
+      'Quando foi tirada e quando foi lançada',
+      'Quem tirou e em que coordenadas',
+      'Item, legenda e etapa de cada foto',
+    ],
+  },
+  {
+    id: 'b2',
+    titulo: 'Revisão de fotos antes de medir',
+    texto:
+      'A fila lista as fotos enviadas pelas equipes para aprovar ou reprovar. Quem reprova informa a inconformidade e o motivo, e a foto sai da medição.',
+    itens: [
+      'Inconformidades: fora de foco, item errado, ângulo, ponto errado, sem carimbo',
+      'Motivo informado na reprovação',
+      'A reprovada volta como pendência no app da equipe, com o motivo',
+      'Ranking da qualidade das fotos por equipe, nos últimos 30 dias',
+    ],
+  },
+  {
+    id: 'b3',
+    titulo: 'As Built por ponto',
+    texto:
+      'O As Built registra como a obra foi efetivamente construída, ponto a ponto. O GEO mantém uma ficha por ponto executado e gera versões do documento a partir do projeto mestre.',
+    itens: [
+      'Ficha por ponto executado',
+      'Versões do documento geradas a partir do projeto mestre',
+      'Histórico das versões geradas',
+      'Pedido de As Built pelo supervisor, no app',
+      'Fichas completadas pelo administrativo de obras',
+    ],
+  },
+  {
+    id: 'b4',
+    titulo: 'Equipamentos instalados',
+    texto:
+      'Para cada ponto, o GEO registra o equipamento instalado, como religador ou regulador, o trafo auxiliar e a série. No app, a série é lida por QR.',
+    itens: [
+      'Religador e regulador',
+      'Trafo auxiliar',
+      'Série do equipamento lida por QR no app',
+      'Registro por ponto',
+    ],
+  },
+  {
+    id: 'b5',
+    titulo: 'Relatórios técnicos no padrão do sistema',
+    texto:
+      'Visita prévia, As Built e book saem como relatório técnico, com carimbo técnico nas fotos. O relatório segue o layout de folha e o cabeçalho da empresa, pronto para PDF ou papel.',
+    itens: [
+      'Relatório técnico de visita prévia',
+      'Relatório técnico de As Built',
+      'Relatório técnico de book',
+      'Carimbo técnico nas fotos',
+    ],
+  },
+  {
+    id: 'b6',
+    titulo: 'Foto pendente volta para a equipe',
+    texto:
+      'Foto pedida que ficou faltando vira pendência e não bloqueia o serviço. A foto reprovada também volta como pendência, com o motivo, e aparece como “refazer foto” na tela Hoje.',
+    itens: [
+      'Pendência “refazer foto” na tela Hoje',
+      'Motivo da reprovação junto da pendência',
+      'Foto pedida sai com carimbo de obra, ponto, data e GPS',
+    ],
+  },
+];
+
+const FLUXO_ETAPAS = [
+  {
+    titulo: 'A equipe fotografa',
+    texto: 'No app, as fotos pedidas saem com carimbo de obra, ponto, data e GPS. Foto faltando vira pendência.',
+  },
+  {
+    titulo: 'A medição revisa',
+    texto: 'A fila de revisão pede aprovar ou reprovar cada foto. Reprovar exige a inconformidade e o motivo.',
+  },
+  {
+    titulo: 'A reprovada volta ao campo',
+    texto: 'A equipe vê a pendência no app, com o motivo, e refaz a foto.',
+  },
+  {
+    titulo: 'A aprovada entra no relatório',
+    texto: 'Só as fotos aprovadas entram no relatório de medição.',
+  },
+];
+
+const QUEM_USA = [
+  {
+    papel: 'Encarregado da equipe',
+    onde: 'App',
+    faz: 'Tira as fotos pedidas, com carimbo, e refaz as reprovadas.',
+  },
+  {
+    papel: 'Medição',
+    onde: 'Web',
+    faz: 'Revisa as fotos antes de medir, aprovando ou reprovando cada uma.',
+  },
+  {
+    papel: 'Administrativo de obras',
+    onde: 'Web',
+    faz: 'Completa as fichas As Built e gera os documentos.',
+  },
+  {
+    papel: 'Programador e supervisor',
+    onde: 'Web e app',
+    faz: 'Pede As Built e book pelo app.',
+  },
+];
+
+const DETALHES = [
+  'Book de fotos por ponto: antes, durante e depois',
+  'Foto com carimbo de obra, ponto, data e GPS',
+  'Cada foto guarda quem tirou, quando, coordenadas e etapa',
+  'Fotos pelo app ou lançadas pela web',
+  'Fila de revisão para aprovar ou reprovar fotos',
+  'Reprovação com inconformidade e motivo',
+  'Inconformidade: foco, item, ângulo, ponto errado ou sem carimbo',
+  'Foto reprovada volta ao app da equipe como pendência',
+  'Ranking da qualidade das fotos por equipe, em 30 dias',
+  'Ficha As Built por ponto executado',
+  'Versões do As Built geradas a partir do projeto mestre',
+  'Histórico das versões geradas',
+  'Equipamento por ponto: religador, regulador, trafo auxiliar',
+  'Série do equipamento lida por QR no app',
+  'Relatórios técnicos de visita prévia, As Built e book',
+  'Carimbo técnico nas fotos dos relatórios',
+];
+
+const PERGUNTAS = [
+  {
+    p: 'O que a foto de campo carrega além da imagem?',
+    r: 'O carimbo mostra obra, ponto, data e GPS. O sistema também guarda quando a foto foi tirada e lançada, quem tirou, as coordenadas, o item, a legenda e a etapa.',
+  },
+  {
+    p: 'O que acontece com uma foto reprovada?',
+    r: 'Ela sai da medição e volta como pendência no app da equipe, com a inconformidade e o motivo. A equipe refaz a foto.',
+  },
+  {
+    p: 'O As Built é gerado a partir de quê?',
+    r: 'Cada ponto executado tem sua ficha, e o sistema gera versões do documento a partir do projeto mestre. O histórico das versões geradas fica guardado.',
+  },
+  {
+    p: 'A equipe fica travada se faltar uma foto?',
+    r: 'Não. Foto faltando vira pendência e não bloqueia nada.',
+  },
+  {
+    p: 'Já existe a tela do book com a entrega completa da obra?',
+    r: 'Ela está em desenvolvimento: a situação de cada obra, previsto × realizado e o book fotográfico em PDF. Hoje já funcionam o book de fotos por ponto e os relatórios técnicos.',
+  },
+];
+
+const RELACIONADOS = [
+  {
+    slug: 'medicao',
+    nome: 'Medição e fechamento',
+    resumo: 'Fila a medir, boletim e relatório',
+  },
+  {
+    slug: 'app-de-campo',
+    nome: 'App de campo',
+    resumo: 'Turno, APR e fotos, sem sinal',
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: PERGUNTAS.map((q) => ({
+    '@type': 'Question',
+    name: q.p,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: q.r,
+    },
+  })),
+};
+---
+
+<Base
+  title="Fotos e As Built | GEO"
+  description="Book de fotos por ponto com carimbo de obra, data e GPS, revisão antes de medir e ficha As Built ponto a ponto no GEO."
+  classeBody="pg-modulo"
+  jsonLd={faqSchema}
+>
+  <section class="pg-cab pg-mod">
+    <div class="wrap">
+      <Migalha itens={[{ rotulo: 'Plataforma', href: '/plataforma/' }, { rotulo: 'Fotos e As Built' }]} />
+      <div class="pg-cab-g">
+        <div>
+          <p class="pg-rot">
+            <i>
+              <svg class="ico-s" viewBox="0 0 20 20" aria-hidden="true" set:html={ICONES.documentacao} />
+            </i>
+            Fotos e As Built
+          </p>
+          <h1>Foto com carimbo e As Built como evidência para cobrar</h1>
+        </div>
+        <div>
+          <p class="lede">
+            Cada ponto executado tem seu book de fotos, com carimbo de obra, ponto, data e GPS. A medição aprova ou reprova as fotos antes de medir, e o As Built registra como a obra foi construída, ponto a ponto.
+          </p>
+          <div class="acoes">
+            <a class="pill esc" href="/contato/">Agendar demonstração</a>
+            <a class="pill cla" href="#tudo">Tudo o que tem</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pg-tela">
+    <div class="wrap">
+      <Tela
+        nome="app-fotos"
+        legenda="Revisão de fotos: só as aprovadas entram no relatório de medição, e a reprovada volta como pendência para a equipe. Dados fictícios."
+        classe="heroi"
+      />
+    </div>
+  </section>
+
+  <section class="sec" aria-label="Como funciona">
+    <div class="wrap docs">
+      <aside class="docs-lado">
+        <p class="docs-tit">Fotos e As Built</p>
+        <p class="docs-res">Book de fotos por ponto, revisão antes de medir e ficha As Built.</p>
+        <nav aria-label="Nesta página">
+          {BLOCOS.map((b) => (
+            <a href={`#${b.id}`}>{b.titulo}</a>
+          ))}
+          <a href="#tudo">Tudo o que tem</a>
+        </nav>
+      </aside>
+      <div class="docs-corpo">
+        {BLOCOS.map((b) => (
+          <section class="bloco" id={b.id}>
+            <h2>{b.titulo}</h2>
+            <p>{b.texto}</p>
+            <ul class="ok">
+              {b.itens.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-justa">
+    <div class="wrap">
+      <div class="regra">
+        <span class="regra-rot">Regra do produto</span>
+        <h2>Só foto aprovada entra no relatório de medição</h2>
+        <p>
+          Reprovar uma foto a tira da medição e a devolve à equipe como pendência, com o motivo. Só as fotos aprovadas entram no relatório de medição.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-justa" aria-labelledby="h-fluxo">
+    <div class="wrap">
+      <h2 class="h2" id="h-fluxo">Do clique da foto ao relatório de medição</h2>
+      <ol class="passos n4">
+        {FLUXO_ETAPAS.map((etapa) => (
+          <li>
+            <b>{etapa.titulo}</b>
+            <span>{etapa.texto}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec sec-justa">
+    <div class="wrap">
+      <Tela
+        nome="app-medicao"
+        legenda="Na medição, cada serviço leva a foto aprovada do ponto. Dados fictícios."
+        classe="larga"
+      />
+    </div>
+  </section>
+
+  <section class="sec sec-justa" aria-labelledby="h-quem">
+    <div class="wrap g-5-7">
+      <div>
+        <h2 class="h2" id="h-quem">Quem usa</h2>
+        <p class="lede">
+          No GEO, quem está no escritório programa e analisa. Quem está em campo executa e registra.
+        </p>
+      </div>
+      <ul class="quem-lista">
+        {QUEM_USA.map((q) => (
+          <li>
+            <b>{q.papel}</b>
+            <em>{q.onde}</em>
+            <span>{q.faz}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec sec-justa" id="tudo" aria-labelledby="h-tudo">
+    <div class="wrap">
+      <h2 class="h2" id="h-tudo">Tudo o que tem em Fotos e As Built</h2>
+      <ul class="tudo-lista">
+        {DETALHES.map((d) => (
+          <li>{d}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec sec-justa" aria-labelledby="h-faq">
+    <div class="wrap g-5-7">
+      <div>
+        <h2 class="h2" id="h-faq">Perguntas sobre Fotos e As Built</h2>
+        <p class="lede">
+          Não achou a sua? <a class="sub" href="/contato/">Fale com a gente</a> ou veja a{' '}
+          <a class="sub" href="/ajuda/">central de ajuda</a>.
+        </p>
+      </div>
+      <div class="faq">
+        {PERGUNTAS.map((q) => (
+          <details>
+            <summary>
+              {q.p}
+              <i aria-hidden="true"></i>
+            </summary>
+            <p>{q.r}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-justa" aria-labelledby="h-rel">
+    <div class="wrap">
+      <h2 class="h2 h2-p" id="h-rel">Continua em</h2>
+      <div class="rel-g">
+        {RELACIONADOS.map((r) => (
+          <a class="rel" href={`/${r.slug}/`}>
+            <i>
+              <svg class="ico-s" viewBox="0 0 20 20" aria-hidden="true" set:html={ICONES[r.slug]} />
+            </i>
+            <b>{r.nome}</b>
+            <span>{r.resumo}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTA />
+</Base>

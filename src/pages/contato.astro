@@ -1,0 +1,151 @@
+---
+import Base from '../layouts/Base.astro';
+import Migalha from '../components/Migalha.astro';
+
+const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'georedes',
+  url: 'https://georedes.com.br/',
+  logo: 'https://georedes.com.br/assets/georedes-logo.png',
+  contactPoint: [
+    {
+      '@type': 'ContactPoint',
+      contactType: 'sales',
+      url: 'https://georedes.com.br/contato/',
+      areaServed: 'BR',
+      availableLanguage: 'pt-BR',
+    },
+    {
+      '@type': 'ContactPoint',
+      contactType: 'technical support',
+      url: 'https://georedes.com.br/ajuda/',
+      areaServed: 'BR',
+      availableLanguage: 'pt-BR',
+    },
+  ],
+};
+---
+
+<Base
+  title="Agendar demonstração | GEO"
+  description="Veja o GEO com uma obra parecida com as da sua empresa, do PDF do projeto ao boletim de medição."
+  classeBody="pg-contato"
+  jsonLd={organizationSchema}
+>
+  <section class="pg-cab">
+    <div class="wrap">
+      <Migalha itens={[{ rotulo: 'Contato' }]} />
+    </div>
+  </section>
+
+  <section class="sec sec-topo">
+    <div class="wrap contato-g">
+      <div class="contato-txt">
+        <h1>Veja o GEO com uma obra como as suas.</h1>
+        <p class="lede">
+          Na demonstração, seguimos uma obra do PDF do projeto ao boletim de medição, no escritório e no app da equipe.
+        </p>
+        <h2>O que acontece depois</h2>
+        <ol class="depois-l">
+          <li>
+            <b>Respondemos pelo e-mail que você informar</b>
+            <span>Para combinar o dia e entender quantas bases e equipes a operação tem.</span>
+          </li>
+          <li>
+            <b>Mostramos o GEO com uma obra parecida</b>
+            <span>Planejamento sobre o projeto, programação, o dia da equipe no tablet, fotos e medição.</span>
+          </li>
+          <li>
+            <b>Se fizer sentido, combinamos o diagnóstico</b>
+            <span>É o primeiro passo da <a class="sub" href="/implantacao/">implantação</a>.</span>
+          </li>
+        </ol>
+        <div class="outros">
+          <a href="/ajuda/">
+            <b>Já usa o GEO?</b>
+            <span>Abra um chamado no próprio sistema, no tópico de suporte, ou veja a central de ajuda.</span>
+          </a>
+          <a href="/status/">
+            <b>Status do sistema</b>
+            <span>Situação agora e histórico de incidentes.</span>
+          </a>
+        </div>
+      </div>
+
+      <form class="form" data-envio novalidate>
+        <h3>Agendar demonstração</h3>
+        <div class="dois">
+          <label>
+            Nome
+            <input type="text" name="nome" autocomplete="name" required />
+          </label>
+          <label>
+            Cargo
+            <input type="text" name="cargo" placeholder="Ex.: gerente de operações" />
+          </label>
+        </div>
+        <label>
+          Empresa
+          <input type="text" name="empresa" autocomplete="organization" required />
+        </label>
+        <div class="dois">
+          <label>
+            E-mail da empresa
+            <input type="email" name="email" autocomplete="email" placeholder="voce@empresa.com.br" required />
+          </label>
+          <label>
+            Telefone ou WhatsApp
+            <input type="tel" name="tel" autocomplete="tel" placeholder="(31) 9 0000-0000" />
+          </label>
+        </div>
+        <div class="dois">
+          <label>
+            Equipes em campo
+            <select name="equipes">
+              <option>Até 10</option>
+              <option>De 11 a 30</option>
+              <option>De 31 a 80</option>
+              <option>Mais de 80</option>
+            </select>
+          </label>
+          <label>
+            O que mais pesa hoje
+            <select name="dor">
+              <option>Programação das equipes</option>
+              <option>Retorno do campo</option>
+              <option>Fotos e medição</option>
+              <option>Material e almoxarifado</option>
+              <option>Frota</option>
+              <option>Segurança do trabalho</option>
+              <option>Tudo um pouco</option>
+            </select>
+          </label>
+        </div>
+        <label>
+          Algo que devemos saber antes? (opcional)
+          <textarea name="msg" placeholder="Ex.: temos duas bases e trabalhamos com linha viva."></textarea>
+        </label>
+        <label class="ck">
+          <input type="checkbox" name="lgpd" required />
+          <span>
+            Concordo com o uso destes dados para o contato sobre a demonstração, conforme a{' '}
+            <a class="sub" href="/privacidade/">política de privacidade</a>.
+          </span>
+        </label>
+        <p class="form-msg" hidden></p>
+        <button class="pill esc" type="submit">Pedir demonstração</button>
+        <small>Respondemos pelo e-mail informado.</small>
+        <div class="form-ok" hidden tabindex="-1">
+          <b>Pedido recebido.</b>
+          <span>Vamos responder no e-mail informado para combinar o dia da demonstração.</span>
+        </div>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { iniciarFormularioEnvio } from '../scripts/form-envio';
+  iniciarFormularioEnvio();
+</script>
