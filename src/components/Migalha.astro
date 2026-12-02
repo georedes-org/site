@@ -1,0 +1,51 @@
+---
+export interface ItemMigalha {
+  rotulo: string;
+  href?: string;
+}
+
+interface Props {
+  itens: ItemMigalha[];
+  emitirJsonLd?: boolean;
+}
+
+const { itens, emitirJsonLd = true } = Astro.props;
+const siteUrl = Astro.site ?? new URL('https://georedes.com.br');
+const trilha: ItemMigalha[] = [{ rotulo: 'Início', href: '/' }, ...itens];
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: trilha.map((item, idx) => {
+    const ultimo = idx === trilha.length - 1;
+    const itemUrl = item.href
+      ? new URL(item.href, siteUrl).toString()
+      : ultimo
+        ? new URL(Astro.url.pathname, siteUrl).toString()
+        : undefined;
+    return {
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: item.rotulo,
+      ...(itemUrl ? { item: itemUrl } : {}),
+    };
+  }),
+};
+---
+
+<nav class="migalha" aria-label="Você está em">
+  {trilha.map((item, idx) => (
+    <>
+      {idx > 0 && <span class="sep" aria-hidden="true">/</span>}
+      {item.href && idx < trilha.length - 1 ? (
+        <a href={item.href}>{item.rotulo}</a>
+      ) : (
+        <span aria-current="page">{item.rotulo}</span>
+      )}
+    </>
+  ))}
+</nav>
+
+{emitirJsonLd && (
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+)}

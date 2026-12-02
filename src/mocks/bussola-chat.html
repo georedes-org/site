@@ -1,0 +1,63 @@
+<style>
+  /* conversa com a Bússola: lê o projeto e pede confirmação antes de gravar (dados fictícios). Prumo: painel que flutua, mensagens em filete, ação em tinta */
+  .chat { max-width: 560px; margin: 0 auto; background: var(--gf-fundo-elevado); border: var(--gf-borda-largura) solid var(--gf-borda); border-radius: var(--gf-r-lg); box-shadow: var(--gf-sombra-paleta); overflow: hidden; }
+  .chat-cab { display: flex; align-items: center; gap: var(--gf-e-3); height: 48px; padding: 0 var(--gf-e-5); border-bottom: var(--gf-borda-largura) solid var(--gf-borda-sutil); } .chat-cab b { font-weight: var(--gf-peso-forte); font-size: var(--gf-t-14); } .chat-cab small { margin-left: auto; color: var(--gf-texto-3); font-size: var(--gf-t-12); }
+  .msg { margin: var(--gf-e-5) var(--gf-e-5) 0; }
+  .msg.eu { margin-left: auto; max-width: 78%; padding: var(--gf-e-3) var(--gf-e-4); border-radius: var(--gf-r-md); background: var(--gf-fundo-grupo); color: var(--gf-texto-1); display: grid; gap: var(--gf-e-3); width: fit-content; }
+  .msg.eu .anexo { width: fit-content; background: var(--gf-fundo-tela); }
+  .msg.ela p { line-height: var(--gf-entrelinha-texto); } .msg.ela b { font-weight: var(--gf-peso-forte); }
+  .achado { display: grid; grid-template-columns: 220px 1fr; gap: var(--gf-e-5); align-items: center; margin-top: var(--gf-e-4); padding: var(--gf-e-3); border: var(--gf-borda-largura) solid var(--gf-borda); border-radius: var(--gf-r-md); }
+  .achado .mini { width: 100%; height: auto; display: block; }
+  .achado .mini .m-fundo { fill: var(--gf-fundo-sutil); } .achado .mini .m-via { stroke: var(--gf-g-200); stroke-width: 8; fill: none; } .achado .mini .m-rede { stroke: var(--gf-g-900); stroke-width: 2; fill: none; }
+  .achado .mini .m-ponto { fill: var(--gf-poste-programado); } .achado .mini .m-semkit { fill: var(--gf-g-0); stroke: var(--gf-poste-semkit); stroke-width: 2; }
+  .achado dl { display: grid; grid-template-columns: 1fr auto; gap: var(--gf-e-2) var(--gf-e-3); font-size: var(--gf-t-13); } .achado dt { color: var(--gf-texto-3); } .achado dd { font-weight: var(--gf-peso-forte); text-align: right; font-variant-numeric: tabular-nums; } .achado dd.at { color: var(--gf-st-espera-texto); }
+  .acao-bus { margin: var(--gf-e-5) var(--gf-e-5) 0; padding: var(--gf-e-4); border: var(--gf-borda-largura) solid var(--gf-borda); border-radius: var(--gf-r-md); background: var(--gf-fundo-sutil); display: flex; align-items: center; gap: var(--gf-e-4); }
+  .acao-bus b { display: block; font-weight: var(--gf-peso-forte); } .acao-bus span { font-size: var(--gf-t-12); color: var(--gf-texto-2); }
+  .acao-bus .bts { margin-left: auto; display: flex; gap: var(--gf-e-2); }
+  .acao-bus .bts .gf-btn { height: var(--gf-linha-compacta); font-size: var(--gf-t-13); color: var(--gf-texto-1); } .acao-bus .bts .gf-btn--primario { color: var(--gf-texto-inverso); }
+  .chat-pe { margin-top: var(--gf-e-5); padding: var(--gf-e-3) var(--gf-e-5); border-top: var(--gf-borda-largura) solid var(--gf-borda-sutil); font-size: var(--gf-t-12); color: var(--gf-texto-3); }
+  .chat .passo { transition: opacity var(--gf-dur-4) ease, transform var(--gf-dur-4) var(--gf-ease); }
+  .chat.espera .passo { opacity: 0; transform: translateY(8px); }
+  .chat .digitando { display: none; margin: var(--gf-e-5) var(--gf-e-5) 0; gap: var(--gf-e-1); width: fit-content; padding: var(--gf-e-3) var(--gf-e-4); border-radius: var(--gf-r-md); background: var(--gf-fundo-grupo); }
+  .chat .digitando i { width: 6px; height: 6px; border-radius: 50%; background: var(--gf-texto-3); animation: pula var(--gf-ciclo-pisca) ease-in-out infinite; }
+  .chat .digitando i:nth-child(2) { animation-delay: .15s; } .chat .digitando i:nth-child(3) { animation-delay: .3s; }
+  .chat.pensando .digitando { display: flex; }
+  @keyframes pula { 0%, 60%, 100% { transform: none; opacity: .5; } 30% { transform: translateY(-3px); opacity: 1; } }
+  .acao-bus .bts .gf-btn--primario { transition: background var(--gf-dur-3), color var(--gf-dur-3); } .acao-bus .bts .gf-btn--primario.feito { background: var(--gf-st-concluida-fundo); color: var(--gf-st-concluida-texto); }
+  @media (max-width: 700px) { .achado { grid-template-columns: 1fr; } .acao-bus { flex-direction: column; align-items: flex-start; } .acao-bus .bts { margin-left: 0; } .chat-cab small { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .chat .passo { transition: none; } .chat .digitando i { animation: none; } }
+</style>
+<div class="gf chat" role="img" aria-label="Conversa com a Bússola: ela lê a folha 3 do projeto da obra 7000008, encontra 18 pontos e 17 vãos e pede confirmação antes de criar os pontos no planejamento.">
+          <div class="chat-cab"><svg class="gf-i gf-i--16" viewBox="0 0 24 24" aria-hidden="true"><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/><circle cx="12" cy="12" r="10"/></svg><b>Bússola</b><small>Vê só o que o seu perfil permite</small></div>
+          <div class="msg eu passo" data-p="1"><span class="gf-etiqueta anexo"><svg class="gf-i gf-i--12" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>projeto-7000008-rev-b.pdf</span>Lê a folha 3 e marca os pontos no planejamento.</div>
+          <span class="digitando" aria-hidden="true"><i></i><i></i><i></i></span>
+  <div class="msg ela passo" data-p="2">
+            <p>Li a folha 3. Encontrei <b>18 pontos</b> e <b>17 vãos</b>. Sugeri kit para 15 pontos; em 3 o poste não está especificado no projeto.</p>
+            <div class="achado">
+              <svg class="mini" viewBox="0 0 220 120" aria-hidden="true"><rect class="m-fundo" x="0" y="0" width="220" height="120" rx="8"/><path class="m-via" d="M10 38H210M10 84H210M78 0V120M150 0V120"/><path class="m-rede" d="M18 62 L58 58 L98 55 L138 51 L178 48 L204 46 M98 55 L100 80 L102 104"/><g class="m-ponto"><circle cx="18" cy="62" r="4"/><circle cx="58" cy="58" r="4"/><circle cx="138" cy="51" r="4"/><circle cx="178" cy="48" r="4"/><circle cx="100" cy="80" r="4"/></g><g class="m-semkit"><circle cx="98" cy="55" r="4"/><circle cx="204" cy="46" r="4"/><circle cx="102" cy="104" r="4"/></g></svg>
+              <dl><dt>Postes novos</dt><dd>12</dd><dt>Postes existentes</dt><dd>6</dd><dt>Transformadores</dt><dd>2</dd><dt>Sem kit</dt><dd class="at">3</dd></dl>
+            </div>
+          </div>
+          <div class="acao-bus passo" data-p="3">
+            <div><b>Criar 18 pontos e 17 vãos</b><span>No planejamento da obra 7000008, <span style="white-space:nowrap">folha 3</span></span></div>
+            <div class="bts"><span class="gf-btn gf-btn--secundario">Revisar antes</span><span class="gf-btn gf-btn--primario" data-confirma>Confirmar e criar</span></div>
+          </div>
+          <div class="chat-pe">Nada é gravado sem a sua confirmação.</div>
+        </div>
+<script>
+  // a conversa acontece uma vez quando aparece na tela: pergunta, digitando, resposta, ação e confirmação
+  document.querySelectorAll('.chat').forEach((chat) => {
+    if (chat.dataset.vivo || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    chat.dataset.vivo = '1'; chat.classList.add('espera');
+    const passo = (n) => chat.querySelector(`.passo[data-p="${n}"]`), espera = (ms) => new Promise((ok) => setTimeout(ok, ms));
+    const bt = chat.querySelector('[data-confirma]');
+    new IntersectionObserver(async (es, io) => {
+      if (!es[0].isIntersecting) return; io.disconnect();
+      chat.classList.remove('espera'); [2, 3].forEach((n) => { passo(n).style.opacity = 0; passo(n).style.transform = 'translateY(8px)'; });
+      await espera(700); chat.classList.add('pensando'); await espera(1400); chat.classList.remove('pensando');
+      passo(2).style.opacity = ''; passo(2).style.transform = ''; await espera(1100);
+      passo(3).style.opacity = ''; passo(3).style.transform = ''; await espera(1800);
+      bt.classList.add('feito'); bt.textContent = '18 pontos criados';
+    }, { threshold: .5 }).observe(chat);
+  });
+</script>

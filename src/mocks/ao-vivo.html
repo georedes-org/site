@@ -1,0 +1,116 @@
+<style>
+  /* agora na operação: um dia comum numa prestadora com o GEO, com eventos chegando sozinhos (dados fictícios). Prumo: duas superfícies, filete, sem cartão dentro de cartão */
+  .av { display: grid; grid-template-columns: 1.25fr 1fr; gap: var(--gf-e-5); align-items: stretch; }
+  .av-feed, .av-lado { border-radius: var(--gf-r-lg); background: var(--gf-fundo-tela); border: var(--gf-borda-largura) solid var(--gf-borda); }
+  .av-feed { padding: var(--gf-e-5) var(--gf-e-6) 0; min-height: 0; overflow: hidden; position: relative; display: flex; flex-direction: column; }
+  .av-lista { display: grid; align-content: start; flex: 1; min-height: 0; }
+  .av-cab { display: flex; align-items: center; gap: var(--gf-e-3); height: var(--gf-linha-compacta); margin-bottom: var(--gf-e-2); }
+  .av-cab b { font-size: var(--gf-t-14); font-weight: var(--gf-peso-forte); } .av-cab small { margin-left: auto; color: var(--gf-texto-3); font-size: var(--gf-t-12); }
+  .av-vivo { display: inline-flex; align-items: center; gap: var(--gf-e-2); height: var(--gf-icone-20); padding: 0 var(--gf-e-3) 0 var(--gf-e-2); border: var(--gf-borda-largura) solid var(--gf-borda); border-radius: var(--gf-r-pilula); color: var(--gf-texto-2); font-size: var(--gf-t-12); font-weight: var(--gf-peso-medio); white-space: nowrap; flex: none; }
+  .av-vivo i { width: 6px; height: 6px; border-radius: 50%; background: var(--gf-acento); animation: av-pulsa var(--gf-ciclo-pulso) ease-in-out infinite; }
+  @keyframes av-pulsa { 50% { box-shadow: 0 0 0 4px var(--gf-acento-fundo-forte); } }
+  .av-ev { display: grid; grid-template-columns: 32px 1fr auto; gap: var(--gf-e-4); align-items: center; height: 60px; border-top: var(--gf-borda-largura) solid var(--gf-borda-sutil); animation: av-entra var(--gf-dur-5) var(--gf-ease) both; }
+  @keyframes av-entra { from { opacity: 0; transform: translateY(-14px); } }
+  .av-ev .q { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; border: var(--gf-borda-largura) solid var(--gf-borda); color: var(--gf-texto-2); overflow: hidden; }
+  .av-ev .q .gf-av { width: 100%; height: 100%; font-size: var(--gf-t-12); box-shadow: none; }
+  .av-ev .q:has(.gf-av) { border: 0; }
+  .av-ev .q.ia { color: var(--gf-texto-1); } .av-ev .q.x { color: var(--gf-st-atrasada); } .av-ev .q.ok { color: var(--gf-st-concluida); }
+  .av-ev .t { min-width: 0; } .av-ev .t b { font-weight: var(--gf-peso-medio); } .av-ev .t small { display: block; margin-top: 1px; color: var(--gf-texto-3); font-size: var(--gf-t-12); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .av-ev .h { font-size: var(--gf-t-12); color: var(--gf-texto-3); white-space: nowrap; font-variant-numeric: tabular-nums; } .av-ev:first-child .h { color: var(--gf-acento-texto); font-weight: var(--gf-peso-forte); }
+  .av-lado { display: grid; grid-template-rows: auto auto 1fr; overflow: hidden; }
+  .av-lado > div + div { border-top: var(--gf-borda-largura) solid var(--gf-borda-sutil); }
+  .av-num { padding: var(--gf-e-5) var(--gf-e-6); display: grid; grid-template-columns: 1fr 1fr; gap: var(--gf-e-5) var(--gf-e-5); }
+  .av-num div small { display: block; color: var(--gf-texto-3); font-size: var(--gf-t-12); }
+  .av-num div b { display: block; margin-top: var(--gf-e-0); font-size: var(--gf-t-22); font-weight: var(--gf-peso-forte); letter-spacing: var(--gf-tracking-titulo); font-variant-numeric: tabular-nums; transition: color var(--gf-dur-3); }
+  .av-num div b.sobe { color: var(--gf-acento-texto); }
+  .av-eqs, .av-sinc { padding: var(--gf-e-5) var(--gf-e-6); }
+  .av-eqs [data-mh="6"], .av-sinc [data-mh="6"] { margin: 0 0 var(--gf-e-3); font-size: var(--gf-t-13); font-weight: var(--gf-peso-forte); display: flex; justify-content: space-between; } .av-eqs h6 span, .av-sinc h6 span { font-weight: var(--gf-peso-normal); color: var(--gf-texto-3); font-size: var(--gf-t-12); }
+  .av-eqs .g { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gf-e-1) var(--gf-e-3); }
+  .av-eqs .g > span { display: flex; align-items: center; gap: var(--gf-e-2); height: var(--gf-linha-nav); }
+    .av-eqs .g > span .gf-i { display: none; width: var(--gf-icone-14); height: var(--gf-icone-14); }
+  .av-eqs .g > span:not([data-s]) .gf-st-execucao, .av-eqs .g > span[data-s="cm"] .gf-st-programada, .av-eqs .g > span[data-s="pa"] .gf-st-paralisada { display: block; }
+  .av-eqs .leg { display: flex; gap: var(--gf-e-5); margin-top: var(--gf-e-3); color: var(--gf-texto-3); font-size: var(--gf-t-12); } .av-eqs .leg span { display: inline-flex; align-items: center; gap: var(--gf-e-1); }
+  .av-sinc { display: flex; flex-direction: column; }
+  .av-sinc svg { width: 100%; height: auto; flex: 1; }
+  .av-g-grade { stroke: var(--gf-grafico-grade); stroke-width: 1; } .av-g-meta { fill: none; stroke: var(--gf-borda-forte); stroke-width: 1.2; stroke-dasharray: 3 4; }
+  .av-g-txt { fill: var(--gf-texto-3); font-family: var(--gf-fonte-ui); font-size: 7.8px; }
+  .av-g-linha { fill: none; stroke: var(--gf-grafico-hoje); stroke-width: 2; stroke-linejoin: round; } .av-g-area { fill: var(--gf-fundo-hover); }
+  .av-g-agora { fill: var(--gf-acento); stroke: var(--gf-fundo-tela); stroke-width: 2; }
+  @media (max-width: 860px) { .av { grid-template-columns: minmax(0, 1fr); } .av-feed { height: 460px; } .av-cab small { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .av-ev { animation: none; } .av-vivo i { animation: none; } }
+</style>
+<div class="gf av" aria-label="Exemplo de um dia na operação com o GEO, com dados fictícios">
+  <div class="av-feed">
+    <div class="av-cab"><b>Agora na operação</b><span class="av-vivo"><i></i>Ao vivo</span><small>Sexta, 20 de novembro</small></div>
+    <div class="av-lista" aria-live="off"></div>
+  </div>
+  <div class="av-lado">
+    <div class="av-num">
+      <div><small>Pontos apontados hoje</small><b data-n="pontos">47</b></div>
+      <div><small>Fotos aprovadas</small><b data-n="fotos">128</b></div>
+      <div><small>Turnos com APR</small><b data-n="apr">18 de 18</b></div>
+      <div><small>Registros sincronizados</small><b data-n="sinc">312</b></div>
+    </div>
+    <div class="av-eqs"><div data-mh="6">Equipes agora <span>9 em campo</span></div><div class="g">
+      <span data-e="FIC-01"><svg class="gf-i gf-st-execucao gf-i--14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 4.4a3.6 3.6 0 0 1 0 7.2z" fill="currentColor"/></svg><svg class="gf-i gf-st-programada gf-i--14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke-width="1.25"/><path d="M8 5v3h2.5" fill="none" stroke-width="1.25"/></svg><svg class="gf-i gf-st-paralisada gf-i--14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="M6.3 5.6v4.8M9.7 5.6v4.8" stroke="var(--gf-icone-sobre-solido)" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="gf-eq">FIC-01</span></span><span data-e="FIC-02"><svg class="gf-i gf-st-execucao gf-i--14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 4.4a3.6 3.6 0 0 1 0 7.2z" fill="currentColor"/></svg><svg class="gf-i gf-st-programada gf-i--14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke-width="1.25"/><path d="M8 5v3h2.5" fill="none" stroke-width="1.25"/></svg><svg class="gf-i gf-st-paralisada gf-i--14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="M6.3 5.6v4.8M9.7 5.6v4.8" stroke="var(--gf-icone-sobre-solido)" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="gf-eq">FIC-02</span></span><span data-e="FIC-03" data-s="cm"><svg class="gf-i gf-st-execucao gf-i--14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 4.4a3.6 3.6 0 0 1 0 7.2z" fill="currentColor"/></svg><svg class="gf-i gf-st-programada gf-i--14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke-width="1.25"/><path d="M8 5v3h2.5" fill="none" stroke-width="1.25"/></svg><svg class="gf-i gf-st-paralisada gf-i--14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="M6.3 5.6v4.8M9.7 5.6v4.8" stroke="var(--gf-icone-sobre-solido)" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="gf-eq">FIC-03</span></span><span data-e="FIC-04"><svg class="gf-i gf-st-execucao gf-i--14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 4.4a3.6 3.6 0 0 1 0 7.2z" fill="currentColor"/></svg><svg class="gf-i gf-st-programada gf-i--14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke-width="1.25"/><path d="M8 5v3h2.5" fill="none" stroke-width="1.25"/></svg><svg class="gf-i gf-st-paralisada gf-i--14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="M6.3 5.6v4.8M9.7 5.6v4.8" stroke="var(--gf-icone-sobre-solido)" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="gf-eq">FIC-04</span></span><span data-e="LM-01"><svg class="gf-i gf-st-execucao gf-i--14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 4.4a3.6 3.6 0 0 1 0 7.2z" fill="currentColor"/></svg><svg class="gf-i gf-st-programada gf-i--14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke-width="1.25"/><path d="M8 5v3h2.5" fill="none" stroke-width="1.25"/></svg><svg class="gf-i gf-st-paralisada gf-i--14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="M6.3 5.6v4.8M9.7 5.6v4.8" stroke="var(--gf-icone-sobre-solido)" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="gf-eq">LM-01</span></span><span data-e="LM-02"><svg class="gf-i gf-st-execucao gf-i--14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 4.4a3.6 3.6 0 0 1 0 7.2z" fill="currentColor"/></svg><svg class="gf-i gf-st-programada gf-i--14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke-width="1.25"/><path d="M8 5v3h2.5" fill="none" stroke-width="1.25"/></svg><svg class="gf-i gf-st-paralisada gf-i--14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="M6.3 5.6v4.8M9.7 5.6v4.8" stroke="var(--gf-icone-sobre-solido)" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="gf-eq">LM-02</span></span><span data-e="PODA-01"><svg class="gf-i gf-st-execucao gf-i--14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 4.4a3.6 3.6 0 0 1 0 7.2z" fill="currentColor"/></svg><svg class="gf-i gf-st-programada gf-i--14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke-width="1.25"/><path d="M8 5v3h2.5" fill="none" stroke-width="1.25"/></svg><svg class="gf-i gf-st-paralisada gf-i--14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="M6.3 5.6v4.8M9.7 5.6v4.8" stroke="var(--gf-icone-sobre-solido)" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="gf-eq">PODA-01</span></span><span data-e="MNT-02"><svg class="gf-i gf-st-execucao gf-i--14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 4.4a3.6 3.6 0 0 1 0 7.2z" fill="currentColor"/></svg><svg class="gf-i gf-st-programada gf-i--14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke-width="1.25"/><path d="M8 5v3h2.5" fill="none" stroke-width="1.25"/></svg><svg class="gf-i gf-st-paralisada gf-i--14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="M6.3 5.6v4.8M9.7 5.6v4.8" stroke="var(--gf-icone-sobre-solido)" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="gf-eq">MNT-02</span></span><span data-e="CAM-04" data-s="cm"><svg class="gf-i gf-st-execucao gf-i--14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 4.4a3.6 3.6 0 0 1 0 7.2z" fill="currentColor"/></svg><svg class="gf-i gf-st-programada gf-i--14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke-width="1.25"/><path d="M8 5v3h2.5" fill="none" stroke-width="1.25"/></svg><svg class="gf-i gf-st-paralisada gf-i--14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="M6.3 5.6v4.8M9.7 5.6v4.8" stroke="var(--gf-icone-sobre-solido)" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="gf-eq">CAM-04</span></span>
+    </div>
+    <div class="leg"><span><svg class="gf-i gf-st-execucao gf-i--14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 4.4a3.6 3.6 0 0 1 0 7.2z" fill="currentColor"/></svg>Em execução</span><span><svg class="gf-i gf-st-programada gf-i--14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke-width="1.25"/><path d="M8 5v3h2.5" fill="none" stroke-width="1.25"/></svg>A caminho</span><span><svg class="gf-i gf-st-paralisada gf-i--14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="M6.3 5.6v4.8M9.7 5.6v4.8" stroke="var(--gf-icone-sobre-solido)" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Parada</span></div></div>
+    <div class="av-sinc"><div data-mh="6">Produção do dia <span>R$ mil acumulado</span></div>
+      <svg viewBox="0 0 300 96" aria-hidden="true"><path class="av-g-grade" d="M0 6H300M0 46H300M0 86H300"/><path class="av-g-meta" d="M0 86 L300 4"/><text class="av-g-txt" x="298" y="32" text-anchor="end">meta do dia</text><path class="av-area av-g-area" d=""/><path class="av-linha av-g-linha" d=""/><circle class="av-agora av-g-agora" r="4" cx="-10" cy="-10"/><g class="av-eixo"><text class="av-g-txt" x="0" y="94">7h</text><text class="av-g-txt" x="96" y="94">10h</text><text class="av-g-txt" x="196" y="94">13h</text><text class="av-g-txt" x="282" y="94">16h</text></g></svg>
+    </div>
+  </div>
+</div>
+<script>
+  // eventos de um dia comum; um novo a cada 2,4 s enquanto a seção está na tela
+  document.querySelectorAll('.av').forEach((av) => {
+    if (av.dataset.vivo) return; av.dataset.vivo = '1';
+    const lista = av.querySelector('.av-lista'), nums = {}; av.querySelectorAll('[data-n]').forEach((b) => { nums[b.dataset.n] = b; });
+    const ic = {
+      campo: '<svg class="gf-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
+      foto: '<svg class="gf-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>',
+      almox: '<svg class="gf-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"/><path d="m7.5 4.27 9 5.15"/></svg>',
+      bus: '<svg class="gf-i" viewBox="0 0 24 24" aria-hidden="true"><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/><circle cx="12" cy="12" r="10"/></svg>',
+      frota: '<svg class="gf-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>',
+      med: '<svg class="gf-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17V7"/><path d="M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8"/><path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z"/></svg>',
+      seg: '<svg class="gf-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>',
+      sinc: '<svg class="gf-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>',
+      prog: '<svg class="gf-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg>',
+    };
+    const foto = (f) => ({ 'men-32': '<span class="gf-av gf-av--32 gf-av--5" title="Carlos Mendes">CM</span>', 'women-26': '<span class="gf-av gf-av--32 gf-av--3 gf-av--foto" title="Renata Alves"><img src="/fotos/p-renata-alves.jpg" alt="" loading="lazy"></span>', 'men-75': '<span class="gf-av gf-av--32 gf-av--4" title="Marcos Duarte">MD</span>' })[f];
+    const E = [
+      { q: foto('men-32'), t: '<b>FIC-02</b> concluiu a APR do turno', s: 'Obra 7000001, 4 assinaturas', n: 'apr' },
+      { q: foto('women-26'), t: '<b>Renata</b> aprovou a foto do ponto 14', s: 'Revisão de fotos, obra 7000001', n: 'fotos', k: 'ok' },
+      { q: ic.campo, t: '<b>FIC-01</b> apontou o ponto 5', s: 'Obra 7000003, estrutura N3', n: 'pontos' },
+      { q: ic.almox, t: '<b>Almoxarifado</b> separou o pedido 4471', s: '12 itens para a FIC-04, saque amanhã' },
+      { q: ic.campo, k: 'x', t: '<b>LM-01</b> parou: aguardando desligamento', s: 'Obra 7000002, manobra 2231', e: ['LM-01', 'pa'] },
+      { q: ic.bus, k: 'ia', t: '<b>Bússola</b> enviou o resumo de desvios', s: 'Automação de segunda, 4 supervisores' },
+      { q: foto('men-75'), t: '<b>Marcos</b> programou a FIC-02 nos pontos 14 a 16', s: 'Valor de R$ 23.418,00 congelado' },
+      { q: ic.sinc, t: '<b>FIC-04</b> sincronizou 3 registros', s: 'Feitos sem sinal entre 09:12 e 11:30', n: 'sinc', m: 3 },
+      { q: ic.frota, t: '<b>Frota</b> aprovou o abastecimento', s: 'Caminhão RTX-4F21, foto do painel conferida' },
+      { q: ic.campo, t: '<b>FIC-02</b> apontou o ponto 14', s: 'Obra 7000001, kit TR 75 kVA', n: 'pontos' },
+      { q: ic.med, k: 'ok', t: '<b>Medição</b> gerou o boletim da obra 7000001', s: 'R$ 38.420,00 pelo valor congelado' },
+      { q: ic.seg, k: 'x', t: '<b>FIC-03</b> registrou um desvio de sinalização', s: 'Base Norte, prazo de 2 dias' },
+      { q: foto('women-26'), t: '<b>Renata</b> reprovou a foto do ponto 6', s: 'Fora de foco, voltou para a FIC-02' },
+      { q: ic.campo, k: 'ok', t: '<b>LM-01</b> retomou: desligamento confirmado', s: 'Obra 7000002, ponto 22', e: ['LM-01', ''] },
+      { q: ic.prog, t: '<b>FIC-03</b> chegou à obra 7000002', s: 'Cheguei registrado às 10:58', e: ['FIC-03', ''] },
+    ];
+    const hora = ['agora', '1 min', '2 min', '4 min', '6 min', '9 min', '12 min', '15 min'];
+    const item = (x) => { const d = document.createElement('div'); d.className = 'av-ev'; d.innerHTML = `<span class="q ${x.k || ''}">${x.q}</span><span class="t">${x.t}<small>${x.s}</small></span><span class="h"></span>`; return d; };
+    const rotular = () => [...lista.children].forEach((c, i) => { c.querySelector('.h').textContent = hora[i] || ''; });
+    let i = 0;
+    const somar = (x) => {
+      if (x.n && nums[x.n]) { const b = nums[x.n]; if (x.n === 'apr') { const [a, t] = b.textContent.split(' de ').map(Number); b.textContent = `${a + 1} de ${t + 1}`; } else b.textContent = String(+b.textContent + (x.m || 1)); b.classList.add('sobe'); setTimeout(() => b.classList.remove('sobe'), 900); }
+      if (x.e) { const s = av.querySelector(`[data-e="${x.e[0]}"]`); if (s) { if (x.e[1]) s.dataset.s = x.e[1]; else delete s.dataset.s; } }
+    };
+    // começa com alguns eventos já na lista (e o estado das equipes de acordo com eles)
+    [0, 1, 2, 3, 4, 5, 6].forEach((k) => { const d = item(E[k]); d.style.animation = 'none'; lista.prepend(d); if (E[k].e) { const sp = av.querySelector(`[data-e="${E[k].e[0]}"]`); if (sp) sp.dataset.s = E[k].e[1]; } }); i = 7; rotular();
+    // gráfico da produção do dia
+    const pts = [4, 9, 14, 18, 26, 31, 35, 38, 44, 52, 57, 61, 66, 70, 76, 83]; let n = 9;
+    const desenhar = () => { const xs = pts.slice(0, n).map((v, k) => [k * 20, 86 - v]); const d = 'M' + xs.map((p) => p.join(' ')).join(' L'); av.querySelector('.av-linha').setAttribute('d', d); const ult = xs[xs.length - 1], ag = av.querySelector('.av-agora'); ag.setAttribute('cx', ult[0]); ag.setAttribute('cy', ult[1]); av.querySelector('.av-area').setAttribute('d', `${d} L${xs[xs.length - 1][0]} 86 L0 86 Z`); };
+    desenhar();
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let visivel = false, t = null;
+    const passo = () => { const x = E[i % E.length]; i += 1; lista.prepend(item(x)); while (lista.children.length > 8) lista.lastChild.remove(); rotular(); somar(x); if (i % 2 === 0) { n = n >= pts.length ? 9 : n + 1; desenhar(); } };
+    new IntersectionObserver((es) => { visivel = es[0].isIntersecting; clearInterval(t); if (visivel) t = setInterval(passo, 2400); }, { threshold: .25 }).observe(av);
+  });
+</script>

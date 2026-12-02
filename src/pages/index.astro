@@ -1,0 +1,751 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import { POSTS_INICIO, formatarDataBr } from '../data/navegacao';
+import '../styles/inicio.css';
+import '../styles/prumo.css';
+
+import imgBussolaChat from '../assets/telas/bussola-chat.jpg';
+import imgAppAutomacao from '../assets/telas/app-automacao.jpg';
+import imgAppBoletim from '../assets/telas/app-boletim.jpg';
+
+import mockPlanejamento from '../mocks/app-planejamento.html?raw';
+import mockProgramacao from '../mocks/app-programacao.html?raw';
+import mockAoVivo from '../mocks/ao-vivo.html?raw';
+import mockCampoCelulares from '../mocks/campo-celulares.html?raw';
+import mockFotos from '../mocks/app-fotos.html?raw';
+import mockMedicao from '../mocks/app-medicao.html?raw';
+import mockTabletHoje from '../mocks/tablet-hoje.html?raw';
+import mockBussolaChat from '../mocks/bussola-chat.html?raw';
+import mockTourAreas from '../mocks/tour-areas.html?raw';
+
+const imagensTelas: Record<string, ImageMetadata> = {
+  'bussola-chat': imgBussolaChat,
+  'app-automacao': imgAppAutomacao,
+  'app-boletim': imgAppBoletim,
+};
+
+const COMPARACAO: Array<[string, string]> = [
+  ['Planilhas, grupos de mensagem e papel', 'Um sistema, ligado à ficha da obra'],
+  ['O retorno do campo chega dias depois', 'Boletim do dia, na hora'],
+  ['O aplicativo trava sem sinal', 'O dia inteiro funciona sem sinal'],
+  ['Planejamento refeito à mão', 'Pontos e kits marcados no PDF'],
+  ['O preço muda até a cobrança', 'Valor congelado ao programar'],
+  ['Glosa por falta de evidência', 'Foto com carimbo, revisada antes de medir'],
+  ['Material sem rastro', 'Saldo de material por obra'],
+  ['APR feita depois, ou não feita', 'Sem APR, nada é apontado'],
+];
+
+interface FaqItem {
+  pergunta: string;
+  respostaTexto: string;
+  link?: { texto: string; href: string };
+  aberta?: boolean;
+}
+
+const FAQS: FaqItem[] = [
+  {
+    pergunta: 'O app funciona mesmo sem internet na obra?',
+    respostaTexto:
+      'Sim. Abrir turno, fazer a APR, apontar os pontos e tirar as fotos funcionam sem conexão. O que foi lançado sobe sozinho quando o sinal volta, uma vez só, na ordem e com a hora em que foi feito.',
+    aberta: true,
+  },
+  {
+    pergunta: 'Precisa instalar pela loja de aplicativos?',
+    respostaTexto:
+      'Não. O app é instalado pelo navegador, em Android e iPhone, e foi pensado para o tablet do encarregado.',
+  },
+  {
+    pergunta: 'Como fica o valor do serviço na medição?',
+    respostaTexto:
+      'Ao programar, o valor fica congelado. É ele que conta no realizado e na medição, mesmo se a data ou a equipe mudarem.',
+  },
+  {
+    pergunta: 'A Bússola pode alterar dados sozinha?',
+    respostaTexto:
+      'Não. Ela só vê o que a pessoa pode ver e só grava depois que a pessoa confirma.',
+  },
+  {
+    pergunta: 'Os nossos dados ficam junto com os de outras empresas?',
+    respostaTexto:
+      'Não. Cada empresa tem a sua própria instalação do GEO, com os dados separados.',
+    link: { texto: 'Segurança e dados', href: '/seguranca-e-dados/' },
+  },
+  {
+    pergunta: 'O GEO conversa com outros sistemas?',
+    respostaTexto:
+      'Os dados entram e saem por planilha, conferida linha a linha antes de gravar. As automações chamam outros sistemas por HTTP, e a pessoa pode autorizar assistentes de IA externos a consultar o GEO com as mesmas permissões dela.',
+  },
+  {
+    pergunta: 'Como é a implantação?',
+    respostaTexto:
+      'Diagnóstico da operação, configuração com os seus kits, contratos e perfis, treinamento do escritório e dos encarregados, e as primeiras obras acompanhadas pelo nosso time.',
+    link: { texto: 'Ver a implantação', href: '/implantacao/' },
+  },
+  {
+    pergunta: 'Quanto custa?',
+    respostaTexto:
+      'Depende do tamanho da operação: bases, equipes em campo e áreas que a empresa vai usar. A proposta é feita depois do diagnóstico.',
+  },
+];
+
+const jsonLd: Array<Record<string, unknown>> = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'georedes',
+    url: 'https://georedes.com.br/',
+    logo: 'https://georedes.com.br/assets/georedes-logo.png',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'georedes',
+    alternateName: 'GEO',
+    url: 'https://georedes.com.br/',
+    inLanguage: 'pt-BR',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'GEO',
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web, Android',
+    url: 'https://georedes.com.br/',
+    description:
+      'O GEO organiza obras de rede elétrica das prestadoras, do projeto à medição: o escritório planeja e acompanha, e a equipe executa e registra no app, mesmo sem sinal.',
+    publisher: {
+      '@type': 'Organization',
+      name: 'georedes',
+      url: 'https://georedes.com.br/',
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: FAQS.map((item) => ({
+      '@type': 'Question',
+      name: item.pergunta,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.respostaTexto,
+      },
+    })),
+  },
+];
+---
+
+<Base
+  inicio={true}
+  title="GEO | Gestão de obras de rede elétrica"
+  description="O GEO organiza obras de rede elétrica, do projeto à medição: o escritório planeja e acompanha, e a equipe executa e registra no app, mesmo sem sinal."
+  jsonLd={jsonLd}
+>
+  <section class="abertura" aria-labelledby="h1">
+    <img
+      class="vale"
+      src="/assets/vale-heroi.png"
+      width="1671"
+      height="939"
+      alt="Ilustração pontilhada de um vale com uma estrada de terra e a rede elétrica de postes de concreto seguindo pelos morros."
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+    />
+    <div class="wrap txt">
+      <h1 id="h1">A obra de rede elétrica,<br /> do&nbsp;projeto à medição.</h1>
+      <p>O escritório planeja e acompanha. A equipe executa e registra no app, mesmo sem sinal.</p>
+      <div class="acoes">
+        <a class="pill esc" href="/contato/">Agendar demonstração</a>
+        <a class="pill cla" href="/plataforma/">Conhecer a plataforma</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="produto" aria-label="A tela de planejamento">
+    <div class="escala-caixa">
+      <div class="escala">
+        <div class="demo">
+          <div class="tela-demo t-plan on">
+            <Fragment set:html={mockPlanejamento} />
+          </div>
+          <div class="tela-demo t-prog" aria-hidden="true">
+            <Fragment set:html={mockProgramacao} />
+          </div>
+          <div class="gf cursor-demo" aria-hidden="true">
+            <svg width="22" height="24" viewBox="0 0 22 24">
+              <path
+                d="M3 2 18.5 11.5 11 13.2 7.6 21z"
+                fill="var(--gf-g-900)"
+                stroke="var(--gf-g-0)"
+                stroke-width="1.6"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span class="nome">
+              <span class="gf-av gf-av--16 gf-av--3 gf-av--foto" title="Renata Alves">
+                <img src="/fotos/p-renata-alves.jpg" alt="" loading="lazy" width="16" height="16" />
+              </span>
+              Renata
+            </span>
+          </div>
+          <div class="gf gf-toast toast-demo" role="status">
+            <svg class="gf-i gf-st-concluida" viewBox="0 0 16 16" aria-hidden="true">
+              <circle cx="8" cy="8" r="7" fill="currentColor" />
+              <path
+                d="M5 8.2l2.1 2.1L11 6.1"
+                stroke="var(--gf-icone-sobre-solido)"
+                stroke-width="1.5"
+                fill="none"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            FIC-02 programada. Valor de R$ 23.418,00 congelado.
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="nota">Planejamento da obra 7000001. Dados fictícios.</p>
+  </section>
+
+  <section class="sec vivo" id="vivo" aria-labelledby="h-vivo">
+    <div class="wrap">
+      <div class="cab2">
+        <h2 id="h-vivo">Um dia na operação.</h2>
+        <p class="lede">
+          Do campo ao escritório, cada registro aparece para quem precisa, na hora em que acontece. Exemplo com dados fictícios.
+        </p>
+      </div>
+      <div style="margin-top:44px">
+        <Fragment set:html={mockAoVivo} />
+      </div>
+    </div>
+  </section>
+
+  <section class="como" id="como" aria-labelledby="h-como">
+    <div class="wrap">
+      <h2 id="h-como">Como uma obra anda no GEO.</h2>
+      <p class="lede">
+        São onze etapas em quatro fases, do cadastro ao fechamento. Acompanhe a obra 7000001 pelas telas do escritório e do campo, depois do projeto aprovado.
+      </p>
+      <div class="abas-como" role="tablist" aria-label="Etapas da obra">
+        <button role="tab" id="t1" aria-controls="p1" aria-selected="true">
+          <span class="n">1</span><b>Programar a equipe</b><small>O valor de cada ponto fica congelado.</small><i class="prog"></i>
+        </button>
+        <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">
+          <span class="n">2</span><b>Executar no campo</b><small>APR, serviço e foto, mesmo sem sinal.</small><i class="prog"></i>
+        </button>
+        <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">
+          <span class="n">3</span><b>Revisar as fotos</b><small>Só a foto aprovada vai para a medição.</small><i class="prog"></i>
+        </button>
+        <button role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1">
+          <span class="n">4</span><b>Medir e fechar</b><small>Pelo valor congelado na programação.</small><i class="prog"></i>
+        </button>
+      </div>
+      <div class="palco-como">
+        <div class="painel" role="tabpanel" id="p1" aria-labelledby="t1">
+          <div class="escala-caixa">
+            <div class="escala">
+              <Fragment set:html={mockProgramacao} />
+            </div>
+          </div>
+        </div>
+        <div class="painel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+          <div class="campo-g">
+            <div class="turno">
+              <h3>O turno da FIC-02, 20 de novembro</h3>
+              <ol>
+                <li><time>06:52</time><span>Turno aberto no app pelo encarregado</span></li>
+                <li><time>06:58</time><span>APR concluída, apontamento liberado</span></li>
+                <li class="off"><time>09:12</time><span>Sinal cai na Rua das Acácias</span></li>
+                <li class="off"><time>10:42</time><span>Foto do ponto 14 com carimbo</span></li>
+                <li class="off"><time>11:30</time><span>Serviço apontado no ponto 14</span></li>
+                <li class="ok"><time>13:05</time><span>Sinal volta e os 3 registros sobem, com a hora em que foram feitos</span></li>
+              </ol>
+            </div>
+            <div class="escala-caixa fone-caixa">
+              <div class="escala" data-w="640" data-h="660">
+                <Fragment set:html={mockCampoCelulares} />
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="painel" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+          <div class="escala-caixa">
+            <div class="escala">
+              <Fragment set:html={mockFotos} />
+            </div>
+          </div>
+        </div>
+        <div class="painel" role="tabpanel" id="p4" aria-labelledby="t4" hidden>
+          <div class="escala-caixa">
+            <div class="escala">
+              <Fragment set:html={mockMedicao} />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="muda" aria-labelledby="h-muda">
+    <div class="wrap">
+      <div class="cab2">
+        <h2 id="h-muda">O que muda na operação.</h2>
+        <p class="lede">
+          O que a prestadora deixa de fazer à mão quando a obra, a equipe e a medição ficam no mesmo sistema.
+        </p>
+      </div>
+      <div class="cmp" role="table" aria-label="Como costuma ser no setor e como fica com o GEO">
+        <div class="cmp-row cmp-cab" role="row">
+          <div class="h" role="columnheader">Como costuma ser</div>
+          <div class="h geo" role="columnheader">
+            <Logo somenteSimbolo maskId="geo-marca-mascara-cmp" />
+            Com o GEO
+          </div>
+        </div>
+        {COMPARACAO.map(([antes, comGeo]) => (
+          <div class="cmp-row" role="row">
+            <div class="antes" role="cell">{antes}</div>
+            <div class="geo" role="cell">{comGeo}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec campo" id="campo" aria-labelledby="h-campo">
+    <div class="wrap campo-g">
+      <div>
+        <h2 id="h-campo">O dia da equipe, guiado no tablet.</h2>
+        <p class="lede">
+          O app vem preenchido, mostra o próximo passo e nunca trava por falta de sinal. É instalado pelo navegador, sem loja, em Android e iPhone.
+        </p>
+        <ol class="passos-dia">
+          <li><b>Hoje</b><span>O próximo passo e as obras do dia, com as condições e as pendências.</span></li>
+          <li><b>Abrir turno e APR</b><span>Veículo e pessoas já vêm do último turno. A APR assinada libera os serviços.</span></li>
+          <li><b>Pontos e fotos</b><span>O projeto com os pontos coloridos e as fotos com carimbo.</span></li>
+          <li><b>Fechar o dia</b><span>O relatório diário vem montado para revisar.</span></li>
+        </ol>
+      </div>
+      <div class="palco-tablet">
+        <div class="escala-caixa">
+          <div class="escala" data-w="1080" data-h="740">
+            <Fragment set:html={mockTabletHoje} />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bus" id="bussola" aria-labelledby="h-bus">
+    <div class="wrap bus-g">
+      <div class="bus-txt">
+        <h2 id="h-bus">Pergunte à Bússola em vez de pedir relatório.</h2>
+        <p class="lede">
+          A assistente do GEO lê projetos e fotos, responde com os números da operação e propõe o próximo passo. Ela vê só o que você pode ver e só grava depois que você confirma.
+        </p>
+      </div>
+      <div class="bus-palco">
+        <Fragment set:html={mockBussolaChat} />
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="areas-todas" aria-labelledby="h-tudo">
+    <div class="wrap">
+      <div class="cab2">
+        <h2 id="h-tudo">Dez áreas no mesmo login.</h2>
+        <div>
+          <p class="lede" style="margin:0">
+            Obras, frota, almoxarifado, segurança, financeiro, comunicação e mais, com os mesmos padrões de tela. Veja a busca navegar entre elas.
+          </p>
+          <div class="tk">
+            <kbd>Ctrl</kbd><b>+</b><kbd>K</kbd><span>abre a busca em qualquer tela</span>
+          </div>
+        </div>
+      </div>
+      <Fragment set:html={mockTourAreas} />
+    </div>
+  </section>
+
+  <section class="sec" id="implantacao" aria-labelledby="h-impl">
+    <div class="wrap">
+      <div class="cab2">
+        <h2 id="h-impl">Implantação acompanhada, com a sua operação.</h2>
+        <p class="lede">
+          Uma instalação só da sua empresa, configurada com os seus kits, perfis e obras.
+        </p>
+      </div>
+      <ol class="passos">
+        <li><b>Diagnóstico</b><span>Contratos, kits, equipes, planilhas e relatórios de hoje.</span></li>
+        <li><b>Configuração</b><span>Kits, status, checklists e perfis. Obras importadas por planilha.</span></li>
+        <li><b>Treinamento</b><span>Escritório e encarregados, cada um na sua parte.</span></li>
+        <li class="agora"><b>Operação acompanhada</b><span>As primeiras obras rodam com a nossa equipe junto.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" id="novidades" aria-labelledby="h-nov" data-secao="blog">
+    <div class="wrap">
+      <div class="cab2">
+        <h2 id="h-nov">Do blog do GEO.</h2>
+        <p class="lede">
+          Como funciona a obra de rede elétrica do projeto à medição, escrito pelo time de produto.
+        </p>
+      </div>
+      <div class="bh-g">
+        {POSTS_INICIO.map((post) => {
+          const img = imagensTelas[post.tela];
+          return (
+            <a class="bh-post" href={`/blog/${post.slug}/`}>
+              <span class="bh-img">
+                {img && (
+                  <Image
+                    src={img}
+                    format="webp"
+                    widths={[480, 800]}
+                    sizes="(max-width: 960px) calc(100vw - 32px), 380px"
+                    alt=""
+                    loading="lazy"
+                  />
+                )}
+              </span>
+              <small>
+                {post.categoria}
+                <i></i>
+                {formatarDataBr(post.data)}
+              </small>
+              <b>{post.titulo}</b>
+              <span class="r">{post.resumo}</span>
+            </a>
+          );
+        })}
+      </div>
+      <p class="bh-mais">
+        <a href="/blog/">Todos os artigos do blog</a>
+        <a href="/novidades/">O que mudou no GEO</a>
+        <a href="/ajuda/">Central de ajuda</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="sec" id="perguntas" aria-labelledby="h-faq">
+    <div class="wrap faq-g">
+      <h2 id="h-faq">Perguntas frequentes.</h2>
+      <div class="faq">
+        {FAQS.map((item) => (
+          <details open={item.aberta}>
+            <summary>
+              {item.pergunta}
+              <i aria-hidden="true">+</i>
+            </summary>
+            <p>
+              {item.respostaTexto}
+              {item.link && (
+                <>
+                  {' '}
+                  <a class="sub" href={item.link.href}>{item.link.texto}</a>
+                </>
+              )}
+            </p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="fecho" id="contato" aria-labelledby="h-fecho">
+    <div class="wrap fecho-g">
+      <div>
+        <h2 id="h-fecho">Veja uma obra inteira no GEO.</h2>
+        <p class="lede">
+          Na demonstração, seguimos uma obra do PDF do projeto ao boletim de medição, no escritório e no app da equipe.
+        </p>
+        <ol class="depois">
+          <li>Você conta como a operação funciona hoje.</li>
+          <li>Seguimos uma obra parecida com as suas, no escritório e no tablet.</li>
+          <li>Se fizer sentido, começamos pelo diagnóstico.</li>
+        </ol>
+        <p class="fecho-ou">
+          Prefere ler antes? <a class="sub" href="/plataforma/">Conheça a plataforma</a> ou veja{' '}
+          <a class="sub" href="/para-quem-e/">para quem é</a>.
+        </p>
+      </div>
+
+      <form class="form form-demo" data-envio novalidate>
+        <div class="dois">
+          <label>
+            Nome
+            <input type="text" name="nome" autocomplete="name" placeholder="Seu nome" required />
+          </label>
+          <label>
+            Cargo
+            <input type="text" name="cargo" placeholder="Ex.: supervisor" />
+          </label>
+        </div>
+        <div class="dois">
+          <label>
+            Empresa
+            <input
+              type="text"
+              name="empresa"
+              autocomplete="organization"
+              placeholder="Nome da prestadora"
+              required
+            />
+          </label>
+          <label>
+            Equipes em campo
+            <select name="equipes">
+              <option>Até 10</option>
+              <option>De 11 a 30</option>
+              <option>De 31 a 80</option>
+              <option>Mais de 80</option>
+            </select>
+          </label>
+        </div>
+        <div class="dois">
+          <label>
+            E-mail da empresa
+            <input
+              type="email"
+              name="email"
+              autocomplete="email"
+              placeholder="voce@empresa.com.br"
+              required
+            />
+          </label>
+          <label>
+            Telefone ou WhatsApp
+            <input type="tel" name="tel" autocomplete="tel" placeholder="(31) 9 0000-0000" />
+          </label>
+        </div>
+        <label class="ck">
+          <input type="checkbox" name="lgpd" required />
+          <span>
+            Concordo com o uso destes dados para o contato sobre a demonstração, conforme a{' '}
+            <a href="/privacidade/">política de privacidade</a>.
+          </span>
+        </label>
+        <p class="form-msg" hidden></p>
+        <button class="pill esc" type="submit">Pedir demonstração</button>
+        <small class="pe">Respondemos pelo e-mail informado.</small>
+        <div class="form-ok" hidden tabindex="-1">
+          <b>Pedido recebido.</b>
+          <span>Vamos responder no e-mail informado para combinar o dia da demonstração.</span>
+        </div>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { ajustarEscalas, iniciarEscalas } from '../scripts/escala';
+
+  iniciarEscalas();
+
+  // Abas do "como funciona": trocam sozinhas a cada 7 s ate a pessoa escolher uma
+  const lista = document.querySelector<HTMLElement>('.abas-como');
+  if (lista) {
+    const abas = Array.from(lista.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const mostrar = (i: number, foco = false) => {
+      abas.forEach((t, j) => {
+        const on = i === j;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        const idPainel = t.getAttribute('aria-controls');
+        const painel = idPainel ? document.getElementById(idPainel) : null;
+        if (painel) painel.hidden = !on;
+      });
+      ajustarEscalas();
+      if (foco) abas[i]?.focus();
+    };
+
+    let atual = 0;
+    let timer: ReturnType<typeof setInterval> | undefined;
+    const calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const parar = () => {
+      clearInterval(timer);
+      lista.classList.remove('auto');
+    };
+    if (!calmo) {
+      lista.classList.add('auto');
+      timer = setInterval(() => {
+        atual = (atual + 1) % abas.length;
+        mostrar(atual);
+      }, 7000);
+    }
+    abas.forEach((t, i) =>
+      t.addEventListener('click', () => {
+        parar();
+        atual = i;
+        mostrar(i);
+      }),
+    );
+    lista.addEventListener('keydown', (e) => {
+      if (!['ArrowRight', 'ArrowLeft'].includes(e.key)) return;
+      parar();
+      atual = (atual + (e.key === 'ArrowRight' ? 1 : abas.length - 1)) % abas.length;
+      mostrar(atual, true);
+    });
+  }
+
+  // Demonstracao da abertura: seleciona o ponto 14, programa a FIC-02 e volta com o ponto programado
+  (() => {
+    const demo = document.querySelector<HTMLElement>('.demo');
+    if (!demo) return;
+    const plan = demo.querySelector<HTMLElement>('.t-plan');
+    const prog = demo.querySelector<HTMLElement>('.t-prog');
+    const cur = demo.querySelector<HTMLElement>('.cursor-demo');
+    const aviso = demo.querySelector<HTMLElement>('.toast-demo');
+    if (!plan || !prog || !cur || !aviso) return;
+
+    const p14 = plan.querySelector<SVGGElement>('.poste[data-n="14"]');
+    const p15 = plan.querySelector<SVGGElement>('.poste[data-n="15"]');
+    const barra = prog.querySelector<HTMLElement>('.ag-bar.novo');
+    const btProg = prog.querySelector<HTMLElement>('[data-demo="congelar"]');
+    const btPlan = plan.querySelector<HTMLElement>('[data-demo="programar"]');
+    if (!p14 || !p15 || !barra || !btProg || !btPlan) return;
+
+    const espera = (ms: number) => new Promise<void>((ok) => setTimeout(ok, ms));
+    const ponto = (el: Element): [number, number] => {
+      const r = el.getBoundingClientRect();
+      const d = demo.getBoundingClientRect();
+      const k = d.width / 1160;
+      return [(r.left + r.width / 2 - d.left) / k, (r.top + r.height / 2 - d.top) / k];
+    };
+    const ir = async (el: Element | null, ms = 900) => {
+      if (!el) return;
+      const [x, y] = ponto(el);
+      cur.style.transitionDuration = `${ms}ms, 300ms`;
+      cur.style.transform = `translate(${x - 3}px, ${y - 2}px)`;
+      await espera(ms + 60);
+    };
+    const clicar = async () => {
+      cur.classList.remove('clica');
+      void cur.offsetWidth;
+      cur.classList.add('clica');
+      await espera(260);
+    };
+    const estado = (tela: HTMLElement, nome: string) => {
+      tela.querySelectorAll<HTMLElement>('[data-estado]').forEach((e) => {
+        e.hidden = e.dataset.estado !== nome;
+      });
+    };
+    const mostrarTela = (t: HTMLElement) => {
+      [plan, prog].forEach((x) => x.classList.toggle('on', x === t));
+    };
+    const congelado = (sim: boolean) => {
+      barra.classList.toggle('feito', sim);
+      btProg.classList.toggle('feito', sim);
+      btProg.textContent = sim ? 'Programado e congelado' : 'Programar e congelar valor';
+    };
+    const final = () => {
+      estado(plan, 'depois');
+      p14.setAttribute('data-s', 'p');
+      plan.classList.remove('sem-sel');
+      mostrarTela(plan);
+      congelado(true);
+    };
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      final();
+      return;
+    }
+
+    let visivel = false;
+    let rodando = false;
+
+    async function ciclo() {
+      estado(plan!, 'antes');
+      p14!.setAttribute('data-s', 'e');
+      plan!.classList.add('sem-sel');
+      mostrarTela(plan!);
+      congelado(false);
+      cur!.style.transitionDuration = '0ms, 300ms';
+      cur!.style.transform = 'translate(1010px, 560px)';
+      await espera(50);
+      cur!.style.opacity = '1';
+      await espera(700);
+      await ir(p15!.querySelector('circle'), 1100);
+      await espera(350);
+      await ir(p14!.querySelector('circle'), 650);
+      await clicar();
+      plan!.classList.remove('sem-sel');
+      await espera(1500);
+      await ir(btPlan, 1000);
+      await clicar();
+      mostrarTela(prog!);
+      barra!.classList.remove('cresce');
+      void barra!.offsetWidth;
+      barra!.classList.add('cresce');
+      await espera(1500);
+      await ir(btProg, 1000);
+      await clicar();
+      congelado(true);
+      aviso!.classList.add('on');
+      await espera(2200);
+      aviso!.classList.remove('on');
+      estado(plan!, 'depois');
+      p14!.setAttribute('data-s', 'p');
+      mostrarTela(plan!);
+      await espera(500);
+      await ir(p14!.querySelector('circle'), 900);
+      await espera(2600);
+      cur!.style.opacity = '0';
+      await espera(900);
+    }
+
+    async function laco() {
+      rodando = true;
+      while (visivel) await ciclo();
+      rodando = false;
+    }
+
+    new IntersectionObserver(
+      (es) => {
+        visivel = es[0]?.isIntersecting ?? false;
+        if (visivel && !rodando) void laco();
+      },
+      { threshold: 0.35 },
+    ).observe(demo);
+  })();
+
+  // Validacao do formulario de demonstracao
+  document.querySelectorAll<HTMLFormElement>('form[data-envio]').forEach((f) => {
+    f.addEventListener('submit', (e) => {
+      e.preventDefault();
+      let ok = true;
+      f.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('[required]').forEach(
+        (c) => {
+          const vale =
+            c instanceof HTMLInputElement && c.type === 'checkbox'
+              ? c.checked
+              : c.value.trim() !== '' && c.checkValidity();
+          c.closest('label')?.classList.toggle('erro', !vale);
+          if (!vale) ok = false;
+        },
+      );
+      const msg = f.querySelector<HTMLElement>('.form-msg');
+      if (!ok) {
+        if (msg) {
+          msg.hidden = false;
+          msg.textContent = 'Preencha os campos marcados para enviar.';
+          msg.className = 'form-msg erro';
+        }
+        f.querySelector<HTMLElement>('.erro input, .erro select, .erro textarea')?.focus();
+        return;
+      }
+      f.classList.add('enviado');
+      const conf = f.querySelector<HTMLElement>('.form-ok');
+      if (conf) {
+        conf.hidden = false;
+        conf.focus?.();
+      }
+    });
+  });
+</script>

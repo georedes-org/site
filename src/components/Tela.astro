@@ -1,0 +1,69 @@
+---
+import '../styles/prumo.css';
+import { DIMENSOES_MOCKS } from '../data/navegacao';
+
+const mocks = import.meta.glob<string>('../mocks/*.html', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+});
+
+interface Props {
+  nome: string;
+  legenda?: string;
+  classe?: string;
+  w?: number;
+  h?: number;
+  ancora?: 'esq' | 'dir';
+  kmin?: number;
+}
+
+const { nome, legenda = '', classe = '', w, h, ancora, kmin } = Astro.props;
+const chave = `../mocks/${nome}.html`;
+const html = mocks[chave];
+
+if (!html) {
+  throw new Error(`Mock nao encontrado em src/mocks/${nome}.html. Rode: python3 -I scripts/exportar-mocks.py`);
+}
+
+const [dimW, dimH] = DIMENSOES_MOCKS[nome] ?? [1160, 660];
+const largura = w ?? dimW;
+const altura = h ?? dimH;
+const eChat = nome === 'bussola-chat';
+const tipoClasse = eChat
+  ? 'tela-chat'
+  : nome === 'tablet-hoje'
+    ? 'tela-tablet'
+    : nome === 'campo-celulares'
+      ? 'tela-fone'
+      : '';
+const classesFigura = ['tela', tipoClasse, classe].filter(Boolean).join(' ');
+---
+
+<figure class={classesFigura}>
+  {eChat ? (
+    <div class="palco palco-chat">
+      <Fragment set:html={html} />
+    </div>
+  ) : (
+    <div class="palco">
+      <div class="escala-caixa">
+        <div
+          class="escala"
+          data-w={String(largura)}
+          data-h={String(altura)}
+          data-ancora={ancora}
+          data-kmin={kmin !== undefined ? String(kmin) : undefined}
+        >
+          <Fragment set:html={html} />
+        </div>
+      </div>
+    </div>
+  )}
+  {legenda && <figcaption>{legenda}</figcaption>}
+</figure>
+
+<script>
+  import { iniciarEscalas } from '../scripts/escala';
+  iniciarEscalas();
+</script>

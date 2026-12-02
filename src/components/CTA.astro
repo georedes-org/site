@@ -1,0 +1,28 @@
+---
+interface Props {
+  titulo?: string;
+  descricao?: string;
+  id?: string;
+}
+
+const {
+  titulo = 'Veja o GEO com uma obra como as suas.',
+  descricao = 'Na demonstração, seguimos uma obra do PDF do projeto ao boletim de medição, no escritório e no app da equipe.',
+  id = 'h-cta',
+} = Astro.props;
+---
+
+<section class="cta" aria-labelledby={id}>
+  <div class="wrap">
+    <div class="cta-g">
+      <div>
+        <h2 id={id}>{titulo}</h2>
+        <p class="lede">{descricao}</p>
+      </div>
+      <div class="acoes">
+        <a class="pill esc" href="/contato/">Agendar demonstração</a>
+        <a class="pill cla" href="/plataforma/">Ver a plataforma</a>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,135 @@
+<style>
+  /* painel da operação (diretoria): produção contra meta, medição, segurança, equipes e obras em atenção. Prumo: uma folha, divisões em filete, número sem cartão (base em app-planejamento.html) */
+  .pn-corpo { display: grid; grid-template-rows: auto auto 1fr auto; gap: var(--gf-e-5); padding: var(--gf-e-5) var(--gf-e-6) var(--gf-e-5); min-height: 0; overflow: hidden; }
+  .pn-pergunta { display: flex; align-items: center; gap: var(--gf-e-3); height: var(--gf-linha-compacta); padding: 0 var(--gf-e-1) 0 var(--gf-e-3); border: var(--gf-borda-largura) solid var(--gf-borda); border-radius: var(--gf-r-sm); background: var(--gf-fundo-sutil); color: var(--gf-texto-3); }
+  .pn-pergunta .gf-i { color: var(--gf-texto-1); } .pn-pergunta b { color: var(--gf-texto-1); font-weight: var(--gf-peso-forte); }
+  .pn-pergunta .digita { color: var(--gf-texto-1); } .pn-pergunta .digita::after { content: ""; display: inline-block; width: 1.5px; height: 14px; margin-left: 1px; vertical-align: -2px; background: var(--gf-acento); animation: pisca var(--gf-ciclo-pisca) steps(1) infinite; }
+  @keyframes pisca { 50% { opacity: 0; } }
+  .pn-pergunta .env { margin-left: auto; }
+  .pn-kpis { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; }
+  .pn-k { padding: 0 var(--gf-e-5); border-left: var(--gf-borda-largura) solid var(--gf-borda-sutil); } .pn-k:first-child { padding-left: 0; border-left: 0; }
+  .pn-k small { display: flex; justify-content: space-between; gap: var(--gf-e-3); color: var(--gf-texto-3); font-size: var(--gf-t-12); font-weight: var(--gf-peso-normal); }
+  .pn-k b { display: block; margin-top: var(--gf-e-1); font-size: var(--gf-t-22); font-weight: var(--gf-peso-forte); letter-spacing: var(--gf-tracking-titulo); font-variant-numeric: tabular-nums; line-height: var(--gf-entrelinha-justa); }
+  .pn-k span { font-size: var(--gf-t-12); color: var(--gf-texto-2); }
+  .pn-k .up { color: var(--gf-st-concluida-texto); font-weight: var(--gf-peso-medio); }
+  .pn-k .meta { margin-top: var(--gf-e-3); height: var(--gf-e-1); border-radius: var(--gf-r-pilula); background: var(--gf-fundo-progresso); position: relative; overflow: hidden; }
+  .pn-k .meta i { position: absolute; inset: 0 auto 0 0; width: 81.9%; background: var(--gf-texto-1); border-radius: var(--gf-r-pilula); }
+  .pn-baixo { display: grid; grid-template-columns: 1.55fr 1fr; gap: var(--gf-e-6); min-height: 0; padding-top: var(--gf-e-5); border-top: var(--gf-borda-largura) solid var(--gf-borda-sutil); }
+  .pn-card { min-height: 0; display: flex; flex-direction: column; }
+  .pn-card [data-mh="5"] { display: flex; align-items: center; gap: var(--gf-e-3); height: var(--gf-linha-nav); font-size: var(--gf-t-14); font-weight: var(--gf-peso-forte); }
+  .pn-card h5 span { margin-left: auto; font-weight: var(--gf-peso-normal); font-size: var(--gf-t-12); color: var(--gf-texto-3); }
+  .pn-card [data-mh="5"] .leg { display: inline-flex; align-items: center; gap: var(--gf-e-1); margin-left: var(--gf-e-3); }
+  .pn-card [data-mh="5"] .leg + .leg { margin-left: 0; } .pn-card [data-mh="5"] .leg ~ span:last-child { margin-left: auto; }
+  .pn-card [data-mh="5"] .leg i { width: 8px; height: 8px; border-radius: var(--gf-e-0); background: var(--gf-g-400); } .pn-card [data-mh="5"] .leg i.m { background: none; width: 12px; height: 0; border-top: var(--gf-borda-largura) dashed var(--gf-g-700); border-radius: 0; }
+  .pn-graf { flex: 1; margin-top: var(--gf-e-2); min-height: 0; }
+  .pn-graf svg { width: 100%; height: 100%; }
+  .pn-graf .b { fill: var(--gf-g-400); } .pn-graf .b.f { fill: var(--gf-g-100); } .pn-graf .b.h { fill: var(--gf-acento); }
+  .pn-graf .ml { stroke: var(--gf-g-700); stroke-width: 1.2; stroke-dasharray: 4 3; fill: none; } .pn-graf .gl { stroke: var(--gf-grafico-grade); stroke-width: 1; fill: none; }
+  .pn-graf text { font-family: var(--gf-fonte-ui); font-size: var(--gf-t-11); fill: var(--gf-texto-3); }
+  .pn-eq div { display: grid; grid-template-columns: 1fr auto; gap: var(--gf-e-3); align-items: center; min-height: 32px; border-bottom: var(--gf-borda-largura) solid var(--gf-borda-sutil); font-size: var(--gf-t-12); }
+  .pn-eq div:last-child { border-bottom: 0; }
+  .pn-eq b { font-family: var(--gf-fonte-mono); font-weight: var(--gf-peso-medio); font-size: var(--gf-t-12); margin-right: var(--gf-e-3); } .pn-eq small { color: var(--gf-texto-3); font-size: var(--gf-t-12); }
+  .pn-eq em { font-style: normal; font-size: var(--gf-t-12); display: inline-flex; align-items: center; gap: var(--gf-e-2); white-space: nowrap; color: var(--gf-texto-1); } .pn-eq em .gf-i { width: var(--gf-icone-14); height: var(--gf-icone-14); }
+  .pn-atencao { display: grid; grid-template-columns: repeat(3, 1fr); padding-top: var(--gf-e-4); border-top: var(--gf-borda-largura) solid var(--gf-borda-sutil); }
+  .pn-at { display: flex; gap: var(--gf-e-3); align-items: flex-start; padding: 0 var(--gf-e-5); border-left: var(--gf-borda-largura) solid var(--gf-borda-sutil); font-size: var(--gf-t-12); } .pn-at:first-child { padding-left: 0; border-left: 0; }
+  .pn-at .gf-i { margin-top: 1px; }
+  .pn-at b { display: block; font-weight: var(--gf-peso-forte); font-size: var(--gf-t-13); } .pn-at span { color: var(--gf-texto-2); }
+  .pn-wrap { position: relative; }
+  /* quando a Bússola responde, o painel atrás fica velado: a resposta é o assunto, o painel continua visível */
+  .pn-wrap::after { content: ""; position: absolute; z-index: 4; left: 0; right: 0; top: 56px; bottom: 0; background: var(--gf-fundo-tela); opacity: 0; pointer-events: none; transition: opacity var(--gf-dur-3); }
+  .pn-wrap:has(.pn-resposta.on)::after { opacity: .76; }
+  .pn-resposta { position: absolute; z-index: 5; left: var(--gf-e-6); right: var(--gf-e-6); top: 60px; padding: var(--gf-e-4) var(--gf-e-5) var(--gf-e-3); border-radius: var(--gf-r-md); background: var(--gf-fundo-elevado); border: var(--gf-borda-largura) solid var(--gf-borda); box-shadow: var(--gf-sombra-menu); opacity: 0; transform: translateY(-6px); transition: opacity var(--gf-dur-3), transform var(--gf-dur-3) var(--gf-ease); pointer-events: none; }
+  .pn-resposta.on { opacity: 1; transform: none; }
+  .pn-resposta .q { display: flex; align-items: center; gap: var(--gf-e-3); font-size: var(--gf-t-12); color: var(--gf-texto-3); }
+  .pn-resposta .q .gf-i { color: var(--gf-texto-1); }
+  .pn-resposta p { margin: var(--gf-e-2) 0 var(--gf-e-3); font-size: var(--gf-t-14); } .pn-resposta p b { font-weight: var(--gf-peso-forte); }
+  .pn-resposta table { width: 100%; border-collapse: collapse; font-size: var(--gf-t-13); }
+  .pn-resposta td { padding: var(--gf-e-3) 0; border-top: var(--gf-borda-largura) solid var(--gf-borda-sutil); } .pn-resposta td b { font-family: var(--gf-fonte-mono); font-size: var(--gf-t-12); font-weight: var(--gf-peso-medio); } .pn-resposta td small { display: block; color: var(--gf-texto-3); font-size: var(--gf-t-12); }
+  .pn-resposta td.n { text-align: right; font-weight: var(--gf-peso-medio); font-variant-numeric: tabular-nums; } .pn-resposta td.d { text-align: right; color: var(--gf-st-atrasada-texto); font-weight: var(--gf-peso-medio); width: 80px; }
+  .pn-resposta .pe { display: flex; align-items: center; gap: var(--gf-e-3); margin-top: var(--gf-e-3); }
+  .pn-resposta .pe .gf-btn { height: var(--gf-linha-compacta); }
+  .pn-resposta .pe small { margin-left: auto; color: var(--gf-texto-3); font-size: var(--gf-t-12); }
+</style>
+<div class="gf app" role="img" aria-label="Painel da operação do GEO para a diretoria: produção do mês contra a meta, valor a medir, turnos com APR, produção por dia, equipes em campo agora e obras que pedem atenção.">
+  <div class="app-trilho"><span class="ws"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><mask id="gm-p" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff"/><polyline points="25,69 40,37 60,55 78,27" fill="none" stroke="#000" stroke-width="15" stroke-linejoin="round" stroke-linecap="round"/><circle cx="25" cy="69" r="13" fill="#000"/><circle cx="40" cy="37" r="13" fill="#000"/><circle cx="60" cy="55" r="13" fill="#000"/><circle cx="78" cy="27" r="13" fill="#000"/></mask></defs><g fill="currentColor" fill-opacity=".72" mask="url(#gm-p)"><circle cx="18.8" cy="38.8" r="4.1"/><circle cx="12.5" cy="50.0" r="3.7"/><circle cx="18.8" cy="61.2" r="3.7"/><circle cx="31.2" cy="16.2" r="4.0"/><circle cx="25.0" cy="27.5" r="4.2"/><circle cx="31.2" cy="38.8" r="4.3"/><circle cx="25.0" cy="50.0" r="4.1"/><circle cx="31.2" cy="61.2" r="3.9"/><circle cx="25.0" cy="72.5" r="3.3"/><circle cx="31.2" cy="83.8" r="2.7"/><circle cx="43.8" cy="16.2" r="4.1"/><circle cx="37.5" cy="27.5" r="4.3"/><circle cx="43.8" cy="38.8" r="4.3"/><circle cx="37.5" cy="50.0" r="4.2"/><circle cx="43.8" cy="61.2" r="3.8"/><circle cx="37.5" cy="72.5" r="3.4"/><circle cx="43.8" cy="83.8" r="2.7"/><circle cx="56.2" cy="16.2" r="3.9"/><circle cx="50.0" cy="27.5" r="4.2"/><circle cx="56.2" cy="38.8" r="4.1"/><circle cx="50.0" cy="50.0" r="4.1"/><circle cx="56.2" cy="61.2" r="3.6"/><circle cx="50.0" cy="72.5" r="3.3"/><circle cx="56.2" cy="83.8" r="2.5"/><circle cx="68.8" cy="16.2" r="3.4"/><circle cx="62.5" cy="27.5" r="3.9"/><circle cx="68.8" cy="38.8" r="3.7"/><circle cx="62.5" cy="50.0" r="3.8"/><circle cx="68.8" cy="61.2" r="3.3"/><circle cx="62.5" cy="72.5" r="3.0"/><circle cx="68.8" cy="83.8" r="2.3"/><circle cx="75.0" cy="27.5" r="3.4"/><circle cx="81.2" cy="38.8" r="3.1"/><circle cx="75.0" cy="50.0" r="3.3"/><circle cx="81.2" cy="61.2" r="2.6"/><circle cx="75.0" cy="72.5" r="2.5"/><circle cx="87.5" cy="50.0" r="2.5"/></g><polyline points="25,69 40,37 60,55 78,27" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="25" cy="69" r="8.5" fill="currentColor"/><circle cx="40" cy="37" r="8.5" fill="currentColor"/><circle cx="60" cy="55" r="8.5" fill="currentColor"/><circle cx="78" cy="27" r="8.5" fill="#FF3B30"/></svg></span><i class="on"><svg class="gf-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></i><i class="m-obras"><svg class="gf-i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2v12M1.5 5h6M7.5 5C10 8.4 12.5 8.4 14.5 5.6M7.5 8.4C10 11.8 12.5 11.8 14.5 9" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg></i><i class="m-obras"><svg class="gf-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg></i><i class="m-execucao"><svg class="gf-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg></i><i class="m-obras"><svg class="gf-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg></i><i class="m-obras"><svg class="gf-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17V7"/><path d="M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8"/><path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z"/></svg></i><i class="m-almoxarifado"><svg class="gf-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"/><path d="m7.5 4.27 9 5.15"/></svg></i><i class="m-frota"><svg class="gf-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg></i><i class="m-sst"><svg class="gf-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></i><i class="m-financeiro"><svg class="gf-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></i><i class="m-dp"><svg class="gf-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></i><i class="m-chamados"><svg class="gf-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/><circle cx="12" cy="12" r="4"/></svg></i><i><svg class="gf-i" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></i><i class="m-automacoes"><svg class="gf-i" viewBox="0 0 24 24" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg></i><i><svg class="gf-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></i><span class="sep"></span><i><svg class="gf-i" viewBox="0 0 24 24" aria-hidden="true"><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/><circle cx="12" cy="12" r="10"/></svg></i><div class="baixo"><i><svg class="gf-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg><b></b></i><i><svg class="gf-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></i><span class="eu"><span class="gf-av gf-av--24 gf-av--3 gf-av--foto" title="Renata Alves"><img src="/fotos/p-renata-alves.jpg" alt="" loading="lazy"></span></span></div></div>
+  <div class="app-topo">
+    <div class="mig"><b>Painel da operação</b></div>
+    <span class="gf-etiqueta">Novembro de 2026</span>
+    <div class="dir">
+      <span class="gf-av-grupo"><span class="gf-av gf-av--24 gf-av--3" title="Helena Prates">HP</span><span class="gf-av gf-av--24 gf-av--2" title="Marcos Vieira">MV</span></span>
+      <span class="bt">Exportar</span>
+      <span class="bt esc">Compartilhar painel</span>
+    </div>
+  </div>
+  <div class="app-corpo pn-corpo pn-wrap">
+    <div class="pn-pergunta"><svg class="gf-i" viewBox="0 0 24 24" aria-hidden="true"><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/><circle cx="12" cy="12" r="10"/></svg><b>Bússola</b><span class="digita" data-texto="Quais obras têm medição parada há mais de 10 dias?">Quais obras têm medição parada há mais de 10 dias?</span><span class="env gf-btn gf-btn--primario">Perguntar</span></div>
+    <div class="pn-resposta" aria-hidden="true">
+      <div class="q"><svg class="gf-i gf-i--14" viewBox="0 0 24 24" aria-hidden="true"><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/><circle cx="12" cy="12" r="10"/></svg>Bússola respondeu com os dados que o seu perfil pode ver</div>
+      <p><b>2 obras</b> têm serviço concluído e sem medição há mais de 10 dias, somando <b>R$ 31.120,00</b>.</p>
+      <table><tbody>
+        <tr><td><b>7000007</b><small>Iluminação da Av. Central, 6 serviços</small></td><td class="n">R$ 11.240,00</td><td class="d">15 dias</td></tr>
+        <tr><td><b>7000002</b><small>Distrito Industrial, 5 serviços</small></td><td class="n">R$ 19.880,00</td><td class="d">12 dias</td></tr>
+      </tbody></table>
+      <div class="pe"><span class="gf-btn gf-btn--primario">Abrir na fila A medir</span><span class="gf-btn gf-btn--secundario">Avisar a medição</span><small>Nada é gravado sem a sua confirmação</small></div>
+    </div>
+    <div class="pn-kpis">
+      <div class="pn-k"><small>Produção do mês <span>meta R$ 2,10 mi</span></small><b>R$ 1,72 mi</b><span><span class="up">81,9% da meta</span>, faltam 6 dias úteis</span><div class="meta"><i></i></div></div>
+      <div class="pn-k"><small>Medido no mês</small><b>R$ 1,22 mi</b><span><span class="up">+14%</span> sobre outubro</span></div>
+      <div class="pn-k"><small>A medir</small><b>R$ 612 mil</b><span>186 serviços com foto aprovada</span></div>
+      <div class="pn-k"><small>Turnos com APR</small><b>412 de 412</b><span>Nenhum serviço lançado sem APR</span></div>
+    </div>
+    <div class="pn-baixo">
+      <div class="pn-card"><div data-mh="5">Produção por dia <span class="leg"><i></i>Executado</span><span class="leg"><i class="m"></i>Meta diária</span><span>R$ mil</span></div>
+        <div class="pn-graf"><svg viewBox="0 0 560 270" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <text x="0" y="249.0">0</text><path d="M30 246.0H560" class="gl"/>
+<text x="0" y="169.7">50</text><path d="M30 166.7H560" class="gl"/>
+<text x="0" y="90.3">100</text><path d="M30 87.3H560" class="gl"/>
+<text x="0" y="11.0">150</text><path d="M30 8.0H560" class="gl"/>
+<rect class="b" x="35.8" y="93.6" width="14.8" height="152.4" rx="2.5"/>
+<text x="43.2" y="264" text-anchor="middle">3</text>
+<rect class="b" x="62.3" y="80.9" width="14.8" height="165.1" rx="2.5"/>
+<rect class="b" x="88.8" y="106.4" width="14.8" height="139.6" rx="2.5"/>
+<text x="96.2" y="264" text-anchor="middle">5</text>
+<rect class="b" x="115.3" y="54.1" width="14.8" height="191.9" rx="2.5"/>
+<rect class="b" x="141.8" y="68.3" width="14.8" height="177.7" rx="2.5"/>
+<text x="149.2" y="264" text-anchor="middle">9</text>
+<rect class="b" x="168.3" y="89.0" width="14.8" height="157.0" rx="2.5"/>
+<rect class="b" x="194.8" y="38.2" width="14.8" height="207.8" rx="2.5"/>
+<text x="202.2" y="264" text-anchor="middle">11</text>
+<rect class="b" x="221.3" y="74.7" width="14.8" height="171.3" rx="2.5"/>
+<rect class="b" x="247.8" y="98.5" width="14.8" height="147.5" rx="2.5"/>
+<text x="255.2" y="264" text-anchor="middle">13</text>
+<rect class="b" x="274.3" y="60.3" width="14.8" height="185.7" rx="2.5"/>
+<rect class="b" x="300.8" y="46.0" width="14.8" height="200.0" rx="2.5"/>
+<text x="308.2" y="264" text-anchor="middle">17</text>
+<rect class="b" x="327.3" y="84.1" width="14.8" height="161.9" rx="2.5"/>
+<rect class="b" x="353.8" y="27.1" width="14.8" height="218.9" rx="2.5"/>
+<text x="361.2" y="264" text-anchor="middle">19</text>
+<rect class="b" x="380.3" y="63.5" width="14.8" height="182.5" rx="2.5"/>
+<rect class="b h" x="406.8" y="144.4" width="14.8" height="101.6" rx="2.5"/>
+<text x="414.2" y="264" text-anchor="middle">23</text>
+<rect class="b f" x="433.3" y="87.3" width="14.8" height="158.7" rx="2.5"/>
+<rect class="b f" x="459.8" y="87.3" width="14.8" height="158.7" rx="2.5"/>
+<text x="467.2" y="264" text-anchor="middle">25</text>
+<rect class="b f" x="486.3" y="87.3" width="14.8" height="158.7" rx="2.5"/>
+<rect class="b f" x="512.8" y="87.3" width="14.8" height="158.7" rx="2.5"/>
+<text x="520.2" y="264" text-anchor="middle">27</text>
+<rect class="b f" x="539.3" y="87.3" width="14.8" height="158.7" rx="2.5"/>
+<path class="ml" d="M30 87.3H560"/>
+        </svg></div>
+      </div>
+      <div class="pn-card pn-eq"><div data-mh="5">Equipes agora <span>9 em campo</span></div>
+        <div><span><b>FIC-02</b><small>7000001, ponto 14</small></span><em><svg class="gf-i gf-st-execucao gf-i--14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 4.4a3.6 3.6 0 0 1 0 7.2z" fill="currentColor"/></svg>Em execução</em></div>
+        <div><span><b>FIC-01</b><small>7000003, ponto 5</small></span><em><svg class="gf-i gf-st-execucao gf-i--14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 4.4a3.6 3.6 0 0 1 0 7.2z" fill="currentColor"/></svg>Em execução</em></div>
+        <div><span><b>FIC-03</b><small>7000002, a caminho</small></span><em><svg class="gf-i gf-st-programada gf-i--14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke-width="1.25"/><path d="M8 5v3h2.5" fill="none" stroke-width="1.25"/></svg>A caminho</em></div>
+        <div><span><b>LM-01</b><small>Aguardando desligamento</small></span><em><svg class="gf-i gf-st-paralisada gf-i--14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="M6.3 5.6v4.8M9.7 5.6v4.8" stroke="var(--gf-icone-sobre-solido)" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Parada</em></div>
+        <div><span><b>FIC-04</b><small>7000005, ponto 2</small></span><em><svg class="gf-i gf-st-execucao gf-i--14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 4.4a3.6 3.6 0 0 1 0 7.2z" fill="currentColor"/></svg>Em execução</em></div>
+      </div>
+    </div>
+    <div class="pn-atencao">
+      <div class="pn-at"><svg class="gf-i gf-st-atrasada gf-i--14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 4.8V8l2 1.3" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>7000002 Distrito Industrial</b><span>Medição esperando há 12 dias</span></span></div>
+      <div class="pn-at"><svg class="gf-i gf-st-atrasada gf-i--14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 4.8V8l2 1.3" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>7000001 Jardim das Acácias</b><span>Ponto 18 atrasado desde 18/11</span></span></div>
+      <div class="pn-at"><svg class="gf-i gf-st-espera gf-i--14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke-width="1.25"/><path d="M6 8h.01M8 8h.01M10 8h.01" stroke-width="2"/></svg><span><b>7000006 Faixa do alimentador 12</b><span>4 pontos ainda sem kit</span></span></div>
+    </div>
+  </div>
+</div>

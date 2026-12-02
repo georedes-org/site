@@ -1,0 +1,77 @@
+# georedes (GEO)
+
+> O GEO organiza as obras de rede elétrica das prestadoras que constroem e mantêm redes de distribuição de energia, do projeto em PDF ao boletim de medição. O escritório planeja, programa, revisa fotos e acompanha todas as áreas no mesmo sistema; as equipes executam e registram no app de campo, mesmo sem sinal.
+
+Cada empresa cliente recebe uma instalação dedicada do GEO, configurada com seus contratos, kits construtivos, perfis de acesso e checklists. O sistema reúne dez áreas no mesmo login, o app de campo para tablet e celular (Android e iPhone, instalado pelo navegador) e a Bússola, assistente de IA que consulta os dados permitidos pelo perfil da pessoa e só grava depois da confirmação.
+
+## Páginas principais
+
+- [Início](https://georedes.com.br/): Visão geral do GEO, demonstração interativa, fluxo da obra, app de campo, Bússola, dez áreas, implantação e perguntas frequentes.
+- [Plataforma](https://georedes.com.br/plataforma/): As dez áreas do GEO, o app de campo e a Bússola no mesmo login, com as onze etapas da obra em quatro fases.
+- [App de campo](https://georedes.com.br/app-de-campo/): Turno, APR, pontos, fotos com carimbo e relatório do dia no tablet ou celular, com ou sem sinal.
+- [Para quem é](https://georedes.com.br/para-quem-e/): O que cada área da prestadora de redes elétricas faz no GEO.
+- [Implantação](https://georedes.com.br/implantacao/): Diagnóstico, configuração com kits e contratos, importação por planilha, treinamento e operação acompanhada.
+- [Segurança e dados](https://georedes.com.br/seguranca-e-dados/): Instalação dedicada por empresa, acesso por perfil, Bússola com confirmação, sincronismo sem perda e histórico de ações.
+- [Agendar demonstração](https://georedes.com.br/contato/): Contato para ver o GEO com uma obra parecida com as da sua empresa.
+- [Entrar no GEO](https://georedes.com.br/entrar/): Como acessar o endereço dedicado da empresa no sistema web e no app de campo.
+- [Novidades](https://georedes.com.br/novidades/): Recursos novos, melhorias e o que está em desenvolvimento no GEO.
+- [Glossário](https://georedes.com.br/glossario/): Termos do setor elétrico e do GEO, como APR, As Built, kit construtivo, valor congelado e medição por competência.
+- [Status do sistema](https://georedes.com.br/status/): Situação do sistema web, app de campo, Bússola, automações e e-mails, com histórico de incidentes.
+
+## Módulos da plataforma
+
+- [Planejamento](https://georedes.com.br/planejamento/): Pontos, vãos e kits marcados no PDF do projeto, com orçamento na hora.
+- [Programação](https://georedes.com.br/programacao/): Agenda por equipe, projeção da meta e valor congelado ao programar.
+- [Acompanhamento de campo](https://georedes.com.br/acompanhamento/): Boletim das equipes, turnos com APR e produção × meta.
+- [Fotos e As Built](https://georedes.com.br/documentacao/): Book de fotos por ponto, revisão antes de medir e ficha As Built.
+- [Medição e fechamento](https://georedes.com.br/medicao/): Fila A medir, medição parcial ou por ciclo, estorno e relatório detalhado.
+- [Painéis da diretoria](https://georedes.com.br/painel/): Produção × meta, carteira, medição, frota e segurança.
+- [Almoxarifado](https://georedes.com.br/almoxarifado/): Solicitação, entrega com série, devolução e saldo por obra.
+- [Frota](https://georedes.com.br/frota/): Checklist, ordens de serviço, abastecimento, preventiva e telemetria.
+- [Segurança do trabalho](https://georedes.com.br/seguranca-do-trabalho/): APR no app, inspeções, desvios com prazo e painéis de acidentalidade.
+- [Financeiro](https://georedes.com.br/financeiro/): Pedidos de compra e pagamento, aprovação por e-mail e contratos.
+- [Departamento Pessoal](https://georedes.com.br/departamento-pessoal/): Quadro de pessoal, descontos em folha e medidas disciplinares.
+- [Chamados](https://georedes.com.br/chamados/): Chamados por tópico, com protocolo, fila da central e SLA.
+- [Comunicação](https://georedes.com.br/comunicacao/): Mural com "Li e entendi", público por perfil e notificações em tempo real.
+- [Administração](https://georedes.com.br/administracao/): Usuários, perfis de acesso, sincronismo do app e status do sistema.
+- [Bússola](https://georedes.com.br/bussola/): Assistente de IA que responde com os dados da operação.
+- [Automações](https://georedes.com.br/automacoes/): Editor visual de fluxos com gatilhos, consultas, IA, e-mail e aprovações.
+
+## Blog
+
+- [Blog do GEO](https://georedes.com.br/blog/): Artigos do time de produto sobre a obra de rede elétrica, do projeto à medição.
+- [A Bússola lê os pontos numerados do projeto](https://georedes.com.br/blog/bussola-le-o-projeto/): Leitura dos pontos numerados do PDF no planejamento com revisão e confirmação antes de gravar.
+- [Monte um resumo semanal de desvios por e-mail, sem programar](https://georedes.com.br/blog/automacao-resumo-de-desvios/): Passo a passo no editor visual de Automações com resumo pela Bússola.
+- [O Boletim das Equipes: a foto do dia da operação](https://georedes.com.br/blog/boletim-das-equipes/): Situação de cada equipe agora, meta do dia, APR pendente e turnos abertos.
+- [Saldo de material por obra: entregue, aplicado e devolvido](https://georedes.com.br/blog/saldo-de-material-por-obra/): Rastro do material do pedido à devolução e cálculo do saldo por obra.
+- [Planejar pontos, vãos e kits em cima do PDF do projeto](https://georedes.com.br/blog/planejar-sobre-o-projeto/): Levantamento na folha do projeto, orçamento na hora e pré-fechamento.
+- [Foto com carimbo e revisão antes de medir](https://georedes.com.br/blog/foto-com-carimbo/): Carimbo com obra, ponto, data e GPS e revisão das evidências antes da medição.
+- [Como o app de campo trabalha sem sinal do começo ao fim](https://georedes.com.br/blog/campo-sem-sinal/): Execução offline no aparelho, envio único em ordem ao reconectar e tratamento de recusas.
+- [A APR em passos no tablet, antes de qualquer apontamento](https://georedes.com.br/blog/apr-no-tablet/): Bloqueio do apontamento sem APR concluída e registro de obra sem condição.
+- [O preço do serviço não muda depois de programado](https://georedes.com.br/blog/valor-congelado/): Valor congelado na programação mantido na reprogramação e na medição.
+
+## Central de ajuda
+
+- [Central de ajuda](https://georedes.com.br/ajuda/): Passo a passo das telas do GEO, no escritório e no app da equipe.
+- [Fazer o primeiro acesso ao GEO](https://georedes.com.br/ajuda/primeiro-acesso/): Diferença entre usuário web e de campo, menu por perfil e troca de tema.
+- [Instalar o app de campo no Android e no iPhone](https://georedes.com.br/ajuda/instalar-o-app/): Instalação pelo navegador na tela inicial do tablet ou celular, sem loja.
+- [Ir direto a qualquer tela com a busca e os atalhos](https://georedes.com.br/ajuda/busca-de-telas/): Uso do Ctrl+K, favoritos e filtros compartilhados por link.
+- [Abrir o turno e fazer a APR no app](https://georedes.com.br/ajuda/abrir-turno-e-apr/): Conferência de veículo e pessoas, abertura de turno e assinatura da APR.
+- [Apontar pontos e tirar as fotos pedidas](https://georedes.com.br/ajuda/apontar-pontos-e-fotos/): Apontamento de ponto, fotos com carimbo e leitura de série por QR.
+- [Trabalhar sem sinal no app de campo](https://georedes.com.br/ajuda/trabalhar-sem-sinal/): Operação offline e sincronismo automático quando a conexão volta.
+- [Refazer uma foto reprovada](https://georedes.com.br/ajuda/refazer-foto-reprovada/): Onde a pendência aparece no app e como refazer a evidência.
+- [Registrar uma execução avulsa](https://georedes.com.br/ajuda/execucao-avulsa/): Apontamento de obra fora da agenda com motivo, indo para medição.
+- [Fechar o dia com o relatório diário](https://georedes.com.br/ajuda/fechar-o-dia/): Revisão do relatório diário montado e encerramento do turno.
+- [Importar obras por planilha](https://georedes.com.br/ajuda/importar-obras-por-planilha/): Conferência linha a linha antes de cadastrar ou atualizar obras em lote.
+- [Programar uma equipe](https://georedes.com.br/ajuda/programar-uma-equipe/): Escolha de pontos, período, equipe, projeção da meta e valor congelado.
+- [Reprogramar ou cancelar uma programação com motivo](https://georedes.com.br/ajuda/reprogramar-com-motivo/): Alteração de período ou equipe mantendo o valor congelado e o histórico.
+- [Revisar fotos antes de medir](https://georedes.com.br/ajuda/revisar-fotos/): Aprovação e reprovação com inconformidade e retorno ao app.
+- [Gerar uma medição parcial ou por ciclo](https://georedes.com.br/ajuda/gerar-medicao/): Medição na fila A medir pelo valor congelado e estorno com justificativa.
+- [Aprovar um pedido pelo link do e-mail](https://georedes.com.br/ajuda/aprovar-pelo-email/): Decisão direta pelo e-mail sem entrar no sistema, respeitando o teto do pedido.
+- [Definir o que cada perfil de acesso vê e faz](https://georedes.com.br/ajuda/perfis-de-acesso/): Permissões por módulo e ação no menu, na busca e na Bússola.
+- [Tratar um registro recusado no sincronismo](https://georedes.com.br/ajuda/registro-recusado-no-sincronismo/): Resolução e reenvio de registros do app recusados pelo servidor.
+
+## Optional
+
+- [Política de privacidade](https://georedes.com.br/privacidade/): Dados pessoais tratados no GEO, finalidades, prazos e direitos conforme a LGPD.
+- [Termos de uso](https://georedes.com.br/termos/): Regras de uso do sistema web, do app de campo e da Bússola.

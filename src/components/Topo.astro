@@ -1,0 +1,247 @@
+---
+import Logo from './Logo.astro';
+import {
+  GRUPOS_MODULOS,
+  ICONES,
+  MODULOS_MENU,
+  POSTS_INICIO,
+  RECURSOS_MENU,
+} from '../data/navegacao';
+
+const atual = Astro.url.pathname;
+const ultimoPost = POSTS_INICIO[0];
+
+function eAtual(href: string): 'page' | undefined {
+  return atual === href ? 'page' : undefined;
+}
+---
+
+<header class="topo">
+  <div class="aviso" role="region" aria-label="Novidade">
+    <em>Novo</em>
+    <span>A Bússola lê o projeto em PDF<span class="lg"> e marca os pontos para o projetista revisar</span>.</span>
+    <a href="/blog/bussola-le-o-projeto/">Ver<span class="lg"> como funciona</span></a>
+    <button type="button" aria-label="Fechar o aviso">×</button>
+  </div>
+  <script is:inline>
+    (() => {
+      try {
+        if (sessionStorage.getItem('geo-aviso') === 'fechado') {
+          const av = document.querySelector('.aviso');
+          if (av) av.hidden = true;
+          document.body.classList.remove('com-aviso');
+        }
+      } catch {}
+    })();
+  </script>
+
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="georedes.com.br, início">
+      <Logo maskId="geo-marca-mascara-topo" />
+    </a>
+    <nav id="nav-principal" aria-label="Principal">
+      <button class="mm-gatilho" type="button" aria-expanded="false" aria-controls="mm">
+        Plataforma
+        <svg viewBox="0 0 10 10" aria-hidden="true">
+          <path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
+      </button>
+      <a class="so-cel" href="/plataforma/" aria-current={eAtual('/plataforma/')}>Plataforma</a>
+      <a href="/app-de-campo/" aria-current={eAtual('/app-de-campo/')}>App de campo</a>
+      <a href="/para-quem-e/" aria-current={eAtual('/para-quem-e/')}>Para quem é</a>
+      <a href="/implantacao/" aria-current={eAtual('/implantacao/')}>Implantação</a>
+      <button class="mm-gatilho" type="button" aria-expanded="false" aria-controls="mr">
+        Recursos
+        <svg viewBox="0 0 10 10" aria-hidden="true">
+          <path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
+      </button>
+      <a class="so-cel" href="/blog/" aria-current={eAtual('/blog/')}>Blog</a>
+      <a class="so-cel" href="/ajuda/" aria-current={eAtual('/ajuda/')}>Central de ajuda</a>
+      <a class="so-cel" href="/novidades/" aria-current={eAtual('/novidades/')}>Novidades</a>
+      <a class="so-cel" href="/contato/" aria-current={eAtual('/contato/')}>Contato</a>
+    </nav>
+    <div class="dir">
+      <a class="entrar" href="/entrar/" aria-current={eAtual('/entrar/')}>Entrar</a>
+      <a class="pill esc" href="/contato/">Agendar demonstração</a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="nav-principal">Menu</button>
+    </div>
+  </div>
+
+  <div class="mm" id="mm" role="region" aria-label="Módulos do GEO">
+    <div class="mm-mods">
+      {GRUPOS_MODULOS.map((grupo) => (
+        <div class="mm-col">
+          <p class="mm-titulo">{grupo}</p>
+          {MODULOS_MENU.filter((m) => m.grupo === grupo).map((m) => {
+            const href = `/${m.slug}/`;
+            return (
+              <a href={href} aria-current={eAtual(href)}>
+                <i>
+                  <svg class="ico-s" viewBox="0 0 20 20" aria-hidden="true" set:html={ICONES[m.slug]} />
+                </i>
+                <span>
+                  <b>{m.nome}</b>
+                  <small>{m.resumo}</small>
+                </span>
+              </a>
+            );
+          })}
+        </div>
+      ))}
+    </div>
+    <div class="mm-dest">
+      <small>Bússola, a assistente do GEO</small>
+      <b>Pergunte em vez de pedir relatório.</b>
+      <span class="bal">Quem está parado hoje?</span>
+      <div class="resp">
+        <b>2 equipes paradas agora</b>
+        <div><span>LM-01, aguardando desligamento</span><em>08:10</em></div>
+        <div><span>MNT-02, sem condição</span><em>10:35</em></div>
+      </div>
+      <a href="/bussola/">Conhecer a Bússola</a>
+    </div>
+    <div class="mm-pe">
+      <a href="/plataforma/">Visão geral da plataforma</a>
+      <a href="/ajuda/instalar-o-app/">Instalar o app de campo</a>
+      <a href="/novidades/">Novidades</a>
+      <a href="/status/"><i></i>Status do sistema</a>
+    </div>
+  </div>
+
+  <div class="mm mm-rec" id="mr" role="region" aria-label="Recursos">
+    <div class="mr-lista">
+      {RECURSOS_MENU.map((r) => (
+        <a href={r.href} aria-current={eAtual(r.href)}>
+          <i>
+            <svg class="ico-s" viewBox="0 0 20 20" aria-hidden="true" set:html={ICONES[r.chave]} />
+          </i>
+          <span>
+            <b>{r.nome}</b>
+            <small>{r.descricao}</small>
+          </span>
+        </a>
+      ))}
+    </div>
+    {ultimoPost && (
+      <a class="mr-post" href={`/blog/${ultimoPost.slug}/`}>
+        <small>No blog</small>
+        <b>{ultimoPost.titulo}</b>
+        <span>{ultimoPost.resumo}</span>
+      </a>
+    )}
+  </div>
+</header>
+
+<script>
+  // Fechar faixa de novidade (memoriza na aba atual)
+  const aviso = document.querySelector<HTMLElement>('.aviso');
+  if (aviso) {
+    aviso.querySelector('button')?.addEventListener('click', () => {
+      aviso.hidden = true;
+      document.body.classList.remove('com-aviso');
+      try {
+        sessionStorage.setItem('geo-aviso', 'fechado');
+      } catch {}
+    });
+  }
+
+  // Menu mobile e estado ao rolar
+  const topo = document.querySelector<HTMLElement>('.topo');
+  const botaoMenu = document.querySelector<HTMLButtonElement>('.topo .menu');
+  if (topo && botaoMenu) {
+    const alternar = (abrir?: boolean) => {
+      const aberto = topo.classList.toggle('aberto', abrir);
+      botaoMenu.setAttribute('aria-expanded', String(aberto));
+      botaoMenu.textContent = aberto ? 'Fechar' : 'Menu';
+    };
+    botaoMenu.addEventListener('click', () => alternar());
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && topo.classList.contains('aberto')) {
+        alternar(false);
+        botaoMenu.focus();
+      }
+    });
+    window.addEventListener('scroll', () => topo.classList.toggle('rolou', window.scrollY > 8), {
+      passive: true,
+    });
+  }
+
+  // Menus suspensos Plataforma e Recursos
+  const pares = Array.from(document.querySelectorAll<HTMLButtonElement>('.mm-gatilho'))
+    .map((bt) => {
+      const id = bt.getAttribute('aria-controls');
+      const mm = id ? document.getElementById(id) : null;
+      return mm ? ([bt, mm] as const) : null;
+    })
+    .filter((par): par is readonly [HTMLButtonElement, HTMLElement] => par !== null);
+
+  const fecharTodos = (exceto?: HTMLElement) => {
+    pares.forEach(([b, m]) => {
+      if (m !== exceto) {
+        m.classList.remove('on');
+        b.setAttribute('aria-expanded', 'false');
+      }
+    });
+  };
+
+  pares.forEach(([bt, mm]) => {
+    let t: ReturnType<typeof setTimeout> | undefined;
+    let abertoPorHoverEm = 0;
+    const abrir = (porHover = false) => {
+      clearTimeout(t);
+      fecharTodos(mm);
+      mm.classList.add('on');
+      bt.setAttribute('aria-expanded', 'true');
+      if (porHover) abertoPorHoverEm = Date.now();
+    };
+    const fechar = () => {
+      t = setTimeout(() => {
+        mm.classList.remove('on');
+        bt.setAttribute('aria-expanded', 'false');
+      }, 160);
+    };
+    bt.addEventListener('mouseenter', () => abrir(true));
+    bt.addEventListener('mouseleave', fechar);
+    mm.addEventListener('mouseenter', () => abrir(false));
+    mm.addEventListener('mouseleave', fechar);
+    bt.addEventListener('click', () => {
+      if (mm.classList.contains('on')) {
+        if (Date.now() - abertoPorHoverEm < 350) return;
+        clearTimeout(t);
+        mm.classList.remove('on');
+        bt.setAttribute('aria-expanded', 'false');
+      } else {
+        abrir(false);
+      }
+    });
+    bt.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        abrir();
+        mm.querySelector<HTMLAnchorElement>('a')?.focus();
+      }
+    });
+    mm.querySelectorAll('a').forEach((a) =>
+      a.addEventListener('click', () => {
+        mm.classList.remove('on');
+        bt.setAttribute('aria-expanded', 'false');
+      }),
+    );
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      const aberto = pares.find(([, m]) => m.classList.contains('on'));
+      fecharTodos();
+      if (aberto) aberto[0].focus();
+    }
+  });
+
+  document.addEventListener('click', (e) => {
+    const alvo = e.target as Node | null;
+    if (alvo && !pares.some(([b, m]) => m.contains(alvo) || b.contains(alvo))) {
+      fecharTodos();
+    }
+  });
+</script>

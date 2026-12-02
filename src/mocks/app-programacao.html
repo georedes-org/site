@@ -1,0 +1,130 @@
+<style>
+  /* programação da semana 48: agenda por equipe + painel "Programar FIC-02" (a home anima .ag-bar.novo e o botão [data-demo="congelar"]) */
+  .ag-corpo { display: grid; grid-template-columns: 1fr 334px; }
+  .ag-centro { display: grid; grid-template-rows: 44px 1fr; min-width: 0; min-height: 0; }
+  .ag-barra { display: flex; align-items: center; gap: var(--gf-e-3); padding: 0 var(--gf-e-4); border-bottom: var(--gf-borda-largura) solid var(--gf-borda-sutil); }
+  .ag-barra .nav { display: flex; gap: var(--gf-e-0); }
+  .ag-barra [data-mh="5"] { margin: 0 var(--gf-e-1); font-size: var(--gf-t-14); font-weight: var(--gf-peso-forte); white-space: nowrap; letter-spacing: var(--gf-tracking-titulo); } .ag-barra h5 span { color: var(--gf-texto-3); font-weight: var(--gf-peso-medio); }
+  .ag-barra .gf-visoes { margin-left: auto; }
+  .ag-grade { --ag-eq: 148px; --ag-h: 40px; --ag-linha: 56px; position: relative; display: grid; grid-template-columns: var(--ag-eq) repeat(5, 1fr); grid-template-rows: var(--ag-h); grid-auto-rows: var(--ag-linha); align-content: start; overflow: hidden; }
+  .ag-grade > div { border-bottom: var(--gf-borda-largura) solid var(--gf-borda-sutil); border-left: var(--gf-borda-largura) solid var(--gf-borda-sutil); }
+  .ag-grade .h { display: flex; flex-direction: column; justify-content: center; padding: 0 var(--gf-e-4); border-bottom-color: var(--gf-borda); line-height: var(--gf-entrelinha-linha); }
+  .ag-grade .h b { font-weight: var(--gf-peso-medio); font-size: var(--gf-t-13); font-variant-numeric: tabular-nums; } .ag-grade .h small { color: var(--gf-texto-3); font-size: var(--gf-t-12); font-variant-numeric: tabular-nums; }
+  .ag-grade .h.eqh b { color: var(--gf-texto-3); font-size: var(--gf-t-12); } .ag-grade .h.eqh { border-left: 0; }
+  .ag-grade .eq { border-left: 0; display: flex; flex-direction: column; justify-content: center; padding: 0 var(--gf-e-4); line-height: var(--gf-entrelinha-linha); }
+  .ag-grade .eq .gf-eq { color: var(--gf-texto-1); font-weight: var(--gf-peso-forte); } .ag-grade .eq small { color: var(--gf-texto-3); font-size: var(--gf-t-12); }
+  .ag-grade .eq.sel { background: var(--gf-fundo-selecionado); box-shadow: inset 2px 0 0 var(--gf-acento); }
+  /* bloco de programação: contorno azul = Programada; a posição vem de --c (dia de início), --n (dias) e --r (linha) */
+  .ag-bar { position: absolute; display: flex; flex-direction: column; justify-content: center; gap: var(--gf-e-0); overflow: hidden; white-space: nowrap; padding: 0 var(--gf-e-3); border-radius: var(--gf-r-sm); line-height: var(--gf-entrelinha-linha);
+    left: calc(var(--ag-eq) + (100% - var(--ag-eq)) * var(--c) / 5 + var(--gf-e-1)); width: calc((100% - var(--ag-eq)) * var(--n) / 5 - var(--gf-e-3));
+    top: calc(var(--ag-h) + var(--r) * var(--ag-linha) + var(--gf-e-2)); height: calc(var(--ag-linha) - var(--gf-e-4));
+    background: var(--gf-fundo-tela); box-shadow: inset 0 0 0 var(--gf-borda-largura) var(--gf-st-programada); }
+  .ag-bar .t { display: flex; align-items: center; gap: var(--gf-e-2); min-width: 0; font-weight: var(--gf-peso-medio); }
+  .ag-bar .t .gf-mono { color: var(--gf-texto-2); font-weight: var(--gf-peso-normal); }
+  .ag-bar .t .nome { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .ag-bar .m { overflow: hidden; text-overflow: ellipsis; color: var(--gf-texto-3); font-size: var(--gf-t-12); }
+  .ag-bar.x { box-shadow: inset 0 0 0 var(--gf-borda-largura) var(--gf-st-atrasada); } .ag-bar.x .t { color: var(--gf-st-atrasada-texto); }
+  .ag-bar.novo { transform-origin: left center; }
+  .ag-bar.novo .gf-etiqueta { margin-left: var(--gf-e-1); height: var(--gf-icone-16); padding: 0 var(--gf-e-2); border-color: var(--gf-st-programada); color: var(--gf-st-programada-texto); font-weight: var(--gf-peso-medio); }
+  .ag-bar.novo:not(.feito) { background: var(--gf-st-programada-fundo); box-shadow: none; outline: var(--gf-borda-largura) dashed var(--gf-st-programada); outline-offset: calc(var(--gf-borda-largura) * -1); }
+  .ag-bar.novo.feito .gf-etiqueta { display: none; }
+  /* painel da programação */
+  .ag-painel { display: flex; flex-direction: column; min-height: 0; border-left: var(--gf-borda-largura) solid var(--gf-borda-sutil); }
+  .ag-cab { padding: var(--gf-e-5) var(--gf-e-5) var(--gf-e-3); }
+  .ag-cab .l1 { display: flex; align-items: center; justify-content: space-between; gap: var(--gf-e-3); }
+  .ag-cab p { display: flex; align-items: center; gap: var(--gf-e-2); margin-top: var(--gf-e-2); color: var(--gf-texto-2); }
+  .ag-props { padding: 0 var(--gf-e-4); --gf-prop-nome: 84px; }
+  .ag-props .gf-prop-nome { display: flex; align-items: center; gap: var(--gf-e-2); } .ag-props .gf-prop-nome .gf-i { width: var(--gf-icone-14); height: var(--gf-icone-14); }
+  .ag-props .gf-mono { color: var(--gf-texto-2); }
+  .ag-pts { padding: var(--gf-e-2) var(--gf-e-5) 0; }
+  .ag-pts .gf-secao-cab { height: var(--gf-linha-nav); } .ag-pts .gf-secao-cab .gf-fim { display: inline-flex; align-items: center; gap: var(--gf-e-1); color: var(--gf-texto-2); font-weight: var(--gf-peso-medio); }
+  .ag-pts .gf-tabela th, .ag-pts .gf-tabela td { padding: 0; } .ag-pts .gf-tabela th { height: var(--gf-icone-24); } .ag-pts .gf-tabela td { height: 30px; }
+  .ag-pts .gf-tabela .gf-mono { color: var(--gf-texto-3); } .ag-pts .gf-tabela tr:last-child td { border-bottom: 0; }
+  .ag-pts .gf-tabela th:first-child, .ag-pts .gf-tabela td:first-child { width: 48px; }
+  .ag-tgs { padding: var(--gf-e-1) var(--gf-e-5) 0; }
+  .ag-tgs .tg { display: flex; align-items: center; justify-content: space-between; gap: var(--gf-e-3); min-height: var(--gf-linha-compacta); border-top: var(--gf-borda-largura) solid var(--gf-borda-sutil); }
+  .ag-tgs .tg.ok { justify-content: flex-start; color: var(--gf-st-concluida-texto); font-weight: var(--gf-peso-medio); }
+  .ag-tgs .tg.ok .gf-i { color: var(--gf-st-concluida); }
+  .ag-valor { margin: auto var(--gf-e-5) 0; }
+  .ag-valor .l { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: var(--gf-e-3); } .ag-valor .l span { color: var(--gf-texto-2); }
+  .ag-valor .l b { font-size: var(--gf-t-18); font-weight: var(--gf-peso-forte); letter-spacing: var(--gf-tracking-titulo); font-variant-numeric: tabular-nums; }
+  .ag-acoes { display: flex; gap: var(--gf-e-3); padding: var(--gf-e-4) var(--gf-e-5) var(--gf-e-5); }
+  .ag-acoes .gf-btn--primario { flex: 1; transition: background var(--gf-dur-3), color var(--gf-dur-3); }
+  .gf .ag-acoes .gf-btn--primario.feito { background: var(--gf-st-concluida-fundo); color: var(--gf-st-concluida-texto); }
+</style>
+<div class="gf app" role="img" aria-label="Tela de programação do GEO: a agenda da semana 48 por equipe e, ao lado, a FIC-02 sendo programada nos pontos 14 a 16 da obra 7000001, com o valor de cada ponto e o total de R$ 23.418,00 que será congelado.">
+  <div class="app-trilho"><span class="ws"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><mask id="gm-p" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff"/><polyline points="25,69 40,37 60,55 78,27" fill="none" stroke="#000" stroke-width="15" stroke-linejoin="round" stroke-linecap="round"/><circle cx="25" cy="69" r="13" fill="#000"/><circle cx="40" cy="37" r="13" fill="#000"/><circle cx="60" cy="55" r="13" fill="#000"/><circle cx="78" cy="27" r="13" fill="#000"/></mask></defs><g fill="currentColor" fill-opacity=".72" mask="url(#gm-p)"><circle cx="18.8" cy="38.8" r="4.1"/><circle cx="12.5" cy="50.0" r="3.7"/><circle cx="18.8" cy="61.2" r="3.7"/><circle cx="31.2" cy="16.2" r="4.0"/><circle cx="25.0" cy="27.5" r="4.2"/><circle cx="31.2" cy="38.8" r="4.3"/><circle cx="25.0" cy="50.0" r="4.1"/><circle cx="31.2" cy="61.2" r="3.9"/><circle cx="25.0" cy="72.5" r="3.3"/><circle cx="31.2" cy="83.8" r="2.7"/><circle cx="43.8" cy="16.2" r="4.1"/><circle cx="37.5" cy="27.5" r="4.3"/><circle cx="43.8" cy="38.8" r="4.3"/><circle cx="37.5" cy="50.0" r="4.2"/><circle cx="43.8" cy="61.2" r="3.8"/><circle cx="37.5" cy="72.5" r="3.4"/><circle cx="43.8" cy="83.8" r="2.7"/><circle cx="56.2" cy="16.2" r="3.9"/><circle cx="50.0" cy="27.5" r="4.2"/><circle cx="56.2" cy="38.8" r="4.1"/><circle cx="50.0" cy="50.0" r="4.1"/><circle cx="56.2" cy="61.2" r="3.6"/><circle cx="50.0" cy="72.5" r="3.3"/><circle cx="56.2" cy="83.8" r="2.5"/><circle cx="68.8" cy="16.2" r="3.4"/><circle cx="62.5" cy="27.5" r="3.9"/><circle cx="68.8" cy="38.8" r="3.7"/><circle cx="62.5" cy="50.0" r="3.8"/><circle cx="68.8" cy="61.2" r="3.3"/><circle cx="62.5" cy="72.5" r="3.0"/><circle cx="68.8" cy="83.8" r="2.3"/><circle cx="75.0" cy="27.5" r="3.4"/><circle cx="81.2" cy="38.8" r="3.1"/><circle cx="75.0" cy="50.0" r="3.3"/><circle cx="81.2" cy="61.2" r="2.6"/><circle cx="75.0" cy="72.5" r="2.5"/><circle cx="87.5" cy="50.0" r="2.5"/></g><polyline points="25,69 40,37 60,55 78,27" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="25" cy="69" r="8.5" fill="currentColor"/><circle cx="40" cy="37" r="8.5" fill="currentColor"/><circle cx="60" cy="55" r="8.5" fill="currentColor"/><circle cx="78" cy="27" r="8.5" fill="#FF3B30"/></svg></span><i><svg class="gf-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></i><i class="m-obras"><svg class="gf-i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2v12M1.5 5h6M7.5 5C10 8.4 12.5 8.4 14.5 5.6M7.5 8.4C10 11.8 12.5 11.8 14.5 9" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg></i><i class="m-obras on"><svg class="gf-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg></i><i class="m-execucao"><svg class="gf-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg></i><i class="m-obras"><svg class="gf-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg></i><i class="m-obras"><svg class="gf-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17V7"/><path d="M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8"/><path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z"/></svg></i><i class="m-almoxarifado"><svg class="gf-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"/><path d="m7.5 4.27 9 5.15"/></svg></i><i class="m-frota"><svg class="gf-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg></i><i class="m-sst"><svg class="gf-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></i><i class="m-financeiro"><svg class="gf-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></i><i class="m-dp"><svg class="gf-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></i><i class="m-chamados"><svg class="gf-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/><circle cx="12" cy="12" r="4"/></svg></i><i><svg class="gf-i" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></i><i class="m-automacoes"><svg class="gf-i" viewBox="0 0 24 24" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg></i><i><svg class="gf-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></i><span class="sep"></span><i><svg class="gf-i" viewBox="0 0 24 24" aria-hidden="true"><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/><circle cx="12" cy="12" r="10"/></svg></i><div class="baixo"><i><svg class="gf-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg><b></b></i><i><svg class="gf-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></i><span class="eu"><span class="gf-av gf-av--24 gf-av--3 gf-av--foto" title="Renata Alves"><img src="/fotos/p-renata-alves.jpg" alt="" loading="lazy"></span></span></div></div>
+  <div class="app-topo">
+    <div class="mig"><span class="gf-mod gf-mod-obras"><svg class="gf-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg></span>Programação <span class="s"><svg class="gf-i gf-i--12" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span> <b>Semana 48</b></div>
+    <div class="dir">
+      <span class="gf-av-grupo"><span class="gf-av gf-av--24 gf-av--4" title="Marcos Duarte">MD</span><span class="gf-av gf-av--24 gf-av--5" title="Carlos Mendes">CM</span></span>
+      <div class="busca"><svg class="gf-i gf-i--14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>Buscar<kbd class="gf-tecla">Ctrl K</kbd></div>
+      <span class="bt">Nova programação</span>
+    </div>
+  </div>
+  <div class="app-corpo ag-corpo">
+    <div class="ag-centro">
+      <div class="ag-barra">
+        <span class="gf-btn gf-btn--secundario">Hoje</span>
+        <div class="nav"><span class="gf-btn gf-btn--icone gf-btn--fantasma"><svg class="gf-i gf-i--14" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></span><span class="gf-btn gf-btn--icone gf-btn--fantasma"><svg class="gf-i gf-i--14" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></div>
+        <div data-mh="5">23 a 27 de novembro <span>2026</span></div>
+        <span class="gf-filtro"><span class="gf-filtro-prop">Equipes</span><span class="gf-filtro-valor">9</span></span>
+        <div class="gf-visoes"><span class="gf-visao">Dia</span><span class="gf-visao" aria-selected="true">Semana</span><span class="gf-visao">Mês</span></div>
+      </div>
+      <div class="ag-grade">
+        <div class="h eqh"><b>Equipe</b><small>9 ativas</small></div>
+        <div class="h"><b>Seg 23</b><small><span class="gf-moeda">R$</span>48,7 mil</small></div><div class="h"><b>Ter 24</b><small><span class="gf-moeda">R$</span>41,2 mil</small></div><div class="h"><b>Qua 25</b><small><span class="gf-moeda">R$</span>39,9 mil</small></div><div class="h"><b>Qui 26</b><small><span class="gf-moeda">R$</span>22,4 mil</small></div><div class="h"><b>Sex 27</b><small><span class="gf-moeda">R$</span>15,8 mil</small></div>
+        <div class="eq"><span class="gf-eq">FIC-01</span><small>Linha viva</small></div><div></div><div></div><div></div><div></div><div></div>
+        <div class="eq sel"><span class="gf-eq">FIC-02</span><small>Linha viva</small></div><div></div><div></div><div></div><div></div><div></div>
+        <div class="eq"><span class="gf-eq">FIC-03</span><small>Linha viva</small></div><div></div><div></div><div></div><div></div><div></div>
+        <div class="eq"><span class="gf-eq">FIC-04</span><small>Linha viva</small></div><div></div><div></div><div></div><div></div><div></div>
+        <div class="eq"><span class="gf-eq">LM-01</span><small>Linha morta</small></div><div></div><div></div><div></div><div></div><div></div>
+        <div class="eq"><span class="gf-eq">LM-02</span><small>Linha morta</small></div><div></div><div></div><div></div><div></div><div></div>
+        <div class="eq"><span class="gf-eq">PODA-01</span><small>Poda e roçada</small></div><div></div><div></div><div></div><div></div><div></div>
+        <div class="eq"><span class="gf-eq">MNT-02</span><small>Manutenção</small></div><div></div><div></div><div></div><div></div><div></div>
+        <div class="eq"><span class="gf-eq">CAM-04</span><small>Munck, livre</small></div><div></div><div></div><div></div><div></div><div></div>
+        <!-- blocos: --c dia de início (0 = segunda), --n dias, --r linha da equipe -->
+        <div class="ag-bar" style="--c:0; --n:2; --r:0"><b class="t"><svg class="gf-i gf-st-programada gf-i--14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke-width="1.25"/><path d="M8 5v3h2.5" fill="none" stroke-width="1.25"/></svg><span class="gf-mono">7000003</span><span class="nome">Vila Esperança</span></b><span class="m">Pontos 3 a 5, programado</span></div>
+        <div class="ag-bar novo" style="--c:1; --n:3; --r:1"><b class="t"><svg class="gf-i gf-st-programada gf-i--14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke-width="1.25"/><path d="M8 5v3h2.5" fill="none" stroke-width="1.25"/></svg><span class="gf-mono">7000001</span><span class="nome">Jardim das Acácias</span><span class="gf-etiqueta">Rascunho</span></b><span class="m">Pontos 14 a 16, <span class="gf-moeda">R$</span>23.418,00</span></div>
+        <div class="ag-bar" style="--c:2; --n:3; --r:2"><b class="t"><svg class="gf-i gf-st-programada gf-i--14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke-width="1.25"/><path d="M8 5v3h2.5" fill="none" stroke-width="1.25"/></svg><span class="gf-mono">7000002</span><span class="nome">Distrito Industrial</span><svg class="gf-i gf-i--12" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg></b><span class="m">Ponto 22, desligamento na quarta</span></div>
+        <div class="ag-bar" style="--c:1; --n:3; --r:3"><b class="t"><svg class="gf-i gf-st-programada gf-i--14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke-width="1.25"/><path d="M8 5v3h2.5" fill="none" stroke-width="1.25"/></svg><span class="gf-mono">7000005</span><span class="nome">Rede rural, lote 3</span></b><span class="m">Pontos 1 a 4, extensão de rede</span></div>
+        <div class="ag-bar" style="--c:1; --n:1; --r:4"><b class="t"><svg class="gf-i gf-st-programada gf-i--14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke-width="1.25"/><path d="M8 5v3h2.5" fill="none" stroke-width="1.25"/></svg><span class="gf-mono">7000004</span></b><span class="m">Reforço</span></div>
+        <div class="ag-bar" style="--c:0; --n:4; --r:5"><b class="t"><svg class="gf-i gf-st-programada gf-i--14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke-width="1.25"/><path d="M8 5v3h2.5" fill="none" stroke-width="1.25"/></svg><span class="nome">Manutenção preventiva</span></b><span class="m">Alimentador 12, trecho 3</span></div>
+        <div class="ag-bar" style="--c:0; --n:1; --r:6"><b class="t"><svg class="gf-i gf-st-programada gf-i--14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke-width="1.25"/><path d="M8 5v3h2.5" fill="none" stroke-width="1.25"/></svg><span class="gf-mono">7000001</span></b><span class="m">Poda, 18 a 20</span></div>
+        <div class="ag-bar x" style="--c:4; --n:1; --r:7"><b class="t"><svg class="gf-i gf-i--14" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span class="nome">Emergencial</span></b><span class="m">Chamado 4471</span></div>
+      </div>
+    </div>
+    <div class="ag-painel">
+      <div class="ag-cab">
+        <div class="l1"><div data-mh="4" class="gf-titulo-ficha">Programar FIC-02</div><span class="gf-btn gf-btn--icone gf-btn--fantasma"><svg class="gf-i gf-i--14" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span></div>
+        <p><span class="gf-av gf-av--20 gf-av--5" title="Carlos Mendes">CM</span>Carlos Mendes, encarregado</p>
+      </div>
+      <dl class="ag-props">
+        <div class="gf-prop"><dt class="gf-prop-nome"><svg class="gf-i gf-i--14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>Obra</dt><dd class="gf-prop-valor"><span class="gf-mono">7000001</span>Jardim das Acácias</dd></div>
+        <div class="gf-prop"><dt class="gf-prop-nome"><svg class="gf-i gf-i--14" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg>Início</dt><dd class="gf-prop-valor">24/11 <span class="gf-suave">07:00</span></dd></div>
+        <div class="gf-prop"><dt class="gf-prop-nome"><svg class="gf-i gf-i--14" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg>Fim</dt><dd class="gf-prop-valor">26/11 <span class="gf-suave">17:00</span></dd></div>
+      </dl>
+      <div class="ag-pts">
+        <div class="gf-secao-cab"><div data-mh="4">Pontos</div><span class="gf-fim"><svg class="gf-i gf-i--12" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>Adicionar</span></div>
+        <table class="gf-tabela">
+          <thead><tr><th>Ponto</th><th>Serviço</th><th class="gf-d">Valor</th></tr></thead>
+          <tbody>
+            <tr><td class="gf-mono">14</td><td>Kit TR 75 kVA</td><td class="gf-d"><span class="gf-moeda">R$</span>9.946,00</td></tr>
+            <tr><td class="gf-mono">15</td><td>Estrutura N3</td><td class="gf-d"><span class="gf-moeda">R$</span>7.840,00</td></tr>
+            <tr><td class="gf-mono">16</td><td>Poste DT 11 m</td><td class="gf-d"><span class="gf-moeda">R$</span>5.632,00</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="ag-tgs">
+        <div class="tg"><span>Intervenção em linha viva</span><i class="gf-chave" role="switch" aria-checked="true"></i></div>
+        <div class="tg"><span>Precisa de desligamento</span><i class="gf-chave" role="switch" aria-checked="false"></i></div>
+        <div class="tg ok"><svg class="gf-i gf-st-concluida gf-i--14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="M5 8.2l2.1 2.1L11 6.1" stroke="var(--gf-icone-sobre-solido)" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Material separado no almoxarifado</span></div>
+      </div>
+      <div class="ag-valor">
+        <div class="l"><span>Total dos 3 pontos</span><b><span class="gf-moeda">R$</span>23.418,00</b></div>
+        <div class="gf-aviso"><svg class="gf-i gf-i--14" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>Fica congelado ao programar e vai assim para a medição.</span></div>
+      </div>
+      <div class="ag-acoes"><span class="gf-btn gf-btn--secundario gf-btn--grande">Cancelar</span><span class="gf-btn gf-btn--primario gf-btn--grande" data-demo="congelar">Programar e congelar valor</span></div>
+    </div>
+  </div>
+</div>
