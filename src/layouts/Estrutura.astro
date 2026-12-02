@@ -1,0 +1,78 @@
+---
+import '../styles/tokens.css';
+import '../styles/base.css';
+import SEO, { type SEOProps } from '../components/SEO.astro';
+import Topo from '../components/Topo.astro';
+import Rodape from '../components/Rodape.astro';
+
+export interface EstruturaProps extends SEOProps {
+  inicio?: boolean;
+  classeBody?: string;
+  preloadImagem?: string;
+}
+
+const {
+  inicio = false,
+  classeBody = '',
+  preloadImagem,
+  title,
+  description,
+  canonical,
+  ogImage,
+  ogImageAlt,
+  ogType,
+  noindex,
+  jsonLd,
+} = Astro.props as EstruturaProps;
+
+const classes = [inicio ? 'inicio' : 'interna', 'com-aviso', classeBody].filter(Boolean).join(' ');
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {preloadImagem && (
+      <link
+        rel="preload"
+        as="image"
+        href={preloadImagem}
+        type="image/webp"
+        fetchpriority="high"
+      />
+    )}
+    <link
+      rel="preload"
+      href="/fontes/geist-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fontes/inter-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <SEO
+      title={title}
+      description={description}
+      canonical={canonical}
+      ogImage={ogImage}
+      ogImageAlt={ogImageAlt}
+      ogType={ogType}
+      noindex={noindex}
+      jsonLd={jsonLd}
+    />
+    <slot name="head" />
+  </head>
+  <body class={classes}>
+    <Topo />
+    <main id="conteudo">
+      <slot />
+    </main>
+    <Rodape />
+  </body>
+</html>

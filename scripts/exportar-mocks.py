@@ -110,13 +110,50 @@ def expandir_mock(texto: str, prumo, prancha_svg: str) -> str:
     texto = prumo.expandir(texto)
     texto = neutralizar_titulos_mock(texto)
 
-    # Caminhos de imagens para public/fotos/
-    texto = texto.replace("assets/foto-ponto14.jpg", "/fotos/foto-ponto14.jpg")
+    # Caminhos de imagens para public/fotos/ em WebP com dimensoes, lazy e decoding="async"
+    texto = texto.replace("assets/foto-ponto14.jpg", "/fotos/foto-ponto14.webp")
     texto = texto.replace("assets/fotos/", "/fotos/")
+    texto = re.sub(r"(/fotos/[a-z0-9-]+)\.jpg", r"\1.webp", texto)
+
+    dimensoes_fotos = {
+        "/fotos/p-renata-alves.webp": (256, 256),
+        "/fotos/foto-ponto14.webp": (720, 640),
+        "/fotos/f-antes.webp": (640, 480),
+        "/fotos/f-cesto.webp": (640, 480),
+        "/fotos/f-cruzeta.webp": (640, 480),
+        "/fotos/f-poste15.webp": (640, 480),
+        "/fotos/f-trafo.webp": (640, 480),
+    }
+
+    def enriquecer_img(m: re.Match) -> str:
+        tag = m.group(0)
+        src_m = re.search(r'src="([^"]+)"', tag)
+        if not src_m:
+            return tag
+        src = src_m.group(1)
+        extras = []
+        if "loading=" not in tag:
+            extras.append('loading="lazy"')
+        if "decoding=" not in tag:
+            extras.append('decoding="async"')
+        if src in dimensoes_fotos and "width=" not in tag and "height=" not in tag:
+            w, h = dimensoes_fotos[src]
+            extras.append(f'width="{w}" height="{h}"')
+        if not extras:
+            return tag
+        return tag[:-1] + " " + " ".join(extras) + ">"
+
+    texto = re.sub(r"<img\b[^>]*>", enriquecer_img, texto)
 
     # Links internos limpos
     for antigo, novo in LINKS_INTERNOS.items():
         texto = texto.replace(antigo, novo)
+
+    # Evita forced layout sincrono quando o tour esta dentro de secao com content-visibility: auto
+    texto = texto.replace(
+        "const ajustar = () => { const k = Math.min(1, caixa.clientWidth / 1160); esc.style.transform = `scale(${k})`; caixa.style.height = `${660 * k}px`; };\n    ajustar(); addEventListener('resize', ajustar); new ResizeObserver(ajustar).observe(caixa);",
+        "const ajustar = () => { const w = caixa.clientWidth; if (w <= 0) return; const k = Math.min(1, w / 1160); esc.style.transform = `scale(${k})`; caixa.style.height = `${660 * k}px`; };\n    const secCv = tour.closest('[data-cv]');\n    let ativo = !(secCv && 'oncontentvisibilityautostatechange' in window);\n    if (!ativo) {\n      secCv.addEventListener('contentvisibilityautostatechange', (ev) => { ativo = !ev.skipped; if (ativo) ajustar(); });\n    } else {\n      ajustar();\n    }\n    addEventListener('resize', () => { if (ativo) ajustar(); });\n    new ResizeObserver(() => { if (ativo) ajustar(); }).observe(caixa);",
+    )
 
     return texto
 

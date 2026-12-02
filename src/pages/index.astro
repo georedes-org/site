@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
-import Base from '../layouts/Base.astro';
+import Estrutura from '../layouts/Estrutura.astro';
 import Logo from '../components/Logo.astro';
 import { POSTS_INICIO, formatarDataBr } from '../data/navegacao';
 import '../styles/inicio.css';
@@ -20,6 +20,27 @@ import mockMedicao from '../mocks/app-medicao.html?raw';
 import mockTabletHoje from '../mocks/tablet-hoje.html?raw';
 import mockBussolaChat from '../mocks/bussola-chat.html?raw';
 import mockTourAreas from '../mocks/tour-areas.html?raw';
+
+// Evita duplicar blocos <style> identicos quando o mesmo mock entra mais de uma vez na inicial
+const estilosVistos = new Set<string>();
+const dedupEstilos = (html: string): string =>
+  html.replace(/<style\b[^>]*>([\s\S]*?)<\/style>/g, (bloco, corpo: string) => {
+    const chave = corpo.trim();
+    if (estilosVistos.has(chave)) return '';
+    estilosVistos.add(chave);
+    return bloco;
+  });
+
+const htmlPlanejamento = dedupEstilos(mockPlanejamento);
+const htmlProgramacaoDemo = dedupEstilos(mockProgramacao);
+const htmlAoVivo = dedupEstilos(mockAoVivo);
+const htmlProgramacaoComo = dedupEstilos(mockProgramacao);
+const htmlCampoCelulares = dedupEstilos(mockCampoCelulares);
+const htmlFotos = dedupEstilos(mockFotos);
+const htmlMedicao = dedupEstilos(mockMedicao);
+const htmlTabletHoje = dedupEstilos(mockTabletHoje);
+const htmlBussolaChat = dedupEstilos(mockBussolaChat);
+const htmlTourAreas = dedupEstilos(mockTourAreas);
 
 const imagensTelas: Record<string, ImageMetadata> = {
   'bussola-chat': imgBussolaChat,
@@ -137,8 +158,9 @@ const jsonLd: Array<Record<string, unknown>> = [
 ];
 ---
 
-<Base
+<Estrutura
   inicio={true}
+  preloadImagem="/assets/vale-heroi.webp"
   title="GEO | Gestão de obras de rede elétrica"
   description="O GEO organiza obras de rede elétrica, do projeto à medição: o escritório planeja e acompanha, e a equipe executa e registra no app, mesmo sem sinal."
   jsonLd={jsonLd}
@@ -146,7 +168,7 @@ const jsonLd: Array<Record<string, unknown>> = [
   <section class="abertura" aria-labelledby="h1">
     <img
       class="vale"
-      src="/assets/vale-heroi.png"
+      src="/assets/vale-heroi.webp"
       width="1671"
       height="939"
       alt="Ilustração pontilhada de um vale com uma estrada de terra e a rede elétrica de postes de concreto seguindo pelos morros."
@@ -169,10 +191,10 @@ const jsonLd: Array<Record<string, unknown>> = [
       <div class="escala">
         <div class="demo">
           <div class="tela-demo t-plan on">
-            <Fragment set:html={mockPlanejamento} />
+            <Fragment set:html={htmlPlanejamento} />
           </div>
           <div class="tela-demo t-prog" aria-hidden="true">
-            <Fragment set:html={mockProgramacao} />
+            <Fragment set:html={htmlProgramacaoDemo} />
           </div>
           <div class="gf cursor-demo" aria-hidden="true">
             <svg width="22" height="24" viewBox="0 0 22 24">
@@ -186,7 +208,7 @@ const jsonLd: Array<Record<string, unknown>> = [
             </svg>
             <span class="nome">
               <span class="gf-av gf-av--16 gf-av--3 gf-av--foto" title="Renata Alves">
-                <img src="/fotos/p-renata-alves.jpg" alt="" loading="lazy" width="16" height="16" />
+                <img src="/fotos/p-renata-alves.webp" alt="" loading="lazy" decoding="async" width="16" height="16" />
               </span>
               Renata
             </span>
@@ -211,7 +233,7 @@ const jsonLd: Array<Record<string, unknown>> = [
     <p class="nota">Planejamento da obra 7000001. Dados fictícios.</p>
   </section>
 
-  <section class="sec vivo" id="vivo" aria-labelledby="h-vivo">
+  <section class="sec vivo" id="vivo" aria-labelledby="h-vivo" data-cv>
     <div class="wrap">
       <div class="cab2">
         <h2 id="h-vivo">Um dia na operação.</h2>
@@ -220,12 +242,12 @@ const jsonLd: Array<Record<string, unknown>> = [
         </p>
       </div>
       <div style="margin-top:44px">
-        <Fragment set:html={mockAoVivo} />
+        <Fragment set:html={htmlAoVivo} />
       </div>
     </div>
   </section>
 
-  <section class="como" id="como" aria-labelledby="h-como">
+  <section class="como" id="como" aria-labelledby="h-como" data-cv>
     <div class="wrap">
       <h2 id="h-como">Como uma obra anda no GEO.</h2>
       <p class="lede">
@@ -249,7 +271,7 @@ const jsonLd: Array<Record<string, unknown>> = [
         <div class="painel" role="tabpanel" id="p1" aria-labelledby="t1">
           <div class="escala-caixa">
             <div class="escala">
-              <Fragment set:html={mockProgramacao} />
+              <Fragment set:html={htmlProgramacaoComo} />
             </div>
           </div>
         </div>
@@ -268,7 +290,7 @@ const jsonLd: Array<Record<string, unknown>> = [
             </div>
             <div class="escala-caixa fone-caixa">
               <div class="escala" data-w="640" data-h="660">
-                <Fragment set:html={mockCampoCelulares} />
+                <Fragment set:html={htmlCampoCelulares} />
               </div>
             </div>
           </div>
@@ -276,14 +298,14 @@ const jsonLd: Array<Record<string, unknown>> = [
         <div class="painel" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
           <div class="escala-caixa">
             <div class="escala">
-              <Fragment set:html={mockFotos} />
+              <Fragment set:html={htmlFotos} />
             </div>
           </div>
         </div>
         <div class="painel" role="tabpanel" id="p4" aria-labelledby="t4" hidden>
           <div class="escala-caixa">
             <div class="escala">
-              <Fragment set:html={mockMedicao} />
+              <Fragment set:html={htmlMedicao} />
             </div>
           </div>
         </div>
@@ -317,7 +339,7 @@ const jsonLd: Array<Record<string, unknown>> = [
     </div>
   </section>
 
-  <section class="sec campo" id="campo" aria-labelledby="h-campo">
+  <section class="sec campo" id="campo" aria-labelledby="h-campo" data-cv>
     <div class="wrap campo-g">
       <div>
         <h2 id="h-campo">O dia da equipe, guiado no tablet.</h2>
@@ -334,14 +356,14 @@ const jsonLd: Array<Record<string, unknown>> = [
       <div class="palco-tablet">
         <div class="escala-caixa">
           <div class="escala" data-w="1080" data-h="740">
-            <Fragment set:html={mockTabletHoje} />
+            <Fragment set:html={htmlTabletHoje} />
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="bus" id="bussola" aria-labelledby="h-bus">
+  <section class="bus" id="bussola" aria-labelledby="h-bus" data-cv>
     <div class="wrap bus-g">
       <div class="bus-txt">
         <h2 id="h-bus">Pergunte à Bússola em vez de pedir relatório.</h2>
@@ -350,12 +372,12 @@ const jsonLd: Array<Record<string, unknown>> = [
         </p>
       </div>
       <div class="bus-palco">
-        <Fragment set:html={mockBussolaChat} />
+        <Fragment set:html={htmlBussolaChat} />
       </div>
     </div>
   </section>
 
-  <section class="sec" id="areas-todas" aria-labelledby="h-tudo">
+  <section class="sec" id="areas-todas" aria-labelledby="h-tudo" data-cv>
     <div class="wrap">
       <div class="cab2">
         <h2 id="h-tudo">Dez áreas no mesmo login.</h2>
@@ -368,7 +390,7 @@ const jsonLd: Array<Record<string, unknown>> = [
           </div>
         </div>
       </div>
-      <Fragment set:html={mockTourAreas} />
+      <Fragment set:html={htmlTourAreas} />
     </div>
   </section>
 
@@ -541,7 +563,7 @@ const jsonLd: Array<Record<string, unknown>> = [
       </form>
     </div>
   </section>
-</Base>
+</Estrutura>
 
 <script>
   import { ajustarEscalas, iniciarEscalas } from '../scripts/escala';

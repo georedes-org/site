@@ -4,8 +4,14 @@
 html, body { margin: 0; background: var(--branco); color: var(--tinta); }
 html { scroll-padding-top: 24px; }
 body { font: 17px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
 a { color: inherit; text-decoration: none; }
+a.sub { text-decoration: underline; text-decoration-color: rgba(16, 21, 18, 0.3); text-underline-offset: 3px; color: var(--tinta); }
+a.sub:hover { text-decoration-color: var(--ambar); }
 img { max-width: 100%; }
+.lede { margin: 16px 0 0; max-width: 52ch; font-size: 18px; line-height: 1.55; color: var(--tinta-2); }
+.ico-s { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 
 :focus-visible { outline: 2px solid #101512; outline-offset: 3px; border-radius: 8px; }
 /* Em fundo escuro, o contorno fica branco (contraste minimo de 3:1 nos dois casos) */
@@ -93,7 +99,8 @@ body.inicio .pill { height: 42px; }
 .mm i svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .mm b { display: block; font-weight: 600; font-size: 14px; letter-spacing: 0; }
 .mm small { display: block; color: #6E756F; font-size: 12.5px; }
-.mm-dest { position: relative; padding: 22px; background: #141C18 url("/assets/textura-ent.jpg") 70% 50% / cover no-repeat; color: #fff; display: flex; flex-direction: column; gap: 12px; }
+.mm-dest { position: relative; padding: 22px; background: #141C18; color: #fff; display: flex; flex-direction: column; gap: 12px; }
+.mm.on .mm-dest { background: #141C18 url("/assets/textura-ent.webp") 70% 50% / cover no-repeat; }
 .mm-dest small { color: rgba(255, 255, 255, 0.7); font-size: 12px; font-weight: 600; }
 .mm-dest > b { font-size: 18px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.25; }
 .mm-dest .bal { align-self: flex-end; max-width: 88%; padding: 9px 12px; border-radius: 12px 12px 4px 12px; background: rgba(255, 255, 255, 0.14); font-size: 13px; }
@@ -115,8 +122,39 @@ body.inicio .pill { height: 42px; }
 .mr-post span { color: #4D5550; font-size: 13px; }
 .mr-post:hover b { text-decoration: underline; text-underline-offset: 3px; }
 
+/* Perguntas frequentes (compartilhado entre inicial, modulos e implantacao) */
+.faq details { border-top: 1px solid var(--linha); }
+.faq details:last-child { border-bottom: 1px solid var(--linha); }
+.faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; padding: 18px 0; font-weight: 500; font-size: 17px; line-height: 1.4; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary i { position: relative; flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--fundo-2); box-shadow: inset 0 0 0 1px var(--linha); transition: transform 0.25s; }
+.faq summary i::before, .faq summary i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 11px; height: 1.6px; margin: -0.8px 0 0 -5.5px; border-radius: 1px; background: var(--tinta); }
+.faq summary i::after { transform: rotate(90deg); transition: transform 0.25s; }
+.faq details[open] summary i::after { transform: rotate(0); }
+.faq details p { margin: 0 0 20px; color: var(--tinta-2); max-width: 62ch; }
+
+/* Formulario (compartilhado entre inicial e contato) */
+.form { display: grid; gap: 16px; padding: 28px; border-radius: var(--r-cont); background: #fff; box-shadow: 0 0 0 1px var(--linha), 0 24px 50px -30px rgba(16, 21, 18, 0.3); }
+.form h3 { margin: 0; font: var(--peso-t) 22px/1.2 var(--display); letter-spacing: -0.01em; }
+.form label { min-width: 0; display: grid; gap: 6px; font-size: 13.5px; font-weight: 500; color: var(--tinta-2); }
+.form input, .form select, .form textarea { width: 100%; min-width: 0; height: 46px; padding: 0 14px; border-radius: calc(var(--r-card) - 4px); border: 1px solid #D5D8D2; font: 400 15.5px var(--sans); color: var(--tinta); background: #fff; }
+.form textarea { height: 110px; padding: 12px 14px; resize: vertical; line-height: 1.5; }
+.form select { appearance: none; padding-right: 38px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 3.5 5 6.5 8 3.5' fill='none' stroke='%234A524D' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") calc(100% - 14px) 50% / 12px no-repeat; }
+.form input:focus, .form select:focus, .form textarea:focus { outline: 2px solid var(--tinta); outline-offset: -1px; border-color: transparent; }
+.form .dois { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.form .ck { display: flex; align-items: flex-start; gap: 10px; font-weight: 400; font-size: 13.5px; line-height: 1.45; color: var(--tinta-2); }
+.form .ck input { width: 18px; height: 18px; flex: none; margin: 1px 0 0; accent-color: var(--tinta); }
+.form label.erro input, .form label.erro select, .form label.erro textarea { border-color: #C4402F; }
+.form label.erro { color: #A3321F; }
+.form .pill { width: 100%; height: 48px; margin-top: 4px; }
+.form small { font-size: 13px; color: var(--tinta-3); }
+.form-msg.erro { margin: 0; color: #A3321F; font-size: 14px; }
+.form-ok { display: grid; gap: 8px; padding: 18px; border-radius: var(--r-card); background: #EEF7F1; color: #1E5B37; font-size: 15px; }
+.form-ok b { font-size: 17px; }
+.form.enviado > :not(.form-ok) { display: none; }
+
 /* Rodape com paisagem pontilhada */
-.rodape { position: relative; padding: 90px 0 0; border-top: 1px solid var(--linha); background: #fff url("/assets/faixa-rodape.png") 50% calc(100% - 52px) / 100% auto no-repeat; image-rendering: pixelated; }
+.rodape { position: relative; padding: 90px 0 0; border-top: 1px solid var(--linha); background: #fff url("/assets/faixa-rodape.webp") 50% calc(100% - 52px) / 100% auto no-repeat; image-rendering: pixelated; }
 .rodape .g { display: grid; grid-template-columns: 1.3fr repeat(4, 1fr); gap: 40px; font-size: 15px; padding-bottom: max(170px, 22vw); image-rendering: auto; }
 body.inicio .rodape .g { padding-bottom: max(170px, 24vw); }
 .rodape .marca p { margin: 16px 0 0; max-width: 30ch; color: var(--tinta-2); }
@@ -156,6 +194,8 @@ body.inicio .rodape .marca p { max-width: 32ch; }
   .rodape .base .wrap { flex-direction: column; align-items: flex-start; justify-content: center; gap: 6px; padding: 14px 0; }
   .rodape .base .links { flex-wrap: wrap; gap: 14px; }
   body.inicio .rodape .base .links { gap: 12px; }
+  .form { padding: 22px 18px; }
+  .form .dois { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 560px) {

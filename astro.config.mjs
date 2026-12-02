@@ -7,6 +7,13 @@ export default defineConfig({
   trailingSlash: 'always',
   build: {
     format: 'directory',
+    inlineStylesheets: 'auto',
+  },
+  vite: {
+    build: {
+      assetsInlineLimit: (filePath, content) =>
+        filePath.endsWith('.css') ? content.byteLength <= 40960 : undefined,
+    },
   },
   integrations: [
     sitemap({
