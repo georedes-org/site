@@ -77,8 +77,8 @@
   @keyframes halo { 0%, 58% { transform: scale(1); opacity: 0; } 62% { opacity: .5; } 92%, 100% { transform: scale(3.2); opacity: 0; } }
   @keyframes halo2 { 0%, 58% { transform: scale(1); opacity: 0; } 62% { opacity: .5; } 92%, 100% { transform: scale(3.2); opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { .geo-g .g-luz, .geo-g .g-ponto, .geo-g .g-halo { animation: none !important; } }
-  .logo svg.geo-g { width: 30px; height: 30px; } .logo svg.geo-ass { width: 116px; height: 19px; overflow: visible; }
-  @media (max-width: 420px) { .logo svg.geo-g { width: 26px; height: 26px; } .logo svg.geo-ass { width: 98px; height: 16px; } }
+  .logo svg.geo-g { width: 42px; height: 42px; } .logo svg.geo-ass { width: 158px; height: 26px; overflow: visible; } .logo { gap: 12px; }
+  @media (max-width: 420px) { .logo svg.geo-g { width: 34px; height: 34px; } .logo svg.geo-ass { width: 128px; height: 21px; } .logo { gap: 9px; } }
 
   /* componentes das páginas internas; cada versão define os tokens (fonte, peso, raios, fundos) no base.css */
   .escala-caixa { overflow: clip; overflow-clip-margin: 80px; min-width: 0; }
@@ -872,7 +872,7 @@
 .gf.app::before { content: ""; grid-column: 2; grid-row: 1 / 3; margin: 6px 6px 6px 0; background: var(--gf-fundo-tela); border: var(--gf-borda-largura) solid var(--gf-borda); border-radius: var(--gf-r-tela); }
 .app-trilho { grid-row: 1 / 3; grid-column: 1; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 10px 0 10px; position: relative; }
 .app-trilho .ws { display: grid; place-items: center; width: 30px; height: 30px; margin-bottom: 10px; border-radius: var(--gf-r-md); background: var(--gf-fundo-contraste); color: var(--gf-texto-inverso); flex: none; }
-.app-trilho .ws svg { width: 18px; height: 18px; }
+.app-trilho .ws svg { width: 22px; height: 22px; }
 .app-trilho i { position: relative; display: grid; place-items: center; width: 34px; height: var(--gf-linha-nav); border-radius: var(--gf-r-sm); color: var(--gf-mod, var(--gf-texto-2)); font-style: normal; }
 .app-trilho i .gf-i { width: var(--gf-icone-16); height: var(--gf-icone-16); }
 .app-trilho i.on { background: var(--gf-fundo-selecionado); box-shadow: inset 0 0 0 var(--gf-borda-largura) var(--gf-borda); }
