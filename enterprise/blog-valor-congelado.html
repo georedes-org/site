@@ -80,9 +80,7 @@
   @keyframes halo2 { 0%, 58% { transform: scale(1); opacity: 0; } 62% { opacity: .5; } 92%, 100% { transform: scale(3.2); opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { .geo-g .g-luz, .geo-g .g-ponto, .geo-g .g-halo { animation: none !important; } }
   .logo svg.geo-g { width: 42px; height: 42px; } .logo svg.geo-ass { width: 158px; height: 26px; overflow: visible; } .logo { gap: 12px; }
-  @media (max-width: 420px) { .logo svg.geo-g { width: 34px; height: 34px; } .logo svg.geo-ass { width: 128px; height: 21px; } .logo { gap: 9px; } }
-  /* logo, Agendar demonstração e Menu não cabem juntos abaixo de 520 px: fica o Menu, que leva ao Contato */
-  @media (max-width: 519px) { .topo .dir .pill { display: none; } }
+  @media (max-width: 420px) { .logo svg.geo-g { width: 24px; height: 24px; } .logo svg.geo-ass { width: 91px; height: 15px; } .logo { gap: 6px; } .topo .dir, .menu .dir { gap: 6px; } .topo .dir .pill, .menu .dir .pill, .topo .dir button, .menu .dir button { padding-left: 12px; padding-right: 12px; } }
 
   /* componentes das páginas internas; cada versão define os tokens (fonte, peso, raios, fundos) no base.css */
   .escala-caixa { overflow: clip; overflow-clip-margin: 80px; min-width: 0; }
@@ -296,7 +294,7 @@
 
   @media (max-width: 1080px) {
     .art-g { grid-template-columns: minmax(0, 1fr); } .art-indice { display: none; } .art-lado { position: static; grid-template-columns: 1fr 1fr; }
-    .prosa { --fig: calc(100% + 32px); } @media (max-width: 960px) { .prosa { --fig: 100%; } }
+    .prosa { --fig: calc(100vw - 32px); }
     .docs { grid-template-columns: minmax(0, 1fr); gap: 28px; } .docs-lado { position: static; } .docs-lado nav { display: none; }
   }
   @media (max-width: 960px) {
@@ -1518,13 +1516,13 @@
     const arrasta = innerWidth < 760 && k < kMin;
     caixa.classList.toggle('arrasta', arrasta);
     if (arrasta) {
-      k = kMin; esc.style.transform = `scale(${k})`; esc.style.marginLeft = '0px'; esc.style.marginRight = `${W * (k - 1)}px`;
+      k = kMin; esc.style.transform = `scale(${k})`; esc.style.marginLeft = '0px';
       caixa.style.height = `${H * k + 14}px`;
       const fim = caixa.scrollWidth - caixa.clientWidth;
       if (!caixa.dataset.posto) { caixa.scrollLeft = esc.dataset.ancora === 'esq' ? 0 : fim; caixa.dataset.posto = '1'; }
       dica(caixa, true); return;
     }
-    esc.style.transform = `scale(${k})`; esc.style.marginLeft = `${(cw - W * k) / 2}px`; esc.style.marginRight = ''; caixa.style.height = `${H * k}px`; dica(caixa, false);
+    esc.style.transform = `scale(${k})`; esc.style.marginLeft = `${(cw - W * k) / 2}px`; caixa.style.height = `${H * k}px`; dica(caixa, false);
   });
   ajustar(); addEventListener('resize', ajustar);
   if (document.fonts) document.fonts.ready.then(ajustar);

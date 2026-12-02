@@ -206,7 +206,7 @@
     .sec { padding: 72px 0; } .cab2, .campo-g, .tudo-g, .faq-g, .fecho-g { grid-template-columns: minmax(0, 1fr); gap: 24px; } .cab2 .lede { justify-self: start; }
     .muda-lista { grid-template-columns: 1fr; } .passos { grid-template-columns: 1fr 1fr; gap: 32px 16px; }
     .palco-tablet { padding: 20px 8px 32px; margin: 0 -16px; border-radius: 0; background-size: 260% auto; }
-    .fecho-g { padding: 36px 16px 40px; margin: 0; width: auto; border-radius: 0; background-size: 240% auto; } .form .dois { grid-template-columns: 1fr; }
+    .fecho-g { padding: 36px 16px 40px; margin: 0 -16px; border-radius: 0; background-size: 240% auto; } .form .dois { grid-template-columns: 1fr; }
     .rodape .base .links { flex-wrap: wrap; gap: 12px; }
     .como { padding: 80px 0; } .fecho { padding: 24px 0 80px; } .fecho .acoes { flex-direction: column; align-items: center; } .abas-como { grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 28px; } .abas-como button { padding: 12px 12px 14px; } .abas-como small { display: none; } .abas-como b { font-size: 15.5px; }
     .palco-como { padding: 24px 0 0; margin-left: -16px; margin-right: -16px; border-radius: 0; }
@@ -218,9 +218,7 @@
   /* marca: a luz percorre o G como corrente no cabo e acende o ponto */
   .logo .geo-g { width: 26px; height: 26px; overflow: visible; }
   .logo svg.geo-g { width: 42px; height: 42px; } .logo svg.geo-ass { width: 158px; height: 26px; overflow: visible; } .logo { gap: 12px; }
-  @media (max-width: 420px) { .logo svg.geo-g { width: 34px; height: 34px; } .logo svg.geo-ass { width: 128px; height: 21px; } .logo { gap: 9px; } }
-  /* logo, Agendar demonstração e Menu não cabem juntos abaixo de 520 px: fica o Menu, que leva ao Contato */
-  @media (max-width: 519px) { .topo .dir .pill { display: none; } }
+  @media (max-width: 420px) { .logo svg.geo-g { width: 24px; height: 24px; } .logo svg.geo-ass { width: 91px; height: 15px; } .logo { gap: 6px; } .topo .dir, .menu .dir { gap: 6px; } .topo .dir .pill, .menu .dir .pill, .topo .dir button, .menu .dir button { padding-left: 12px; padding-right: 12px; } }
   .geo-g .g-luz { stroke-dasharray: 18 140; stroke-dashoffset: 18; opacity: 0; filter: drop-shadow(0 0 1.6px rgba(242,169,0,.9)); animation: corrente 2.6s cubic-bezier(.5,0,.3,1) .5s 2; }
   .geo-g .g-ponto, .geo-g .g-halo { transform-box: fill-box; transform-origin: center; }
   .geo-g .g-ponto { animation: acende 2.6s ease-out .5s 2; }
@@ -4208,13 +4206,13 @@
     const arrasta = innerWidth < 760 && k < kMin;
     caixa.classList.toggle('arrasta', arrasta);
     if (arrasta) {
-      k = kMin; esc.style.transform = `scale(${k})`; esc.style.marginLeft = '0px'; esc.style.marginRight = `${W * (k - 1)}px`;
+      k = kMin; esc.style.transform = `scale(${k})`; esc.style.marginLeft = '0px';
       caixa.style.height = `${H * k + 14}px`;
       const fim = caixa.scrollWidth - caixa.clientWidth;
       if (!caixa.dataset.posto) { caixa.scrollLeft = esc.dataset.ancora === 'esq' ? 0 : fim; caixa.dataset.posto = '1'; }
       dica(caixa, true); return;
     }
-    esc.style.transform = `scale(${k})`; esc.style.marginLeft = `${(cw - W * k) / 2}px`; esc.style.marginRight = ''; caixa.style.height = `${H * k}px`; dica(caixa, false);
+    esc.style.transform = `scale(${k})`; esc.style.marginLeft = `${(cw - W * k) / 2}px`; caixa.style.height = `${H * k}px`; dica(caixa, false);
   });
   ajustar(); addEventListener('resize', ajustar);
   if (document.fonts) document.fonts.ready.then(ajustar);
