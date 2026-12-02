@@ -4,3 +4,4 @@ dist/
 .briefs/
 .env
 *.log
+scripts/comparar-visual.js
