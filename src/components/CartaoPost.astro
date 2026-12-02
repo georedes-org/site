@@ -1,0 +1,55 @@
+---
+import { Image } from 'astro:assets';
+import { formatarDataBr } from '../data/navegacao';
+import { imagemTela } from '../data/telas-imagens';
+
+interface Props {
+  slug: string;
+  titulo: string;
+  resumo: string;
+  categoria: string;
+  data: string;
+  leitura: number;
+  tela?: string;
+  grande?: boolean;
+}
+
+const {
+  slug,
+  titulo,
+  resumo,
+  categoria,
+  data,
+  leitura,
+  tela = 'app-planejamento',
+  grande = false,
+} = Astro.props;
+
+const img = imagemTela(tela);
+---
+
+<a class={grande ? 'post grande' : 'post'} href={`/blog/${slug}/`} data-cat={categoria}>
+  <span class="post-img">
+    {img && (
+      <Image
+        class="mini"
+        src={img}
+        format="webp"
+        widths={[480, 800, 1160]}
+        sizes={grande ? '(max-width: 960px) calc(100vw - 32px), 740px' : '(max-width: 960px) calc(100vw - 32px), 400px'}
+        alt=""
+        loading={grande ? 'eager' : 'lazy'}
+      />
+    )}
+  </span>
+  <span class="post-txt">
+    <small>
+      {categoria}
+      <i></i>
+      <time datetime={data}>{formatarDataBr(data)}</time>
+    </small>
+    <b>{titulo}</b>
+    <span>{resumo}</span>
+    <em>{leitura} min de leitura</em>
+  </span>
+</a>

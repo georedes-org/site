@@ -1,0 +1,79 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Migalha from '../../components/Migalha.astro';
+import { ordenarAjuda } from '../../data/conteudo';
+
+const artigos = ordenarAjuda(await getCollection('ajuda'));
+const categorias: string[] = [];
+for (const artigo of artigos) {
+  if (!categorias.includes(artigo.data.categoria)) {
+    categorias.push(artigo.data.categoria);
+  }
+}
+---
+
+<Base
+  title="Central de ajuda | GEO"
+  description="Passo a passo das telas do GEO, no escritório e no app da equipe."
+  classeBody="pg-ajuda"
+>
+  <section class="pg-cab pg-ajuda">
+    <div class="wrap">
+      <Migalha itens={[{ rotulo: 'Central de ajuda' }]} />
+      <div class="pg-cab-g">
+        <div>
+          <h1>Central de ajuda</h1>
+        </div>
+        <div>
+          <p class="lede">Passo a passo das telas do GEO, no escritório e no app da equipe.</p>
+          <label class="busca-aj">
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <circle cx="9" cy="9" r="5.5" />
+              <path d="m13.2 13.2 3.3 3.3" />
+            </svg>
+            <span class="sr">Buscar na ajuda</span>
+            <input
+              type="search"
+              id="busca-ajuda"
+              placeholder="Buscar: foto reprovada, sem sinal, medição…"
+              autocomplete="off"
+            />
+          </label>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-topo">
+    <div class="wrap">
+      <div class="aj-g" data-ajuda>
+        {categorias.map((categoria) => (
+          <section class="aj-grupo" data-grupo>
+            <h2>{categoria}</h2>
+            <ul>
+              {artigos
+                .filter((a) => a.data.categoria === categoria)
+                .map((artigo) => (
+                  <li data-busca={`${artigo.data.title} ${artigo.data.resumo}`.toLowerCase()}>
+                    <a href={`/ajuda/${artigo.id}/`}>
+                      <b>{artigo.data.title}</b>
+                      <span>{artigo.data.resumo}</span>
+                    </a>
+                  </li>
+                ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+      <p class="vazio" hidden>
+        Nada encontrado. Tente outra palavra ou <a class="sub" href="/contato/">fale com a gente</a>.
+      </p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { iniciarBuscaLista } from '../../scripts/busca-lista';
+  iniciarBuscaLista();
+</script>

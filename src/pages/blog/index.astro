@@ -1,0 +1,85 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Migalha from '../../components/Migalha.astro';
+import CTA from '../../components/CTA.astro';
+import CartaoPost from '../../components/CartaoPost.astro';
+import { ordenarPosts } from '../../data/conteudo';
+
+const posts = ordenarPosts(await getCollection('blog'));
+const categorias = Array.from(new Set(posts.map((p) => p.data.categoria))).sort((a, b) =>
+  a.localeCompare(b, 'pt-BR'),
+);
+const [destaque, ...restantes] = posts;
+---
+
+<Base
+  title="Blog | GEO"
+  description="Artigos do time do GEO sobre a obra de rede elétrica, do projeto à medição."
+  classeBody="pg-blog"
+>
+  <section class="pg-cab">
+    <div class="wrap">
+      <Migalha itens={[{ rotulo: 'Blog' }]} />
+      <div class="pg-cab-g">
+        <div>
+          <h1>Blog do GEO</h1>
+        </div>
+        <div>
+          <p class="lede">
+            Como funciona a obra de rede elétrica do projeto à medição, e o que o GEO faz em cada etapa. Escrito pelo time de produto, com exemplos de dados fictícios.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-topo">
+    <div class="wrap">
+      {destaque && (
+        <div class="blog-dest">
+          <CartaoPost
+            slug={destaque.id}
+            titulo={destaque.data.title}
+            resumo={destaque.data.resumo}
+            categoria={destaque.data.categoria}
+            data={destaque.data.date}
+            leitura={destaque.data.leitura}
+            tela={destaque.data.tela}
+            grande={true}
+          />
+        </div>
+      )}
+
+      <div class="filtros" role="group" aria-label="Filtrar por assunto">
+        <button type="button" aria-pressed="true" data-filtro="">Todos</button>
+        {categorias.map((cat) => (
+          <button type="button" aria-pressed="false" data-filtro={cat}>{cat}</button>
+        ))}
+      </div>
+
+      <div class="posts" data-lista>
+        {restantes.map((post) => (
+          <CartaoPost
+            slug={post.id}
+            titulo={post.data.title}
+            resumo={post.data.resumo}
+            categoria={post.data.categoria}
+            data={post.data.date}
+            leitura={post.data.leitura}
+            tela={post.data.tela}
+          />
+        ))}
+      </div>
+
+      <p class="vazio" hidden>Nenhum artigo neste assunto ainda.</p>
+    </div>
+  </section>
+
+  <CTA />
+</Base>
+
+<script>
+  import { iniciarFiltrosBlog } from '../../scripts/blog-filtros';
+  iniciarFiltrosBlog();
+</script>

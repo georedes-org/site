@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+import Migalha from '../components/Migalha.astro';
+import Tela from '../components/Tela.astro';
+import CTA from '../components/CTA.astro';
+import { EM_DESENVOLVIMENTO, NOVIDADES } from '../data/novidades';
+---
+
+<Base
+  title="Novidades | GEO"
+  description="O que mudou no GEO: recursos novos, melhorias e o que está em desenvolvimento."
+  classeBody="pg-novidades"
+>
+  <section class="pg-cab">
+    <div class="wrap">
+      <Migalha itens={[{ rotulo: 'Novidades' }]} />
+      <div class="pg-cab-g">
+        <div>
+          <h1>Novidades do GEO</h1>
+        </div>
+        <div>
+          <p class="lede">
+            O que entrou no sistema e no app de campo, do mais recente para o mais antigo. As novidades também aparecem no mural de comunicados, dentro do GEO.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-topo">
+    <div class="wrap nov-g">
+      <ol class="nov-lista">
+        {NOVIDADES.map((item) => (
+          <li class="nov">
+            <time datetime={item.dataIso}>{item.dataTexto}</time>
+            <div>
+              <span class={`tag ${item.tagTipo}`}>{item.tagTexto}</span>
+              <h2>{item.titulo}</h2>
+              <p>{item.descricao}</p>
+              {item.tela && <Tela nome={item.tela.nome} legenda={item.tela.legenda} />}
+              {item.link && (
+                <p>
+                  <a class="sub" href={item.link.href}>{item.link.texto}</a>
+                </p>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <aside class="nov-lado">
+        <div class="dev">
+          <h2>Em desenvolvimento</h2>
+          <p>Ainda não estão no sistema. Entram nesta página quando forem lançados.</p>
+          <ul>
+            {EM_DESENVOLVIMENTO.map((item) => (
+              <li>
+                <b>{item.titulo}</b>
+                {item.descricao && <span>{item.descricao}</span>}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <p class="nov-nota">As datas desta página são de exemplo.</p>
+      </aside>
+    </div>
+  </section>
+
+  <CTA />
+</Base>

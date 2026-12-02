@@ -1,0 +1,141 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Migalha from '../../components/Migalha.astro';
+import CorpoArtigo from '../../components/CorpoArtigo.astro';
+import { formatarDataBr } from '../../data/navegacao';
+import { ordenarAjuda } from '../../data/conteudo';
+
+export async function getStaticPaths() {
+  const todos = ordenarAjuda(await getCollection('ajuda'));
+  return todos.map((artigo) => ({
+    params: { slug: artigo.id },
+    props: { artigo, todos },
+  }));
+}
+
+interface Props {
+  artigo: CollectionEntry<'ajuda'>;
+  todos: CollectionEntry<'ajuda'>[];
+}
+
+const { artigo, todos } = Astro.props;
+const { headings } = await render(artigo);
+const indice = headings.filter((h) => h.depth === 2);
+const htmlCorpo = artigo.rendered?.html ?? '';
+
+const relacionados = todos
+  .filter((x) => x.id !== artigo.id && x.data.categoria === artigo.data.categoria)
+  .slice(0, 4);
+
+const siteUrl = Astro.site ?? new URL('https://georedes.com.br');
+const canonicalUrl = new URL(`/ajuda/${artigo.id}/`, siteUrl).toString();
+
+const techArticleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: artigo.data.title,
+  description: artigo.data.description,
+  datePublished: artigo.data.date,
+  dateModified: artigo.data.date,
+  inLanguage: 'pt-BR',
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': canonicalUrl,
+  },
+  url: canonicalUrl,
+  image: 'https://georedes.com.br/og-georedes.png',
+  articleSection: artigo.data.categoria,
+  author: {
+    '@type': 'Organization',
+    name: artigo.data.autor,
+    url: 'https://georedes.com.br/',
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'georedes',
+    url: 'https://georedes.com.br/',
+    logo: {
+      '@type': 'ImageObject',
+      url: 'https://georedes.com.br/assets/georedes-logo.png',
+    },
+  },
+};
+---
+
+<Base
+  title={artigo.data.seoTitle}
+  description={artigo.data.description}
+  canonical={canonicalUrl}
+  ogType="article"
+  classeBody="pg-artigo pg-ajuda"
+  jsonLd={techArticleSchema}
+>
+  <article class="art ajuda-art">
+    <header class="art-cab">
+      <div class="wrap estreita">
+        <Migalha
+          itens={[
+            { rotulo: 'Central de ajuda', href: '/ajuda/' },
+            { rotulo: artigo.data.categoria },
+          ]}
+        />
+        <h1>{artigo.data.title}</h1>
+        <p class="lede">{artigo.data.resumo}</p>
+        <div class="art-meta">
+          <span>{artigo.data.onde}</span>
+          <span>
+            Atualizado em <time datetime={artigo.data.date}>{formatarDataBr(artigo.data.date)}</time>
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <div class="wrap art-g">
+      <aside class="art-indice">
+        <p>Nesta página</p>
+        <nav aria-label="Seções">
+          {indice.map((h) => (
+            <a href={`#${h.slug}`}>{h.text}</a>
+          ))}
+        </nav>
+      </aside>
+
+      <div class="prosa">
+        <CorpoArtigo html={htmlCorpo} />
+        <div class="util" data-util>
+          <p>Esta página ajudou?</p>
+          <button type="button" data-v="sim">Sim</button>
+          <button type="button" data-v="nao">Não</button>
+          <span class="obrigado" hidden>Obrigado. A sua resposta ajuda a melhorar a central.</span>
+        </div>
+      </div>
+
+      <aside class="art-lado">
+        {relacionados.length > 0 && (
+          <div class="art-rel">
+            <b>No mesmo assunto</b>
+            <ul>
+              {relacionados.map((item) => (
+                <li>
+                  <a href={`/ajuda/${item.id}/`}>{item.data.title}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+        <div class="art-cta">
+          <b>Já usa o GEO?</b>
+          <p>
+            Abra um chamado no próprio sistema, no tópico Suporte, e acompanhe o prazo de resposta.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </article>
+</Base>
+
+<script>
+  import { iniciarArtigo } from '../../scripts/artigo';
+  iniciarArtigo();
+</script>

@@ -1,0 +1,82 @@
+---
+import Base from '../layouts/Base.astro';
+import Migalha from '../components/Migalha.astro';
+import CTA from '../components/CTA.astro';
+import { GRUPOS_GLOSSARIO } from '../data/glossario';
+---
+
+<Base
+  title="Glossário | GEO"
+  description="Os termos do setor elétrico e do GEO: APR, As Built, kit construtivo, valor congelado, linha viva, medição por competência e outros."
+  classeBody="pg-glossario"
+>
+  <section class="pg-cab">
+    <div class="wrap">
+      <Migalha itens={[{ rotulo: 'Glossário' }]} />
+      <div class="pg-cab-g">
+        <div>
+          <h1>Glossário</h1>
+        </div>
+        <div>
+          <p class="lede">
+            Os termos do setor elétrico e do sistema que aparecem no GEO, no site e no blog.
+          </p>
+          <label class="busca-aj">
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <circle cx="9" cy="9" r="5.5" />
+              <path d="m13.2 13.2 3.3 3.3" />
+            </svg>
+            <span class="sr">Buscar no glossário</span>
+            <input
+              type="search"
+              id="busca-glossario"
+              placeholder="Buscar um termo"
+              autocomplete="off"
+            />
+          </label>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-topo">
+    <div class="wrap gl-g">
+      <nav class="gl-letras" aria-label="Letras">
+        {GRUPOS_GLOSSARIO.map((grupo) => (
+          <a href={`#l-${grupo.letra}`}>{grupo.letra}</a>
+        ))}
+      </nav>
+      <div class="gl-lista">
+        {GRUPOS_GLOSSARIO.map((grupo) => (
+          <section class="gl-letra" id={`l-${grupo.letra}`} data-grupo>
+            <h2>{grupo.letra}</h2>
+            <dl>
+              {grupo.termos.map((item) => (
+                <div data-busca={`${item.termo} ${item.definicao}`.toLowerCase()}>
+                  <dt id={item.id}>{item.termo}</dt>
+                  <dd>
+                    {item.definicao}
+                    {item.href && (
+                      <>
+                        {' '}
+                        <a class="sub" href={item.href}>Ver no GEO</a>
+                      </>
+                    )}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        ))}
+        <p class="vazio" hidden>Nenhum termo encontrado.</p>
+      </div>
+    </div>
+  </section>
+
+  <CTA />
+</Base>
+
+<script>
+  import { iniciarBuscaLista } from '../scripts/busca-lista';
+  iniciarBuscaLista();
+</script>
