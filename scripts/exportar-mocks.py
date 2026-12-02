@@ -1,6 +1,6 @@
 """Exporta os mocks de produto do gerador atual (direcao/) ja expandidos para o projeto Astro.
 
-Le /home/guilherme/geo-landing/direcao em modo somente leitura (sem alterar nada la) e grava:
+Le a pasta do gerador antigo (variavel GEO_DIRECAO) em modo somente leitura (sem alterar nada la) e grava:
   - src/styles/prumo.css (base visual dos mocks, com URLs das fontes em /fontes/)
   - src/mocks/<nome>.html (cada mock com <!--INC-->, <!--PRANCHA--> e macros do prumo.py resolvidas)
 
@@ -14,7 +14,10 @@ import sys
 # Garante que nenhuma importacao gere __pycache__ dentro de direcao/
 sys.dont_write_bytecode = True
 
-ORIGEM = pathlib.Path("/home/guilherme/geo-landing/direcao")
+import os
+if not os.environ.get("GEO_DIRECAO"):
+    sys.exit("defina GEO_DIRECAO com a pasta direcao/ do gerador antigo")
+ORIGEM = pathlib.Path(os.environ["GEO_DIRECAO"])
 DESTINO = pathlib.Path(__file__).resolve().parents[1]
 
 MOCKS = [
