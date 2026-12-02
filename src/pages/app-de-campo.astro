@@ -1,0 +1,8 @@
+---
+import PaginaModulo from '../components/PaginaModulo.astro';
+import { obterModulo } from '../data/modulos';
+
+const modulo = obterModulo('app-de-campo');
+---
+
+<PaginaModulo modulo={modulo} />

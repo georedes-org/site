@@ -1,0 +1,225 @@
+---
+import Base from '../layouts/Base.astro';
+import Migalha from './Migalha.astro';
+import Tela from './Tela.astro';
+import CTA from './CTA.astro';
+import { ICONES, MODULOS_MENU, type ModuloNav } from '../data/navegacao';
+import { TELA2_MODULOS, type Modulo } from '../data/modulos';
+
+interface Props {
+  modulo: Modulo;
+}
+
+const { modulo: m } = Astro.props;
+const iconeSvg = ICONES[m.slug] ?? '';
+const tela2 = TELA2_MODULOS[m.slug];
+
+const modulosPorSlug = new Map<string, ModuloNav>(
+  MODULOS_MENU.map((item) => [item.slug, item]),
+);
+
+const relacionados = (m.relacionados ?? [])
+  .map((slug) => modulosPorSlug.get(slug))
+  .filter((item): item is ModuloNav => item !== undefined);
+
+const faqJsonLd =
+  m.perguntas && m.perguntas.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: m.perguntas.map((q) => ({
+          '@type': 'Question',
+          name: q.p,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: q.r,
+          },
+        })),
+      }
+    : undefined;
+---
+
+<Base
+  classeBody="pg-modulo"
+  title={`${m.nome} | GEO`}
+  description={m.descricao}
+  jsonLd={faqJsonLd}
+>
+  <section class="pg-cab pg-mod">
+    <div class="wrap">
+      <Migalha itens={[{ rotulo: 'Plataforma', href: '/plataforma/' }, { rotulo: m.nome }]} />
+      <div class="pg-cab-g">
+        <div>
+          <p class="pg-rot">
+            <i>
+              <svg class="ico-s" viewBox="0 0 20 20" aria-hidden="true" set:html={iconeSvg} />
+            </i>
+            {m.nome}
+          </p>
+          <h1>{m.titulo}</h1>
+        </div>
+        <div>
+          <p class="lede">{m.lede}</p>
+          <div class="acoes">
+            <a class="pill esc" href="/contato/">Agendar demonstração</a>
+            <a class="pill cla" href="#tudo">Tudo o que tem</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pg-tela">
+    <div class="wrap">
+      <Tela
+        nome={m.tela}
+        legenda={m.legenda_tela ?? 'Dados fictícios.'}
+        classe="heroi"
+      />
+    </div>
+  </section>
+
+  <section class="sec" aria-label="Como funciona">
+    <div class="wrap docs">
+      <aside class="docs-lado">
+        <p class="docs-tit">{m.nome}</p>
+        <p class="docs-res">{m.resumo}</p>
+        <nav aria-label="Nesta página">
+          {m.blocos.map((b, idx) => (
+            <a href={`#b${idx + 1}`}>{b.titulo}</a>
+          ))}
+          <a href="#tudo">Tudo o que tem</a>
+        </nav>
+      </aside>
+      <div class="docs-corpo">
+        {m.blocos.map((b, idx) => (
+          <section class="bloco" id={`b${idx + 1}`}>
+            <h2>{b.titulo}</h2>
+            <p>{b.texto}</p>
+            {b.itens && b.itens.length > 0 && (
+              <ul class="ok">
+                {b.itens.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            )}
+          </section>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {m.regra && (
+    <section class="sec sec-justa">
+      <div class="wrap">
+        <div class="regra">
+          <span class="regra-rot">Regra do produto</span>
+          <h2>{m.regra.titulo}</h2>
+          <p>{m.regra.texto}</p>
+        </div>
+      </div>
+    </section>
+  )}
+
+  {m.fluxo && (
+    <section class="sec sec-justa" aria-labelledby="h-fluxo">
+      <div class="wrap">
+        <h2 class="h2" id="h-fluxo">{m.fluxo.titulo}</h2>
+        <ol class={`passos n${m.fluxo.etapas.length}`}>
+          {m.fluxo.etapas.map((etapa) => (
+            <li>
+              <b>{etapa.titulo}</b>
+              <span>{etapa.texto}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  )}
+
+  {tela2 && (
+    <section class="sec sec-justa">
+      <div class="wrap">
+        <Tela nome={tela2.nome} legenda={tela2.legenda} classe="larga" />
+      </div>
+    </section>
+  )}
+
+  <section class="sec sec-justa" aria-labelledby="h-quem">
+    <div class="wrap g-5-7">
+      <div>
+        <h2 class="h2" id="h-quem">Quem usa</h2>
+        <p class="lede">
+          No GEO, quem está no escritório programa e analisa. Quem está em campo executa e registra.
+        </p>
+      </div>
+      <ul class="quem-lista">
+        {m.quem.map((q) => (
+          <li>
+            <b>{q.papel}</b>
+            <em>{q.onde}</em>
+            <span>{q.faz}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec sec-justa" id="tudo" aria-labelledby="h-tudo">
+    <div class="wrap">
+      <h2 class="h2" id="h-tudo">Tudo o que tem em {m.nome}</h2>
+      <ul class="tudo-lista">
+        {m.detalhes.map((d) => (
+          <li>{d}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec sec-justa" aria-labelledby="h-faq">
+    <div class="wrap g-5-7">
+      <div>
+        <h2 class="h2" id="h-faq">Perguntas sobre {m.nome}</h2>
+        <p class="lede">
+          Não achou a sua? <a class="sub" href="/contato/">Fale com a gente</a> ou veja a{' '}
+          <a class="sub" href="/ajuda/">central de ajuda</a>.
+        </p>
+      </div>
+      <div class="faq">
+        {m.perguntas.map((q) => (
+          <details>
+            <summary>
+              {q.p}
+              <i aria-hidden="true"></i>
+            </summary>
+            <p>{q.r}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-justa" aria-labelledby="h-rel">
+    <div class="wrap">
+      <h2 class="h2 h2-p" id="h-rel">Continua em</h2>
+      <div class="rel-g">
+        {relacionados.map((r) => (
+          <a class="rel" href={`/${r.slug}/`}>
+            <i>
+              <svg
+                class="ico-s"
+                viewBox="0 0 20 20"
+                aria-hidden="true"
+                set:html={ICONES[r.slug] ?? ''}
+              />
+            </i>
+            <b>{r.nome}</b>
+            <span>{r.resumo}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTA />
+</Base>
