@@ -43,6 +43,8 @@ img { max-width: 100%; }
 body.inicio .topo { position: absolute; z-index: 30; left: 0; right: 0; top: 0; background: transparent; }
 .topo .wrap { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 76px; }
 .logo { display: inline-flex; align-items: center; gap: 12px; }
+/* So o desenho do logo leva ao inicio: esticado pela coluna 1fr, o link cobria o vazio ate o botao Menu */
+.topo .logo { justify-self: start; }
 .logo b { font: 600 20px/1 var(--sans); letter-spacing: -0.03em; }
 .logo svg.geo-g { width: 42px; height: 42px; overflow: visible; }
 .logo svg.geo-ass { width: 158px; height: 26px; overflow: visible; }
@@ -198,7 +200,8 @@ body.inicio .rodape .marca p { max-width: 32ch; }
   .mods-gat[aria-expanded="true"] svg { transform: rotate(180deg); }
   .mods-painel { padding: 0 0 6px; animation: menu-abre 0.22s cubic-bezier(0.2, 0.8, 0.2, 1); }
   .mods-titulo { margin: 12px 14px 2px 26px; font-size: 12px; font-weight: 600; color: #6E756F; }
-  .topo.aberto nav .mods-painel a.mod { padding: 10px 14px 10px 26px; font-size: 15px; }
+  /* um modulo por linha: dentro do painel os links nao sao itens do flex do nav e ficavam lado a lado, passando da borda */
+  .topo.aberto nav .mods-painel a.mod { display: block; padding: 10px 14px 10px 26px; font-size: 15px; }
   .topo.aberto nav .mods-painel a.mod[aria-current="page"] { background: var(--nevoa); }
 
   /* Fim do menu: Entrar e Agendar demonstracao */
@@ -242,10 +245,21 @@ body.inicio .rodape .marca p { max-width: 32ch; }
 /* Toque no celular: alvos maiores sem mudar o desenho, e campos com 16 px para o iPhone nao dar zoom */
 @media (max-width: 960px), (hover: none) {
   .rodape ul a { padding: 4px 0; }
+  /* Termos, Privacidade e Status tinham 21 px de altura: a area de toque cresce sem mudar a linha */
+  .rodape .base .links a { padding: 6px 0; margin: -6px 0; }
+  /* link solto (a.sub) e caixa de selecao com o texto ao lado: pelo menos 24 px de toque, sem mudar a linha */
+  a.sub { padding: 3px 0; }
+  .form .ck { padding: 4px 0; }
   .aviso a { padding: 10px 6px; margin: -10px -6px; }
   .aviso button { width: 44px; height: 44px; margin-top: -22px; right: 2px; }
   .form input, .form select, .form textarea { font-size: 16px; }
 }
+
+/* Regioes que rolam para os lados (tabelas do texto, filtros do blog e telas do produto que se arrastam): o degrade na borda que ainda tem conteudo avisa que
+   tem mais. As classes vem do script do rodape, so quando a regiao passa da largura. */
+.rola-dir { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); }
+.rola-esq { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to left, #000 calc(100% - 40px), transparent); }
+.rola-esq.rola-dir { -webkit-mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent); }
 
 /* Aviso embaixo das telas que se arrastam; some depois que a pessoa arrasta */
 .arrasta-dica { display: flex; align-items: center; gap: 8px; margin: 8px 16px 0; font: 500 13px/1.4 "Inter", system-ui, sans-serif; color: #5E6661; transition: opacity 0.3s; }

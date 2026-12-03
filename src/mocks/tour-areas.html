@@ -1097,6 +1097,8 @@
     let ativo = !(secCv && 'oncontentvisibilityautostatechange' in window);
     if (!ativo) {
       secCv.addEventListener('contentvisibilityautostatechange', (ev) => { ativo = !ev.skipped; if (ativo) ajustar(); });
+      // O evento pode chegar antes deste ouvinte, ou nao chegar: ao entrar na tela, a secao ja esta desenhada e a escala vale.
+      if ('IntersectionObserver' in window) new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) requestAnimationFrame(() => { ativo = true; ajustar(); }); }).observe(secCv);
     } else {
       ajustar();
     }

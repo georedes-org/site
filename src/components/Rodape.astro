@@ -81,6 +81,32 @@ import Logo from './Logo.astro';
 </button>
 
 <script>
+  // Tabelas do texto, filtros do blog e telas do produto que se arrastam no celular: quando passam da largura, degrade na
+  // borda que tem mais (rola-esq, rola-dir). A tabela que rola vira regiao com nome e foco, para rolar pelo teclado; a que
+  // cabe fica fora da ordem do Tab.
+  document.querySelectorAll<HTMLElement>('.tabela-rola, .filtros, .escala-caixa').forEach((el) => {
+    const tabela = el.classList.contains('tabela-rola');
+    const ver = () => {
+      const fim = el.scrollWidth - el.clientWidth;
+      const rola = fim > 1 && /auto|scroll/.test(getComputedStyle(el).overflowX);
+      el.classList.toggle('rola-dir', rola && el.scrollLeft < fim - 1);
+      el.classList.toggle('rola-esq', rola && el.scrollLeft > 1);
+      if (!tabela) return;
+      if (rola) {
+        el.tabIndex = 0;
+        el.setAttribute('role', 'region');
+        el.setAttribute('aria-label', 'Tabela, role para os lados para ver todas as colunas');
+      } else {
+        el.removeAttribute('tabindex');
+        el.removeAttribute('role');
+        el.removeAttribute('aria-label');
+      }
+    };
+    el.addEventListener('scroll', ver, { passive: true });
+    if (typeof ResizeObserver !== 'undefined') new ResizeObserver(ver).observe(el);
+    ver();
+  });
+
   // Voltar ao topo, no celular: aparece depois de rolar uma tela e meia
   const volta = document.querySelector<HTMLButtonElement>('.topo-volta');
   if (volta) {

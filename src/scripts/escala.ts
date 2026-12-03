@@ -94,8 +94,25 @@ export function iniciarEscalas(): void {
       'oncontentvisibilityautostatechange' in window;
 
     if (suportaCV) {
+      // O evento acima pode chegar antes deste ouvinte (ou nao chegar): a secao ficava ignorada para sempre e a tela do
+      // produto ficava sem escala, cortada pela moldura (medido em 768, 1024 e 1440 px). Ao entrar na tela, a secao ja
+      // esta desenhada: o IntersectionObserver a libera e ajusta, sem forcar layout na primeira pintura.
+      const io =
+        typeof IntersectionObserver !== 'undefined'
+          ? new IntersectionObserver((entradas) => {
+              for (const entrada of entradas) {
+                if (!entrada.isIntersecting) continue;
+                const sec = entrada.target;
+                requestAnimationFrame(() => {
+                  cvIgnorado.delete(sec);
+                  sec.querySelectorAll<HTMLElement>('.escala-caixa').forEach(ajustarCaixa);
+                });
+              }
+            })
+          : null;
       document.querySelectorAll('[data-cv]').forEach((sec) => {
         cvIgnorado.add(sec);
+        io?.observe(sec);
         sec.addEventListener('contentvisibilityautostatechange', (ev) => {
           const skipped = (ev as Event & { skipped?: boolean }).skipped;
           if (skipped) {
