@@ -14,11 +14,9 @@ interface Props {
   classe?: string;
   w?: number;
   h?: number;
-  ancora?: 'esq' | 'dir';
-  kmin?: number;
 }
 
-const { nome, legenda = '', classe = '', w, h, ancora, kmin } = Astro.props;
+const { nome, legenda = '', classe = '', w, h } = Astro.props;
 const chave = `../mocks/${nome}.html`;
 const html = mocks[chave];
 
@@ -52,8 +50,6 @@ const classesFigura = ['tela', tipoClasse, classe].filter(Boolean).join(' ');
           class="escala"
           data-w={String(largura)}
           data-h={String(altura)}
-          data-ancora={ancora}
-          data-kmin={kmin !== undefined ? String(kmin) : undefined}
         >
           <Fragment set:html={html} />
         </div>

@@ -13,7 +13,7 @@
   .tour.auto .tour-lista button[aria-selected="true"] .prog { background: #F2A900; transform-origin: left; animation: tour-corre var(--dur, 7s) linear both; }
   @keyframes tour-corre { from { transform: scaleX(0); } }
   .tour-lista .mais { margin-top: 10px; padding: 12px; font-size: 13.5px; color: #5E6661; line-height: 1.5; } .tour-lista .mais a { color: #101512; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(16,21,18,.3); }
-  .tour-palco { position: relative; border-radius: 24px; overflow: hidden; background: #E9EBE7; padding: 26px; min-height: 0; }
+  .tour-palco { position: relative; border-radius: 24px; overflow: hidden; background: #E9EBE7; padding: 26px; min-height: 0; display: flex; flex-direction: column; justify-content: center; }
   .tour-caixa { position: relative; overflow: hidden; border-radius: var(--gf-r-lg); }
   .tour-escala { position: relative; width: 1160px; height: 660px; transform-origin: top left; }
   .tour-tela { position: absolute; inset: 0; opacity: 0; transition: opacity var(--gf-dur-4) ease; }

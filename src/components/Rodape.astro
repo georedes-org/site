@@ -81,10 +81,9 @@ import Logo from './Logo.astro';
 </button>
 
 <script>
-  // Tabelas do texto, filtros do blog e telas do produto que se arrastam no celular: quando passam da largura, degrade na
-  // borda que tem mais (rola-esq, rola-dir). A tabela que rola vira regiao com nome e foco, para rolar pelo teclado; a que
+  // Tabelas do texto, filtros do blog e abas do tour: quando passam da largura, degrade na borda que tem mais (rola-esq, rola-dir). A tabela que rola vira regiao com nome e foco, para rolar pelo teclado; a que
   // cabe fica fora da ordem do Tab.
-  document.querySelectorAll<HTMLElement>('.tabela-rola, .filtros, .escala-caixa').forEach((el) => {
+  document.querySelectorAll<HTMLElement>('.tabela-rola, .filtros, .tour-lista').forEach((el) => {
     const tabela = el.classList.contains('tabela-rola');
     const ver = () => {
       const fim = el.scrollWidth - el.clientWidth;
@@ -106,6 +105,31 @@ import Logo from './Logo.astro';
     if (typeof ResizeObserver !== 'undefined') new ResizeObserver(ver).observe(el);
     ver();
   });
+
+  // Artigos: a tela larga do texto ocupa a largura toda e passaria por cima do indice e da coluna da direita, que
+  // acompanham a rolagem. Enquanto uma tela cruza a coluna, ela some; volta quando a tela passa.
+  const lados = [...document.querySelectorAll<HTMLElement>('.art-indice, .art-lado')];
+  const largas = [...document.querySelectorAll<HTMLElement>('.prosa figure.tela')];
+  if (lados.length && largas.length) {
+    let pendente = false;
+    const cruzar = () => {
+      pendente = false;
+      const fs = largas.map((f) => f.getBoundingClientRect());
+      lados.forEach((l) => {
+        const r = l.getBoundingClientRect();
+        const cruza = r.width > 0 && fs.some((f) => f.bottom > r.top && f.top < r.bottom && f.right > r.left && f.left < r.right);
+        l.classList.toggle('sob-tela', cruza);
+      });
+    };
+    const agendar = () => {
+      if (pendente) return;
+      pendente = true;
+      requestAnimationFrame(cruzar);
+    };
+    addEventListener('scroll', agendar, { passive: true });
+    addEventListener('resize', agendar);
+    cruzar();
+  }
 
   // Voltar ao topo, no celular: aparece depois de rolar uma tela e meia
   const volta = document.querySelector<HTMLButtonElement>('.topo-volta');

@@ -401,7 +401,7 @@ const softwareApplicationSchema = {
       <div class="mods-g">
         {AREAS_CAMPO_IA.map((area) => (
           <a class="mod" href={`/${area.slug}/`}>
-            <span class="mod-img">
+            <span class={area.tela === 'bussola-chat' ? 'mod-img inteira' : 'mod-img'}>
               <Image
                 class="mini"
                 src={MINIATURAS_TELAS[area.tela]}

@@ -24,7 +24,6 @@ img { max-width: 100%; }
 /* Escala responsiva dos mocks do produto */
 .escala-caixa { overflow: clip; overflow-clip-margin: 80px; min-width: 0; }
 .escala { transform-origin: top left; }
-.escala-caixa.arrasta { overflow-x: auto; overflow-y: hidden; scroll-snap-type: none; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
 
 /* Faixa de novidade no topo; fecha e nao volta enquanto a aba estiver aberta */
 .aviso { position: relative; z-index: 40; display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 40px; padding: 8px 48px; background: #101512; color: rgba(255, 255, 255, 0.85); font: 500 13.5px/1.35 "Inter", system-ui, sans-serif; text-align: center; }
@@ -255,20 +254,16 @@ body.inicio .rodape .marca p { max-width: 32ch; }
   .form input, .form select, .form textarea { font-size: 16px; }
 }
 
-/* Regioes que rolam para os lados (tabelas do texto, filtros do blog e telas do produto que se arrastam): o degrade na borda que ainda tem conteudo avisa que
+/* Regioes que rolam para os lados (tabelas do texto e filtros do blog): o degrade na borda que ainda tem conteudo avisa que
    tem mais. As classes vem do script do rodape, so quando a regiao passa da largura. */
 .rola-dir { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); }
 .rola-esq { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to left, #000 calc(100% - 40px), transparent); }
 .rola-esq.rola-dir { -webkit-mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent); }
 
-/* Aviso embaixo das telas que se arrastam; some depois que a pessoa arrasta */
-.arrasta-dica { display: flex; align-items: center; gap: 8px; margin: 8px 16px 0; font: 500 13px/1.4 "Inter", system-ui, sans-serif; color: #5E6661; transition: opacity 0.3s; }
-.arrasta-dica svg { flex: none; }
-.arrasta-dica.visto { opacity: 0; }
 
 /* Voltar ao topo, no celular, depois de rolar uma tela e meia */
 .topo-volta { position: fixed; z-index: 30; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 44px; height: 44px; padding: 0; border: 0; border-radius: var(--r-ctl); display: grid; place-items: center; background: var(--tinta); color: #fff; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 12px 28px -12px rgba(16, 21, 18, 0.55); cursor: pointer; opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity 0.18s ease, transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s linear 0.22s; }
 .topo-volta.on { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
 .topo-volta svg { width: 18px; height: 18px; }
 @media (min-width: 961px) { .topo-volta { display: none; } }
-@media (prefers-reduced-motion: reduce) { .topo-volta, .arrasta-dica { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .topo-volta { transition: none; } }

@@ -54,7 +54,8 @@ function envolverTabelas(html: string): string {
 const PADRAO_TELA = /<div\s+data-tela="([^"]+)"\s+data-legenda="([^"]*)"><\/div>/g;
 
 export function prepararSegmentosCorpo(htmlBruto: string): SegmentoCorpo[] {
-  const htmlComTabelas = envolverTabelas(htmlBruto);
+  // "R$" não fica sozinho no fim da linha: espaço sem quebra entre o símbolo e o valor
+  const htmlComTabelas = envolverTabelas(htmlBruto.replace(/R\$ (?=\d)/g, 'R$\u00a0'));
   const segmentos: SegmentoCorpo[] = [];
   let cursor = 0;
 
