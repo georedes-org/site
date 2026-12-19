@@ -1,0 +1,256 @@
+---
+import Base from '../layouts/Base.astro';
+import Migalha from '../components/Migalha.astro';
+import CTA from '../components/CTA.astro';
+import Logo from '../components/Logo.astro';
+import { COMPARATIVO, PONTOS_GPM, DATA_CONSULTA, FONTE_GPM } from '../data/geo-vs-gpm';
+import { formatarDataBr } from '../data/navegacao';
+
+const dataConsulta = formatarDataBr(DATA_CONSULTA);
+
+const DESTAQUES = [
+  {
+    titulo: 'Implantação sem custo',
+    texto: 'Diagnóstico, configuração com os seus kits e contratos, treinamento e as primeiras obras acompanhadas pelo nosso time, sem cobrança de implantação.',
+  },
+  {
+    titulo: 'O seu ambiente e o seu software',
+    texto: 'Cada empresa tem a sua instalação do GEO, com os dados separados. O sistema é moldado à sua operação, sem custo adicional na maioria dos casos.',
+  },
+  {
+    titulo: 'Feito para a obra de rede',
+    texto: 'Pontos, vãos e kits marcados no PDF do projeto, valor congelado ao programar e medição pelas fotos aprovadas.',
+  },
+];
+
+const FAQS = [
+  {
+    p: 'Qual é a diferença entre o GEO e o GPM?',
+    r: 'O GPM é uma plataforma de gestão de equipes de campo para vários segmentos, com rastreamento e videotelemetria próprios. O GEO é feito para a obra de rede elétrica, do PDF do projeto à medição, com uma instalação própria para cada empresa e sem custo de implantação.',
+  },
+  {
+    p: 'O GEO cobra implantação?',
+    r: 'Não. Diagnóstico, configuração, treinamento e o acompanhamento das primeiras obras não têm custo. O preço do GEO depende do tamanho da operação e é proposto depois do diagnóstico.',
+  },
+  {
+    p: 'O GEO pode ser ajustado para a nossa operação?',
+    r: 'Sim. Cada empresa tem o seu ambiente e o seu software. Os ajustes para a operação entram sem custo adicional na maioria dos casos. Mudanças grandes são avaliadas antes, conforme o esforço.',
+  },
+  {
+    p: 'O app do GEO funciona sem internet?',
+    r: 'Sim. Abrir turno, fazer a APR, apontar os pontos e tirar as fotos funcionam sem conexão. O que foi lançado sobe sozinho quando o sinal volta, na ordem e com a hora em que foi feito.',
+  },
+  {
+    p: 'Como fica a troca de sistema?',
+    r: 'Obras, carteira, orçamento previsto e usuários entram no GEO por planilha, conferida linha a linha antes de gravar. As primeiras obras rodam com o nosso time junto.',
+  },
+  {
+    p: 'De onde vêm as informações sobre o GPM?',
+    r: `Do site público da GPM Soluções (gpmsolucoes.com), consultado em ${dataConsulta}. O próprio site informa que os recursos variam conforme o módulo e o escopo contratado. Se algo estiver desatualizado, escreva para nós que corrigimos.`,
+  },
+];
+
+const ROTULO_GPM = {
+  sim: 'Tem',
+  parcial: 'Em parte',
+  'nao-informado': 'Não informado no site',
+} as const;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: FAQS.map((item) => ({
+    '@type': 'Question',
+    name: item.p,
+    acceptedAnswer: { '@type': 'Answer', text: item.r },
+  })),
+};
+---
+
+<Base
+  classeBody="pg-vs"
+  title="GEO x GPM: comparativo para obras de rede elétrica | GEO"
+  description="GEO ou GPM? Compare implantação, ambiente próprio, planejamento sobre o PDF do projeto, valor congelado, app sem sinal, medição e IA, recurso por recurso."
+  jsonLd={jsonLd}
+>
+  <section class="pg-cab">
+    <div class="wrap">
+      <Migalha itens={[{ rotulo: 'GEO x GPM' }]} />
+      <div class="pg-cab-g">
+        <div><h1>GEO x GPM, recurso por recurso.</h1></div>
+        <div>
+          <p class="lede">
+            Os dois organizam o trabalho das equipes de campo. O GEO foi feito para a obra de rede elétrica, do PDF do projeto à medição, e cada empresa recebe o seu próprio ambiente, sem custo de implantação.
+          </p>
+          <div class="acoes">
+            <a class="pill esc" href="/contato/">Agendar demonstração</a>
+            <a class="pill cla" href="#comparativo">Ver o comparativo</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-topo" aria-labelledby="h-dest">
+    <div class="wrap">
+      <h2 class="vh" id="h-dest">As principais diferenças</h2>
+      <ul class="vs-dest">
+        {DESTAQUES.map((d, i) => (
+          <li>
+            <span class="n">{i + 1}</span>
+            <b>{d.titulo}</b>
+            <p>{d.texto}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec sec-justa" id="comparativo" aria-labelledby="h-cmp">
+    <div class="wrap">
+      <div class="cab-s">
+        <h2 class="h2" id="h-cmp">O comparativo completo.</h2>
+        <p class="lede">
+          Do GPM, só o que o site público dele mostra. Quando o site não fala de um recurso, a tabela diz "não informado no site".
+        </p>
+      </div>
+      <table class="vs-tab">
+        <caption class="vh">Comparativo de recursos entre o GEO e o GPM</caption>
+        <thead>
+          <tr>
+            <th scope="col" class="rec">Recurso</th>
+            <th scope="col" class="geo">
+              <span><Logo somenteSimbolo maskId="geo-marca-mascara-vs" /> GEO</span>
+            </th>
+            <th scope="col" class="gpm">GPM</th>
+          </tr>
+        </thead>
+        {COMPARATIVO.map((grupo) => (
+          <tbody>
+            <tr class="grupo">
+              <th scope="colgroup" colspan="3">{grupo.titulo}</th>
+            </tr>
+            {grupo.linhas.map((l) => (
+              <tr>
+                <th scope="row" class="rec">{l.recurso}</th>
+                <td class="geo" data-rotulo="GEO"><i class="ic ic-sim" aria-hidden="true"></i><span>{l.geo}</span></td>
+                <td class="gpm" data-rotulo="GPM">
+                  <i class={`ic ic-${l.gpm.situacao}`} aria-hidden="true"></i>
+                  <span>
+                    <b>{ROTULO_GPM[l.gpm.situacao]}</b>
+                    {l.gpm.texto && <small>{l.gpm.texto}</small>}
+                  </span>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        ))}
+      </table>
+      <p class="vs-fonte">
+        Informações do GPM conferidas em <a class="sub" href={FONTE_GPM} rel="nofollow noopener" target="_blank">gpmsolucoes.com</a> em {dataConsulta}. Segundo o próprio site, os recursos do GPM variam conforme o módulo e o escopo contratado. GPM é marca da GPM Soluções e Sistemas Ltda.
+      </p>
+    </div>
+  </section>
+
+  <section class="sec sec-justa" aria-labelledby="h-honesto">
+    <div class="wrap vs-duas">
+      <div class="vs-caixa">
+        <h2 id="h-honesto">Onde o GPM vai mais longe.</h2>
+        <ul>
+          {PONTOS_GPM.map((p) => (
+            <li><b>{p.titulo}</b><span>{p.texto}</span></li>
+          ))}
+        </ul>
+      </div>
+      <div class="vs-caixa escura">
+        <h2>Quando o GEO faz mais sentido.</h2>
+        <ul>
+          <li><b>A sua operação é obra de rede elétrica</b><span>Do levantamento no PDF do projeto à medição, com o valor congelado ao programar.</span></li>
+          <li><b>Você quer um sistema do seu jeito</b><span>Ambiente e software próprios, ajustados à operação sem custo adicional na maioria dos casos.</span></li>
+          <li><b>Você não quer pagar para começar</b><span>Implantação sem custo, com as primeiras obras acompanhadas pelo nosso time.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-justa" aria-labelledby="h-faq">
+    <div class="wrap g-5-7">
+      <div><h2 class="h2" id="h-faq">Perguntas sobre GEO e GPM</h2></div>
+      <div class="faq">
+        {FAQS.map((q) => (
+          <details>
+            <summary>
+              {q.p}
+              <i aria-hidden="true"></i>
+            </summary>
+            <p>{q.r}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTA titulo="Compare com uma obra como as suas." descricao="Na demonstração, seguimos uma obra do PDF do projeto ao boletim de medição. Traga as perguntas que você faria a qualquer sistema." />
+</Base>
+
+<style>
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  .vs-dest { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .vs-dest li { padding: 28px; border-radius: var(--r-card); background: var(--nevoa); }
+  .vs-dest .n { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--ambar); color: #241900; font: 600 12.5px/1 var(--sans); }
+  .vs-dest b { display: block; margin-top: 18px; font-size: 20px; font-weight: 500; letter-spacing: -0.01em; }
+  .vs-dest p { margin: 8px 0 0; color: var(--tinta-2); font-size: 15.5px; line-height: 1.55; }
+
+  .vs-tab { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 15.5px; line-height: 1.45; table-layout: fixed; }
+  .vs-tab thead th { position: sticky; top: 64px; z-index: 2; background: #fff; padding: 16px 20px; text-align: left; font-size: 13.5px; font-weight: 600; color: var(--tinta-3); border-bottom: 1px solid var(--tinta); }
+  .vs-tab thead th.geo { color: var(--tinta); background: #F5F5F2; border-radius: 14px 14px 0 0; }
+  .vs-tab thead th.geo span { display: inline-flex; align-items: center; gap: 8px; }
+  .vs-tab thead th.geo :global(svg) { width: 20px; height: 20px; }
+  .vs-tab .rec { width: 26%; }
+  .vs-tab tr.grupo th { padding: 32px 20px 10px; text-align: left; font-size: 12.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--tinta-3); border-bottom: 1px solid var(--linha); }
+  .vs-tab tbody th.rec { padding: 18px 20px; text-align: left; font-weight: 500; vertical-align: top; border-bottom: 1px solid var(--linha); }
+  .vs-tab td { padding: 18px 20px; vertical-align: top; border-bottom: 1px solid var(--linha); }
+  .vs-tab td.geo { background: #F5F5F2; font-weight: 500; }
+  .vs-tab td { display: table-cell; }
+  .vs-tab td > span { display: block; padding-left: 30px; margin-top: -21px; }
+  .vs-tab td.gpm b { display: block; font-weight: 500; }
+  .vs-tab td.gpm small { display: block; margin-top: 2px; font-size: 14px; color: var(--tinta-2); }
+  .vs-tab td.gpm .ic-nao-informado + span b { font-weight: 400; color: var(--tinta-3); }
+
+  .ic { display: block; width: 18px; height: 18px; margin-top: 2px; border-radius: 50%; }
+  .ic-sim { background: #F2A900 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='m2 5.2 2 2 4-4.4' fill='none' stroke='%23241900' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") center / 10px no-repeat; }
+  td.gpm .ic-sim { background-color: var(--tinta); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='m2 5.2 2 2 4-4.4' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E"); }
+  .ic-parcial { box-shadow: inset 0 0 0 1.5px var(--tinta); background: linear-gradient(90deg, var(--tinta) 50%, transparent 50%); }
+  .ic-nao-informado { box-shadow: inset 0 0 0 1.5px #C9CCC6; background: linear-gradient(#C9CCC6, #C9CCC6) center / 8px 1.5px no-repeat; }
+
+  .vs-fonte { margin: 24px 0 0; max-width: 80ch; font-size: 13.5px; line-height: 1.55; color: var(--tinta-3); }
+
+  .vs-duas { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .vs-caixa { padding: 40px; border-radius: var(--r-cont); box-shadow: inset 0 0 0 1px var(--linha); }
+  .vs-caixa h2 { margin: 0; font: var(--peso-t) clamp(24px, 2.2vw, 30px)/1.15 var(--display); letter-spacing: -0.02em; }
+  .vs-caixa ul { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 18px; }
+  .vs-caixa li { display: grid; gap: 4px; padding-left: 22px; position: relative; }
+  .vs-caixa li::before { content: ""; position: absolute; left: 0; top: 9px; width: 8px; height: 8px; border-radius: 50%; background: #C9CCC6; }
+  .vs-caixa b { font-weight: 500; font-size: 16.5px; }
+  .vs-caixa span { color: var(--tinta-2); font-size: 15px; line-height: 1.55; }
+  .vs-caixa.escura { background: var(--tinta); color: #fff; box-shadow: none; }
+  .vs-caixa.escura li::before { background: var(--ambar); }
+  .vs-caixa.escura span { color: rgba(255, 255, 255, 0.72); }
+
+  @media (max-width: 960px) {
+    .vs-dest, .vs-duas { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .vs-dest li { padding: 22px; }
+    .vs-caixa { padding: 28px 22px; }
+    .vs-tab, .vs-tab tbody, .vs-tab tr, .vs-tab th, .vs-tab td { display: block; width: auto; }
+    .vs-tab thead { display: none; }
+    .vs-tab .rec { width: auto; }
+    .vs-tab tr.grupo th { padding: 28px 0 8px; }
+    .vs-tab tbody tr:not(.grupo) { padding: 16px 0; border-bottom: 1px solid var(--linha); }
+    .vs-tab tbody th.rec { padding: 0 0 10px; border: 0; }
+    .vs-tab td { padding: 10px 12px; border: 0; border-radius: 10px; }
+    .vs-tab td.geo { margin-bottom: 6px; }
+    .vs-tab td::before { content: attr(data-rotulo); display: block; margin-bottom: 6px; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; color: var(--tinta-3); }
+    .vs-tab td > span { margin-top: -20px; }
+  }
+</style>
