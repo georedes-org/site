@@ -7,8 +7,8 @@ import logoUltra from '../assets/clientes/ultra-engenharia.png';
 import logoRM from '../assets/clientes/rm-construcoes.svg';
 
 const CLIENTES = [
-  { nome: 'Grupo Ultra Engenharia', logo: logoUltra, altura: 50 },
-  { nome: 'R&M Construções', logo: logoRM, altura: 80 },
+  { nome: 'Grupo Ultra Engenharia', logo: logoUltra, altura: 44 },
+  { nome: 'R&M Construções', logo: logoRM, altura: 68 },
 ];
 ---
 
@@ -37,19 +37,20 @@ const CLIENTES = [
 </section>
 
 <style>
-  .clientes { padding: 72px 0 24px; text-align: center; }
-  .clientes h2 { margin: 0; font: 500 15px/1.4 var(--sans); letter-spacing: 0; color: var(--tinta-3); }
-  .clientes ul { list-style: none; margin: 28px 0 0; padding: 0; display: flex; justify-content: center; align-items: center; gap: 0; }
-  .clientes li { display: flex; align-items: center; padding: 8px 56px; }
-  .clientes li + li { border-left: 1px solid var(--linha); }
-  .clientes img { display: block; width: auto; max-width: 100%; height: var(--h); }
+  .clientes { padding: 64px 0 16px; text-align: center; }
+  .clientes h2 { margin: 0; font: 500 14px/1.4 var(--sans); letter-spacing: 0; color: var(--tinta-3); }
+  .clientes ul { list-style: none; margin: 24px 0 0; padding: 0; display: flex; flex-wrap: nowrap; justify-content: center; align-items: center; }
+  .clientes li { display: flex; align-items: center; min-width: 0; padding: 4px 48px; }
+  .clientes img { display: block; width: auto; max-width: 100%; height: var(--h); filter: grayscale(1) contrast(0.9); opacity: 0.5; transition: opacity 0.25s, filter 0.25s; }
+  .clientes li:hover img { opacity: 0.8; }
   @media (max-width: 960px) {
-    .clientes { padding: 56px 0 8px; }
-    .clientes li { padding: 8px 24px; }
-    .clientes img { height: calc(var(--h) * 0.75); }
+    .clientes { padding: 48px 0 8px; }
+    .clientes li { padding: 4px 20px; }
+    .clientes img { height: calc(var(--h) * 0.7); }
   }
-  @media (max-width: 480px) {
-    .clientes ul { margin-top: 20px; }
-    .clientes li { padding: 6px 16px; }
+  @media (max-width: 420px) {
+    .clientes ul { margin-top: 16px; }
+    .clientes li { padding: 4px 12px; }
+    .clientes img { height: calc(var(--h) * 0.6); }
   }
 </style>

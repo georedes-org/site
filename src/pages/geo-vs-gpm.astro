@@ -1,32 +1,117 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Migalha from '../components/Migalha.astro';
 import CTA from '../components/CTA.astro';
 import Logo from '../components/Logo.astro';
-import { COMPARATIVO, PONTOS_GPM, DATA_CONSULTA, FONTE_GPM } from '../data/geo-vs-gpm';
+import { COMPARATIVO, NOTA_GPM, DATA_CONSULTA, FONTE_GPM } from '../data/geo-vs-gpm';
 import { formatarDataBr } from '../data/navegacao';
+import { MINIATURAS_TELAS, type NomeMiniaturaTela } from '../data/telas';
 
 const dataConsulta = formatarDataBr(DATA_CONSULTA);
+
+interface Diferencial {
+  rotulo: string;
+  titulo: string;
+  texto: string;
+  itens: string[];
+  gpm: string;
+  tela: NomeMiniaturaTela;
+  alt: string;
+  link: { texto: string; href: string };
+}
+
+// O que a empreiteira mais quer: a obra organizada por poste, sem complicar a vida de quem programa nem da equipe
+const DIFERENCIAIS: Diferencial[] = [
+  {
+    rotulo: 'Programação por poste',
+    titulo: 'Programe a obra poste a poste.',
+    texto:
+      'No GEO, cada poste do projeto é um ponto. O programador escolhe os postes e vãos que a equipe vai fazer, define o período e confere a projeção da meta antes de confirmar. O valor de cada poste fica congelado ali e vale até a medição.',
+    itens: [
+      'Postes e vãos escolhidos um a um, direto da folha do projeto',
+      'Conflitos e equipes livres marcados na agenda',
+      'Reprogramar com motivo, sem mudar o valor congelado',
+    ],
+    gpm: 'No site do GPM, a programação aparece por obra e atividade, na grade da semana.',
+    tela: 'app-programacao',
+    alt: 'Agenda de programação do GEO com as equipes na semana, conflitos e equipes livres marcados.',
+    link: { texto: 'Como funciona a programação', href: '/programacao/' },
+  },
+  {
+    rotulo: 'Evidência por poste',
+    titulo: 'Cada poste com a sua prova.',
+    texto:
+      'O app pede as fotos de cada poste, antes, durante e depois, e cada uma sai com carimbo de obra, ponto, data e GPS. A medição aprova foto por foto, e a reprovada volta para a equipe com o motivo. Só o que foi aprovado vai para a cobrança.',
+    itens: [
+      'Book de fotos por poste, no modelo pedido',
+      'Foto reprovada vira "refazer foto" no app',
+      'As Built por poste, com a série lida por QR',
+    ],
+    gpm: 'No site do GPM, as fotos têm GPS, data e hora e são conferidas pelas regras do contrato ao fechar a OS.',
+    tela: 'app-fotos',
+    alt: 'Fila de revisão de fotos do GEO, com fotos aprovadas e reprovadas por ponto.',
+    link: { texto: 'Fotos e As Built', href: '/documentacao/' },
+  },
+  {
+    rotulo: 'Bússola para quem programa',
+    titulo: 'A Bússola faz o trabalho pesado do escritório.',
+    texto:
+      'A assistente do GEO lê o PDF do projeto e marca os postes numerados para o projetista revisar. No dia a dia, responde com os números da operação, em tabela ou gráfico, e propõe o próximo passo. Ela só grava depois que a pessoa confirma.',
+    itens: [
+      'Postes do projeto lidos e marcados para revisar',
+      'Perguntas em português, respostas com os dados reais',
+      'Vê só o que o perfil da pessoa permite',
+    ],
+    gpm: 'No site do GPM, a IA aparece em agentes para norma, abastecimento, inventário e painéis.',
+    tela: 'bussola-chat',
+    alt: 'Conversa com a Bússola, a assistente de IA do GEO, com uma tabela de resposta.',
+    link: { texto: 'Conheça a Bússola', href: '/bussola/' },
+  },
+  {
+    rotulo: 'App guiado, sem sinal',
+    titulo: 'A equipe só segue o próximo passo.',
+    texto:
+      'A tela Hoje tem um único botão com o próximo passo e as obras do dia na ordem programada. A APR já vem com os riscos do dia marcados, o projeto aparece com cada poste colorido e o relatório do dia vem montado. Tudo funciona sem sinal.',
+    itens: [
+      'Veículo e pessoas já vêm do último turno',
+      'Postes coloridos: a fazer, parcial ou feito',
+      'Instalado pelo navegador, sem loja, em Android e iPhone',
+    ],
+    gpm: 'No site do GPM, o app funciona sem sinal e mostra o roteiro do dia por prioridade.',
+    tela: 'tablet-hoje',
+    alt: 'App de campo do GEO no tablet, na tela Hoje com o botão do próximo passo e as obras do dia.',
+    link: { texto: 'Veja o app de campo', href: '/app-de-campo/' },
+  },
+];
 
 const DESTAQUES = [
   {
     titulo: 'Implantação sem custo',
-    texto: 'Diagnóstico, configuração com os seus kits e contratos, treinamento e as primeiras obras acompanhadas pelo nosso time, sem cobrança de implantação.',
+    texto: 'Diagnóstico, configuração com os seus kits e contratos, treinamento e as primeiras obras acompanhadas pelo nosso time.',
   },
   {
     titulo: 'O seu ambiente e o seu software',
-    texto: 'Cada empresa tem a sua instalação do GEO, com os dados separados. O sistema é moldado à sua operação, sem custo adicional na maioria dos casos.',
+    texto: 'Cada empresa tem a sua instalação do GEO, com os dados separados, e o sistema é moldado à operação sem custo adicional na maioria dos casos.',
   },
   {
-    titulo: 'Feito para a obra de rede',
-    texto: 'Pontos, vãos e kits marcados no PDF do projeto, valor congelado ao programar e medição pelas fotos aprovadas.',
+    titulo: 'Telemetria integrada sem custo',
+    texto: 'O GEO se integra com os sistemas de telemetria da empresa, sem custo adicional. O mapa da frota mostra posição, velocidade e eventos de condução.',
+  },
+  {
+    titulo: 'Dez áreas no mesmo login',
+    texto: 'Obras, frota, almoxarifado, segurança, financeiro, pessoal e comunicação ligados à ficha da obra.',
   },
 ];
 
 const FAQS = [
   {
     p: 'Qual é a diferença entre o GEO e o GPM?',
-    r: 'O GPM é uma plataforma de gestão de equipes de campo para vários segmentos, com rastreamento e videotelemetria próprios. O GEO é feito para a obra de rede elétrica, do PDF do projeto à medição, com uma instalação própria para cada empresa e sem custo de implantação.',
+    r: 'O GEO organiza a obra de rede elétrica por poste: cada poste do projeto é programado, executado no app e comprovado com as próprias fotos, com o valor congelado até a medição. A Bússola ajuda quem programa e o app guia a equipe, mesmo sem sinal. O GPM é uma plataforma de gestão de equipes de campo para vários segmentos.',
+  },
+  {
+    p: 'O que é programar por poste?',
+    r: 'É escolher, na folha do projeto, quais postes e vãos cada equipe vai executar e em que período. O valor de cada poste fica congelado na programação, a equipe recebe exatamente esses postes no app e a medição sai poste a poste.',
   },
   {
     p: 'O GEO cobra implantação?',
@@ -37,8 +122,12 @@ const FAQS = [
     r: 'Sim. Cada empresa tem o seu ambiente e o seu software. Os ajustes para a operação entram sem custo adicional na maioria dos casos. Mudanças grandes são avaliadas antes, conforme o esforço.',
   },
   {
+    p: 'O GEO se integra com a telemetria que já usamos?',
+    r: 'Sim, sem custo adicional. O GEO se integra com os sistemas de telemetria da empresa, e o mapa da frota mostra a última posição, a velocidade e os eventos de condução de cada veículo.',
+  },
+  {
     p: 'O app do GEO funciona sem internet?',
-    r: 'Sim. Abrir turno, fazer a APR, apontar os pontos e tirar as fotos funcionam sem conexão. O que foi lançado sobe sozinho quando o sinal volta, na ordem e com a hora em que foi feito.',
+    r: 'Sim. Abrir turno, fazer a APR, apontar os postes e tirar as fotos funcionam sem conexão. O que foi lançado sobe sozinho quando o sinal volta, na ordem e com a hora em que foi feito.',
   },
   {
     p: 'Como fica a troca de sistema?',
@@ -67,20 +156,21 @@ const jsonLd = {
 };
 ---
 
+
 <Base
   classeBody="pg-vs"
-  title="GEO x GPM: comparativo para obras de rede elétrica | GEO"
-  description="GEO ou GPM? Compare implantação, ambiente próprio, planejamento sobre o PDF do projeto, valor congelado, app sem sinal, medição e IA, recurso por recurso."
+  title="GEO x GPM: programação e evidências por poste | GEO"
+  description="GEO ou GPM? Compare programação e evidências por poste, Bússola para quem programa, app guiado sem sinal, telemetria integrada e implantação sem custo."
   jsonLd={jsonLd}
 >
   <section class="pg-cab">
     <div class="wrap">
       <Migalha itens={[{ rotulo: 'GEO x GPM' }]} />
       <div class="pg-cab-g">
-        <div><h1>GEO x GPM, recurso por recurso.</h1></div>
+        <div><h1>GEO x GPM: a obra, poste a poste.</h1></div>
         <div>
           <p class="lede">
-            Os dois organizam o trabalho das equipes de campo. O GEO foi feito para a obra de rede elétrica, do PDF do projeto à medição, e cada empresa recebe o seu próprio ambiente, sem custo de implantação.
+            No GEO, cada poste do projeto é programado para uma equipe, executado no app e comprovado com as próprias fotos. A Bússola tira o peso de quem programa e o app guia a equipe, mesmo sem sinal.
           </p>
           <div class="acoes">
             <a class="pill esc" href="/contato/">Agendar demonstração</a>
@@ -91,13 +181,44 @@ const jsonLd = {
     </div>
   </section>
 
-  <section class="sec sec-topo" aria-labelledby="h-dest">
+  <section class="sec sec-topo" aria-labelledby="h-dif">
     <div class="wrap">
-      <h2 class="vh" id="h-dest">As principais diferenças</h2>
+      <h2 class="vh" id="h-dif">O que o GEO faz por poste</h2>
+      <div class="vs-difs">
+        {DIFERENCIAIS.map((d, i) => (
+          <article class={`vs-dif${i % 2 ? ' inv' : ''}`}>
+            <div class="vs-dif-txt">
+              <span class="rot"><b>{i + 1}</b>{d.rotulo}</span>
+              <h3>{d.titulo}</h3>
+              <p>{d.texto}</p>
+              <ul>
+                {d.itens.map((item) => <li>{item}</li>)}
+              </ul>
+              <p class="vs-dif-gpm"><span>GPM</span>{d.gpm}</p>
+              <a class="sub" href={d.link.href}>{d.link.texto}</a>
+            </div>
+            <div class="vs-dif-img">
+              <Image
+                src={MINIATURAS_TELAS[d.tela]}
+                format="webp"
+                widths={[640, 1100]}
+                sizes="(max-width: 960px) calc(100vw - 32px), 640px"
+                alt={d.alt}
+                loading="lazy"
+              />
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-justa" aria-labelledby="h-dest">
+    <div class="wrap">
+      <h2 class="vh" id="h-dest">E para começar</h2>
       <ul class="vs-dest">
-        {DESTAQUES.map((d, i) => (
+        {DESTAQUES.map((d) => (
           <li>
-            <span class="n">{i + 1}</span>
             <b>{d.titulo}</b>
             <p>{d.texto}</p>
           </li>
@@ -109,7 +230,7 @@ const jsonLd = {
   <section class="sec sec-justa" id="comparativo" aria-labelledby="h-cmp">
     <div class="wrap">
       <div class="cab-s">
-        <h2 class="h2" id="h-cmp">O comparativo completo.</h2>
+        <h2 class="h2" id="h-cmp">GEO x GPM, recurso por recurso.</h2>
         <p class="lede">
           Do GPM, só o que o site público dele mostra. Quando o site não fala de um recurso, a tabela diz "não informado no site".
         </p>
@@ -149,27 +270,7 @@ const jsonLd = {
       <p class="vs-fonte">
         Informações do GPM conferidas em <a class="sub" href={FONTE_GPM} rel="nofollow noopener" target="_blank">gpmsolucoes.com</a> em {dataConsulta}. Segundo o próprio site, os recursos do GPM variam conforme o módulo e o escopo contratado. GPM é marca da GPM Soluções e Sistemas Ltda.
       </p>
-    </div>
-  </section>
-
-  <section class="sec sec-justa" aria-labelledby="h-honesto">
-    <div class="wrap vs-duas">
-      <div class="vs-caixa">
-        <h2 id="h-honesto">Onde o GPM vai mais longe.</h2>
-        <ul>
-          {PONTOS_GPM.map((p) => (
-            <li><b>{p.titulo}</b><span>{p.texto}</span></li>
-          ))}
-        </ul>
-      </div>
-      <div class="vs-caixa escura">
-        <h2>Quando o GEO faz mais sentido.</h2>
-        <ul>
-          <li><b>A sua operação é obra de rede elétrica</b><span>Do levantamento no PDF do projeto à medição, com o valor congelado ao programar.</span></li>
-          <li><b>Você quer um sistema do seu jeito</b><span>Ambiente e software próprios, ajustados à operação sem custo adicional na maioria dos casos.</span></li>
-          <li><b>Você não quer pagar para começar</b><span>Implantação sem custo, com as primeiras obras acompanhadas pelo nosso time.</span></li>
-        </ul>
-      </div>
+      <p class="vs-nota">{NOTA_GPM}</p>
     </div>
   </section>
 
@@ -196,11 +297,29 @@ const jsonLd = {
 <style>
   .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-  .vs-dest { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  .vs-dest li { padding: 28px; border-radius: var(--r-card); background: var(--nevoa); }
-  .vs-dest .n { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--ambar); color: #241900; font: 600 12.5px/1 var(--sans); }
-  .vs-dest b { display: block; margin-top: 18px; font-size: 20px; font-weight: 500; letter-spacing: -0.01em; }
-  .vs-dest p { margin: 8px 0 0; color: var(--tinta-2); font-size: 15.5px; line-height: 1.55; }
+  .vs-difs { display: grid; gap: 96px; }
+  .vs-dif { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; align-items: center; }
+  .vs-dif.inv { grid-template-columns: 7fr 5fr; }
+  .vs-dif.inv .vs-dif-txt { order: 2; }
+  .vs-dif .rot { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; color: var(--tinta-2); }
+  .vs-dif .rot b { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--ambar); color: #241900; font-size: 12.5px; }
+  .vs-dif h3 { margin: 16px 0 0; font: var(--peso-t) clamp(28px, 2.8vw, 40px)/1.08 var(--display); letter-spacing: var(--track-t); max-width: 18ch; }
+  .vs-dif-txt > p { margin: 16px 0 0; color: var(--tinta-2); font-size: 17px; line-height: 1.6; max-width: 48ch; }
+  .vs-dif ul { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 10px; }
+  .vs-dif li { display: flex; gap: 12px; font-size: 15.5px; font-weight: 500; }
+  .vs-dif li::before { content: ""; flex: none; width: 18px; height: 18px; margin-top: 2px; border-radius: 50%; background: #F2A900 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='m2 5.2 2 2 4-4.4' fill='none' stroke='%23241900' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") center / 10px no-repeat; }
+  .vs-dif-gpm { display: flex; gap: 10px; align-items: baseline; margin: 24px 0 0; padding-top: 16px; border-top: 1px solid var(--linha); font-size: 14px; line-height: 1.5; color: var(--tinta-3); max-width: 52ch; }
+  .vs-dif-gpm span { flex: none; padding: 2px 8px; border-radius: 6px; background: var(--nevoa); font-size: 11.5px; font-weight: 600; letter-spacing: 0.04em; color: var(--tinta-2); }
+  .vs-dif .sub { display: inline-block; margin-top: 18px; font-size: 15px; font-weight: 500; text-decoration: underline; text-decoration-color: rgba(16, 21, 18, 0.3); text-underline-offset: 3px; }
+  .vs-dif .sub:hover { text-decoration-color: var(--ambar); }
+  .vs-dif-img { border-radius: var(--r-cont); overflow: hidden; padding: 32px 32px 0; background: var(--nevoa); }
+  .vs-dif-img img { display: block; width: 100%; height: auto; border-radius: 12px 12px 0 0; box-shadow: 0 0 0 1px rgba(16, 21, 18, 0.08), 0 24px 48px -24px rgba(16, 21, 18, 0.35); }
+
+  .vs-dest { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .vs-dest li { padding: 28px; border-radius: var(--r-card); background: var(--tinta); color: #fff; }
+  .vs-dest b { display: block; font-size: 20px; font-weight: 500; letter-spacing: -0.01em; }
+  .vs-dest b::before { content: ""; display: block; width: 10px; height: 10px; margin-bottom: 18px; border-radius: 50%; background: var(--ambar); box-shadow: 0 0 0 5px rgba(242, 169, 0, 0.2); }
+  .vs-dest p { margin: 8px 0 0; color: rgba(255, 255, 255, 0.72); font-size: 15.5px; line-height: 1.55; }
 
   .vs-tab { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 15.5px; line-height: 1.45; table-layout: fixed; }
   .vs-tab thead th { position: sticky; top: 64px; z-index: 2; background: #fff; padding: 16px 20px; text-align: left; font-size: 13.5px; font-weight: 600; color: var(--tinta-3); border-bottom: 1px solid var(--tinta); }
@@ -226,22 +345,15 @@ const jsonLd = {
 
   .vs-fonte { margin: 24px 0 0; max-width: 80ch; font-size: 13.5px; line-height: 1.55; color: var(--tinta-3); }
 
-  .vs-duas { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-  .vs-caixa { padding: 40px; border-radius: var(--r-cont); box-shadow: inset 0 0 0 1px var(--linha); }
-  .vs-caixa h2 { margin: 0; font: var(--peso-t) clamp(24px, 2.2vw, 30px)/1.15 var(--display); letter-spacing: -0.02em; }
-  .vs-caixa ul { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 18px; }
-  .vs-caixa li { display: grid; gap: 4px; padding-left: 22px; position: relative; }
-  .vs-caixa li::before { content: ""; position: absolute; left: 0; top: 9px; width: 8px; height: 8px; border-radius: 50%; background: #C9CCC6; }
-  .vs-caixa b { font-weight: 500; font-size: 16.5px; }
-  .vs-caixa span { color: var(--tinta-2); font-size: 15px; line-height: 1.55; }
-  .vs-caixa.escura { background: var(--tinta); color: #fff; box-shadow: none; }
-  .vs-caixa.escura li::before { background: var(--ambar); }
-  .vs-caixa.escura span { color: rgba(255, 255, 255, 0.72); }
+  .vs-nota { margin: 8px 0 0; max-width: 80ch; font-size: 13.5px; line-height: 1.55; color: var(--tinta-3); }
 
   @media (max-width: 960px) {
-    .vs-dest, .vs-duas { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .vs-dest { grid-template-columns: minmax(0, 1fr); gap: 12px; }
     .vs-dest li { padding: 22px; }
-    .vs-caixa { padding: 28px 22px; }
+    .vs-difs { gap: 64px; }
+    .vs-dif, .vs-dif.inv { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    .vs-dif.inv .vs-dif-txt { order: 0; }
+    .vs-dif-img { padding: 16px 16px 0; margin: 0 -16px; border-radius: 0; }
     .vs-tab, .vs-tab tbody, .vs-tab tr, .vs-tab th, .vs-tab td { display: block; width: auto; }
     .vs-tab thead { display: none; }
     .vs-tab .rec { width: auto; }

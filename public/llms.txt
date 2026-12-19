@@ -14,7 +14,7 @@ A versão consolidada com o texto completo das páginas de conteúdo (blog, cent
 - [Para quem é](https://georedes.com.br/para-quem-e/): O que cada área da prestadora de redes elétricas faz no GEO.
 - [Implantação](https://georedes.com.br/implantacao/): Diagnóstico, configuração com kits e contratos, importação por planilha, treinamento e operação acompanhada.
 - [Segurança e dados](https://georedes.com.br/seguranca-e-dados/): Instalação dedicada por empresa, acesso por perfil, Bússola com confirmação, sincronismo sem perda e histórico de ações.
-- [GEO x GPM](https://georedes.com.br/geo-vs-gpm/): Comparativo recurso por recurso entre o GEO e o GPM, com implantação sem custo, ambiente próprio por empresa, planejamento sobre o PDF do projeto e valor congelado, a partir do site público do GPM.
+- [GEO x GPM](https://georedes.com.br/geo-vs-gpm/): Comparativo entre o GEO e o GPM: programação e evidências por poste, Bússola para quem programa, app guiado sem sinal, implantação sem custo e ambiente próprio por empresa, a partir do site público do GPM.
 - [Agendar demonstração](https://georedes.com.br/contato/): Contato para ver o GEO com uma obra parecida com as da sua empresa.
 - [Entrar no GEO](https://georedes.com.br/entrar/): Como acessar o endereço dedicado da empresa no sistema web e no app de campo.
 - [Novidades](https://georedes.com.br/novidades/): Recursos novos, melhorias e o que está em desenvolvimento no GEO.
