@@ -1,0 +1,55 @@
+---
+// Faixa "Empresas que confiam suas operações no GEO".
+// Pronta, mas ainda fora da inicial: entra quando as duas empresas autorizarem por escrito o uso do nome e do logo.
+// Para integrar: importar em src/pages/index.astro e colocar <Clientes /> logo depois da secao .produto.
+import { Image } from 'astro:assets';
+import logoUltra from '../assets/clientes/ultra-engenharia.png';
+import logoRM from '../assets/clientes/rm-construcoes.svg';
+
+const CLIENTES = [
+  { nome: 'Grupo Ultra Engenharia', logo: logoUltra, altura: 50 },
+  { nome: 'R&M Construções', logo: logoRM, altura: 80 },
+];
+---
+
+<section class="clientes" aria-labelledby="h-clientes">
+  <div class="wrap">
+    <h2 id="h-clientes">Empresas que confiam suas operações no GEO</h2>
+    <ul>
+      {CLIENTES.map((c) => (
+        <li style={`--h:${c.altura}px`}>
+          {c.logo.format === 'svg' ? (
+            <img
+              src={c.logo.src}
+              alt={c.nome}
+              width={Math.round((c.logo.width / c.logo.height) * c.altura)}
+              height={c.altura}
+              loading="lazy"
+              decoding="async"
+            />
+          ) : (
+            <Image src={c.logo} alt={c.nome} height={c.altura} densities={[1, 2]} loading="lazy" />
+          )}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .clientes { padding: 72px 0 24px; text-align: center; }
+  .clientes h2 { margin: 0; font: 500 15px/1.4 var(--sans); letter-spacing: 0; color: var(--tinta-3); }
+  .clientes ul { list-style: none; margin: 28px 0 0; padding: 0; display: flex; justify-content: center; align-items: center; gap: 0; }
+  .clientes li { display: flex; align-items: center; padding: 8px 56px; }
+  .clientes li + li { border-left: 1px solid var(--linha); }
+  .clientes img { display: block; width: auto; max-width: 100%; height: var(--h); }
+  @media (max-width: 960px) {
+    .clientes { padding: 56px 0 8px; }
+    .clientes li { padding: 8px 24px; }
+    .clientes img { height: calc(var(--h) * 0.75); }
+  }
+  @media (max-width: 480px) {
+    .clientes ul { margin-top: 20px; }
+    .clientes li { padding: 6px 16px; }
+  }
+</style>
