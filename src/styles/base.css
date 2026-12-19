@@ -164,6 +164,14 @@ body.inicio .rodape .marca p { max-width: 32ch; }
 .rodape h2.h3b, .rodape h3.h3b { margin-top: 28px; }
 .rodape ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; color: var(--tinta-2); }
 .rodape ul a:hover { color: var(--tinta); }
+/* Cartao do comparativo GEO x GPM, embaixo da marca no rodape */
+.rodape .rod-cmp { position: relative; display: grid; gap: 2px; max-width: 300px; margin-top: 24px; padding: 16px 44px 16px 18px; border-radius: 14px; background: var(--tinta); color: #fff; transition: background 0.2s; }
+.rodape .rod-cmp:hover { background: #1B231E; }
+.rodape .rod-cmp .rot { justify-self: start; margin-bottom: 6px; padding: 3px 9px; border-radius: 999px; background: var(--ambar); color: #241900; font-size: 11.5px; font-weight: 600; }
+.rodape .rod-cmp b { font-size: 16px; font-weight: 500; letter-spacing: -0.01em; }
+.rodape .rod-cmp small { font-size: 13.5px; line-height: 1.45; color: rgba(255, 255, 255, 0.7); }
+.rodape .rod-cmp i { position: absolute; right: 18px; top: 50%; transform: translateY(-50%); font-style: normal; font-size: 17px; transition: transform 0.2s; }
+.rodape .rod-cmp:hover i { transform: translate(3px, -50%); }
 .rodape .st-sis { display: inline-flex; align-items: center; gap: 8px; }
 .rodape .st-sis i { width: 8px; height: 8px; border-radius: 50%; background: var(--verde); }
 .rodape .base { background: var(--tinta); color: rgba(255, 255, 255, 0.72); image-rendering: auto; }
@@ -225,6 +233,11 @@ body.inicio .rodape .marca p { max-width: 32ch; }
   body.inicio .rodape .g { gap: 40px; padding-bottom: 52vw; }
   body.inicio .rodape { background-size: 210% auto; }
   .rodape .marca { grid-column: 1 / -1; }
+  /* No celular, o cartao do comparativo ocupa a largura da grade, escuro e compacto */
+  .rodape .rod-cmp { max-width: none; grid-template-columns: auto 1fr; align-items: center; gap: 4px 10px; margin-top: 20px; padding: 14px 48px 14px 16px; }
+  .rodape .rod-cmp .rot { margin: 0; }
+  .rodape .rod-cmp b { font-size: 15.5px; }
+  .rodape .rod-cmp small { grid-column: 1 / -1; text-wrap: balance; }
   .rodape .base .wrap { flex-direction: column; align-items: flex-start; justify-content: center; gap: 6px; padding: 14px 0; }
   .rodape .base .links { flex-wrap: wrap; gap: 14px; }
   body.inicio .rodape .base .links { gap: 12px; }
