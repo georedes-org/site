@@ -233,12 +233,11 @@ body.inicio .rodape .marca p { max-width: 32ch; }
   body.inicio .rodape .g { gap: 40px; padding-bottom: 52vw; }
   body.inicio .rodape { background-size: 210% auto; }
   .rodape .marca { grid-column: 1 / -1; }
-  /* No celular, o cartao do comparativo ocupa a largura da grade, claro e compacto, como o resto do rodape */
-  .rodape .rod-cmp { max-width: none; grid-template-columns: auto 1fr; align-items: center; gap: 4px 10px; margin-top: 20px; padding: 14px 48px 14px 16px; background: var(--nevoa); color: var(--tinta); box-shadow: inset 0 0 0 1px var(--linha); }
-  .rodape .rod-cmp:hover { background: #EEF0EC; }
+  /* No celular, o cartao do comparativo ocupa a largura da grade, escuro e compacto */
+  .rodape .rod-cmp { max-width: none; grid-template-columns: auto 1fr; align-items: center; gap: 4px 10px; margin-top: 20px; padding: 14px 48px 14px 16px; }
   .rodape .rod-cmp .rot { margin: 0; }
   .rodape .rod-cmp b { font-size: 15.5px; }
-  .rodape .rod-cmp small { grid-column: 1 / -1; color: var(--tinta-2); text-wrap: balance; }
+  .rodape .rod-cmp small { grid-column: 1 / -1; text-wrap: balance; }
   .rodape .base .wrap { flex-direction: column; align-items: flex-start; justify-content: center; gap: 6px; padding: 14px 0; }
   .rodape .base .links { flex-wrap: wrap; gap: 14px; }
   body.inicio .rodape .base .links { gap: 12px; }
