@@ -182,8 +182,8 @@ const jsonLd: Array<Record<string, unknown>> = [
   <a class="pill esc barra-cta" href="/contato/" data-barra-cta>Agendar demonstração</a>
 
   <section class="produto" aria-label="A tela de planejamento">
-    <div class="escala-caixa">
-      <div class="escala">
+    <div class="escala-caixa" style="--w:1160;--h:660">
+      <div class="escala" data-w="1160" data-h="660">
         <div class="demo">
           <div class="tela-demo t-plan on">
             <Fragment set:html={htmlPlanejamento} />
@@ -225,6 +225,20 @@ const jsonLd: Array<Record<string, unknown>> = [
         </div>
       </div>
     </div>
+    <script is:inline>
+      // Mesma conta de src/scripts/escala.ts, feita já na leitura da página: sem isto a demonstração aparece em tamanho
+      // natural (cortada pela caixa) até o módulo da página carregar. O módulo repete a conta e chega ao mesmo resultado.
+      (() => {
+        const c = document.currentScript.previousElementSibling;
+        const e = c && c.firstElementChild;
+        if (!e || !c.clientWidth) return;
+        const k = Math.min(1, c.clientWidth / 1160);
+        e.style.width = '1160px';
+        e.style.transform = 'scale(' + k + ')';
+        e.style.marginLeft = (c.clientWidth - 1160 * k) / 2 + 'px';
+        c.style.height = 660 * k + 'px';
+      })();
+    </script>
     <p class="nota">Planejamento da obra 7000001. Dados fictícios.</p>
     <PausaAnimacoes />
   </section>
