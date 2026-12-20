@@ -5,6 +5,8 @@ import Tela from './Tela.astro';
 import CTA from './CTA.astro';
 import { ICONES, MODULOS_MENU, type ModuloNav } from '../data/navegacao';
 import { TELA2_MODULOS, type Modulo } from '../data/modulos';
+import { getEntry } from 'astro:content';
+import { CADEIA, GUIAS } from '../data/guias';
 
 interface Props {
   modulo: Modulo;
@@ -21,6 +23,24 @@ const modulosPorSlug = new Map<string, ModuloNav>(
 const relacionados = (m.relacionados ?? [])
   .map((slug) => modulosPorSlug.get(slug))
   .filter((item): item is ModuloNav => item !== undefined);
+
+const guias = (
+  await Promise.all(
+    (GUIAS[m.slug] ?? []).map(async (g) => {
+      const e = await getEntry(g.tipo, g.slug);
+      return e ? { tipo: g.tipo, href: `/${g.tipo}/${g.slug}/`, titulo: e.data.title, resumo: e.data.resumo } : null;
+    }),
+  )
+).filter((g): g is { tipo: 'ajuda' | 'blog'; href: string; titulo: string; resumo: string } => g !== null);
+
+// Posição do módulo no caminho da obra (só para os cinco módulos da cadeia)
+const iCadeia = (CADEIA as readonly string[]).indexOf(m.slug);
+const passos = CADEIA.map((slug) => modulosPorSlug.get(slug)).filter((x): x is ModuloNav => x !== undefined);
+const vizinho = (slug: string) => {
+  const i = (CADEIA as readonly string[]).indexOf(slug);
+  if (iCadeia < 0 || i < 0) return '';
+  return i === iCadeia - 1 ? 'Vem antes' : i === iCadeia + 1 ? 'Vem depois' : '';
+};
 
 const faqJsonLd =
   m.perguntas && m.perguntas.length > 0
@@ -202,8 +222,8 @@ const faqJsonLd =
         </p>
       </div>
       <div class="faq">
-        {m.perguntas.map((q) => (
-          <details>
+        {m.perguntas.map((q, i) => (
+          <details open={i === 0}>
             <summary>
               {q.p}
               <i aria-hidden="true"></i>
@@ -215,9 +235,50 @@ const faqJsonLd =
     </div>
   </section>
 
+  {guias.length > 0 && (
+    <section class="sec sec-justa" aria-labelledby="h-guias">
+      <div class="wrap g-5-7">
+        <div>
+          <h2 class="h2" id="h-guias">Guias e artigos</h2>
+          <p class="lede">
+            Do passo a passo na tela ao porquê da regra. <a class="sub" href="/ajuda/">Toda a central de ajuda</a>
+          </p>
+        </div>
+        <ul class="guias">
+          {guias.map((g) => (
+            <li>
+              <a href={g.href}>
+                <span class={`guia-tag guia-${g.tipo}`}>{g.tipo === 'ajuda' ? 'Ajuda' : 'Blog'}</span>
+                <b>{g.titulo}</b>
+                <span class="guia-res">{g.resumo}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
   <section class="sec sec-justa" aria-labelledby="h-rel">
     <div class="wrap">
-      <h2 class="h2 h2-p" id="h-rel">Continua em</h2>
+      {iCadeia >= 0 ? (
+        <>
+          <h2 class="h2 h2-p" id="h-rel">Onde isso entra na obra</h2>
+          <ol class="cadeia">
+            {passos.map((p, i) => (
+              <li>
+                {i === iCadeia ? (
+                  <span aria-current="step"><small>{i + 1}</small>{p.nome}</span>
+                ) : (
+                  <a href={`/${p.slug}/`}><small>{i + 1}</small>{p.nome}</a>
+                )}
+              </li>
+            ))}
+          </ol>
+        </>
+      ) : (
+        <h2 class="h2 h2-p" id="h-rel">Continua em</h2>
+      )}
       <div class="rel-g">
         {relacionados.map((r) => (
           <a class="rel" href={`/${r.slug}/`}>
@@ -230,14 +291,17 @@ const faqJsonLd =
               />
             </i>
             <b>{r.nome}</b>
-            <span>{r.resumo}</span>
+            <span>{vizinho(r.slug) ? <em>{vizinho(r.slug)}.</em> : null} {r.resumo}</span>
           </a>
         ))}
       </div>
     </div>
   </section>
 
-  <CTA />
+  <CTA
+    titulo={`Veja ${m.nome} numa obra como as suas.`}
+    descricao={`${m.resumo} Na demonstração, a gente mostra isso numa obra de exemplo.`}
+  />
 </Base>
 
 <script>

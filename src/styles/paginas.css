@@ -97,6 +97,25 @@ ul.ok li::before { content: ""; position: absolute; left: 0; top: 4px; width: 17
 .tudo-lista li::before { content: ""; position: absolute; left: 2px; top: 19px; width: 7px; height: 7px; border-radius: 2px; background: var(--tinta); }
 
 /* Continua em */
+/* Guias e artigos do módulo */
+.guias { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linha); }
+.guias li { border-bottom: 1px solid var(--linha); }
+.guias a { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 2px 16px; padding: 20px 0; align-items: baseline; }
+.guias a:hover b { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; text-decoration-color: var(--ambar); }
+.guia-tag { grid-row: 1 / 3; align-self: start; justify-self: start; margin-top: 2px; padding: 2px 8px; border-radius: 6px; font-size: 12.5px; font-weight: 500; background: var(--fundo-2); color: var(--tinta-2); box-shadow: inset 0 0 0 1px var(--linha); }
+.guia-ajuda { background: #EEF7F1; color: #1E5B37; box-shadow: none; }
+.guias b { font-weight: 600; font-size: 17px; line-height: 1.35; }
+.guia-res { grid-column: 2; color: var(--tinta-2); font-size: 14.5px; line-height: 1.5; max-width: 62ch; }
+/* O caminho da obra: cinco módulos em ordem, o atual marcado */
+.cadeia { list-style: none; margin: 24px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; counter-reset: passo; }
+.cadeia li { display: flex; align-items: center; gap: 8px; }
+.cadeia li + li::before { content: ""; width: 18px; height: 1.5px; background: var(--linha); }
+.cadeia a, .cadeia span { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px 0 8px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--linha); font-size: 15px; color: var(--tinta-2); }
+.cadeia a:hover { background: var(--fundo-2); color: var(--tinta); }
+.cadeia small { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--fundo-2); font-size: 13px; font-weight: 600; color: var(--tinta-2); }
+.cadeia [aria-current] { background: var(--tinta); color: #fff; box-shadow: none; font-weight: 500; }
+.cadeia [aria-current] small { background: var(--ambar); color: var(--tinta); }
+.rel span em { font-style: normal; font-weight: 600; color: var(--tinta); }
 .rel-g { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
 .rel { display: grid; grid-template-columns: 40px 1fr; gap: 4px 14px; align-items: center; padding: 20px; border-radius: var(--r-card); box-shadow: inset 0 0 0 1px var(--linha); transition: box-shadow 0.2s, background 0.2s; }
 .rel:hover { background: var(--fundo-2); box-shadow: inset 0 0 0 1px #D6D9D3; }
@@ -563,6 +582,10 @@ ul.ok li::before { content: ""; position: absolute; left: 0; top: 4px; width: 17
   .tudo-lista { columns: 1; }
   .tudo-conta { display: none; }
   .rel-g { grid-template-columns: minmax(0, 1fr); }
+  .cadeia li + li::before { display: none; }
+  .guias a { grid-template-columns: minmax(0, 1fr); }
+  .guia-tag { grid-row: auto; margin: 0 0 6px; }
+  .guia-res { grid-column: 1; }
   .cta-g { grid-template-columns: minmax(0, 1fr); padding: 32px 20px; margin: 0 -16px; border-radius: 0; }
   .cta .acoes { justify-content: flex-start; }
   .cta .acoes .pill { flex: 1 1 100%; }
