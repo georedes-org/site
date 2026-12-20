@@ -4,7 +4,7 @@ seoTitle: "O Boletim das Equipes: a foto do dia da operação | GEO"
 description: "Situação de cada equipe agora, meta do dia, APR pendente e equipe sem turno aberto, numa só tela. Veja como ler o boletim às 14h05."
 resumo: "Situação de cada equipe agora, meta do dia, APR pendente e equipe programada que não abriu turno, numa só tela. Veja como ler o boletim às 14h05 de uma sexta-feira."
 date: "2026-10-27"
-categoria: "Operação"
+categoria: "Gestão"
 leitura: 4
 autor: "Time de produto do GEO"
 tela: "app-boletim"

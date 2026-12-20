@@ -4,7 +4,7 @@ seoTitle: "Resumo semanal de desvios por e-mail sem código | GEO"
 description: "Passo a passo no editor visual de Automações: toda segunda às 7h, o GEO lista os desvios em aberto, a Bússola resume e o e-mail chega aos supervisores."
 resumo: "Passo a passo no editor visual de Automações: toda segunda às 7h, o GEO lista os desvios em aberto, a Bússola resume e o e-mail chega aos supervisores."
 date: "2026-11-10"
-categoria: "Tutorial"
+categoria: "Bússola"
 leitura: 5
 autor: "Time de produto do GEO"
 tela: "app-automacao"
