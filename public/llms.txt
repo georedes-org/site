@@ -20,7 +20,6 @@ A versão consolidada com o texto completo das páginas de conteúdo (blog, cent
 - [Entrar no GEO](https://georedes.com.br/entrar/): Como acessar o endereço dedicado da empresa no sistema web e no app de campo.
 - [Novidades](https://georedes.com.br/novidades/): Recursos novos, melhorias e o que está em desenvolvimento no GEO.
 - [Glossário](https://georedes.com.br/glossario/): Termos do setor elétrico e do GEO, como APR, As Built, kit construtivo, valor congelado e medição por competência.
-- [Status do sistema](https://georedes.com.br/status/): Situação do sistema web, app de campo, Bússola, automações e e-mails, com histórico de incidentes.
 
 ## Módulos da plataforma
 

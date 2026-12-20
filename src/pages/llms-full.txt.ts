@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import { limparMarkdownParaLlms, ordenarAjuda, ordenarPosts } from '../data/conteudo';
 import { GRUPOS_GLOSSARIO } from '../data/glossario';
 import { MODULOS_MENU, formatarDataBr } from '../data/navegacao';
-import { EM_DESENVOLVIMENTO, NOVIDADES } from '../data/novidades';
+import { NOVIDADES } from '../data/novidades';
 
 export const prerender = true;
 
@@ -108,23 +108,17 @@ export const GET: APIRoute = async ({ site }) => {
     '## Novidades do GEO',
     '',
     `URL: ${base}/novidades/`,
-    'O que entrou no sistema e no app de campo, do mais recente para o mais antigo. As datas desta página são de exemplo.',
+    'O que entrou no sistema e no app de campo, do mais recente para o mais antigo.',
     '',
   ];
 
   for (const nov of NOVIDADES) {
     const ref = nov.link ? ` [${nov.link.texto}](${base}${nov.link.href})` : '';
     blocosNovidades.push(
-      `- [${nov.tagTexto}] ${nov.dataTexto} (${nov.dataIso}): **${nov.titulo}**. ${nov.descricao}${ref}`,
+      `- [${nov.tagTexto}]${nov.dataIso ? ` ${formatarDataBr(nov.dataIso)}` : ''}: **${nov.titulo}**. ${nov.descricao}${ref}`,
     );
   }
 
-  blocosNovidades.push('', '### Em desenvolvimento', '');
-  for (const dev of EM_DESENVOLVIMENTO) {
-    blocosNovidades.push(
-      dev.descricao ? `- **${dev.titulo}**: ${dev.descricao}` : `- **${dev.titulo}**`,
-    );
-  }
   secoes.push(blocosNovidades.join('\n'));
 
   const conteudo = `${secoes.join('\n\n---\n\n')}\n`;

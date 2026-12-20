@@ -1,5 +1,6 @@
 ---
 import Logo from './Logo.astro';
+import { STATUS_ATIVO } from '../data/status';
 ---
 
 <footer class="rodape">
@@ -65,7 +66,7 @@ import Logo from './Logo.astro';
         <li><a href="/novidades/">Novidades</a></li>
         <li><a href="/glossario/">Glossário</a></li>
         <li><a href="/entrar/">Entrar no GEO</a></li>
-        <li><a class="st-sis" href="/status/"><i></i>Status do sistema</a></li>
+        <li><a class="st-sis" href="/status/">{STATUS_ATIVO && <i></i>}Status do sistema</a></li>
       </ul>
     </div>
   </div>

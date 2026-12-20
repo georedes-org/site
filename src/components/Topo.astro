@@ -1,5 +1,6 @@
 ---
 import Logo from './Logo.astro';
+import { STATUS_ATIVO } from '../data/status';
 import {
   GRUPOS_MODULOS,
   ICONES,
@@ -131,7 +132,7 @@ const emPlataforma =
       <a href="/plataforma/">Visão geral da plataforma</a>
       <a href="/ajuda/instalar-o-app/">Instalar o app de campo</a>
       <a href="/novidades/">Novidades</a>
-      <a href="/status/"><i></i>Status do sistema</a>
+      <a href="/status/">{STATUS_ATIVO && <i></i>}Status do sistema</a>
     </div>
   </div>
 

@@ -1,4 +1,5 @@
 ---
+import { STATUS_ATIVO } from '../data/status';
 import Base from '../layouts/Base.astro';
 import Migalha from '../components/Migalha.astro';
 import CTA from '../components/CTA.astro';
@@ -201,8 +202,8 @@ const faqSchema = {
         <div>
           <b>Status do sistema</b>
           <p>
-            Alimentado por um monitor independente e visível até na tela de entrada.{' '}
-            <a class="sub" href="/status/">Ver o status</a>
+            Alimentado por um monitor independente e visível até na tela de entrada.
+            {STATUS_ATIVO && <>{' '}<a class="sub" href="/status/">Ver o status</a></>}
           </p>
         </div>
         <div>

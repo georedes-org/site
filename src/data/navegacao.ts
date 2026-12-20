@@ -73,7 +73,7 @@ export const RECURSOS_MENU: RecursoNav[] = [
   { chave: 'ajuda', nome: 'Central de ajuda', descricao: 'Passo a passo de cada tela', href: '/ajuda/' },
   { chave: 'novidades', nome: 'Novidades', descricao: 'O que mudou no GEO', href: '/novidades/' },
   { chave: 'glossario', nome: 'Glossário', descricao: 'Os termos do setor e do sistema', href: '/glossario/' },
-  { chave: 'status', nome: 'Status do sistema', descricao: 'Situação agora e histórico', href: '/status/' },
+  { chave: 'status', nome: 'Status do sistema', descricao: 'Como acompanhar a disponibilidade', href: '/status/' },
 ];
 
 export const POSTS_INICIO: PostResumo[] = [
