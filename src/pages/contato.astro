@@ -161,3 +161,18 @@ const organizationSchema = {
   import { iniciarFormularioEnvio } from '../scripts/form-envio';
   iniciarFormularioEnvio();
 </script>
+
+<style>
+  /* Celular: o formulario sobe para logo depois do titulo; o "o que acontece depois" e os links de suporte vem abaixo dele.
+     Antes o formulario so comecava em y=1095 a 390 px (1208 a 360 px), depois de 1,6 telas de texto. */
+  @media (max-width: 960px) {
+    .contato-g { gap: 0; }
+    .contato-txt { display: contents; }
+    .contato-txt h1 { order: 1; }
+    .contato-txt .lede { order: 2; margin: 14px 0 26px; }
+    .contato-g .form { order: 3; }
+    .contato-txt h2 { order: 4; margin-top: 44px; }
+    .contato-txt .depois-l { order: 5; }
+    .contato-txt .outros { order: 6; margin-top: 36px; }
+  }
+</style>
