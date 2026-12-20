@@ -1,0 +1,276 @@
+---
+import Base from '../layouts/Base.astro';
+import Migalha from './Migalha.astro';
+import CTA from './CTA.astro';
+import { MODELOS } from '../data/modelos';
+import '../styles/modelos.css';
+
+interface Passo {
+  t: string;
+  d: string;
+}
+interface Pergunta {
+  p: string;
+  r: string;
+}
+interface Props {
+  slug: string;
+  titulo: string;
+  descricao: string;
+  h1: string;
+  lede: string;
+  nomeCurto: string;
+  tipo?: 'folha' | 'calculadora';
+  orientacao?: 'retrato' | 'paisagem';
+  nomeDoc: string;
+  csv?: { arquivo: string; colunas: string; exemplos?: boolean; uso?: string };
+  aviso?: { titulo: string; texto: string };
+  paraQueServe: string[];
+  passosTitulo?: string;
+  passos: Passo[];
+  faqs: Pergunta[];
+  geo: { titulo: string; texto: string; itens: Passo[]; links: Array<{ texto: string; href: string }> };
+  cta: { titulo: string; descricao: string };
+}
+
+const {
+  slug,
+  titulo,
+  descricao,
+  h1,
+  lede,
+  nomeCurto,
+  tipo = 'folha',
+  orientacao = 'retrato',
+  nomeDoc,
+  csv,
+  aviso,
+  paraQueServe,
+  passosTitulo = 'Como preencher',
+  passos,
+  faqs,
+  geo,
+  cta,
+} = Astro.props;
+
+const url = `https://georedes.com.br/modelos/${slug}/`;
+const outros = MODELOS.filter((m) => m.slug !== slug);
+const temExemplo = Astro.slots.has('exemplo');
+
+const principal =
+  tipo === 'folha' && csv
+    ? {
+        '@type': 'CreativeWork',
+        name: nomeDoc,
+        description: descricao,
+        inLanguage: 'pt-BR',
+        isAccessibleForFree: true,
+        encodingFormat: ['text/html', 'text/csv'],
+        publisher: { '@id': 'https://georedes.com.br/#organizacao' },
+        associatedMedia: {
+          '@type': 'MediaObject',
+          name: `${nomeDoc} (CSV)`,
+          contentUrl: `https://georedes.com.br/modelos/${csv.arquivo}`,
+          encodingFormat: 'text/csv',
+        },
+      }
+    : {
+        '@type': 'WebApplication',
+        name: nomeDoc,
+        description: descricao,
+        inLanguage: 'pt-BR',
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Qualquer navegador',
+        isAccessibleForFree: true,
+        publisher: { '@id': 'https://georedes.com.br/#organizacao' },
+      };
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': `${url}#pagina`,
+    url,
+    name: titulo,
+    description: descricao,
+    inLanguage: 'pt-BR',
+    isPartOf: { '@type': 'CollectionPage', '@id': 'https://georedes.com.br/modelos/#pagina', url: 'https://georedes.com.br/modelos/' },
+    mainEntity: principal,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((q) => ({
+      '@type': 'Question',
+      name: q.p,
+      acceptedAnswer: { '@type': 'Answer', text: q.r },
+    })),
+  },
+];
+
+// O papel é sempre A4; o sentido muda de um modelo para outro
+const css = `@page{size:A4 ${orientacao === 'paisagem' ? 'landscape' : 'portrait'};margin:${orientacao === 'paisagem' ? '10mm' : '12mm'}}`;
+---
+
+<Base title={titulo} description={descricao} classeBody={`pg-modelo pg-modelo-${tipo}`} jsonLd={jsonLd}>
+  <style slot="head" is:inline set:html={css}></style>
+
+  <section class="pg-cab">
+    <div class="wrap">
+      <Migalha itens={[{ rotulo: 'Modelos', href: '/modelos/' }, { rotulo: nomeCurto }]} />
+      <div class="pg-cab-g">
+        <div><h1>{h1}</h1></div>
+        <div>
+          <p class="lede">{lede}</p>
+          {tipo === 'folha' && csv && (
+            <>
+              <div class="acoes">
+                <button class="pill esc" type="button" data-imprimir hidden>Imprimir a folha</button>
+                <a class="pill cla" href={`/modelos/${csv.arquivo}`} download>Baixar o CSV</a>
+              </div>
+              <p class="md-dica">
+                Para imprimir em A4, escolha o papel A4 e desative "Cabeçalhos e rodapés" no diálogo de impressão. Sai só a folha.
+              </p>
+            </>
+          )}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {aviso && (
+    <section class="md-aviso-sec" aria-label={aviso.titulo}>
+      <div class="wrap">
+        <aside class="md-aviso">
+          <b>{aviso.titulo}</b>
+          <p>{aviso.texto}</p>
+        </aside>
+      </div>
+    </section>
+  )}
+
+  {tipo === 'folha' ? (
+    <section class="sec sec-topo md-folha-sec" aria-labelledby="h-folha">
+      <div class="wrap">
+        <h2 class="sr" id="h-folha">Modelo para imprimir</h2>
+        <div class="md-rola">
+          <div class={`md-folha ${orientacao}`}>
+            <slot name="folha" />
+          </div>
+        </div>
+      </div>
+    </section>
+  ) : (
+    <section class="sec sec-topo" aria-labelledby="h-ferramenta">
+      <div class="wrap">
+        <h2 class="sr" id="h-ferramenta">Calculadora</h2>
+        <slot name="ferramenta" />
+      </div>
+    </section>
+  )}
+
+  {temExemplo && (
+    <section class="sec sec-justa" aria-labelledby="h-exemplo">
+      <div class="wrap">
+        <div class="cab-s">
+          <h2 class="h2" id="h-exemplo">Um exemplo preenchido.</h2>
+          <p class="lede">Com dados fictícios, só para mostrar como cada campo se preenche.</p>
+        </div>
+        <slot name="exemplo" />
+      </div>
+    </section>
+  )}
+
+  <section class="sec sec-justa" aria-labelledby="h-serve h-preencher">
+    <div class="wrap g-5-7">
+      <div class="md-sobre-um">
+        <h2 class="h2" id="h-serve">Para que serve.</h2>
+        {paraQueServe.map((t) => <p class="lede">{t}</p>)}
+      </div>
+      <div>
+        <h2 class="h2 h2-p" id="h-preencher">{passosTitulo}</h2>
+        <ol class="md-passos">
+          {passos.map((p) => (
+            <li>
+              <b>{p.t}</b>
+              <span>{p.d}</span>
+            </li>
+          ))}
+        </ol>
+        {tipo === 'folha' && csv && (
+          <p class="md-csv">
+            <b>O CSV.</b> Colunas: {csv.colunas}. Separador ponto e vírgula, texto em UTF-8 e decimal com vírgula, para abrir no Excel em português. No Google Planilhas, use Arquivo, Importar.
+            {csv.exemplos !== false && ' As linhas marcadas "(exemplo)" têm dados fictícios: apague antes de usar.'}
+            {csv.uso && ` ${csv.uso}`}
+            {' A planilha não leva assinaturas, que ficam na folha impressa.'}
+          </p>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-justa" aria-labelledby="h-faq">
+    <div class="wrap g-5-7">
+      <div><h2 class="h2" id="h-faq">Perguntas frequentes</h2></div>
+      <div class="faq">
+        {faqs.map((q) => (
+          <details>
+            <summary>
+              {q.p}
+              <i aria-hidden="true"></i>
+            </summary>
+            <p>{q.r}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-justa" aria-labelledby="h-outros">
+    <div class="wrap">
+      <div class="cab-s">
+        <h2 class="h2" id="h-outros">Outros modelos gratuitos.</h2>
+        <p class="lede">Os mesmos modelos que a operação de rede elétrica pede, no mesmo formato. <a class="sub" href="/modelos/">Ver a central de modelos</a></p>
+      </div>
+      <div class="outros md-outros">
+        {outros.map((m) => (
+          <a href={`/modelos/${m.slug}/`}>
+            <b>{m.nome}</b>
+            <span>{m.chamada}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-justa" aria-labelledby="h-geo">
+    <div class="wrap">
+      <div class="cab-s">
+        <h2 class="h2" id="h-geo">{geo.titulo}</h2>
+        <p class="lede">{geo.texto}</p>
+      </div>
+      <div class={`dif-g${geo.itens.length === 3 ? ' tres' : ''}`}>
+        {geo.itens.map((i) => (
+          <div>
+            <b>{i.t}</b>
+            <p>{i.d}</p>
+          </div>
+        ))}
+      </div>
+      <p class="mais-l md-links">
+        {geo.links.map((l) => <a class="sub" href={l.href}>{l.texto}</a>)}
+      </p>
+    </div>
+  </section>
+
+  <CTA titulo={cta.titulo} descricao={cta.descricao} />
+
+  {tipo === 'folha' && (
+    <script is:inline>
+      document.querySelectorAll('[data-imprimir]').forEach(function (b) {
+        b.hidden = false;
+        b.addEventListener('click', function () { window.print(); });
+      });
+    </script>
+  )}
+</Base>

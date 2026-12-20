@@ -1,0 +1,201 @@
+---
+import ModeloPagina from '../../components/ModeloPagina.astro';
+
+const LINHAS = Array.from({ length: 10 });
+
+const paraQueServe = [
+  'O boletim de medição é o documento que leva à cobrança os serviços concluídos num período. Ele diz o que foi feito, em quais pontos, em que quantidade e por qual valor, e aponta a evidência de cada linha.',
+  'Na rede de distribuição, a linha do boletim é o ponto do projeto, ou seja, o poste ou o vão, com o serviço executado ali. Por isso o modelo começa pela coluna Ponto e termina na foto: é o que o cliente confere antes de aprovar o pagamento.',
+];
+
+const passos = [
+  {
+    t: 'Preencha o cabeçalho',
+    d: 'Obra, contrato, contratante, equipe, período e o tipo da medição: parcial, até hoje, ou por ciclo, até o fim da competência.',
+  },
+  {
+    t: 'Uma linha por serviço em cada ponto',
+    d: 'Informe o ponto, o serviço executado, a unidade e a quantidade. Se o mesmo ponto teve dois serviços, use duas linhas.',
+  },
+  {
+    t: 'Valor unitário e total',
+    d: 'Use o valor do contrato para cada serviço. O total da linha é a quantidade vezes o valor unitário, e a soma das linhas é o total da medição.',
+  },
+  {
+    t: 'Aponte a evidência',
+    d: 'Anote o número ou o nome da foto que prova a linha, de preferência as do antes, do durante e do depois. Linha sem evidência fica pendente até a foto aparecer.',
+  },
+  {
+    t: 'Confira e colha as assinaturas',
+    d: 'Confira os totais com o fiscal do contratante e guarde as fotos junto do boletim.',
+  },
+];
+
+const faqs = [
+  {
+    p: 'O que é um boletim de medição de obra?',
+    r: 'É o documento em que a empreiteira lista o que executou num período, com quantidades e valores, para o contratante conferir e aprovar a cobrança. É a base da fatura.',
+  },
+  {
+    p: 'Qual a diferença entre medição parcial e por ciclo?',
+    r: 'A medição parcial mede o que foi concluído até hoje. A medição por ciclo mede até o fim da competência, que em alguns contratos não coincide com o mês, como um ciclo de 26 a 25.',
+  },
+  {
+    p: 'O que anexar ao boletim de medição?',
+    r: 'As fotos de cada ponto, com a identificação da obra e a data, e o que o contrato pedir além disso, como o as built do ponto.',
+  },
+  {
+    p: 'Posso usar este modelo se o cliente tem formulário próprio?',
+    r: 'Se o contratante define o formato do boletim, vale o dele. Use este modelo como base para organizar os dados antes de transcrever.',
+  },
+];
+
+const geo = {
+  titulo: 'No GEO, a medição nasce do que a equipe apontou.',
+  texto:
+    'O que esta folha faz à mão, a Medição faz sobre os apontamentos e as fotos que a equipe registrou no app, sem recopiar e sem planilha.',
+  itens: [
+    {
+      t: 'Pontos e serviços já vêm do campo',
+      d: 'A equipe aponta no app o que foi feito em cada ponto. O serviço concluído entra na fila A medir, a obra mais valiosa primeiro.',
+    },
+    {
+      t: 'O valor é o que foi combinado',
+      d: 'A medição usa o valor congelado na programação, e não um preço digitado de novo.',
+    },
+    {
+      t: 'A evidência vem junto',
+      d: 'Cada ponto tem o book de fotos com carimbo de obra, ponto, data e GPS. A medição aprova ou reprova cada foto, e só as aprovadas entram no relatório.',
+    },
+    {
+      t: 'Parcial, por ciclo ou estorno',
+      d: 'A medição pode ser parcial ou por ciclo. O estorno pede justificativa e devolve os serviços para nova medição, com o histórico mantido.',
+    },
+  ],
+  links: [
+    { texto: 'Medição e fechamento', href: '/medicao/' },
+    { texto: 'Fotos e As Built', href: '/documentacao/' },
+    { texto: 'O valor congelado, em detalhe', href: '/blog/valor-congelado/' },
+  ],
+};
+---
+
+<ModeloPagina
+  slug="boletim-de-medicao"
+  titulo="Modelo de boletim de medição de obra, A4 e CSV | GEO"
+  descricao="Modelo gratuito de boletim de medição de obra: folha A4 para imprimir e CSV, com ponto, serviço, quantidade, valor unitário, total e foto de evidência."
+  h1="Modelo de boletim de medição de obra."
+  lede="Uma folha A4 e uma planilha em CSV com as colunas que a medição de obra de rede elétrica pede: ponto, serviço, unidade, quantidade, valor unitário, total e a foto que sustenta a cobrança."
+  nomeCurto="Boletim de medição"
+  nomeDoc="Modelo de boletim de medição de obra"
+  orientacao="paisagem"
+  csv={{ arquivo: 'boletim-de-medicao.csv', colunas: 'Ponto, Serviço, Unidade, Quantidade, Valor unitário (R$), Total (R$) e Foto/evidência' }}
+  paraQueServe={paraQueServe}
+  passos={passos}
+  faqs={faqs}
+  geo={geo}
+  cta={{
+    titulo: 'Meça sem recopiar planilha.',
+    descricao: 'Na demonstração, seguimos um serviço do apontamento no app até a fila A medir e o relatório detalhado de medição.',
+  }}
+>
+  <Fragment slot="folha">
+    <div class="fo-cab">
+      <h2 class="fo-t">Boletim de medição</h2>
+      <span class="fo-m">Modelo gratuito da georedes · georedes.com.br/modelos/boletim-de-medicao/</span>
+    </div>
+    <div class="fo-campos c4">
+      <div class="fo-c l2"><span>Obra (número e nome)</span></div>
+      <div class="fo-c"><span>Contrato</span></div>
+      <div class="fo-c"><span>Medição nº</span></div>
+      <div class="fo-c l2"><span>Contratante</span></div>
+      <div class="fo-c"><span>Equipe</span></div>
+      <div class="fo-c"><span>Período, de / até</span></div>
+    </div>
+    <ul class="fo-op fo-tipo">
+      <li><b>Tipo:</b></li>
+      <li><i class="cx"></i>Parcial, até hoje</li>
+      <li><i class="cx"></i>Por ciclo, até o fim da competência</li>
+    </ul>
+    <table class="fo-tab baixa fo-gap">
+      <colgroup>
+        <col style="width: 17mm" />
+        <col />
+        <col style="width: 14mm" />
+        <col style="width: 24mm" />
+        <col style="width: 32mm" />
+        <col style="width: 32mm" />
+        <col style="width: 62mm" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th scope="col">Ponto</th>
+          <th scope="col">Serviço</th>
+          <th scope="col">Un.</th>
+          <th scope="col">Quantidade</th>
+          <th scope="col">Valor unitário (R$)</th>
+          <th scope="col">Total (R$)</th>
+          <th scope="col">Foto / evidência</th>
+        </tr>
+      </thead>
+      <tbody>
+        {LINHAS.map(() => (
+          <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        ))}
+      </tbody>
+      <tfoot>
+        <tr>
+          <td class="sem" colspan="3"></td>
+          <td colspan="2">Total da medição (R$)</td>
+          <td></td>
+          <td class="sem"></td>
+        </tr>
+      </tfoot>
+    </table>
+    <p class="fo-sec">Observações</p>
+    <div class="fo-linha-livre"></div>
+    <div class="fo-linha-livre"></div>
+    <div class="fo-assin a3">
+      <div class="fo-a"><span>Medição, pela empresa (nome e assinatura)</span></div>
+      <div class="fo-a"><span>Responsável pela obra (nome e assinatura)</span></div>
+      <div class="fo-a"><span>Fiscal do contratante (nome e assinatura)</span></div>
+    </div>
+    <p class="fo-pe">Total da linha = quantidade × valor unitário. Anexe as fotos citadas na coluna de evidência.</p>
+  </Fragment>
+
+  <Fragment slot="exemplo">
+    <dl class="md-ex-ctx">
+      <div><dt>Obra</dt><dd>7000001, Jardim das Acácias</dd></div>
+      <div><dt>Equipe</dt><dd>FIC-02</dd></div>
+      <div><dt>Período</dt><dd>24 a 26/11/2026</dd></div>
+      <div><dt>Tipo</dt><dd>Parcial, até hoje</dd></div>
+    </dl>
+    <div class="md-exemplo">
+      <table>
+        <caption>Exemplo com dados fictícios, supondo os três pontos da programação concluídos.</caption>
+        <thead>
+          <tr>
+            <th scope="col">Ponto</th>
+            <th scope="col">Serviço</th>
+            <th scope="col">Un.</th>
+            <th scope="col" class="num">Quantidade</th>
+            <th scope="col" class="num">Valor unitário (R$)</th>
+            <th scope="col" class="num">Total (R$)</th>
+            <th scope="col">Foto / evidência</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>14</td><td>Kit TR 75 kVA</td><td>un</td><td class="num">1</td><td class="num">9.946,00</td><td class="num">9.946,00</td><td>P14: antes, durante e depois</td></tr>
+          <tr><td>15</td><td>Estrutura N3</td><td>un</td><td class="num">1</td><td class="num">7.840,00</td><td class="num">7.840,00</td><td>P15: antes, durante e depois</td></tr>
+          <tr><td>16</td><td>Poste DT 11 m</td><td>un</td><td class="num">1</td><td class="num">5.632,00</td><td class="num">5.632,00</td><td>P16: antes, durante e depois</td></tr>
+        </tbody>
+        <tfoot>
+          <tr><td colspan="5">Total da medição (R$)</td><td class="num">23.418,00</td><td></td></tr>
+        </tfoot>
+      </table>
+    </div>
+    <p class="md-exemplo-nota">
+      O total, R$ 23.418,00, é o mesmo valor congelado da programação do exemplo do site. Se só o ponto 14 estivesse concluído, a medição parcial teria uma linha, de R$ 9.946,00.
+    </p>
+  </Fragment>
+</ModeloPagina>

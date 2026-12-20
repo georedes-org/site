@@ -1,0 +1,172 @@
+---
+import ModeloPagina from '../../components/ModeloPagina.astro';
+
+const paraQueServe = [
+  'Homem-hora, ou HH, é a unidade que mede o esforço de trabalho: uma pessoa trabalhando durante uma hora. Cinco pessoas trabalhando oito horas dão 40 HH.',
+  'A conta serve para estimar o custo e o prazo de uma frente, comparar o planejado com o realizado e saber quanto trabalho cada ponto da obra consome. O HH por ponto é o número que mais ajuda a programar a próxima obra parecida.',
+];
+
+const passos = [
+  {
+    t: 'Pessoas',
+    d: 'Informe quantas pessoas trabalham na tarefa. Inclua o encarregado se ele também executa.',
+  },
+  {
+    t: 'Horas por dia',
+    d: 'Use as horas de trabalho de cada pessoa em um dia. Para medir só a produção, desconte deslocamento e intervalos.',
+  },
+  {
+    t: 'Dias',
+    d: 'Informe quantos dias a tarefa dura. Meio dia vale 0,5.',
+  },
+  {
+    t: 'Pontos, se quiser',
+    d: 'Se informar quantos pontos foram concluídos, a calculadora mostra o HH por ponto, que é o HH total dividido pelo número de pontos.',
+  },
+  {
+    t: 'Leia o resultado',
+    d: 'O resultado muda enquanto você digita. Compare o HH por ponto com o de obras parecidas da sua própria operação, e não com a média de outra empresa.',
+  },
+];
+
+const faqs = [
+  {
+    p: 'O que é homem-hora (HH)?',
+    r: 'É a quantidade de trabalho de uma pessoa em uma hora. Somando o de todas as pessoas, você tem o esforço total de uma tarefa, em HH.',
+  },
+  {
+    p: 'Como calcular homem-hora?',
+    r: 'Multiplique o número de pessoas pelas horas trabalhadas por dia e pelo número de dias. Cinco pessoas, oito horas por dia, cinco dias: 5 × 8 × 5 = 200 HH.',
+  },
+  {
+    p: 'HH e HHT são a mesma coisa?',
+    r: 'A conta é a mesma. HHT, de homem-hora trabalhada, aparece muito em segurança do trabalho, nos indicadores de acidente, onde só contam as horas efetivamente trabalhadas. Na calculadora, você decide quais horas entram.',
+  },
+  {
+    p: 'Como usar o HH por ponto?',
+    r: 'Como referência da sua própria operação. Pontos diferentes consomem esforços diferentes, como um poste simples e um kit de transformador. Calcule por tipo de serviço e compare com o histórico.',
+  },
+  {
+    p: 'A calculadora guarda ou envia os meus dados?',
+    r: 'Não. A conta roda no seu navegador, e nada é enviado nem guardado.',
+  },
+];
+
+const geo = {
+  titulo: 'No GEO, os dados da conta já ficam registrados.',
+  texto:
+    'Para saber como a equipe trabalhou, você não precisa refazer essa conta numa planilha: o turno e o apontamento guardam os números na hora.',
+  itens: [
+    {
+      t: 'Quem trabalhou',
+      d: 'A equipe abre e fecha o turno no app, e as pessoas e o veículo já vêm do último turno.',
+    },
+    {
+      t: 'O que foi feito em cada ponto',
+      d: 'Cada ponto é apontado no app, com a hora em que foi feito, inclusive quando não há sinal.',
+    },
+    {
+      t: 'Realizado contra a meta',
+      d: 'O Boletim das Equipes e o Dashboard Operacional mostram, por equipe, o realizado contra a meta e se o ritmo atual fecha o mês.',
+    },
+  ],
+  links: [
+    { texto: 'Acompanhamento de campo', href: '/acompanhamento/' },
+    { texto: 'App de campo', href: '/app-de-campo/' },
+    { texto: 'Programação', href: '/programacao/' },
+  ],
+};
+---
+
+<ModeloPagina
+  slug="calculadora-homem-hora"
+  titulo="Calculadora de homem-hora (HH) de obra | GEO"
+  descricao="Calculadora gratuita de homem-hora: pessoas × horas × dias, e o HH por ponto quando você informa o número de pontos. Sem cadastro e sem enviar dados."
+  h1="Calculadora de homem-hora (HH)."
+  lede="Informe quantas pessoas, quantas horas por dia e quantos dias. A calculadora devolve o HH total e, se você informar o número de pontos, o HH por ponto."
+  nomeCurto="Calculadora de homem-hora"
+  nomeDoc="Calculadora de homem-hora"
+  tipo="calculadora"
+  passosTitulo="Como usar"
+  paraQueServe={paraQueServe}
+  passos={passos}
+  faqs={faqs}
+  geo={geo}
+  cta={{
+    titulo: 'Acompanhe o realizado de cada equipe.',
+    descricao: 'Na demonstração, vemos o dia de uma equipe no app e o realizado contra a meta, no escritório.',
+  }}
+>
+  <Fragment slot="ferramenta">
+    <form class="hh" id="hh" novalidate aria-labelledby="hh-tit">
+      <div class="hh-form">
+        <h2 id="hh-tit">Os números da frente de trabalho</h2>
+        <div class="hh-campos">
+          <div class="hh-c">
+            <label for="hh-pessoas">Pessoas</label>
+            <input id="hh-pessoas" name="pessoas" type="number" inputmode="decimal" min="0" step="any" autocomplete="off" required aria-describedby="hh-d-pessoas" />
+            <span class="dica" id="hh-d-pessoas">Quantas pessoas trabalham na tarefa.</span>
+          </div>
+          <div class="hh-c">
+            <label for="hh-horas">Horas por dia</label>
+            <input id="hh-horas" name="horas" type="number" inputmode="decimal" min="0" step="any" autocomplete="off" required aria-describedby="hh-d-horas" />
+            <span class="dica" id="hh-d-horas">Horas de trabalho de cada pessoa em um dia.</span>
+          </div>
+          <div class="hh-c">
+            <label for="hh-dias">Dias</label>
+            <input id="hh-dias" name="dias" type="number" inputmode="decimal" min="0" step="any" autocomplete="off" required aria-describedby="hh-d-dias" />
+            <span class="dica" id="hh-d-dias">Quantos dias a tarefa dura.</span>
+          </div>
+          <div class="hh-c">
+            <label for="hh-pontos">Pontos concluídos (opcional)</label>
+            <input id="hh-pontos" name="pontos" type="number" inputmode="decimal" min="0" step="any" autocomplete="off" aria-describedby="hh-d-pontos" />
+            <span class="dica" id="hh-d-pontos">Informe para ver o HH por ponto.</span>
+          </div>
+        </div>
+        <div class="hh-botoes">
+          <button class="pill esc" type="submit">Calcular</button>
+          <button class="pill cla" type="reset">Limpar</button>
+        </div>
+      </div>
+      <div class="hh-saida">
+        <h2>Resultado</h2>
+        <output id="hh-r" for="hh-pessoas hh-horas hh-dias hh-pontos" aria-live="polite" aria-atomic="true">
+          <p class="hh-msg">Informe pessoas, horas por dia e dias para ver o resultado.</p>
+        </output>
+        <p class="hh-formula">HH = pessoas × horas por dia × dias. HH por ponto = HH ÷ pontos.</p>
+      </div>
+    </form>
+    <noscript>
+      <p class="md-dica">A calculadora precisa de JavaScript. A conta é: HH = pessoas × horas por dia × dias.</p>
+    </noscript>
+    <script is:inline src="/modelos/calculadora-hh.js" defer></script>
+  </Fragment>
+
+  <Fragment slot="exemplo">
+    <div class="md-exemplo">
+      <table>
+        <caption>Exemplo com dados fictícios: uma equipe de 5 pessoas, 8 horas por dia, 5 dias, com 4 pontos concluídos.</caption>
+        <thead>
+          <tr>
+            <th scope="col" class="num">Pessoas</th>
+            <th scope="col" class="num">Horas por dia</th>
+            <th scope="col" class="num">Dias</th>
+            <th scope="col" class="num">HH total</th>
+            <th scope="col" class="num">Pontos</th>
+            <th scope="col" class="num">HH por ponto</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="num">5</td>
+            <td class="num">8</td>
+            <td class="num">5</td>
+            <td class="num">200</td>
+            <td class="num">4</td>
+            <td class="num">50</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </Fragment>
+</ModeloPagina>
