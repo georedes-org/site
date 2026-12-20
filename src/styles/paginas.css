@@ -145,7 +145,9 @@ ul.ok li::before { content: ""; position: absolute; left: 0; top: 4px; width: 17
 .post.grande .post-img { aspect-ratio: auto; height: 100%; min-height: 360px; border-radius: 0; box-shadow: none; }
 .post.grande .post-txt { justify-content: center; padding: 40px; gap: 12px; }
 .post.grande .post-txt b { font-size: clamp(26px, 2.4vw, 34px); line-height: 1.15; letter-spacing: -0.02em; }
-.filtros { display: flex; flex-wrap: wrap; gap: 8px; margin: 56px 0 32px; }
+.blog-mais { margin: 64px 0 0; font: var(--peso-t) 28px/1.2 var(--display); letter-spacing: -0.015em; }
+.blog-mais + .posts { margin-top: 28px; }
+.filtros { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 32px; }
 .filtros button { height: 36px; padding: 0 15px; border: 0; border-radius: var(--r-ctl); background: #fff; box-shadow: inset 0 0 0 1px var(--linha); font: 500 14px var(--sans); color: var(--tinta-2); cursor: pointer; }
 .filtros button:hover { color: var(--tinta); box-shadow: inset 0 0 0 1px #CDD0CA; }
 .filtros button[aria-pressed="true"] { background: var(--tinta); color: #fff; box-shadow: none; }
