@@ -128,21 +128,6 @@ body.inicio .cab2 .lede { margin: 0; justify-self: end; }
 .numeros dd { margin: 0; font: 500 clamp(36px, 3.6vw, 52px)/1 var(--sans); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .prova-mais { margin: 28px 0 0; font-size: 15px; }
 
-/* Chamada para o comparativo GEO x GPM, no fim de "O que muda na operacao" */
-.vs-chamada { display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: "rot b seta" "rot r seta"; gap: 4px 28px; align-items: center; margin-top: 40px; padding: 26px 32px; border-radius: 18px; background: var(--tinta); color: #fff; transition: background 0.2s; }
-.vs-chamada:hover { background: #1B231E; }
-.vs-chamada .rot { grid-area: rot; align-self: center; padding: 6px 12px; border-radius: 999px; background: var(--ambar); color: #241900; font-size: 12.5px; font-weight: 600; }
-.vs-chamada b { grid-area: b; font-size: 19px; font-weight: 500; letter-spacing: -0.01em; }
-.vs-chamada .r { grid-area: r; font-size: 15px; color: rgba(255, 255, 255, 0.7); }
-.vs-chamada .seta { grid-area: seta; display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px; border-radius: 999px; background: #fff; color: var(--tinta); font-size: 15px; font-weight: 500; white-space: nowrap; }
-.vs-chamada .seta i { font-style: normal; transition: transform 0.2s; }
-.vs-chamada:hover .seta i { transform: translateX(3px); }
-@media (max-width: 960px) {
-  .vs-chamada { grid-template-columns: minmax(0, 1fr); grid-template-areas: "rot" "b" "r" "seta"; gap: 8px; margin-top: 28px; padding: 24px 20px; }
-  .vs-chamada .rot { justify-self: start; }
-  .vs-chamada .seta { justify-self: start; margin-top: 8px; }
-}
-
 /* App de campo no tablet */
 .campo-g { display: grid; grid-template-columns: 1fr 1.35fr; gap: 56px; align-items: center; }
 .passos-dia { list-style: none; margin: 32px 0 0; padding: 0; counter-reset: d; display: grid; gap: 18px; }
@@ -289,9 +274,7 @@ body.inicio #areas-todas { content-visibility: auto; contain-intrinsic-size: aut
   .abertura .acoes { flex-direction: row; justify-content: center; width: auto; max-width: none; margin-top: 24px; }
 }
 
-/* Seção "Uma empresa, uma instalação, os seus dados" e faixa do comparativo (estrutura B da home) */
-.gpm-sec { padding-top: 0; }
-.gpm-sec .vs-chamada { margin-top: 0; }
+/* Seção "Uma empresa, uma instalação, os seus dados" (estrutura B da home) */
 .conf-g { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; margin: 40px 0 0; padding: 0; list-style: none; background: var(--linha); border: 1px solid var(--linha); border-radius: 18px; overflow: hidden; }
 .conf-g li { display: grid; gap: 8px; align-content: start; padding: 28px; background: #fff; }
 .conf-g b { font: 500 19px/1.25 var(--sans); letter-spacing: -0.01em; }

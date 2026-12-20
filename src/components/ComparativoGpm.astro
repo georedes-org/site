@@ -9,12 +9,14 @@ interface Props {
   titulo?: string;
   lede?: string;
   id?: string;
+  secaoId?: string;
 }
 
 const {
   titulo = 'GEO ou GPM: onde a diferença aparece.',
   lede = 'Comparamos o GEO com o que o site público do GPM mostra, com a página de origem e a data de cada informação. Onde o site não fala, a resposta é "não informado".',
   id = 'h-comparativo-gpm',
+  secaoId,
 } = Astro.props;
 
 interface Cartao {
@@ -59,7 +61,7 @@ const CARTOES: Cartao[] = [
 const dataCurta = DATA_CONSULTA.split('-').reverse().join('/');
 ---
 
-<section class="cgpm" aria-labelledby={id}>
+<section class="cgpm" id={secaoId} aria-labelledby={id}>
   <div class="wrap">
     <div class="cgpm-cab">
       <h2 id={id}>{titulo}</h2>

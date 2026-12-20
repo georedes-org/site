@@ -16,6 +16,7 @@ import imgBussolaChat from '../assets/telas/bussola-chat.jpg';
 import imgAppAutomacao from '../assets/telas/app-automacao.jpg';
 import imgAppBoletim from '../assets/telas/app-boletim.jpg';
 
+import ComparativoGpm from '../components/ComparativoGpm.astro';
 import mockPlanejamento from '../mocks/app-planejamento.html?raw';
 import mockProgramacao from '../mocks/app-programacao.html?raw';
 
@@ -260,16 +261,7 @@ const jsonLd: Array<Record<string, unknown>> = [
     </div>
   </section>
 
-  <section class="sec gpm-sec" id="gpm" aria-label="Comparativo GEO x GPM">
-    <div class="wrap">
-      <a class="vs-chamada" href="/geo-vs-gpm/">
-        <span class="rot">Comparativo</span>
-        <b>Avaliando o GPM? Veja o GEO x GPM, recurso por recurso.</b>
-        <span class="r">Programação e evidências por poste, a Bússola para quem programa e o app guiado sem sinal. Implantação sem custo.</span>
-        <span class="seta">Ver o comparativo <i aria-hidden="true">→</i></span>
-      </a>
-    </div>
-  </section>
+  <ComparativoGpm secaoId="gpm" />
 
   {LOGOS.length > 0 && (
   <section class="prova-faixa" aria-label="Empresas que usam o GEO">
