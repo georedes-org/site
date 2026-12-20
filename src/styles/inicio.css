@@ -172,15 +172,6 @@ body.inicio .cab2 .lede { margin: 0; justify-self: end; }
 .tk b { font-weight: 400; color: #9AA09B; }
 @media (hover: none), (max-width: 960px) { .tk { display: none; } }
 
-/* Implantacao (etapas da home) */
-body.inicio .passos { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; counter-reset: p; }
-body.inicio .passos li { position: relative; padding-top: 24px; border-top: 1px solid var(--tinta); }
-body.inicio .passos li::before { counter-increment: p; content: counter(p); position: absolute; top: -12px; left: 0; width: 22px; height: 22px; border-radius: 50%; background: var(--tinta); color: #fff; font: 600 11.5px/22px var(--sans); text-align: center; }
-body.inicio .passos li.agora::before { background: var(--ambar); color: #241900; }
-body.inicio .passos li.agora { border-top-color: var(--ambar); }
-body.inicio .passos b { display: block; font-weight: 500; font-size: 19px; line-height: 1.55; letter-spacing: -0.01em; }
-body.inicio .passos span { display: block; margin-top: 6px; color: var(--tinta-2); font-size: 15px; line-height: 1.55; }
-
 /* Do blog do GEO */
 .bh-g { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 48px; }
 .bh-post { display: flex; flex-direction: column; gap: 6px; min-width: 0; color: inherit; }
@@ -264,7 +255,6 @@ body.inicio #areas-todas { content-visibility: auto; contain-intrinsic-size: aut
   .citacao .vaga-citacao { padding: 22px; min-height: 0; font-size: 20px; }
   .vaga-nota { text-align: left; }
   body.inicio .cab2 .lede { justify-self: start; }
-  body.inicio .passos { grid-template-columns: 1fr 1fr; gap: 32px 16px; }
   .palco-tablet { padding: 20px 8px 32px; margin: 0 -16px; border-radius: 0; background-size: 260% auto; }
   /* .fecho-g e o proprio .wrap: largura total da tela, sem margem negativa que o desloca para a esquerda */
   .fecho-g { padding: 36px 16px 40px; width: auto; margin: 0; border-radius: 0; background-size: 240% auto; }
@@ -278,7 +268,14 @@ body.inicio #areas-todas { content-visibility: auto; contain-intrinsic-size: aut
   .palco-como { padding: 24px 0 0; margin-left: -16px; margin-right: -16px; border-radius: 0; }
   .palco-como .painel { padding-bottom: 24px; }
   .turno { margin: 0 16px; }
-  .bh-g { grid-template-columns: minmax(0, 1fr); gap: 32px; margin-top: 28px; }
+  /* Blog no celular: lista de linhas (miniatura, categoria e data, titulo), sem o resumo. Eram 3 cartoes de ~530 px (1.600 px no total) */
+  .bh-g { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 28px; }
+  .bh-post { display: grid; grid-template-columns: 112px minmax(0, 1fr); grid-template-areas: "img meta" "img tit"; gap: 4px 14px; align-content: center; padding: 16px 0; border-top: 1px solid var(--linha); }
+  .bh-post:last-child { border-bottom: 1px solid var(--linha); }
+  .bh-img { grid-area: img; margin: 0; aspect-ratio: 16 / 10; border-radius: 10px; }
+  .bh-post small { grid-area: meta; align-self: end; }
+  .bh-post b { grid-area: tit; align-self: start; font-size: 17px; }
+  .bh-post span.r { display: none; }
   body.inicio #vivo { contain-intrinsic-size: auto 1228px; }
   body.inicio #como { contain-intrinsic-size: auto 758px; }
   body.inicio #campo { contain-intrinsic-size: auto 967px; }
