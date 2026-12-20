@@ -191,7 +191,7 @@ body.inicio .pill { height: 42px; }
 body.inicio .rodape .g { padding-bottom: max(170px, 24vw); }
 .rodape .marca p { margin: 16px 0 0; max-width: 30ch; color: var(--tinta-2); }
 body.inicio .rodape .marca p { max-width: 32ch; }
-.rodape h2, .rodape h3 { margin: 0 0 14px; font-size: 14px; font-weight: 500; }
+.rodape .rod-titulo, .rodape h3 { margin: 0 0 14px; font-size: 14px; font-weight: 500; }
 .rodape ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; color: var(--tinta-2); }
 .rodape ul a { display: inline-block; padding: 5px 0; }
 /* Cada grupo e um botao de acordeao so no celular; no desktop e um titulo comum */
@@ -278,7 +278,7 @@ body.inicio .rodape .marca p { max-width: 32ch; }
   .rodape .rod-g { border-top: 1px solid var(--linha); }
   .rodape .rod-col .rod-g + .rod-g { margin-top: 0; }
   .rodape .g > .rod-g:last-child { border-bottom: 1px solid var(--linha); }
-  .rodape h2 { margin: 0; }
+  .rodape .rod-titulo { margin: 0; }
   .rodape .rod-tog { min-height: 56px; cursor: pointer; font-size: 15px; font-weight: 500; }
   .rodape .rod-tog i { display: block; }
   .rodape ul { padding-bottom: 8px; }

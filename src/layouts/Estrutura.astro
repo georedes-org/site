@@ -5,6 +5,7 @@ import '../styles/achados.css';
 import SEO, { type SEOProps } from '../components/SEO.astro';
 import Topo from '../components/Topo.astro';
 import Rodape from '../components/Rodape.astro';
+import LogoSimbolos from '../components/LogoSimbolos.astro';
 
 export interface EstruturaProps extends SEOProps {
   inicio?: boolean;
@@ -70,6 +71,7 @@ const classes = [inicio ? 'inicio' : 'interna', 'com-aviso', classeBody].filter(
     <slot name="head" />
   </head>
   <body class={classes}>
+    <LogoSimbolos />
     <a class="pular" href="#conteudo">Pular para o conteúdo</a>
     <Topo />
     <main id="conteudo" tabindex="-1">
