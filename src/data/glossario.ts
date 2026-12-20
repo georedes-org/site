@@ -17,7 +17,7 @@ export const GRUPOS_GLOSSARIO: GrupoGlossario[] = [
       {
         id: 't-apontamento',
         termo: 'Apontamento',
-        definicao: 'O registro do que foi executado em cada ponto.',
+        definicao: 'Apontamento é o registro, feito pela equipe no app, do que foi executado em cada ponto.',
       },
       {
         id: 't-apr',
@@ -70,12 +70,12 @@ export const GRUPOS_GLOSSARIO: GrupoGlossario[] = [
       {
         id: 't-cat',
         termo: 'CAT',
-        definicao: 'Comunicação de Acidente de Trabalho.',
+        definicao: 'CAT é a Comunicação de Acidente de Trabalho, o comunicado formal de um acidente ocorrido durante o trabalho.',
       },
       {
         id: 't-competencia',
         termo: 'Competência',
-        definicao: 'Mês de referência da medição.',
+        definicao: 'Competência é o mês de referência de uma medição. A medição por ciclo reúne os serviços concluídos naquele mês.',
       },
       {
         id: 't-concessionaria',
@@ -119,7 +119,7 @@ export const GRUPOS_GLOSSARIO: GrupoGlossario[] = [
       {
         id: 't-fechamento',
         termo: 'Fechamento',
-        definicao: 'Consolidado de planejado, executado e medido de uma ou várias obras.',
+        definicao: 'Fechamento é o consolidado de planejado, executado e medido de uma ou várias obras.',
       },
     ],
   },
@@ -231,7 +231,7 @@ export const GRUPOS_GLOSSARIO: GrupoGlossario[] = [
       {
         id: 't-turno',
         termo: 'Turno',
-        definicao: 'A jornada da equipe no dia: abertura, composição, apontamentos e fechamento.',
+        definicao: 'Turno é a jornada da equipe no dia: abertura, composição, apontamentos e fechamento.',
         href: '/ajuda/abrir-turno-e-apr/',
       },
     ],
@@ -243,18 +243,18 @@ export const GRUPOS_GLOSSARIO: GrupoGlossario[] = [
         id: 't-valor-congelado',
         termo: 'Valor congelado',
         definicao:
-          'Valor dos serviços fixado ao programar. É o que conta no realizado e na medição.',
+          'Valor congelado é o valor dos serviços de uma programação, fixado na hora de programar. É o que conta no realizado e na medição, mesmo que a equipe ou a data mudem depois.',
         href: '/blog/valor-congelado/',
       },
       {
         id: 't-vao',
         termo: 'Vão',
-        definicao: 'Trecho de rede entre dois pontos, com metragem.',
+        definicao: 'Vão é o trecho de rede entre dois pontos, com a metragem.',
       },
       {
         id: 't-visita-previa',
         termo: 'Visita prévia',
-        definicao: 'Checklist feito no local antes da execução.',
+        definicao: 'Visita prévia é o checklist feito no local antes da execução.',
       },
     ],
   },

@@ -3,12 +3,32 @@ import Base from '../layouts/Base.astro';
 import Migalha from '../components/Migalha.astro';
 import CTA from '../components/CTA.astro';
 import { GRUPOS_GLOSSARIO } from '../data/glossario';
+import { BASE } from '../data/entidade';
+
+// Cada verbete tem âncora própria (#t-...): o conjunto de termos as usa como endereço de cada definição.
+const termosSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'DefinedTermSet',
+  '@id': `${BASE}/glossario/#termos`,
+  name: 'Glossário de obras de rede elétrica do GEO',
+  url: `${BASE}/glossario/`,
+  inLanguage: 'pt-BR',
+  hasDefinedTerm: GRUPOS_GLOSSARIO.flatMap((grupo) => grupo.termos).map((t) => ({
+    '@type': 'DefinedTerm',
+    '@id': `${BASE}/glossario/#${t.id}`,
+    name: t.termo,
+    description: t.definicao,
+    url: `${BASE}/glossario/#${t.id}`,
+    inDefinedTermSet: { '@id': `${BASE}/glossario/#termos` },
+  })),
+};
 ---
 
 <Base
   title="Glossário de rede elétrica: APR, as built e kit | GEO"
   description="Os termos do setor elétrico e do GEO: APR, As Built, kit construtivo, valor congelado, linha viva, medição por competência e outros."
   classeBody="pg-glossario"
+  jsonLd={termosSchema}
 >
   <section class="pg-cab">
     <div class="wrap">
