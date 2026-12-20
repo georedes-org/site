@@ -178,6 +178,8 @@ const jsonLd: Array<Record<string, unknown>> = [
     </div>
   </section>
 
+  <a class="pill esc barra-cta" href="/contato/" data-barra-cta>Agendar demonstração</a>
+
   <section class="produto" aria-label="A tela de planejamento">
     <div class="escala-caixa">
       <div class="escala">
@@ -657,6 +659,14 @@ const jsonLd: Array<Record<string, unknown>> = [
     </div>
   </section>
 </Estrutura>
+
+<script>
+  import { iniciarBarraCta } from '../scripts/cta-fixo';
+  import { voltaRecua } from '../scripts/volta-recua';
+
+  iniciarBarraCta();
+  voltaRecua(document.querySelectorAll('#contato button[type="submit"]'));
+</script>
 
 <script>
   import { ajustarEscalas, iniciarEscalas } from '../scripts/escala';

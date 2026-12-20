@@ -158,6 +158,11 @@ const organizationSchema = {
 </Base>
 
 <script>
+  import { voltaRecua } from '../scripts/volta-recua';
+  voltaRecua(document.querySelectorAll('form[data-envio] button[type="submit"]'));
+</script>
+
+<script>
   import { iniciarFormularioEnvio } from '../scripts/form-envio';
   iniciarFormularioEnvio();
 </script>
