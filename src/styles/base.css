@@ -23,8 +23,10 @@ img { max-width: 100%; }
 
 /* Escala responsiva dos mocks do produto */
 .escala-caixa { overflow: clip; overflow-clip-margin: 80px; min-width: 0; }
-/* A altura ja vem reservada (a tela so e montada depois, e o script so ajusta a escala): evita o salto de layout */
-.escala-caixa { aspect-ratio: var(--w) / var(--h); max-height: calc(var(--h) * 1px); }
+/* A altura ja vem reservada (a tela so e montada depois, e o script so ajusta a escala): evita o salto de layout.
+   Com aspect-ratio, o max-height tambem limita a largura a --w: em area mais larga que a tela, a caixa ficava presa a
+   esquerda (o script so centraliza dentro da caixa). A margem automatica centraliza a caixa. */
+.escala-caixa { aspect-ratio: var(--w) / var(--h); max-height: calc(var(--h) * 1px); margin-inline: auto; }
 /* Altura reservada do slot enquanto a tela nao chegou (medida a cada largura; so reserva, a tela ocupa o tamanho dela depois) */
 .tela-slot--tour { min-height: 567px; }
 @media (max-width: 1024px) { .tela-slot--tour { min-height: 507px; } }
