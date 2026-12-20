@@ -13,13 +13,7 @@ import imgAppBoletim from '../assets/telas/app-boletim.jpg';
 
 import mockPlanejamento from '../mocks/app-planejamento.html?raw';
 import mockProgramacao from '../mocks/app-programacao.html?raw';
-import mockAoVivo from '../mocks/ao-vivo.html?raw';
-import mockCampoCelulares from '../mocks/campo-celulares.html?raw';
-import mockFotos from '../mocks/app-fotos.html?raw';
-import mockMedicao from '../mocks/app-medicao.html?raw';
-import mockTabletHoje from '../mocks/tablet-hoje.html?raw';
 import mockBussolaChat from '../mocks/bussola-chat.html?raw';
-import mockTourAreas from '../mocks/tour-areas.html?raw';
 
 // Evita duplicar blocos <style> identicos quando o mesmo mock entra mais de uma vez na inicial
 const estilosVistos = new Set<string>();
@@ -33,14 +27,7 @@ const dedupEstilos = (html: string): string =>
 
 const htmlPlanejamento = dedupEstilos(mockPlanejamento);
 const htmlProgramacaoDemo = dedupEstilos(mockProgramacao);
-const htmlAoVivo = dedupEstilos(mockAoVivo);
-const htmlProgramacaoComo = dedupEstilos(mockProgramacao);
-const htmlCampoCelulares = dedupEstilos(mockCampoCelulares);
-const htmlFotos = dedupEstilos(mockFotos);
-const htmlMedicao = dedupEstilos(mockMedicao);
-const htmlTabletHoje = dedupEstilos(mockTabletHoje);
 const htmlBussolaChat = dedupEstilos(mockBussolaChat);
-const htmlTourAreas = dedupEstilos(mockTourAreas);
 
 const imagensTelas: Record<string, ImageMetadata> = {
   'bussola-chat': imgBussolaChat,
@@ -242,7 +229,7 @@ const jsonLd: Array<Record<string, unknown>> = [
         </p>
       </div>
       <div style="margin-top:44px">
-        <Fragment set:html={htmlAoVivo} />
+        <div class="tela-slot tela-slot--vivo" data-src="/telas/ao-vivo.html" aria-busy="true"></div>
       </div>
     </div>
   </section>
@@ -269,10 +256,8 @@ const jsonLd: Array<Record<string, unknown>> = [
       </div>
       <div class="palco-como">
         <div class="painel" role="tabpanel" id="p1" aria-labelledby="t1">
-          <div class="escala-caixa">
-            <div class="escala">
-              <Fragment set:html={htmlProgramacaoComo} />
-            </div>
+          <div class="escala-caixa" style="--w:1160;--h:660">
+            <div class="escala" data-src="/telas/app-programacao.html" aria-busy="true"></div>
           </div>
         </div>
         <div class="painel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
@@ -288,25 +273,19 @@ const jsonLd: Array<Record<string, unknown>> = [
                 <li class="ok"><time>13:05</time><span>Sinal volta e os 3 registros sobem, com a hora em que foram feitos</span></li>
               </ol>
             </div>
-            <div class="escala-caixa fone-caixa">
-              <div class="escala" data-w="640" data-h="660">
-                <Fragment set:html={htmlCampoCelulares} />
-              </div>
+            <div class="escala-caixa fone-caixa" style="--w:640;--h:660">
+              <div class="escala" data-w="640" data-h="660" data-src="/telas/campo-celulares.html" aria-busy="true"></div>
             </div>
           </div>
         </div>
         <div class="painel" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
-          <div class="escala-caixa">
-            <div class="escala">
-              <Fragment set:html={htmlFotos} />
-            </div>
+          <div class="escala-caixa" style="--w:1160;--h:660">
+            <div class="escala" data-src="/telas/app-fotos.html" aria-busy="true"></div>
           </div>
         </div>
         <div class="painel" role="tabpanel" id="p4" aria-labelledby="t4" hidden>
-          <div class="escala-caixa">
-            <div class="escala">
-              <Fragment set:html={htmlMedicao} />
-            </div>
+          <div class="escala-caixa" style="--w:1160;--h:660">
+            <div class="escala" data-src="/telas/app-medicao.html" aria-busy="true"></div>
           </div>
         </div>
       </div>
@@ -360,10 +339,8 @@ const jsonLd: Array<Record<string, unknown>> = [
         </ol>
       </div>
       <div class="palco-tablet">
-        <div class="escala-caixa">
-          <div class="escala" data-w="1080" data-h="740">
-            <Fragment set:html={htmlTabletHoje} />
-          </div>
+        <div class="escala-caixa" style="--w:1080;--h:740">
+          <div class="escala" data-w="1080" data-h="740" data-src="/telas/tablet-hoje.html" aria-busy="true"></div>
         </div>
       </div>
     </div>
@@ -396,7 +373,7 @@ const jsonLd: Array<Record<string, unknown>> = [
           </div>
         </div>
       </div>
-      <Fragment set:html={htmlTourAreas} />
+      <div class="tela-slot tela-slot--tour" data-src="/telas/tour-areas.html" aria-busy="true"></div>
     </div>
   </section>
 
@@ -573,8 +550,10 @@ const jsonLd: Array<Record<string, unknown>> = [
 
 <script>
   import { ajustarEscalas, iniciarEscalas } from '../scripts/escala';
+  import { iniciarTelasSobDemanda } from '../scripts/tela-sob-demanda';
 
   iniciarEscalas();
+  iniciarTelasSobDemanda();
 
   // Abas do "como funciona": trocam sozinhas a cada 7 s ate a pessoa escolher uma
   const lista = document.querySelector<HTMLElement>('.abas-como');

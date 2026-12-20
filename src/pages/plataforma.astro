@@ -5,7 +5,6 @@ import Migalha from '../components/Migalha.astro';
 import CTA from '../components/CTA.astro';
 import { MINIATURAS_TELAS, type NomeMiniaturaTela } from '../data/telas';
 import '../styles/prumo.css';
-import mockTourAreas from '../mocks/tour-areas.html?raw';
 
 interface AreaCard {
   slug: string;
@@ -173,7 +172,7 @@ const softwareApplicationSchema = {
   <section class="pg-tela">
     <div class="wrap">
       <div class="tour-moldura">
-        <Fragment set:html={mockTourAreas} />
+        <div class="tela-slot tela-slot--tour" data-src="/telas/tour-areas.html" aria-busy="true"></div>
       </div>
       <p class="tour-nota">
         A busca de telas (<kbd>Ctrl</kbd> <kbd>K</kbd>) leva a qualquer área. Clique numa área para ver a tela dela. Dados fictícios.
@@ -520,3 +519,8 @@ const softwareApplicationSchema = {
 
   <CTA />
 </Base>
+
+<script>
+  import { iniciarTelasSobDemanda } from "../scripts/tela-sob-demanda";
+  iniciarTelasSobDemanda();
+</script>

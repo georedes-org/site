@@ -1,6 +1,8 @@
 ---
 import '../styles/prumo.css';
+import { getImage } from 'astro:assets';
 import { DIMENSOES_MOCKS } from '../data/navegacao';
+import { MINIATURAS_TELAS, type NomeMiniaturaTela } from '../data/telas';
 
 const mocks = import.meta.glob<string>('../mocks/*.html', {
   query: '?raw',
@@ -14,13 +16,13 @@ interface Props {
   classe?: string;
   w?: number;
   h?: number;
+  /** true: a tela entra no HTML da pagina (so para o que e a primeira coisa vista e leve). Por padrao ela e buscada ao chegar perto da janela. */
+  agora?: boolean;
 }
 
-const { nome, legenda = '', classe = '', w, h } = Astro.props;
+const { nome, legenda = '', classe = '', w, h, agora = false } = Astro.props;
 const chave = `../mocks/${nome}.html`;
-const html = mocks[chave];
-
-if (!html) {
+if (!mocks[chave]) {
   throw new Error(`Mock nao encontrado em src/mocks/${nome}.html. Rode: python3 -I scripts/exportar-mocks.py`);
 }
 
@@ -28,6 +30,12 @@ const [dimW, dimH] = DIMENSOES_MOCKS[nome] ?? [1160, 660];
 const largura = w ?? dimW;
 const altura = h ?? dimH;
 const eChat = nome === 'bussola-chat';
+// bussola-chat segue inline (e da frente da Bussola e leve). As demais so entram quando chegam perto da janela.
+const inline = eChat || agora;
+const html = inline ? mocks[chave] : '';
+// Sem JavaScript: a imagem que ja existe para cada tela (o texto da tela fica no aria-label e na legenda)
+const miniatura = !inline && nome in MINIATURAS_TELAS ? MINIATURAS_TELAS[nome as NomeMiniaturaTela] : null;
+const semScript = miniatura ? await getImage({ src: miniatura, width: 1160, format: 'webp', quality: 72 }) : null;
 const tipoClasse = eChat
   ? 'tela-chat'
   : nome === 'tablet-hoje'
@@ -45,15 +53,30 @@ const classesFigura = ['tela', tipoClasse, classe].filter(Boolean).join(' ');
     </div>
   ) : (
     <div class="palco">
-      <div class="escala-caixa">
+      <div class="escala-caixa" style={`--w:${largura};--h:${altura}`}>
         <div
           class="escala"
           data-w={String(largura)}
           data-h={String(altura)}
+          data-src={inline ? undefined : `/telas/${nome}.html`}
+          aria-busy={inline ? undefined : 'true'}
         >
-          <Fragment set:html={html} />
+          {inline && <Fragment set:html={html} />}
         </div>
       </div>
+      {semScript && (
+        <noscript>
+          <img
+            class="tela-sem-script"
+            src={semScript.src}
+            width={semScript.attributes.width}
+            height={semScript.attributes.height}
+            alt={legenda}
+            loading="lazy"
+            decoding="async"
+          />
+        </noscript>
+      )}
     </div>
   )}
   {legenda && <figcaption>{legenda}</figcaption>}
@@ -61,5 +84,7 @@ const classesFigura = ['tela', tipoClasse, classe].filter(Boolean).join(' ');
 
 <script>
   import { iniciarEscalas } from '../scripts/escala';
+  import { iniciarTelasSobDemanda } from '../scripts/tela-sob-demanda';
   iniciarEscalas();
+  iniciarTelasSobDemanda();
 </script>

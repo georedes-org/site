@@ -119,7 +119,11 @@ def main() -> None:
         if cname != "georedes.com.br":
             erros.append(f"dist/CNAME invalido: {cname!r} (esperado 'georedes.com.br' sem quebra de linha)")
 
-    paginas = sorted(DIST.rglob("*.html"))
+    # dist/telas/*.html sao fragmentos das telas do produto (carregados por fetch), nao paginas: cada um tem de abrir com a meta noindex
+    for frag in sorted((DIST / "telas").glob("*.html")):
+        if not frag.read_text(encoding="utf-8").startswith('<meta name="robots" content="noindex'):
+            erros.append(f"telas/{frag.name}: fragmento sem a meta robots noindex na primeira linha")
+    paginas = [p for p in sorted(DIST.rglob("*.html")) if p.relative_to(DIST).parts[0] != "telas"]
     if not paginas:
         erros.append("Nenhuma pagina HTML encontrada em dist/.")
 
