@@ -215,7 +215,8 @@ body.inicio .rodape .marca p { max-width: 32ch; }
   .topo.aberto nav .mods-cel { display: block; }
   .mods-gat { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 13px 14px; border: 0; border-radius: 8px; background: none; font: inherit; font-size: 16px; color: var(--tinta); text-align: left; cursor: pointer; }
   .mods-gat:hover { background: var(--nevoa); }
-  .mods-gat svg { width: 12px; height: 12px; opacity: 0.6; transition: transform 0.2s; }
+  .mods-gat svg { flex: none; width: 12px; height: 12px; margin-left: 10px; opacity: 0.6; transition: transform 0.2s; }
+  .mods-atual { margin-left: auto; font-size: 13px; color: var(--tinta-3); }
   .mods-gat[aria-expanded="true"] svg { transform: rotate(180deg); }
   .mods-painel { padding: 0 0 6px; animation: menu-abre 0.22s cubic-bezier(0.2, 0.8, 0.2, 1); }
   .mods-titulo { margin: 12px 14px 2px 26px; font-size: 12px; font-weight: 600; color: #6E756F; }
@@ -224,6 +225,10 @@ body.inicio .rodape .marca p { max-width: 32ch; }
   .topo.aberto nav .mods-painel a.mod[aria-current="page"] { background: var(--nevoa); }
 
   /* Fim do menu: Entrar e Agendar demonstracao */
+  /* Pagina de fundo parada e rolagem so dentro do menu; Entrar e Agendar demonstracao sempre a vista no fim do painel */
+  body.menu-aberto { overflow: hidden; }
+  .topo.aberto nav { overscroll-behavior: contain; }
+  .topo.aberto nav .menu-pe { position: sticky; bottom: -8px; z-index: 1; background: #fff; }
   .topo.aberto nav .menu-pe { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; margin-top: 6px; padding: 12px 6px 6px; border-top: 1px solid var(--linha); }
   .topo.aberto nav .menu-pe .pill { height: 44px; padding: 0 14px; font-size: 15px; }
   .topo.aberto nav .menu-pe .pill.esc, .topo.aberto nav .menu-pe .pill.esc:hover { color: #fff; }
