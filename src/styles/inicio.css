@@ -223,7 +223,7 @@ body.inicio #vivo { content-visibility: auto; contain-intrinsic-size: auto 628px
 body.inicio #como { content-visibility: auto; contain-intrinsic-size: auto 1046px; }
 body.inicio #campo { content-visibility: auto; contain-intrinsic-size: auto 553px; }
 body.inicio #bussola { content-visibility: auto; contain-intrinsic-size: auto 1560px; }
-body.inicio #areas-todas { content-visibility: auto; contain-intrinsic-size: auto 757px; }
+body.inicio #areas-todas { content-visibility: auto; contain-intrinsic-size: auto 997px; }
 
 @media (prefers-reduced-motion: reduce) {
   .abertura .vale { animation: none; }
@@ -274,5 +274,5 @@ body.inicio #areas-todas { content-visibility: auto; contain-intrinsic-size: aut
   body.inicio #como { contain-intrinsic-size: auto 1119px; }
   body.inicio #campo { contain-intrinsic-size: auto 1146px; }
   body.inicio #bussola { contain-intrinsic-size: auto 2100px; }
-  body.inicio #areas-todas { contain-intrinsic-size: auto 544px; }
+  body.inicio #areas-todas { contain-intrinsic-size: auto 688px; }
 }
