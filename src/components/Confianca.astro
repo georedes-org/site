@@ -1,0 +1,186 @@
+---
+// Seção "Uma empresa, uma instalação, os seus dados" da home. PILOTO: três variantes (?variante=a|b|c); as descartadas saem.
+// Os textos das seis promessas são os mesmos de antes. As ilustrações usam só dados fictícios da linha do tempo única
+// (obra 7000001, FIC-02, pontos 14 a 16, programada na sexta 20/11, executada na terça 24/11) e o exemplo de perfil de
+// /seguranca-e-dados/. "Implantação sem custo" depende da decisão D10.
+import { Image } from 'astro:assets';
+import '../styles/confianca.css';
+import imgSincronismo from '../assets/telas/app-admin.jpg';
+
+const ITENS = [
+  { k: 'ded', titulo: 'Instalação dedicada', texto: 'A sua instalação, com o seu banco de dados, os seus usuários e o seu endereço. Nada em comum com outra empresa.', href: '/seguranca-e-dados/', link: 'Segurança e dados' },
+  { k: 'perfil', titulo: 'Perfil por módulo e ação', texto: 'Ler, escrever, executar e aprovar, por módulo. O menu, a busca e a Bússola seguem o mesmo perfil.', href: '/seguranca-e-dados/', link: 'Como funcionam os perfis' },
+  { k: 'bus', titulo: 'Nada gravado sem você', texto: 'A Bússola sugere e mostra num cartão o que vai mudar. Só grava depois que você confirma.', href: '/bussola/', link: 'A Bússola' },
+  { k: 'sinal', titulo: 'Sem sinal, sem perda', texto: 'O app guarda no aparelho o que a equipe lança e envia na ordem, com a hora certa, quando a conexão volta.', href: '/app-de-campo/', link: 'App de campo' },
+  { k: 'valor', titulo: 'Valor congelado', texto: 'O preço de cada serviço fica fixo ao programar e é o mesmo na medição, mesmo se a equipe ou a data mudar.', href: '/blog/valor-congelado/', link: 'Por que isso importa' },
+  { k: 'impl', titulo: 'Implantação sem custo', texto: 'As primeiras obras rodam com o nosso time junto, do planejamento à primeira medição.', href: '/implantacao/', link: 'Como é a implantação' },
+] as const;
+type Chave = (typeof ITENS)[number]['k'];
+const item = (k: Chave) => ITENS.find((i) => i.k === k)!;
+
+// Ícones de traço, no mesmo desenho dos ícones de módulo (viewBox 20, traço 1.5)
+const ICONE: Record<Chave, string> = {
+  ded: '<ellipse cx="10" cy="5" rx="6" ry="2.4"/><path d="M4 5v10c0 1.3 2.7 2.4 6 2.4s6-1.1 6-2.4V5M4 10c0 1.3 2.7 2.4 6 2.4s6-1.1 6-2.4"/>',
+  perfil: '<circle cx="8" cy="6.5" r="3"/><path d="M2.5 16.5c.8-2.8 2.9-4.5 5.5-4.5 1.2 0 2.3.4 3.2 1"/><path d="m15 11 2.5 1v2.1c0 1.5-1 2.8-2.5 3.3-1.5-.5-2.5-1.8-2.5-3.3V12z"/>',
+  bus: '<rect x="2.5" y="4" width="15" height="12" rx="2"/><path d="m7 10.2 2 2 4-4.4"/>',
+  sinal: '<path d="M10 17V9M6.9 12 10 8.9l3.1 3.1"/><path d="M6 15.5H5.5a3.5 3.5 0 0 1-.4-7 5 5 0 0 1 9.7-1.2 3.2 3.2 0 0 1 .2 8.2H14"/>',
+  valor: '<rect x="4" y="9" width="12" height="8.5" rx="2"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9M10 12.3v2.2"/>',
+  impl: '<circle cx="7" cy="7" r="2.6"/><circle cx="13.8" cy="8" r="2.1"/><path d="M2.5 16c.6-2.6 2.3-4 4.5-4s3.9 1.4 4.5 4M12.3 12.2a4 4 0 0 1 1.5-.2c1.9 0 3.3 1.2 3.9 3.5"/>',
+};
+const ICO_BUSSOLA = '<circle cx="10" cy="10" r="7"/><path d="m12.8 7.2-1.6 4-4 1.6 1.6-4z"/>';
+const ICO_SEM_SINAL = '<path d="M2.5 7.5a11 11 0 0 1 4-2.4M10 4.5c2.9 0 5.5 1.1 7.5 3M5 10.5a7 7 0 0 1 3.2-1.8M12.6 9a7 7 0 0 1 2.4 1.5M7.8 13.5a3.4 3.4 0 0 1 4.4 0M3 3l14 14"/><circle cx="10" cy="16.3" r=".6"/>';
+
+const MATRIZ: [string, ...boolean[]][] = [
+  ['Programação', true, true, true, false],
+  ['Almoxarifado', true, true, false, false],
+  ['Medição', true, false, false, false],
+  ['Financeiro', false, false, false, false],
+];
+const ETAPAS = ['Diagnóstico', 'Configuração', 'Treinamento', 'Operação acompanhada'];
+---
+
+<section class="sec conf cf" id="confianca" aria-labelledby="h-conf" data-variante="a">
+  <script is:inline>
+    (function () {
+      var v = new URLSearchParams(location.search).get('variante');
+      if (v && /^[abc]$/.test(v)) document.currentScript.parentElement.dataset.variante = v;
+    })();
+  </script>
+  <div class="wrap">
+    <div class="cab2">
+      <h2 id="h-conf">Uma empresa, uma instalação, os seus dados.</h2>
+      <p class="lede">O GEO é da georedes, feito para empreiteiras de rede de distribuição. Cada empresa tem o seu GEO, e cada pessoa vê o que o perfil dela permite. <a class="sub" href="/sobre/">Sobre a georedes</a></p>
+    </div>
+
+    {/* ---------------------------------------------------------------- A: bento com mini-telas */}
+    <div class="cf-v cf-a">
+      <div class="cf-bento">
+        <article class="cf-t cf-t-ded">
+          <div class="cf-vis cf-ded" aria-hidden="true">
+            <div class="col">
+              <b>Sua prestadora</b>
+              <span><i class="g"></i>Instalação do GEO</span>
+              <span><i class="b"></i>Banco de dados</span>
+              <span><i class="u"></i>Usuários e perfis</span>
+            </div>
+            <div class="muro"><span>Nada em comum</span></div>
+            <div class="col outra">
+              <b>Outra prestadora</b>
+              <span><i class="g"></i>Instalação do GEO</span>
+              <span><i class="b"></i>Banco de dados</span>
+              <span><i class="u"></i>Usuários e perfis</span>
+            </div>
+          </div>
+          <div class="cf-txt"><h3>{item('ded').titulo}</h3><p>{item('ded').texto}</p><a href={item('ded').href}>{item('ded').link}</a></div>
+        </article>
+
+        <article class="cf-t cf-t-perfil">
+          <div class="cf-vis cf-mz" aria-hidden="true">
+            <div class="mz-t"><b>Perfil: Programação</b><span>exemplo</span></div>
+            <div class="mz-g">
+              <span></span><span class="c">Ler</span><span class="c">Escrever</span><span class="c">Executar</span><span class="c">Aprovar</span>
+              {MATRIZ.map(([m, ...p]) => (
+                <Fragment>
+                  <span class="m">{m}</span>
+                  {p.map((s) => <i class={s ? 's' : 'n'}></i>)}
+                </Fragment>
+              ))}
+            </div>
+          </div>
+          <div class="cf-txt"><h3>{item('perfil').titulo}</h3><p>{item('perfil').texto}</p><a href={item('perfil').href}>{item('perfil').link}</a></div>
+        </article>
+
+        <article class="cf-t cf-t-bus">
+          <div class="cf-vis cf-card" aria-hidden="true">
+            <div class="cc-cab"><svg viewBox="0 0 20 20" set:html={ICO_BUSSOLA} />Bússola</div>
+            <div class="cc-corpo"><b>Criar a programação da FIC-02</b><span>Obra 7000001, pontos 14 a 16, terça 24/11</span></div>
+            <div class="cc-bts"><span>Cancelar</span><span>Ajustar</span><span class="pri">Confirmar e criar</span></div>
+          </div>
+          <div class="cf-txt"><h3>{item('bus').titulo}</h3><p>{item('bus').texto}</p><a href={item('bus').href}>{item('bus').link}</a></div>
+        </article>
+
+        <article class="cf-t cf-t-sinal">
+          <div class="cf-vis cf-fila" aria-hidden="true">
+            <div class="fl-cab"><svg viewBox="0 0 20 20" set:html={ICO_SEM_SINAL} /><b>Sem sinal desde 09:12</b></div>
+            <span class="fl-l">3 registros guardados no tablet</span>
+            <span class="fl-l">Sobem sozinhos quando o sinal voltar</span>
+          </div>
+          <div class="cf-txt"><h3>{item('sinal').titulo}</h3><p>{item('sinal').texto}</p><a href={item('sinal').href}>{item('sinal').link}</a></div>
+        </article>
+
+        <article class="cf-t cf-t-valor">
+          <div class="cf-vis cf-preco" aria-hidden="true">
+            <div class="pr-l"><span>Valor do ponto 14</span><b>R$ 9.946,00</b></div>
+            <div class="pr-selo"><svg viewBox="0 0 20 20" set:html={ICONE.valor} />Valor congelado em 20/11/2026, quando a FIC-02 foi programada.</div>
+          </div>
+          <div class="cf-txt"><h3>{item('valor').titulo}</h3><p>{item('valor').texto}</p><a href={item('valor').href}>{item('valor').link}</a></div>
+        </article>
+
+        <article class="cf-t cf-t-impl">
+          <div class="cf-txt"><h3>{item('impl').titulo}</h3><p>{item('impl').texto}</p><a href={item('impl').href}>{item('impl').link}</a></div>
+          <ol class="cf-vis cf-etapas" aria-hidden="true">
+            {ETAPAS.map((e, i) => <li><span>{i + 1}</span>{e}</li>)}
+          </ol>
+        </article>
+      </div>
+    </div>
+
+    {/* ---------------------------------------------------------------- B: diagrama da instalação */}
+    <div class="cf-v cf-b">
+      <div class="cf-b-g">
+        <figure class="cf-diag" role="img" aria-label="A instalação da sua prestadora tem o próprio banco de dados, os próprios usuários e perfis, a Bússola e o app de campo. A instalação de outra prestadora fica separada, sem nada em comum.">
+          <div class="dg-sua">
+            <div class="dg-rot"><b>Sua prestadora</b><span>sua instalação do GEO</span></div>
+            <div class="dg-blocos">
+              <span class="dg-b"><svg viewBox="0 0 20 20" set:html={ICONE.ded} />Banco de dados</span>
+              <span class="dg-b"><svg viewBox="0 0 20 20" set:html={ICONE.perfil} />Usuários e perfis</span>
+              <span class="dg-b"><svg viewBox="0 0 20 20" set:html={ICO_BUSSOLA} />Bússola<small>grava só depois da confirmação</small></span>
+              <span class="dg-b"><svg viewBox="0 0 20 20" set:html={ICONE.valor} />Valor congelado<small>por ponto, da programação à medição</small></span>
+            </div>
+            <div class="dg-campo">
+              <span class="dg-b dg-app"><svg viewBox="0 0 20 20" set:html={ICONE.sinal} />App de campo<small>fila de envio quando não há sinal</small></span>
+            </div>
+          </div>
+          <div class="dg-muro"><span>Nada em comum</span></div>
+          <div class="dg-outra">
+            <div class="dg-rot"><b>Outra prestadora</b><span>outra instalação</span></div>
+            <span class="dg-b"></span><span class="dg-b"></span><span class="dg-b"></span>
+          </div>
+        </figure>
+        <ul class="cf-lista">
+          {ITENS.map((i) => (
+            <li>
+              <svg class="ico" viewBox="0 0 20 20" aria-hidden="true" set:html={ICONE[i.k]} />
+              <div><h3>{i.titulo}</h3><p>{i.texto} <a href={i.href}>{i.link}</a></p></div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    {/* ---------------------------------------------------------------- C: tela real + lista */}
+    <div class="cf-v cf-c">
+      <div class="cf-c-g">
+        <ul class="cf-lista cf-lista-c">
+          {ITENS.map((i) => (
+            <li>
+              <svg class="ico" viewBox="0 0 20 20" aria-hidden="true" set:html={ICONE[i.k]} />
+              <div><h3>{i.titulo}</h3><p>{i.texto} <a href={i.href}>{i.link}</a></p></div>
+            </li>
+          ))}
+        </ul>
+        <figure class="cf-tela">
+          <Image src={imgSincronismo} alt="Tela de Sincronismo do GEO: registros feitos sem sinal pelas equipes, com o que foi recebido, o que está na fila do aparelho e o que foi recusado, e o motivo. No detalhe, dado perdido: nenhum." format="webp" widths={[700, 1100]} sizes="(max-width: 960px) calc(100vw - 32px), 640px" loading="lazy" />
+          <figcaption>Administração, Sincronismo: cada registro feito sem sinal, com a hora em que foi feito em campo. Dados fictícios.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+
+  <nav class="cf-piloto" aria-label="Variantes do piloto">
+    <span>Variante</span>
+    <a href="?variante=a#confianca" data-v="a">A</a>
+    <a href="?variante=b#confianca" data-v="b">B</a>
+    <a href="?variante=c#confianca" data-v="c">C</a>
+  </nav>
+</section>

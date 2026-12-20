@@ -1,0 +1,149 @@
+/* Seção "Uma empresa, uma instalação, os seus dados" da home (src/components/Confianca.astro). Só tokens do site.
+   PILOTO: três variantes (.cf-a, .cf-b, .cf-c); a escolhida fica e as outras saem. */
+.cf { position: relative; }
+.cf-v { display: none; margin-top: 40px; }
+.cf[data-variante="a"] .cf-a,
+.cf[data-variante="b"] .cf-b,
+.cf[data-variante="c"] .cf-c { display: block; }
+.cf h3 { margin: 0; font: 500 19px/1.25 var(--sans); letter-spacing: -0.01em; }
+.cf-txt p, .cf-lista p { margin: 0; color: var(--tinta-2); font-size: 15.5px; line-height: 1.5; }
+.cf-txt a, .cf-lista a { font-size: 14.5px; text-decoration: underline; text-decoration-color: rgba(16, 21, 18, 0.3); text-underline-offset: 3px; }
+.cf-txt a:hover, .cf-lista a:hover { text-decoration-color: var(--ambar); }
+.cf svg { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------------------------------------------------------------- A: bento com mini-telas */
+.cf-bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
+.cf-t { display: grid; grid-template-rows: auto 1fr; gap: 22px; padding: 16px 16px 26px; border: 1px solid var(--linha); border-radius: 20px; background: #fff; }
+.cf-t-ded { grid-column: span 7; }
+.cf-t-perfil { grid-column: span 5; }
+.cf-t-bus, .cf-t-sinal, .cf-t-valor { grid-column: span 4; }
+.cf-t-impl { grid-column: span 12; grid-template-rows: none; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: 32px; padding: 16px 16px 16px 26px; }
+.cf-txt { display: grid; gap: 8px; align-content: start; padding: 0 10px; }
+.cf-t-impl .cf-txt { padding: 10px 0; }
+.cf-txt a { justify-self: start; margin-top: 2px; }
+.cf-vis { display: grid; align-content: center; min-height: 176px; margin: 0; padding: 20px; border-radius: 14px; background: var(--nevoa); font-family: var(--sans); }
+
+/* instalação: a sua e a de outra prestadora, com um muro entre as duas */
+.cf-ded { grid-template-columns: minmax(0, 1fr) 52px minmax(0, 1fr); align-items: stretch; }
+.cf-ded .col { display: grid; gap: 8px; align-content: start; }
+.cf-ded .col b { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--tinta); }
+.cf-ded .col span { display: flex; align-items: center; gap: 9px; padding: 9px 12px; border-radius: 10px; background: #fff; box-shadow: inset 0 0 0 1px var(--linha); font-size: 13.5px; font-weight: 500; color: var(--tinta); white-space: nowrap; }
+.cf-ded i { flex: none; width: 10px; height: 10px; border-radius: 3px; background: var(--tinta); }
+.cf-ded i.b { border-radius: 50%; }
+.cf-ded i.u { background: var(--ambar); }
+.cf-ded .outra b { color: var(--tinta-3); }
+.cf-ded .outra span { color: var(--tinta-3); background: transparent; box-shadow: inset 0 0 0 1px #DDE0DA; }
+.cf-ded .outra i { background: #B9BEB8; }
+.cf-ded .muro { position: relative; display: grid; place-items: center; }
+.cf-ded .muro::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 6px; margin-left: -3px; border-radius: 3px; background: repeating-linear-gradient(135deg, #C9CDC6 0 4px, transparent 4px 8px); }
+.cf-ded .muro span { position: relative; padding: 8px 3px; background: var(--nevoa); writing-mode: vertical-rl; transform: rotate(180deg); font-size: 11.5px; font-weight: 600; letter-spacing: 0.04em; color: var(--tinta-3); }
+
+/* perfil: matriz de módulo por ação */
+.cf-mz { align-content: stretch; }
+.cf-mz .mz-t { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; font-size: 13.5px; }
+.cf-mz .mz-t span { font-size: 12px; color: var(--tinta-3); }
+.cf-mz .mz-g { display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(4, minmax(0, 1fr)); align-items: center; row-gap: 9px; padding: 14px; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 1px var(--linha); }
+.cf-mz .c { text-align: center; font-size: 11.5px; color: var(--tinta-3); }
+.cf-mz .m { font-size: 13px; font-weight: 500; color: var(--tinta); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cf-mz i { justify-self: center; width: 16px; height: 16px; border-radius: 50%; }
+.cf-mz i.s { background: var(--ambar) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4.8 8.2 2.2 2.2 4.2-4.6' fill='none' stroke='%230E1411' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px no-repeat; }
+.cf-mz i.n { box-shadow: inset 0 0 0 1.5px #D3D7D0; }
+
+/* Bússola: o cartão de confirmação */
+.cf-card { gap: 12px; align-content: center; }
+.cf-card .cc-cab { display: flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 600; color: var(--tinta-2); }
+.cf-card .cc-cab svg { width: 16px; height: 16px; color: #B07A00; }
+.cf-card .cc-corpo { display: grid; gap: 3px; padding: 12px 14px; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 1px var(--linha), 0 6px 16px -10px rgba(14, 20, 17, 0.25); }
+.cf-card .cc-corpo b { font-size: 14px; font-weight: 600; }
+.cf-card .cc-corpo span { font-size: 12.5px; color: var(--tinta-2); }
+.cf-card .cc-bts { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 6px; }
+.cf-card .cc-bts span { padding: 6px 10px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px #D9DCD6; font-size: 12px; font-weight: 500; white-space: nowrap; }
+.cf-card .cc-bts .pri { background: var(--tinta); color: #fff; box-shadow: none; }
+
+/* sem sinal: o aviso do app */
+.cf-fila { gap: 4px; padding: 20px; }
+.cf-fila .fl-cab { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+.cf-fila .fl-cab svg { width: 20px; height: 20px; color: #8A5A00; }
+.cf-fila .fl-cab b { font-size: 15px; font-weight: 600; color: #4A3500; }
+.cf-fila .fl-l { padding-left: 28px; font-size: 13.5px; line-height: 1.45; color: #6B5200; }
+.cf-t-sinal .cf-vis { background: #FFF6DB; box-shadow: inset 0 0 0 1px #F1DDA0; }
+
+/* valor congelado: o valor do ponto e o selo */
+.cf-preco { gap: 12px; }
+.cf-preco .pr-l { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 14px; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 1px var(--linha); }
+.cf-preco .pr-l span { font-size: 13px; color: var(--tinta-2); }
+.cf-preco .pr-l b { font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.cf-preco .pr-selo { display: flex; gap: 8px; padding: 10px 12px; border-radius: 10px; background: #EAF0FC; font-size: 12.5px; line-height: 1.4; color: #24427F; }
+.cf-preco .pr-selo svg { flex: none; width: 16px; height: 16px; margin-top: 1px; }
+
+/* implantação: as quatro etapas */
+.cf-etapas { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; min-height: 0; padding: 22px 20px; list-style: none; counter-reset: none; }
+.cf-etapas li { position: relative; display: grid; gap: 10px; font-size: 13.5px; font-weight: 500; line-height: 1.3; }
+.cf-etapas li span { position: relative; z-index: 1; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 1.5px var(--tinta); font-size: 13px; font-weight: 600; }
+.cf-etapas li:last-child span { background: var(--ambar); box-shadow: none; }
+.cf-etapas li:not(:last-child)::after { content: ""; position: absolute; top: 14px; left: 34px; right: -6px; height: 1.5px; background: #C9CDC6; }
+
+/* ---------------------------------------------------------------- B: diagrama da instalação */
+.cf-b-g { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; align-items: start; }
+.cf-diag { display: grid; grid-template-columns: minmax(0, 1fr) 44px minmax(0, 0.42fr); margin: 0; padding: 28px; border-radius: 24px; background: var(--nevoa); }
+.cf-diag .dg-sua { padding: 20px; border-radius: 18px; background: #fff; box-shadow: inset 0 0 0 1.5px var(--tinta), 0 18px 40px -28px rgba(14, 20, 17, 0.45); }
+.cf-diag .dg-rot { display: grid; gap: 2px; margin-bottom: 16px; }
+.cf-diag .dg-rot b { font-size: 15px; font-weight: 600; }
+.cf-diag .dg-rot span { font-size: 12.5px; color: var(--tinta-3); }
+.cf-diag .dg-blocos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.cf-diag .dg-b { display: grid; grid-template-columns: 20px minmax(0, 1fr); column-gap: 10px; align-items: center; min-height: 48px; padding: 12px; border-radius: 12px; background: var(--nevoa); font-size: 14px; font-weight: 500; }
+.cf-diag .dg-b svg { width: 20px; height: 20px; grid-row: span 2; }
+.cf-diag .dg-b small { grid-column: 2; font-size: 12px; font-weight: 400; line-height: 1.35; color: var(--tinta-2); }
+.cf-diag .dg-campo { margin-top: 14px; padding-top: 14px; border-top: 1px dashed #C9CDC6; }
+.cf-diag .dg-app { background: #FFF6DB; }
+.cf-diag .dg-muro { position: relative; display: grid; place-items: center; }
+.cf-diag .dg-muro::before { content: ""; position: absolute; top: 8px; bottom: 8px; left: 50%; width: 6px; margin-left: -3px; border-radius: 3px; background: repeating-linear-gradient(135deg, #C9CDC6 0 4px, transparent 4px 8px); }
+.cf-diag .dg-muro span { position: relative; padding: 8px 3px; background: var(--nevoa); writing-mode: vertical-rl; transform: rotate(180deg); font-size: 11.5px; font-weight: 600; letter-spacing: 0.04em; color: var(--tinta-3); }
+.cf-diag .dg-outra { display: grid; align-content: start; gap: 10px; padding: 20px 16px; border-radius: 18px; box-shadow: inset 0 0 0 1px #DDE0DA; }
+.cf-diag .dg-outra .dg-rot { margin-bottom: 6px; }
+.cf-diag .dg-outra .dg-rot b, .cf-diag .dg-outra .dg-rot span { color: var(--tinta-3); }
+.cf-diag .dg-outra .dg-b { min-height: 48px; background: #ECEDE9; }
+
+.cf-lista { display: grid; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--linha); }
+.cf-lista li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--linha); }
+.cf-lista .ico { width: 22px; height: 22px; margin-top: 1px; color: var(--tinta); }
+.cf-lista h3 { font-size: 16.5px; }
+.cf-lista li > div { display: grid; gap: 4px; }
+.cf-lista p { font-size: 15px; }
+
+/* ---------------------------------------------------------------- C: tela real + lista */
+.cf-c-g { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: center; }
+.cf-tela { margin: 0; }
+.cf-tela img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--linha); box-shadow: 0 1px 2px rgba(14, 20, 17, 0.06), 0 30px 60px -30px rgba(14, 20, 17, 0.35); }
+.cf-tela figcaption { margin-top: 12px; font-size: 13.5px; color: var(--tinta-3); }
+
+/* ---------------------------------------------------------------- barrinha do piloto */
+.cf-piloto { position: fixed; z-index: 60; right: 20px; bottom: 20px; display: flex; align-items: center; gap: 4px; padding: 6px 6px 6px 14px; border-radius: 999px; background: #1B231E; color: #fff; font-size: 13px; font-weight: 600; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25); }
+.cf-piloto span { margin-right: 6px; color: rgba(255, 255, 255, 0.7); }
+.cf-piloto a { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 999px; color: #fff; }
+.cf[data-variante="a"] .cf-piloto a[data-v="a"],
+.cf[data-variante="b"] .cf-piloto a[data-v="b"],
+.cf[data-variante="c"] .cf-piloto a[data-v="c"] { background: var(--ambar); color: var(--tinta); }
+
+@media (max-width: 960px) {
+  .cf-v { margin-top: 28px; }
+  .cf-bento { gap: 12px; }
+  .cf-t, .cf-t-ded, .cf-t-perfil, .cf-t-bus, .cf-t-sinal, .cf-t-valor, .cf-t-impl { grid-column: span 12; }
+  .cf-t-impl { grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 16px 16px 26px; }
+  .cf-t-impl .cf-txt { order: 2; padding: 0 10px; }
+  .cf-vis { min-height: 0; padding: 16px; }
+  .cf-ded { grid-template-columns: minmax(0, 1fr) 36px minmax(0, 1fr); }
+  .cf-ded .col span { padding: 8px 9px; font-size: 12.5px; }
+  .cf-etapas { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 18px; }
+  .cf-etapas li:nth-child(2)::after { display: none; }
+  .cf-b-g, .cf-c-g { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .cf-diag { grid-template-columns: minmax(0, 1fr); padding: 16px; }
+  .cf-diag .dg-blocos { grid-template-columns: minmax(0, 1fr); }
+  .cf-diag .dg-muro { height: 44px; }
+  .cf-diag .dg-muro::before { top: 50%; bottom: auto; left: 8px; right: 8px; width: auto; height: 6px; margin: -3px 0 0; }
+  .cf-diag .dg-muro span { writing-mode: horizontal-tb; transform: none; padding: 3px 8px; }
+  .cf-diag .dg-outra { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 14px; }
+  .cf-diag .dg-outra .dg-rot { grid-column: 1 / -1; }
+  .cf-tela { order: -1; }
+  .cf-piloto { right: 12px; bottom: 84px; }
+}

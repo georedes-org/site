@@ -17,6 +17,7 @@ import imgAppAutomacao from '../assets/telas/app-automacao.jpg';
 import imgAppBoletim from '../assets/telas/app-boletim.jpg';
 
 import ComparativoGpm from '../components/ComparativoGpm.astro';
+import Confianca from '../components/Confianca.astro';
 import mockPlanejamento from '../mocks/app-planejamento.html?raw';
 import mockProgramacao from '../mocks/app-programacao.html?raw';
 import { FAQS_HOME as FAQS } from '../data/paginas';
@@ -192,22 +193,7 @@ const jsonLd: Array<Record<string, unknown>> = [
     <PausaAnimacoes />
   </section>
 
-  <section class="sec conf" id="confianca" aria-labelledby="h-conf">
-    <div class="wrap">
-      <div class="cab2">
-        <h2 id="h-conf">Uma empresa, uma instalação, os seus dados.</h2>
-        <p class="lede">O GEO é da georedes, feito para empreiteiras de rede de distribuição. Cada empresa tem o seu GEO, e cada pessoa vê o que o perfil dela permite. <a class="sub" href="/sobre/">Sobre a georedes</a></p>
-      </div>
-      <ul class="conf-g">
-        <li><b>Instalação dedicada</b><span>A sua instalação, com o seu banco de dados, os seus usuários e o seu endereço. Nada em comum com outra empresa.</span><a href="/seguranca-e-dados/">Segurança e dados</a></li>
-        <li><b>Perfil por módulo e ação</b><span>Ler, escrever, executar e aprovar, por módulo. O menu, a busca e a Bússola seguem o mesmo perfil.</span><a href="/seguranca-e-dados/">Como funcionam os perfis</a></li>
-        <li><b>Nada gravado sem você</b><span>A Bússola sugere e mostra num cartão o que vai mudar. Só grava depois que você confirma.</span><a href="/bussola/">A Bússola</a></li>
-        <li><b>Sem sinal, sem perda</b><span>O app guarda no aparelho o que a equipe lança e envia na ordem, com a hora certa, quando a conexão volta.</span><a href="/app-de-campo/">App de campo</a></li>
-        <li><b>Implantação sem custo</b><span>As primeiras obras rodam com o nosso time junto, do planejamento à primeira medição.</span><a href="/implantacao/">Como é a implantação</a></li>
-        <li><b>Valor congelado</b><span>O preço de cada serviço fica fixo ao programar e é o mesmo na medição, mesmo se a equipe ou a data mudar.</span><a href="/blog/valor-congelado/">Por que isso importa</a></li>
-      </ul>
-    </div>
-  </section>
+  <Confianca />
 
   <ComparativoGpm secaoId="gpm" />
 

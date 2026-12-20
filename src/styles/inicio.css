@@ -275,10 +275,3 @@ body.inicio #areas-todas { content-visibility: auto; contain-intrinsic-size: aut
   .abertura .acoes { flex-direction: row; justify-content: center; width: auto; max-width: none; margin-top: 24px; }
 }
 
-/* Seção "Uma empresa, uma instalação, os seus dados" (estrutura B da home) */
-.conf-g { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; margin: 40px 0 0; padding: 0; list-style: none; background: var(--linha); border: 1px solid var(--linha); border-radius: 18px; overflow: hidden; }
-.conf-g li { display: grid; gap: 8px; align-content: start; padding: 28px; background: #fff; }
-.conf-g b { font: 500 19px/1.25 var(--sans); letter-spacing: -0.01em; }
-.conf-g span { color: var(--tinta-2); font-size: 15.5px; line-height: 1.5; }
-.conf-g a { margin-top: 4px; font-size: 14.5px; text-decoration: underline; text-underline-offset: 3px; }
-@media (max-width: 900px) { .conf-g { grid-template-columns: minmax(0, 1fr); } .conf-g li { padding: 22px 20px; } }
