@@ -2,6 +2,7 @@ import type { ImageMetadata } from 'astro';
 
 import appAdmin from '../assets/telas/app-admin.jpg';
 import appAlmox from '../assets/telas/app-almox.jpg';
+import appAprovacoes from '../assets/telas/app-aprovacoes.jpg';
 import appAutomacao from '../assets/telas/app-automacao.jpg';
 import appBoletim from '../assets/telas/app-boletim.jpg';
 import appChamados from '../assets/telas/app-chamados.jpg';
@@ -22,6 +23,7 @@ import tabletHoje from '../assets/telas/tablet-hoje.jpg';
 export const MINIATURAS_TELAS = {
   'app-admin': appAdmin,
   'app-almox': appAlmox,
+  'app-aprovacoes': appAprovacoes,
   'app-automacao': appAutomacao,
   'app-boletim': appBoletim,
   'app-chamados': appChamados,
