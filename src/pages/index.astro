@@ -417,11 +417,13 @@ const jsonLd: Array<Record<string, unknown>> = [
 
   <section class="bus" id="bussola" aria-labelledby="h-bus" data-cv>
     <div class="wrap">
-      <h2 id="h-bus">A Bússola responde e faz. Você confirma.</h2>
-      <p class="lede">
-        Escolha o seu papel. Cada conversa termina com algo feito no GEO. A Bússola vê só o que o seu perfil permite e só grava depois que você confirma.
-      </p>
-      <BussolaPapeis itens={PAPEIS} id="home" />
+      <div class="cab2">
+        <h2 id="h-bus">A Bússola responde e faz. Você confirma.</h2>
+        <p class="lede">
+          Escolha o seu papel. Cada conversa termina com algo feito no GEO. A Bússola vê só o que o seu perfil permite e só grava depois que você confirma.
+        </p>
+      </div>
+      <BussolaPapeis itens={PAPEIS} id="home" compacto />
     </div>
   </section>
 
