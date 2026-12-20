@@ -126,7 +126,7 @@
     const url = el.dataset.bussola;
     if (!url) return montar(el);
     if (!cache.has(url)) cache.set(url, fetch(url).then((r) => { if (!r.ok) throw 0; return r.text(); }));
-    cache.get(url).then((h) => { el.innerHTML = h; el.classList.remove('bu--vazio'); el.style.minHeight = ''; el.removeAttribute('data-bussola'); montar(el); },
+    cache.get(url).then((h) => { el.innerHTML = h.replace(/^<meta name="robots"[^>]*>\s*/, ''); el.classList.remove('bu--vazio'); el.style.minHeight = ''; el.removeAttribute('data-bussola'); montar(el); },
       () => { el.innerHTML = `<p class="bu-erro">Não deu para carregar a conversa. <a href="${url}">Abrir em outra página</a></p>`; });
   }
 

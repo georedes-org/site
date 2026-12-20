@@ -42,7 +42,9 @@ async function montar(alvo: HTMLElement): Promise<void> {
   sequencia += 1;
   const n = sequencia;
   // o <style> de cada mock vai uma vez para o <head> (assim sobrevive a trocar de versao e nao se repete); os ids de mascara ganham numero
+  // a meta robots noindex vale para o fragmento aberto sozinho; dentro da pagina ela nao pode entrar no DOM
   html = html
+    .replace(/^<meta name="robots"[^>]*>\s*/, '')
     .replace(/<style\b[^>]*>([\s\S]*?)<\/style>/g, (_bloco, corpo: string) => {
       const chave = corpo.trim();
       if (!estilosNoHead.has(chave)) {
