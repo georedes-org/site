@@ -5,6 +5,18 @@ import Tela from '../components/Tela.astro';
 import CTA from '../components/CTA.astro';
 import { ICONES } from '../data/navegacao';
 import modulosRaw from '../data/modulos.json';
+import { getEntry } from 'astro:content';
+import { GUIAS } from '../data/guias';
+
+// "Guias e artigos": o mesmo mapa de src/data/guias.ts que as páginas de módulo usam.
+const guias = (
+  await Promise.all(
+    (GUIAS.documentacao ?? []).map(async (g) => {
+      const e = await getEntry(g.tipo, g.slug);
+      return e ? { tipo: g.tipo, href: `/${g.tipo}/${g.slug}/`, titulo: e.data.title, resumo: e.data.resumo } : null;
+    }),
+  )
+).filter((g): g is { tipo: 'ajuda' | 'blog'; href: string; titulo: string; resumo: string } => g !== null);
 
 // Mesmo seoTitle que o módulo tem em src/data/modulos.json (esta página tem modelo próprio).
 const seoTitle = (modulosRaw as Array<{ slug: string; seoTitle?: string }>).find((m) => m.slug === 'documentacao')?.seoTitle ?? 'Fotos e As Built | GEO';
@@ -371,6 +383,30 @@ const faqSchema = {
       </div>
     </div>
   </section>
+
+  {guias.length > 0 && (
+    <section class="sec sec-justa" aria-labelledby="h-guias">
+      <div class="wrap g-5-7">
+        <div>
+          <h2 class="h2" id="h-guias">Guias e artigos</h2>
+          <p class="lede">
+            Do passo a passo na tela ao porquê da regra. <a class="sub" href="/ajuda/">Toda a central de ajuda</a>
+          </p>
+        </div>
+        <ul class="guias">
+          {guias.map((g) => (
+            <li>
+              <a href={g.href}>
+                <span class={`guia-tag guia-${g.tipo}`}>{g.tipo === 'ajuda' ? 'Ajuda' : 'Blog'}</span>
+                <b>{g.titulo}</b>
+                <span class="guia-res">{g.resumo}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
 
   <CTA />
 </Base>

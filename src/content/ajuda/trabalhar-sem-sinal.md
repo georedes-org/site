@@ -39,3 +39,5 @@ Cada registro sobe com a hora em que foi feito, então o escritório vê o horá
 O servidor pode recusar algo lançado sem sinal. Um exemplo é a programação que foi cancelada enquanto a equipe estava sem conexão. Nesse caso, o app mostra o motivo da recusa, e o caso aparece na tela de Sincronismo, em Administração, com o que aconteceu, o que fazer e o reenvio.
 
 Veja [Tratar um registro recusado no sincronismo](/ajuda/registro-recusado-no-sincronismo/). Para o dia completo da equipe, abra [App de campo](/app-de-campo/).
+
+Para ver o dia inteiro da equipe sem sinal, do turno ao envio, leia o post [Como o app de campo trabalha sem sinal do começo ao fim](/blog/campo-sem-sinal/).

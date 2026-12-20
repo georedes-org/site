@@ -40,3 +40,5 @@ Repita os passos para cada pendência de foto. Se a equipe estiver sem sinal, a 
 A foto refeita segue o mesmo caminho das outras fotos enviadas pela equipe: a medição a revisa e decide se aprova ou reprova. Só as fotos aprovadas entram no relatório de medição.
 
 A medição também acompanha um ranking que mostra a qualidade das fotos de cada equipe nos últimos 30 dias. Para ver como a revisão funciona do outro lado, abra [Revisar fotos antes de medir](/ajuda/revisar-fotos/). Para o fluxo completo da foto, do app ao relatório, veja [Fotos e As Built](/documentacao/).
+
+Para entender por que a foto sai com carimbo e passa por revisão, leia o post [Foto com carimbo e revisão antes de medir](/blog/foto-com-carimbo/).

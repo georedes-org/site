@@ -33,3 +33,5 @@ PWA quer dizer aplicativo instalado pelo navegador, sem loja, que funciona sem c
 O app guarda no aparelho o que a equipe precisa para o dia e tudo o que ela lança. Sem sinal, a equipe abre o turno, faz a APR, aponta e fotografa normalmente, e os registros sobem sozinhos quando a conexão volta. A sessão não cai por falta de rede e só termina quando você sai.
 
 Em seguida, veja [Fazer o primeiro acesso ao GEO](/ajuda/primeiro-acesso/) e [Abrir o turno e fazer a APR no app](/ajuda/abrir-turno-e-apr/). A página [App de campo](/app-de-campo/) descreve o dia inteiro da equipe.
+
+Para ver o que o app faz com e sem conexão, leia o post [Como o app de campo trabalha sem sinal do começo ao fim](/blog/campo-sem-sinal/).

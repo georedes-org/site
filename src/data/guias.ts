@@ -17,6 +17,7 @@ export const GUIAS: Record<string, GuiaRef[]> = {
   acompanhamento: [
     { tipo: 'blog', slug: 'boletim-das-equipes' },
     { tipo: 'ajuda', slug: 'fechar-o-dia' },
+    { tipo: 'ajuda', slug: 'execucao-avulsa' },
   ],
   // documentacao: a página /documentacao/ tem modelo próprio (src/pages/documentacao.astro) e ainda não lê este mapa.
   documentacao: [
@@ -35,6 +36,7 @@ export const GUIAS: Record<string, GuiaRef[]> = {
     { tipo: 'ajuda', slug: 'abrir-turno-e-apr' },
     { tipo: 'ajuda', slug: 'apontar-pontos-e-fotos' },
     { tipo: 'ajuda', slug: 'trabalhar-sem-sinal' },
+    { tipo: 'ajuda', slug: 'execucao-avulsa' },
     { tipo: 'blog', slug: 'campo-sem-sinal' },
   ],
   almoxarifado: [{ tipo: 'blog', slug: 'saldo-de-material-por-obra' }],
