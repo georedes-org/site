@@ -1,14 +1,19 @@
 ---
 // Botão "Pausar animações" (achado 086, WCAG 2.2.2). Fica escondido até o script ligar o botão, e não aparece
 // com "reduzir movimento" nem sem JavaScript. O estado e a lógica estão em src/scripts/pausa-animacoes.ts.
+// Discreto: texto com o ícone de pausa (de play, quando pausado), sem caixa; a área de toque segue com 44 px.
+// O ícone vem do CSS porque o script troca o texto do botão.
 ---
 
 <p class="pausa-anim"><button type="button" data-pausa-animacoes hidden>Pausar animações</button></p>
 
 <style>
-  .pausa-anim { margin: 14px 0 0; }
-  .pausa-anim button { height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: #fff; box-shadow: 0 0 0 1px var(--linha); font: 500 14px/1 var(--sans); color: var(--tinta-2); cursor: pointer; }
-  .pausa-anim button:hover { color: var(--tinta); box-shadow: 0 0 0 1px #CFD2CC; }
+  /* -12 px à esquerda: o ícone fica alinhado ao texto de cima (a área de toque continua inteira) */
+  .pausa-anim { margin: 6px 0 0 -12px; }
+  .pausa-anim button { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 12px; border: 0; border-radius: 999px; background: transparent; font: 500 13.5px/1 var(--sans); color: var(--tinta-3); cursor: pointer; transition: color 0.15s, background-color 0.15s; }
+  .pausa-anim button::before { content: ""; flex: none; box-sizing: border-box; width: 8px; height: 10px; border-inline: 2.5px solid currentColor; }
+  :global(html[data-anim-pausadas]) .pausa-anim button::before { width: 9px; border: 0; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+  .pausa-anim button:hover { color: var(--tinta); background: var(--nevoa); }
 </style>
 
 <script>

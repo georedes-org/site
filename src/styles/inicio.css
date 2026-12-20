@@ -33,8 +33,10 @@ body.com-aviso .abertura .txt { padding-top: 172px; }
 .toast-demo.on { opacity: 1; transform: translate(-50%, 0); }
 .t-prog .ag-bar.novo.cresce { animation: desenha 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 @keyframes desenha { from { clip-path: inset(-6px 100% -6px -6px); } to { clip-path: inset(-6px -6px -6px -6px); } }
-.produto .nota { margin: 26px auto 0; text-align: center; font-size: 14px; color: var(--tinta-3); }
-.produto .pausa-anim { text-align: center; }
+/* Legenda e "Pausar animações" numa linha só, discretos, logo abaixo da janela (antes o botão era uma pílula solta embaixo da legenda) */
+.legenda-demo { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 6px; margin-top: 16px; }
+.produto .nota { margin: 0; font-size: 14px; color: var(--tinta-3); }
+.legenda-demo .pausa-anim { margin: 0; }
 
 /* Como funciona: abas com as telas de cada etapa */
 /* Respiro entre secoes: um unico espaco (--respiro) acima de cada bloco. Antes cada bloco tinha 120 px em cima e 120 embaixo, e dois
@@ -44,7 +46,8 @@ body.inicio { --respiro: clamp(64px, 8vw, 112px); }
 .como h2 { text-wrap: balance; margin: 0; font: 500 clamp(32px, 3.4vw, 50px)/1.06 var(--sans); letter-spacing: -0.028em; }
 .como .lede { margin: 16px 0 0; max-width: 56ch; font-size: 18px; color: var(--tinta-2); }
 .abas-como { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 48px; }
-.abas-como button { position: relative; text-align: left; padding: 16px 16px 18px; border: 0; border-radius: 14px; background: transparent; font: inherit; color: var(--tinta-3); cursor: pointer; overflow: hidden; transition: background 0.2s, color 0.2s; }
+/* Conteúdo das abas alinhado no topo: o botão centraliza na vertical, e a aba com descrição em duas linhas subia o número ~11 px */
+.abas-como button { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; position: relative; text-align: left; padding: 16px 16px 18px; border: 0; border-radius: 14px; background: transparent; font: inherit; color: var(--tinta-3); cursor: pointer; overflow: hidden; transition: background 0.2s, color 0.2s; }
 .abas-como button:hover { background: var(--nevoa); color: var(--tinta-2); }
 .abas-como button[aria-selected="true"] { background: var(--nevoa); color: var(--tinta); }
 .abas-como .n { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; font-size: 12px; font-weight: 600; box-shadow: inset 0 0 0 1.5px currentColor; margin-bottom: 10px; }
@@ -58,6 +61,8 @@ body.inicio { --respiro: clamp(64px, 8vw, 112px); }
 .palco-como { position: relative; margin-top: 20px; border-radius: 24px; overflow: hidden; padding: 48px 40px 0; background: var(--nevoa); }
 .como-pausa { position: absolute; z-index: 3; top: 10px; right: 14px; height: 32px; padding: 0 14px; border: 0; border-radius: 999px; background: #fff; box-shadow: 0 0 0 1px var(--linha); font: 500 13px/1 var(--sans); color: var(--tinta-2); cursor: pointer; }
 .como-pausa:hover { color: var(--tinta); box-shadow: 0 0 0 1px #CFD2CC; }
+/* Área de toque de 44 px sem aumentar a pílula */
+.como-pausa::after { content: ""; position: absolute; inset: -6px -4px; }
 .palco-como .painel { padding-bottom: 48px; animation: entra 0.45s ease both; }
 @keyframes entra { from { opacity: 0; transform: translateY(8px); } }
 
@@ -93,8 +98,10 @@ body.inicio .cab2 .lede { margin: 0; justify-self: end; }
 .cmp-row { display: grid; grid-template-columns: 1fr 1fr; }
 .cmp-row > div { display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 0 28px; border-top: 1px solid #ECEDE9; font-size: 17px; }
 .cmp .h { min-height: 56px; border-top: 0; font-size: 13.5px; font-weight: 600; color: #666D68; }
-.cmp .h.geo { color: #101512; gap: 10px; }
-.cmp .h.geo svg { width: 22px; height: 22px; }
+/* Símbolo do GEO no mesmo tamanho do cabeçalho do logotipo e da tabela GEO x GPM: a 22 px os pontos viravam um disco cinza */
+.cmp .h.geo { gap: 10px; font-size: 15px; letter-spacing: -0.01em; color: var(--tinta); }
+.cmp .h.geo .ic { display: inline-grid; place-items: center; width: 34px; height: 34px; color: var(--tinta); }
+.cmp .h.geo svg.geo-g { width: 34px; height: 34px; overflow: visible; }
 .cmp .antes { color: #666D68; }
 .cmp .antes::before { content: ""; flex: none; width: 18px; height: 18px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px #C9CCC6; background: linear-gradient(45deg, transparent 46%, #C9CCC6 46% 54%, transparent 54%); }
 .cmp .geo:not(.h) { font-weight: 600; letter-spacing: -0.01em; }
@@ -103,7 +110,10 @@ body.inicio .cab2 .lede { margin: 0; justify-self: end; }
   .cmp::before { display: none; }
   .cmp-row { grid-template-columns: 1fr; }
   .cmp-row.cmp-cab { display: none; }
-  .cmp-row > div { min-height: 0; padding: 0; border: 0; font-size: 15.5px; }
+  /* Ícone na primeira linha (centralizado, ele ficava entre as linhas dos itens que quebram) e lista mais perto do título */
+  .cmp { margin-top: 28px; }
+  .cmp-row > div { align-items: flex-start; min-height: 0; padding: 0; border: 0; font-size: 15.5px; line-height: 1.4; }
+  .cmp .antes::before, .cmp .geo:not(.h)::before { margin-top: 1px; }
   .cmp .antes { padding-top: 18px; border-top: 1px solid #ECEDE9; font-size: 14.5px; }
   .cmp .geo:not(.h) { padding: 6px 0 18px; }
 }
@@ -209,7 +219,7 @@ body.inicio .form-demo .form-ok { gap: 6px; border-radius: 12px; }
 
 /* Mocks grandes abaixo da dobra na inicial: adia layout/pintura fora da tela sem mudar visual nem interacao.
    Alturas reservadas = alturas medidas em 1440 e 390 px depois dos blocos A a D */
-body.inicio #como { content-visibility: auto; contain-intrinsic-size: auto 1179px; }
+body.inicio #como { content-visibility: auto; contain-intrinsic-size: auto 1176px; }
 body.inicio #campo { content-visibility: auto; contain-intrinsic-size: auto 691px; }
 body.inicio #bussola { content-visibility: auto; contain-intrinsic-size: auto 2118px; }
 body.inicio #areas-todas { content-visibility: auto; contain-intrinsic-size: auto 869px; }
@@ -227,10 +237,14 @@ body.inicio #areas-todas { content-visibility: auto; contain-intrinsic-size: aut
   .abertura p.def { font-size: 16.5px; line-height: 1.5; }
   .abertura .acoes { flex-direction: column; width: 100%; max-width: 320px; }
   .abertura { height: auto; min-height: 700px; }
-  .abertura .txt { padding-bottom: 332px; }
+  /* 268 px em vez de 332: o topo da paisagem e céu claro, e ficavam ~110 px de branco entre os botões e os morros */
+  .abertura .txt { padding-bottom: 268px; }
   .abertura .vale { height: 360px; top: auto; object-position: 36% 100%; }
   .abertura::before { background: none; }
   .produto { margin-top: -60px; }
+  /* A janela do produto com margem e moldura, como foto do produto: de ponta a ponta, as bordas dela ficavam cortadas */
+  .produto .escala-caixa { margin-inline: 16px; border-radius: 10px; background: #fff; box-shadow: 0 0 0 1px rgba(16, 21, 18, 0.08), 0 18px 40px -16px rgba(16, 21, 18, 0.45); overflow: hidden; }
+  .legenda-demo { margin-top: 12px; padding: 0 16px; }
   .cab2, .campo-g, .faq-g, .fecho-g { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .prova-g { grid-template-columns: minmax(0, 1fr); gap: 36px; margin-top: 32px; }
   .logos { grid-template-columns: repeat(3, 1fr); gap: 10px; }
@@ -247,12 +261,14 @@ body.inicio #areas-todas { content-visibility: auto; contain-intrinsic-size: aut
   .bh-mais { gap: 0 24px; }
   .bh-mais a { padding: 10px 0; }
   .abas-como { grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 28px; }
-  .abas-como button { padding: 12px 12px 14px; }
+  /* Número e título na mesma linha: as quatro abas ocupavam ~180 px em duas linhas de 86 px */
+  .abas-como button { flex-direction: row; align-items: center; gap: 10px; min-height: 52px; padding: 10px 12px 12px; }
+  .abas-como .n { flex: none; margin-bottom: 0; }
   .abas-como small { display: none; }
-  .abas-como b { font-size: 15.5px; }
-  .palco-como { padding: 24px 0 0; margin-left: -16px; margin-right: -16px; border-radius: 0; }
-  .palco-como .painel { padding-bottom: 24px; }
-  .turno { margin: 0 16px; }
+  .abas-como b { font-size: 15.5px; line-height: 1.25; }
+  /* A tela de celular fica a 16 px das bordas, sobre o fundo do palco (antes encostava nas duas bordas da tela) */
+  .palco-como { padding: 20px 16px 0; margin-left: -16px; margin-right: -16px; border-radius: 0; }
+  .palco-como .painel { padding-bottom: 20px; }
   /* Blog no celular: lista de linhas (miniatura, categoria e data, titulo), sem o resumo. Eram 3 cartoes de ~530 px (1.600 px no total) */
   .bh-g { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 28px; }
   .bh-post { display: grid; grid-template-columns: 112px minmax(0, 1fr); grid-template-areas: "img meta" "img tit"; gap: 4px 14px; align-content: center; padding: 16px 0; border-top: 1px solid var(--linha); }
@@ -261,7 +277,7 @@ body.inicio #areas-todas { content-visibility: auto; contain-intrinsic-size: aut
   .bh-post small { grid-area: meta; align-self: end; }
   .bh-post b { grid-area: tit; align-self: start; font-size: 17px; }
   .bh-post span.r { display: none; }
-  body.inicio #como { contain-intrinsic-size: auto 1265px; }
+  body.inicio #como { contain-intrinsic-size: auto 1198px; }
   body.inicio #campo { contain-intrinsic-size: auto 1388px; }
   body.inicio #bussola { contain-intrinsic-size: auto 2557px; }
   body.inicio #areas-todas { contain-intrinsic-size: auto 608px; }

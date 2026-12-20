@@ -36,9 +36,13 @@ async function montar(alvo: HTMLElement): Promise<void> {
   try {
     html = await buscar(url);
   } catch {
-    delete alvo.dataset.montada;
+    if (alvo.dataset.montada === url) delete alvo.dataset.montada;
     return;
   }
+  // Se a largura mudou durante a busca (celular <-> completa), outra montagem já pediu a outra versão: a resposta que
+  // chega por último não pode sobrescrever a certa. Sem isto, em 1440 px a aba 1 de "Como uma obra anda" às vezes
+  // ficava com a tela de celular (data-montada dizia completa, data-modo dizia celular).
+  if (alvo.dataset.montada !== url) return;
   sequencia += 1;
   const n = sequencia;
   // o <style> de cada mock vai uma vez para o <head> (assim sobrevive a trocar de versao e nao se repete); os ids de mascara ganham numero
