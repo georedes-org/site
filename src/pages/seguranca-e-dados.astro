@@ -106,19 +106,19 @@ const faqSchema = {
           <a class="sub" href="/administracao/">Administração de usuários e perfis</a>
         </p>
       </div>
-      <div
-        class="matriz"
-        role="img"
-        aria-label="Exemplo de perfil de acesso: o perfil Programação lê e escreve na programação, lê obras e medição, não vê o financeiro."
-      >
+      <div class="matriz">
         <div class="mz-cab">
           <b>Perfil: Programação</b>
           <span>12 pessoas</span>
         </div>
+        <div class="mz-rola tabela-rola">
         <table>
+          <caption class="sr">
+            Exemplo de perfil de acesso: o perfil Programação lê, escreve e executa na programação, lê e escreve no almoxarifado, só lê obras, boletim e medição, e não vê o financeiro.
+          </caption>
           <thead>
             <tr>
-              <th>Módulo</th>
+              <th scope="col">Módulo</th>
               <th>Ler</th>
               <th>Escrever</th>
               <th>Executar</th>
@@ -134,6 +134,7 @@ const faqSchema = {
             <tr><td>Financeiro</td><td class="n">não</td><td class="n">não</td><td class="n">não</td><td class="n">não</td></tr>
           </tbody>
         </table>
+        </div>
         <div class="mz-pe">Exemplo de configuração. Cada empresa monta os seus perfis.</div>
       </div>
     </div>
