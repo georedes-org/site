@@ -69,7 +69,7 @@
       <table><tbody>
         <tr><td><b>7000002</b><small>Distrito Industrial, 5 serviços</small></td><td class="n">R$ 19.880,00</td><td class="d">12 dias</td></tr>
       </tbody></table>
-      <div class="pe"><span class="gf-btn gf-btn--primario">Abrir na fila A medir</span><span class="gf-btn gf-btn--secundario">Avisar a medição</span><small>Nada é gravado sem a sua confirmação</small></div>
+      <div class="pe"><span class="gf-btn gf-btn--primario">Abrir na fila A medir</span><small>A Bússola só leu os dados. Nada foi alterado.</small></div>
     </div>
     <div class="pn-kpis">
       <div class="pn-k"><small>Produção do mês <span>meta R$ 2,10 mi</span></small><b>R$ 1,72 mi</b><span><span class="up">81,9% da meta</span>, faltam 6 dias úteis</span><div class="meta"><i></i></div></div>
@@ -131,4 +131,19 @@
       <div class="pn-at"><svg class="gf-i gf-st-espera gf-i--14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke-width="1.25"/><path d="M6 8h.01M8 8h.01M10 8h.01" stroke-width="2"/></svg><span><b>7000006 Faixa do alimentador 12</b><span>4 pontos ainda sem kit</span></span></div>
     </div>
   </div>
+  <script>
+    /* toca uma vez: quando a tela aparece, a Bússola responde, e depois a resposta fecha. Com movimento reduzido, fica só o painel. */
+    (() => {
+      const raiz = document.currentScript.parentElement;
+      const resposta = raiz.querySelector('.pn-resposta');
+      if (!resposta || matchMedia('(prefers-reduced-motion: reduce)').matches || typeof IntersectionObserver === 'undefined') return;
+      const io = new IntersectionObserver((entradas) => {
+        if (!entradas[0].isIntersecting) return;
+        io.disconnect();
+        setTimeout(() => resposta.classList.add('on'), 900);
+        setTimeout(() => resposta.classList.remove('on'), 8500);
+      }, { threshold: 0.6 });
+      io.observe(raiz);
+    })();
+  </script>
 </div>
