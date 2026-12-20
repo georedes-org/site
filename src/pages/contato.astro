@@ -2,6 +2,7 @@
 import { FORMULARIO, CONTATO_DIRETO, MOSTRAR_PENDENTES } from '../data/empresa';
 import Base from '../layouts/Base.astro';
 import Migalha from '../components/Migalha.astro';
+import { STATUS_ATIVO } from '../data/status';
 
 const organizationSchema = {
   '@context': 'https://schema.org',
@@ -29,7 +30,7 @@ const organizationSchema = {
 ---
 
 <Base
-  title="Agendar demonstração | GEO"
+  title="Agendar demonstração com uma obra como a sua | GEO"
   description="Veja o GEO com uma obra parecida com as da sua empresa, do PDF do projeto ao boletim de medição."
   classeBody="pg-contato"
   jsonLd={organizationSchema}
@@ -69,7 +70,7 @@ const organizationSchema = {
           </a>
           <a href="/status/">
             <b>Status do sistema</b>
-            <span>Como acompanhar a disponibilidade e o que fazer se algo não funcionar.</span>
+            <span>{STATUS_ATIVO ? 'Como acompanhar a disponibilidade e o que fazer se algo não funcionar.' : 'O que fazer se algo não funcionar e como avisamos as manutenções.'}</span>
           </a>
         </div>
       </div>
@@ -155,7 +156,6 @@ const organizationSchema = {
       </form>
     </div>
   </section>
-</Base>
 
 <script>
   import { voltaRecua } from '../scripts/volta-recua';
@@ -166,6 +166,7 @@ const organizationSchema = {
   import { iniciarFormularioEnvio } from '../scripts/form-envio';
   iniciarFormularioEnvio();
 </script>
+</Base>
 
 <style>
   /* Celular: o formulario sobe para logo depois do titulo; o "o que acontece depois" e os links de suporte vem abaixo dele.

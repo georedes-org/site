@@ -6,6 +6,7 @@ import type { ImageMetadata } from 'astro';
 import Estrutura from '../layouts/Estrutura.astro';
 import Logo from '../components/Logo.astro';
 import BussolaPapeis from '../components/BussolaPapeis.astro';
+import PausaAnimacoes from '../components/PausaAnimacoes.astro';
 import { PAPEIS } from '../data/bussola';
 import { POSTS_INICIO, formatarDataBr } from '../data/navegacao';
 import '../styles/inicio.css';
@@ -40,7 +41,7 @@ const imagensTelas: Record<string, ImageMetadata> = {
 const COMPARACAO: Array<[string, string]> = [
   ['Planilhas, grupos de mensagem e papel', 'Um sistema, ligado à ficha da obra'],
   ['O retorno do campo chega dias depois', 'Boletim do dia, na hora'],
-  ['O aplicativo trava sem sinal', 'O dia inteiro funciona sem sinal'],
+  ['O aplicativo trava sem sinal', 'Turno, APR, apontamento e foto funcionam sem sinal'],
   ['Planejamento refeito à mão', 'Pontos e kits marcados no PDF'],
   ['O preço muda até a cobrança', 'Valor congelado ao programar'],
   ['Boletim de medição glosado por falta de foto', 'Foto com carimbo, revisada antes de medir'],
@@ -122,7 +123,7 @@ const jsonLd: Array<Record<string, unknown>> = [
     '@type': 'SoftwareApplication',
     name: 'GEO',
     applicationCategory: 'BusinessApplication',
-    operatingSystem: 'Web, Android',
+    operatingSystem: 'Web, Android, iOS',
     url: 'https://georedes.com.br/',
     description:
       'GEO, da georedes, é o sistema de gestão de obras de rede elétrica para empreiteiras que constroem e mantêm rede de distribuição, do projeto à medição. O escritório planeja e acompanha; a equipe executa e registra no app, mesmo sem sinal.',
@@ -181,8 +182,8 @@ const jsonLd: Array<Record<string, unknown>> = [
   <a class="pill esc barra-cta" href="/contato/" data-barra-cta>Agendar demonstração</a>
 
   <section class="produto" aria-label="A tela de planejamento">
-    <div class="escala-caixa">
-      <div class="escala">
+    <div class="escala-caixa" style="--w:1160;--h:660">
+      <div class="escala" data-w="1160" data-h="660">
         <div class="demo">
           <div class="tela-demo t-plan on">
             <Fragment set:html={htmlPlanejamento} />
@@ -224,7 +225,22 @@ const jsonLd: Array<Record<string, unknown>> = [
         </div>
       </div>
     </div>
+    <script is:inline>
+      // Mesma conta de src/scripts/escala.ts, feita já na leitura da página: sem isto a demonstração aparece em tamanho
+      // natural (cortada pela caixa) até o módulo da página carregar. O módulo repete a conta e chega ao mesmo resultado.
+      (() => {
+        const c = document.currentScript.previousElementSibling;
+        const e = c && c.firstElementChild;
+        if (!e || !c.clientWidth) return;
+        const k = Math.min(1, c.clientWidth / 1160);
+        e.style.width = '1160px';
+        e.style.transform = 'scale(' + k + ')';
+        e.style.marginLeft = (c.clientWidth - 1160 * k) / 2 + 'px';
+        c.style.height = 660 * k + 'px';
+      })();
+    </script>
     <p class="nota">Planejamento da obra 7000001. Dados fictícios.</p>
+    <PausaAnimacoes />
   </section>
 
   <section class="sec conf" id="confianca" aria-labelledby="h-conf">
@@ -442,7 +458,7 @@ const jsonLd: Array<Record<string, unknown>> = [
       <div>
         <h2 id="h-campo">O dia da equipe, guiado no tablet.</h2>
         <p class="lede">
-          O app vem preenchido, mostra o próximo passo e nunca trava por falta de sinal. É instalado pelo navegador, sem loja, em Android e iPhone.
+          O app vem preenchido, mostra o próximo passo e continua funcionando sem sinal: o que a equipe lança fica no aparelho e sobe quando a conexão volta. É instalado pelo navegador, sem loja, em Android e iPhone.
         </p>
         <ol class="passos-dia">
           <li><b>Hoje</b><span>O próximo passo e as obras do dia, com as condições e as pendências.</span></li>
@@ -653,7 +669,6 @@ const jsonLd: Array<Record<string, unknown>> = [
       </form>
     </div>
   </section>
-</Estrutura>
 
 <script>
   import { iniciarBarraCta } from '../scripts/cta-fixo';
@@ -667,6 +682,7 @@ const jsonLd: Array<Record<string, unknown>> = [
   import { ajustarEscalas, iniciarEscalas } from '../scripts/escala';
   import { iniciarTelasSobDemanda } from '../scripts/tela-sob-demanda';
   import { iniciarFormularioEnvio } from '../scripts/form-envio';
+  import { animacoesPausadas, aguardarRetomada, aoMudarPausa } from '../scripts/pausa-animacoes';
 
   iniciarEscalas();
   iniciarTelasSobDemanda();
@@ -704,7 +720,7 @@ const jsonLd: Array<Record<string, unknown>> = [
 
     const rodar = () => {
       clearInterval(timer);
-      const gira = podeGirar && emTela && !emUso && !pausado && !escolheu;
+      const gira = podeGirar && emTela && !emUso && !pausado && !escolheu && !animacoesPausadas();
       lista.classList.toggle('auto', gira);
       if (!gira) return;
       timer = setInterval(() => {
@@ -714,6 +730,7 @@ const jsonLd: Array<Record<string, unknown>> = [
     };
 
     if (podeGirar && secao) {
+      aoMudarPausa(rodar);
       new IntersectionObserver(
         (es) => {
           emTela = es[0]?.isIntersecting ?? false;
@@ -772,7 +789,11 @@ const jsonLd: Array<Record<string, unknown>> = [
     const btPlan = plan.querySelector<HTMLElement>('[data-demo="programar"]');
     if (!p14 || !p15 || !barra || !btProg || !btPlan) return;
 
-    const espera = (ms: number) => new Promise<void>((ok) => setTimeout(ok, ms));
+    // "Pausar animações": cada espera termina e só segue quando as animações não estão pausadas
+    const espera = async (ms: number) => {
+      await new Promise<void>((ok) => setTimeout(ok, ms));
+      await aguardarRetomada();
+    };
     const ponto = (el: Element): [number, number] => {
       const r = el.getBoundingClientRect();
       const d = demo.getBoundingClientRect();
@@ -878,3 +899,4 @@ const jsonLd: Array<Record<string, unknown>> = [
 
   iniciarFormularioEnvio();
 </script>
+</Estrutura>

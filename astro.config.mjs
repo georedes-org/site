@@ -40,7 +40,7 @@ export default defineConfig({
   integrations: [
     sitemap({
       filter: (page) =>
-        !page.endsWith('/404/') && !page.endsWith('/404.html') && !page.endsWith('/status/'),
+        !page.endsWith('/404/') && !page.endsWith('/404.html') && !page.endsWith('/status/') && !page.endsWith('/entrar/'),
       serialize: (item) => (LASTMOD[item.url] ? { ...item, lastmod: LASTMOD[item.url] } : item),
     }),
   ],

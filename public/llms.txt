@@ -25,7 +25,6 @@ A versão consolidada com o texto completo das páginas de conteúdo (blog, cent
 - [Modelo de RDO](https://georedes.com.br/modelos/rdo/): Relatório diário de obra em folha A4 e CSV.
 - [Calculadora de homem-hora](https://georedes.com.br/modelos/calculadora-homem-hora/): HH a partir de pessoas, horas e dias, e HH por ponto.
 - [Agendar demonstração](https://georedes.com.br/contato/): Contato para ver o GEO com uma obra parecida com as da sua empresa.
-- [Entrar no GEO](https://georedes.com.br/entrar/): Como acessar o endereço dedicado da empresa no sistema web e no app de campo.
 - [Novidades](https://georedes.com.br/novidades/): Recursos novos, melhorias e o que está em desenvolvimento no GEO.
 - [Glossário](https://georedes.com.br/glossario/): Termos do setor elétrico e do GEO, como APR, As Built, kit construtivo, valor congelado e medição por competência.
 
@@ -112,3 +111,4 @@ A versão consolidada com o texto completo das páginas de conteúdo (blog, cent
 - [Versão completa para LLMs (llms-full.txt)](https://georedes.com.br/llms-full.txt): Texto consolidado do blog, da central de ajuda, do glossário e das novidades do GEO.
 - [Política de privacidade](https://georedes.com.br/privacidade/): Dados pessoais tratados no GEO, finalidades, prazos e direitos conforme a LGPD.
 - [Termos de uso](https://georedes.com.br/termos/): Regras de uso do sistema web, do app de campo e da Bússola.
+- [Entrar no GEO](https://georedes.com.br/entrar/): Como acessar o endereço dedicado da empresa no sistema web e no app de campo.
