@@ -9,6 +9,8 @@ import CartaoPost from '../../components/CartaoPost.astro';
 import CorpoArtigo from '../../components/CorpoArtigo.astro';
 import { formatarDataBr } from '../../data/navegacao';
 import { ordenarPosts } from '../../data/conteudo';
+import { GUIAS } from '../../data/guias';
+import { MODULOS_MENU, ICONES } from '../../data/navegacao';
 
 export async function getStaticPaths() {
   const todos = ordenarPosts(await getCollection('blog'));
@@ -32,6 +34,20 @@ const relacionados = [
   ...todos.filter((x) => x.id !== post.id && x.data.categoria === post.data.categoria),
   ...todos.filter((x) => x.id !== post.id && x.data.categoria !== post.data.categoria),
 ].slice(0, 3);
+
+// "Continue no GEO": módulos e passos a passo que o mapa de guias já liga a este artigo
+const modulosDoPost = Object.entries(GUIAS)
+  .filter(([, refs]) => refs.some((r) => r.tipo === 'blog' && r.slug === post.id))
+  .map(([slug]) => MODULOS_MENU.find((x) => x.slug === slug))
+  .filter((x): x is (typeof MODULOS_MENU)[number] => x !== undefined)
+  .slice(0, 2);
+const slugsAjuda = [
+  ...new Set(
+    modulosDoPost.flatMap((x) => (GUIAS[x.slug] ?? []).filter((r) => r.tipo === 'ajuda').map((r) => r.slug)),
+  ),
+].slice(0, 3);
+const ajudaTodos = await getCollection('ajuda');
+const passosAjuda = slugsAjuda.map((id) => ajudaTodos.find((a) => a.id === id)).filter((a): a is NonNullable<typeof a> => a !== undefined);
 
 const siteUrl = Astro.site ?? new URL('https://georedes.com.br');
 const canonicalUrl = new URL(`/blog/${post.id}/`, siteUrl).toString();
@@ -128,8 +144,50 @@ const blogPostingSchema = {
         </nav>
       </aside>
 
-      <div class="prosa">
-        <CorpoArtigo html={htmlCorpo} />
+      <div class="art-col">
+        {indice.length > 0 && (
+          <details class="art-indice-m">
+            <summary>
+              Nesta página
+              <span>{indice.length} seções</span>
+              <i aria-hidden="true"></i>
+            </summary>
+            <nav aria-label="Seções do artigo (celular)">
+              {indice.map((h) => (
+                <a href={`#${h.slug}`}>{h.text}</a>
+              ))}
+            </nav>
+          </details>
+        )}
+
+        <div class="prosa">
+          <CorpoArtigo html={htmlCorpo} />
+        </div>
+
+        {modulosDoPost.length > 0 && (
+          <aside class="art-fim" aria-labelledby="h-fim">
+            <h2 id="h-fim">Continue no GEO</h2>
+            <div class="art-fim-mods">
+              {modulosDoPost.map((x) => (
+                <a href={`/${x.slug}/`}>
+                  <i><svg class="ico-s" viewBox="0 0 20 20" aria-hidden="true" set:html={ICONES[x.slug] ?? ''} /></i>
+                  <b>{x.nome}</b>
+                  <span>{x.resumo}</span>
+                </a>
+              ))}
+            </div>
+            {passosAjuda.length > 0 && (
+              <>
+                <p class="art-fim-tit">Passo a passo na central de ajuda</p>
+                <ul class="art-fim-ajuda">
+                  {passosAjuda.map((a) => (
+                    <li><a href={`/ajuda/${a.id}/`}>{a.data.title}</a></li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </aside>
+        )}
       </div>
 
       <aside class="art-lado">
