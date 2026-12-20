@@ -13,6 +13,7 @@ export const GUIAS: Record<string, GuiaRef[]> = {
     { tipo: 'ajuda', slug: 'programar-uma-equipe' },
     { tipo: 'ajuda', slug: 'reprogramar-com-motivo' },
     { tipo: 'blog', slug: 'valor-congelado' },
+    { tipo: 'blog', slug: 'pergunte-a-bussola-remarcar-equipes' },
   ],
   acompanhamento: [
     { tipo: 'blog', slug: 'boletim-das-equipes' },
@@ -44,7 +45,15 @@ export const GUIAS: Record<string, GuiaRef[]> = {
   ],
   financeiro: [{ tipo: 'ajuda', slug: 'aprovar-pelo-email' }],
   automacoes: [{ tipo: 'blog', slug: 'automacao-resumo-de-desvios' }],
-  bussola: [{ tipo: 'blog', slug: 'bussola-le-o-projeto' }],
+  bussola: [
+    { tipo: 'blog', slug: 'bussola-le-o-projeto' },
+    { tipo: 'blog', slug: 'pergunte-a-bussola-por-que-a-obra-atrasou' },
+    { tipo: 'blog', slug: 'pergunte-a-bussola-remarcar-equipes' },
+    { tipo: 'blog', slug: 'pergunte-a-bussola-agenda-das-equipes' },
+    { tipo: 'blog', slug: 'pergunte-a-bussola-analisar-o-painel' },
+    { tipo: 'blog', slug: 'pergunte-a-bussola-cancelar-solicitacao' },
+    { tipo: 'blog', slug: 'pergunte-a-bussola-pedido-grande-vira-plano' },
+  ],
   administracao: [
     { tipo: 'ajuda', slug: 'primeiro-acesso' },
     { tipo: 'ajuda', slug: 'perfis-de-acesso' },
