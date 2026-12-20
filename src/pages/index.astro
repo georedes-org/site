@@ -18,6 +18,7 @@ import imgAppBoletim from '../assets/telas/app-boletim.jpg';
 
 import mockPlanejamento from '../mocks/app-planejamento.html?raw';
 import mockProgramacao from '../mocks/app-programacao.html?raw';
+import { FAQS_HOME as FAQS } from '../data/paginas';
 
 // Evita duplicar blocos <style> identicos quando o mesmo mock entra mais de uma vez na inicial
 const estilosVistos = new Set<string>();
@@ -47,59 +48,6 @@ const COMPARACAO: Array<[string, string]> = [
   ['Boletim de medição glosado por falta de foto', 'Foto com carimbo, revisada antes de medir'],
   ['Material sem rastro', 'Saldo de material por obra'],
   ['APR feita depois, ou não feita', 'Sem APR, nada é apontado'],
-];
-
-interface FaqItem {
-  pergunta: string;
-  respostaTexto: string;
-  link?: { texto: string; href: string };
-  aberta?: boolean;
-}
-
-const FAQS: FaqItem[] = [
-  {
-    pergunta: 'O app funciona mesmo sem internet na obra?',
-    respostaTexto:
-      'Sim. Abrir turno, fazer a APR, apontar os pontos e tirar as fotos funcionam sem conexão. O que foi lançado sobe sozinho quando o sinal volta, uma vez só, na ordem e com a hora em que foi feito.',
-    aberta: true,
-  },
-  {
-    pergunta: 'Precisa instalar pela loja de aplicativos?',
-    respostaTexto:
-      'Não. O app é instalado pelo navegador, em Android e iPhone, e foi pensado para o tablet do encarregado.',
-  },
-  {
-    pergunta: 'Como fica o valor do serviço na medição?',
-    respostaTexto:
-      'Ao programar, o valor fica congelado. É ele que conta no realizado e na medição, mesmo se a data ou a equipe mudarem.',
-  },
-  {
-    pergunta: 'A Bússola pode alterar dados sozinha?',
-    respostaTexto:
-      'Não. Ela só vê o que a pessoa pode ver e só grava depois que a pessoa confirma.',
-  },
-  {
-    pergunta: 'Os nossos dados ficam junto com os de outras empresas?',
-    respostaTexto:
-      'Não. Cada empresa tem a sua própria instalação do GEO, com os dados separados.',
-    link: { texto: 'Segurança e dados', href: '/seguranca-e-dados/' },
-  },
-  {
-    pergunta: 'O GEO conversa com outros sistemas?',
-    respostaTexto:
-      'Os dados entram e saem por planilha, conferida linha a linha antes de gravar. As automações chamam outros sistemas por HTTP, e a pessoa pode autorizar assistentes de IA externos a consultar o GEO com as mesmas permissões dela.',
-  },
-  {
-    pergunta: 'Como é a implantação?',
-    respostaTexto:
-      'Diagnóstico da operação, configuração com os seus kits, contratos e perfis, treinamento do escritório e dos encarregados, e as primeiras obras acompanhadas pelo nosso time.',
-    link: { texto: 'Ver a implantação', href: '/implantacao/' },
-  },
-  {
-    pergunta: 'Quanto custa?',
-    respostaTexto:
-      'Depende do tamanho da operação: bases, equipes em campo e áreas que a empresa vai usar. A proposta é feita depois do diagnóstico.',
-  },
 ];
 
 const jsonLd: Array<Record<string, unknown>> = [

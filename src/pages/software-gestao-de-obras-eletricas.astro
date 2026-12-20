@@ -5,6 +5,7 @@ import CTA from '../components/CTA.astro';
 import { MODULOS } from '../data/modulos';
 import { GRUPOS_MODULOS, MODULOS_MENU } from '../data/navegacao';
 import '../styles/software.css';
+import { FAQS_SOFTWARE as FAQS, type Pergunta } from '../data/paginas';
 
 const URL_PAGINA = 'https://georedes.com.br/software-gestao-de-obras-eletricas/';
 const TITULO = 'Software de gestão de obras de rede elétrica | GEO';
@@ -131,68 +132,6 @@ const IMPLANTACAO = [
   { t: 'Configuração', d: 'Kits construtivos, contratos com o valor de cada serviço, perfis de acesso e obras importadas por planilha.' },
   { t: 'Treinamento', d: 'Escritório e encarregados aprendem com as obras da própria empresa, cada um na sua parte do sistema.' },
   { t: 'Operação acompanhada', d: 'As primeiras obras rodam com o nosso time junto, do planejamento à primeira medição.' },
-];
-
-interface Pergunta {
-  p: string;
-  r: string;
-  itens?: string[];
-  fim?: string;
-  link?: { texto: string; href: string };
-}
-
-const FAQS: Pergunta[] = [
-  {
-    p: 'O que é um software de gestão de obras de rede elétrica?',
-    r: 'É o sistema que acompanha a obra de rede do projeto à medição: planeja os pontos sobre o projeto, programa as equipes, recebe do campo o apontamento e as fotos, controla material, frota e segurança do trabalho e leva o serviço concluído à cobrança. O GEO, da georedes, faz isso para empreiteiras e prestadoras de rede de distribuição.',
-  },
-  {
-    p: 'Qual o melhor programa para gestão de obras?',
-    r: 'Depende do tipo de obra, e o caminho mais seguro é decidir por critérios. Numa obra de rede elétrica, vale perguntar:',
-    itens: [
-      'O programa organiza a obra pelo ponto do projeto (poste, vão e kit construtivo)?',
-      'Planejamento, programação, campo e medição ficam na mesma base, sem recopiar dado?',
-      'O app da equipe funciona sem sinal e comprova o serviço com foto, carimbo e APR?',
-      'O valor de cada serviço vem do contrato e se mantém até a medição?',
-      'Cada pessoa vê só o que o perfil dela permite?',
-      'A implantação usa os seus dados e treina a sua equipe com as suas obras?',
-    ],
-    fim: 'O GEO foi feito para responder sim a essas perguntas na obra de rede de distribuição. Para outros tipos de obra, aplique os mesmos critérios a quem foi desenhado para elas.',
-  },
-  {
-    p: 'Para quem o GEO serve?',
-    r: 'Para empreiteiras e prestadoras de serviço de rede elétrica que constroem e mantêm rede de distribuição. No escritório, usam levantador, programador, medição, almoxarife, segurança do trabalho e diretoria; em campo, o encarregado e a equipe, pelo app.',
-    link: { texto: 'Quem usa o quê', href: '/para-quem-e/' },
-  },
-  {
-    p: 'O GEO funciona sem internet?',
-    r: 'O app de campo funciona. A equipe abre o turno, faz a APR, aponta os pontos e tira as fotos sem sinal. O que foi lançado fica guardado no aparelho e sobe sozinho, uma vez só, na ordem e com a hora em que foi feito, quando a conexão volta.',
-    link: { texto: 'App de campo', href: '/app-de-campo/' },
-  },
-  {
-    p: 'Como o GEO faz a medição da obra?',
-    r: 'O serviço concluído e ainda não medido entra na fila A medir, com a obra mais valiosa primeiro. A medição pode ser parcial, até hoje, ou por ciclo, até o fim da competência, e usa o valor congelado na programação. Antes de medir, a equipe de medição aprova ou reprova as fotos de cada ponto. Se for preciso desfazer, o estorno pede justificativa e devolve os serviços para nova medição.',
-    link: { texto: 'Medição e fechamento', href: '/medicao/' },
-  },
-  {
-    p: 'O GEO substitui a planilha e o WhatsApp?',
-    r: 'Substitui o uso deles como sistema da obra: programação, foto, APR, pedido de material e medição passam a ser registros ligados ao ponto da obra. Os dados continuam entrando e saindo por planilha quando você precisar.',
-    link: { texto: 'GEO x planilha e WhatsApp', href: '/geo-vs-planilha/' },
-  },
-  {
-    p: 'Quanto tempo leva a implantação?',
-    r: 'Depende do tamanho da operação: quantas bases, equipes, contratos e obras em carteira. O prazo é combinado no diagnóstico, antes de começar, e dá para começar por uma base ou um contrato e ampliar depois.',
-    link: { texto: 'Como é a implantação', href: '/implantacao/' },
-  },
-  {
-    p: 'Precisamos de alguém de TI?',
-    r: 'Não para usar. O sistema web roda no navegador e o app é instalado pelo navegador, sem loja de aplicativos. A instalação dedicada da empresa fica com o nosso time.',
-  },
-  {
-    p: 'A Bússola pode alterar dados sozinha?',
-    r: 'Não. Antes de mudar qualquer dado, ela mostra um cartão com o que vai acontecer, e nada é gravado até a pessoa confirmar. Ela também só vê o que o perfil da pessoa permite.',
-    link: { texto: 'Conheça a Bússola', href: '/bussola/' },
-  },
 ];
 
 function textoDaResposta(q: Pergunta): string {
