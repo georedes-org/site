@@ -1,0 +1,17 @@
+---
+// Botão "Pausar animações" (achado 086, WCAG 2.2.2). Fica escondido até o script ligar o botão, e não aparece
+// com "reduzir movimento" nem sem JavaScript. O estado e a lógica estão em src/scripts/pausa-animacoes.ts.
+---
+
+<p class="pausa-anim"><button type="button" data-pausa-animacoes hidden>Pausar animações</button></p>
+
+<style>
+  .pausa-anim { margin: 14px 0 0; }
+  .pausa-anim button { height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: #fff; box-shadow: 0 0 0 1px var(--linha); font: 500 14px/1 var(--sans); color: var(--tinta-2); cursor: pointer; }
+  .pausa-anim button:hover { color: var(--tinta); box-shadow: 0 0 0 1px #CFD2CC; }
+</style>
+
+<script>
+  import { iniciarBotaoPausa } from '../scripts/pausa-animacoes';
+  iniciarBotaoPausa();
+</script>

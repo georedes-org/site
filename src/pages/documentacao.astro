@@ -7,6 +7,7 @@ import { ICONES } from '../data/navegacao';
 import modulosRaw from '../data/modulos.json';
 import { getEntry } from 'astro:content';
 import { GUIAS } from '../data/guias';
+import { BASE, ID_GEO, ID_SITE } from '../data/entidade';
 
 // "Guias e artigos": o mesmo mapa de src/data/guias.ts que as páginas de módulo usam.
 const guias = (
@@ -205,13 +206,28 @@ const faqSchema = {
     },
   })),
 };
+
+// Mesma WebPage que PaginaModulo.astro emite para os outros módulos (achado 273)
+const modDoc = (modulosRaw as Array<{ slug: string; nome: string; descricao: string }>).find((m) => m.slug === 'documentacao');
+const paginaSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  '@id': `${BASE}/documentacao/#pagina`,
+  url: `${BASE}/documentacao/`,
+  name: modDoc?.nome ?? 'Fotos e As Built',
+  ...(modDoc?.descricao ? { description: modDoc.descricao } : {}),
+  inLanguage: 'pt-BR',
+  isPartOf: { '@id': ID_SITE },
+  about: { '@id': ID_GEO },
+};
 ---
 
 <Base
   title={seoTitle}
   description="Book de fotos por ponto com carimbo de obra, data e GPS, revisão antes de medir e ficha As Built ponto a ponto no GEO."
   classeBody="pg-modulo"
-  jsonLd={faqSchema}
+  preloadImagem="/assets/vale-heroi.webp"
+  jsonLd={[paginaSchema, faqSchema]}
 >
   <section class="pg-cab pg-mod">
     <div class="wrap">
