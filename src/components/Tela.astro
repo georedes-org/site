@@ -3,6 +3,7 @@ import '../styles/prumo.css';
 import { getImage } from 'astro:assets';
 import { DIMENSOES_MOCKS } from '../data/navegacao';
 import { MINIATURAS_TELAS, type NomeMiniaturaTela } from '../data/telas';
+import { TELA_CELULAR } from '../data/telas-celular';
 
 const mocks = import.meta.glob<string>('../mocks/*.html', {
   query: '?raw',
@@ -36,6 +37,10 @@ const html = inline ? mocks[chave] : '';
 // Sem JavaScript: a imagem que ja existe para cada tela (o texto da tela fica no aria-label e na legenda)
 const miniatura = !inline && nome in MINIATURAS_TELAS ? MINIATURAS_TELAS[nome as NomeMiniaturaTela] : null;
 const semScript = miniatura ? await getImage({ src: miniatura, width: 1160, format: 'webp', quality: 72 }) : null;
+// Celular (<= 640 px): versao de celular da tela, quando existe, e o botao "Ver a tela inteira" (a imagem grande so e pedida ao tocar)
+const celular = inline ? undefined : TELA_CELULAR[nome];
+// "Ver a tela inteira": o proprio HTML da tela completa, no tamanho de verdade, num <dialog> que rola (nunca fica velho como uma imagem)
+const ampliavel = !inline && !eChat;
 const tipoClasse = eChat
   ? 'tela-chat'
   : nome === 'tablet-hoje'
@@ -53,12 +58,13 @@ const classesFigura = ['tela', tipoClasse, classe].filter(Boolean).join(' ');
     </div>
   ) : (
     <div class="palco">
-      <div class="escala-caixa" style={`--w:${largura};--h:${altura}`}>
+      <div class="escala-caixa" style={`--w:${largura};--h:${altura}` + (celular ? `;--hm:${celular.altura}` : '')}>
         <div
           class="escala"
           data-w={String(largura)}
           data-h={String(altura)}
           data-src={inline ? undefined : `/telas/${nome}.html`}
+          data-src-m={celular ? `/telas/${celular.fragmento}.m.html` : undefined}
           aria-busy={inline ? undefined : 'true'}
         >
           {inline && <Fragment set:html={html} />}
@@ -79,7 +85,19 @@ const classesFigura = ['tela', tipoClasse, classe].filter(Boolean).join(' ');
       )}
     </div>
   )}
+  {ampliavel && (
+    <button type="button" class="tela-ampliar" aria-haspopup="dialog">Ver a tela inteira</button>
+  )}
   {legenda && <figcaption>{legenda}</figcaption>}
+  {ampliavel && (
+    <dialog class="tela-zoom" aria-label={`Tela inteira: ${legenda}`}>
+      <form method="dialog"><button class="tela-zoom-fechar">Fechar</button></form>
+      <div class="tela-zoom-rolagem" tabindex="0">
+        <div class="tela-zoom-tela" data-src-zoom={`/telas/${nome}.html`} style={`width:${largura}px;min-height:${altura}px`}></div>
+      </div>
+      <p class="tela-zoom-dica">Arraste para ver o resto da tela.</p>
+    </dialog>
+  )}
 </figure>
 
 <script>

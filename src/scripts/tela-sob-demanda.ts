@@ -23,6 +23,7 @@ function buscar(url: string): Promise<string> {
 }
 
 function urlDe(alvo: HTMLElement): string {
+  if (alvo.dataset.srcZoom) return alvo.dataset.srcZoom;
   const celular = matchMedia(MQ_CELULAR).matches && alvo.dataset.srcM;
   return (celular ? alvo.dataset.srcM : alvo.dataset.src) as string;
 }
@@ -67,7 +68,26 @@ async function montar(alvo: HTMLElement): Promise<void> {
   ajustarEscalas();
 }
 
+// "Ver a tela inteira" (celular): abre a imagem grande da tela num <dialog>, que rola para os lados e para baixo.
+// A imagem so e pedida ao abrir (nada de peso na pagina).
+let ampliarLigado = false;
+function iniciarAmpliar(): void {
+  if (ampliarLigado) return;
+  ampliarLigado = true;
+  document.addEventListener('click', (ev) => {
+    const botao = (ev.target as HTMLElement).closest<HTMLButtonElement>('.tela-ampliar');
+    if (!botao) return;
+    const caixa = botao.closest('figure')?.querySelector<HTMLDialogElement>('.tela-zoom');
+    const tela = caixa?.querySelector<HTMLElement>('.tela-zoom-tela');
+    if (!caixa || !tela) return;
+    caixa.showModal();
+    caixa.querySelector<HTMLElement>('.tela-zoom-rolagem')?.focus();
+    void montar(tela); // o HTML da tela completa so e pedido ao abrir (e reaproveita o que ja veio)
+  });
+}
+
 export function iniciarTelasSobDemanda(): void {
+  iniciarAmpliar();
   const alvos = document.querySelectorAll<HTMLElement>('[data-src]');
   if (!alvos.length) return;
   if (typeof IntersectionObserver === 'undefined') {

@@ -10,6 +10,14 @@ function ajustarCaixa(caixa: HTMLElement): void {
   if (cv && cvIgnorado.has(cv)) return;
   const esc = caixa.querySelector<HTMLElement>('.escala');
   if (!esc) return;
+  // Em celular a tela e a versao de celular (tamanho de verdade): nada de escala. Vale tambem antes de ela chegar.
+  if (esc.dataset.modo === 'celular' || (esc.dataset.srcM && matchMedia('(max-width: 640px)').matches)) {
+    esc.style.width = '';
+    esc.style.transform = '';
+    esc.style.marginLeft = '';
+    caixa.style.height = '';
+    return;
+  }
   const W = Number(esc.dataset.w || 1160);
   const H = Number(esc.dataset.h || 660);
   const cs = getComputedStyle(caixa);
