@@ -147,3 +147,27 @@
   .cf-tela { order: -1; }
   .cf-piloto { right: 12px; bottom: 84px; }
 }
+
+/* Celular: cartões mais justos; as duas instalações lado a lado sem cortar o texto; a matriz com o nome inteiro do módulo. */
+@media (max-width: 600px) {
+  .cf-t { gap: 16px; padding: 12px 12px 22px; border-radius: 18px; }
+  .cf-t-impl { gap: 14px; padding: 12px 12px 22px; }
+  .cf-vis { padding: 14px; }
+  .cf-ded { grid-template-columns: minmax(0, 1fr) 22px minmax(0, 1fr); }
+  .cf-ded .col b { font-size: 11.5px; letter-spacing: 0.05em; }
+  .cf-ded .col span { gap: 7px; padding: 8px; font-size: 12.5px; line-height: 1.25; white-space: normal; }
+  .cf-ded .muro span { padding: 6px 2px; font-size: 11px; }
+  .cf-mz .mz-t { margin-bottom: 10px; }
+  .cf-mz .mz-g { grid-template-columns: minmax(0, 1.9fr) repeat(4, minmax(0, 1fr)); row-gap: 8px; padding: 12px 10px; }
+  .cf-mz .m { overflow: visible; text-overflow: clip; font-size: 12.5px; }
+  .cf-mz .c { font-size: 10.5px; }
+}
+
+/* Celular estreito (até 380 px): rótulos abreviados na matriz, para o nome do módulo caber inteiro. */
+@media (max-width: 380px) {
+  .cf-vis { padding: 12px; }
+  .cf-mz .mz-g { grid-template-columns: minmax(0, 2fr) repeat(4, minmax(0, 1fr)); padding: 12px 8px; }
+  .cf-mz .m { font-size: 12px; }
+  .cf-mz .c[data-c] { font-size: 0; }
+  .cf-mz .c[data-c]::after { content: attr(data-c); font-size: 10.5px; }
+}
