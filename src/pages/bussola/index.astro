@@ -1,0 +1,198 @@
+---
+// /bussola/ refeita (proposta P6-02): definição citável, o que responde, o que faz com cartão, plano, investigação, agenda,
+// o que não faz, controle, galeria de conversas e FAQ. Substitui a rota gerada por [modulo].astro.
+import Base from '../../layouts/Base.astro';
+import Migalha from '../../components/Migalha.astro';
+import CTA from '../../components/CTA.astro';
+import Conversa from '../../components/Conversa.astro';
+import BussolaPapeis from '../../components/BussolaPapeis.astro';
+import { ICONES } from '../../data/navegacao';
+import { AREAS, CONTROLE, CONVERSAS, DEFINICAO, FAQ, FAZ, GALERIA, NAO_FAZ, PERGUNTAS_PUBLICAS } from '../../data/bussola';
+import '../../styles/bussola-bloco.css';
+import '../../styles/bussola-modulo.css';
+import '../../styles/bussola-pagina.css';
+
+const cv = (id: string) => CONVERSAS[id];
+const exemplos = (area: string) => PERGUNTAS_PUBLICAS.filter((q) => q.area === area && q.tipo !== 'limite');
+const areasMostradas = AREAS.filter((a) => a.id !== 'limites');
+---
+
+<Base
+  classeBody="pg-modulo pg-bussola"
+  title="Bússola, a assistente de IA do GEO | GEO"
+  description="A Bússola é a assistente de IA do GEO: responde com os dados que o seu perfil vê e prepara alterações num cartão que só grava depois da sua confirmação."
+>
+  <section class="pg-cab pg-mod bs-cab">
+    <div class="wrap">
+      <Migalha itens={[{ rotulo: 'Plataforma', href: '/plataforma/' }, { rotulo: 'Bússola' }]} />
+      <div class="bs-cab-g">
+        <div>
+          <p class="pg-rot">
+            <i><svg class="ico-s" viewBox="0 0 20 20" aria-hidden="true" set:html={ICONES['bussola'] ?? ''} /></i>
+            Bússola
+          </p>
+          <h1>A Bússola responde e faz. Quem decide é você.</h1>
+          <p class="lede bs-def" id="definicao" data-definicao>{DEFINICAO}</p>
+          <div class="acoes">
+            <a class="pill esc" href="/contato/">Agendar demonstração</a>
+            <a class="pill cla" href="/bussola/perguntas/">Ver as {PERGUNTAS_PUBLICAS.length} perguntas</a>
+          </div>
+        </div>
+        <div class="bm-palco bs-heroi">
+          <Conversa id="cena-chuva" altura={cv('cena-chuva').altura} alturaM={cv('cena-chuva').alturaM} />
+        </div>
+      </div>
+      <nav class="bs-ancoras" aria-label="Nesta página">
+        <a href="#responde">O que responde</a>
+        <a href="#o-que-ela-faz">O que faz</a>
+        <a href="#plano">Plano</a>
+        <a href="#investigacao">Por que atrasou</a>
+        <a href="#agenda">Agenda</a>
+        <a href="#nao-faz">O que não faz</a>
+        <a href="#controle">Controle</a>
+        <a href="#conversas">Conversas</a>
+        <a href="#faq">Perguntas</a>
+      </nav>
+    </div>
+  </section>
+
+  <section class="sec sec-justa" id="responde" aria-labelledby="h-responde">
+    <div class="wrap">
+      <div class="bs-cab2">
+        <h2 class="h2" id="h-responde">O que ela responde</h2>
+        <p class="lede">Escreva a pergunta como falaria com um colega. Cada resposta vem de consultas aos dados do GEO e mostra as etapas: o que foi consultado e quanto tempo levou.</p>
+      </div>
+      <div class="bs-areas">
+        {areasMostradas.map((a) => (
+          <article class="bs-area">
+            <h3><a href={`/bussola/perguntas/#${a.id}`}>{a.rotulo}</a></h3>
+            <ul>
+              {exemplos(a.id).slice(0, 3).map((q) => (<li><a href={`/bussola/perguntas/#${q.id}`}>{q.p}</a></li>))}
+            </ul>
+            <a class="bs-area-mais" href={`/bussola/perguntas/#${a.id}`}>{PERGUNTAS_PUBLICAS.filter((q) => q.area === a.id).length} perguntas</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-justa" id="o-que-ela-faz" aria-labelledby="h-faz">
+    <div class="wrap">
+      <div class="bs-cab2">
+        <h2 class="h2" id="h-faz">O que ela faz, com cartão de confirmação</h2>
+        <p class="lede">Para cada pedido que muda um dado, a Bússola mostra o que vai acontecer num cartão. Nada é gravado até você confirmar.</p>
+      </div>
+      <div class="bs-tabela tabela-rola">
+        <table>
+          <caption class="sr-only">O que a Bússola faz, com cartão de confirmação, e quem confirma</caption>
+          <thead><tr><th scope="col">Pedido</th><th scope="col">O que a Bússola faz</th><th scope="col">Quem confirma</th></tr></thead>
+          <tbody>
+            {FAZ.map((l) => (
+              <tr>
+                <th scope="row">{l.pedido}</th>
+                <td data-rot="O que a Bússola faz">{l.faz}</td>
+                <td data-rot="Quem confirma">{l.quem}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="bs-nota">Cartão: <b>Cancelar</b>, <b>Ajustar</b> e <b>Confirmar e criar</b>. Num cartão com várias criações, o botão é “Confirmar e criar 2”, “Confirmar e criar 3” e assim por diante.</p>
+    </div>
+  </section>
+
+  <section class="sec sec-justa bs-cena" id="plano" aria-labelledby="h-plano">
+    <div class="wrap g-5-7">
+      <div>
+        <h2 class="h2" id="h-plano">Um pedido grande vira um plano</h2>
+        <p class="lede">Quando o pedido tem várias gravações, a Bússola mostra o plano (“Passo 2 de 3”) e abre uma prévia por vez. Depois de cada Confirmar ela continua sozinha, sem você repetir a ordem.</p>
+        <ul class="bs-pontos">
+          <li>Cada gravação passa pela sua mão: um cartão por passo.</li>
+          <li>O que ela não pode fazer fica de fora e é dito na hora. Aqui, a ocorrência de chuva é de quem está na equipe do turno, pelo app.</li>
+          <li>Se um passo falha, a tela diz qual: “Passo 2 de 3 falhou”.</li>
+        </ul>
+      </div>
+      <div class="bm-palco"><Conversa id="cena-plano" altura={cv('cena-plano').altura} alturaM={cv('cena-plano').alturaM} /></div>
+    </div>
+  </section>
+
+  <section class="sec sec-justa bs-cena" id="investigacao" aria-labelledby="h-inv">
+    <div class="wrap g-5-7">
+      <div>
+        <h2 class="h2" id="h-inv">“Por que atrasou?” com a conta à vista</h2>
+        <p class="lede">A Bússola cruza o que foi programado, o que a equipe apontou no turno e o que o almoxarifado separou, e mostra de onde vem a diferença.</p>
+        <ul class="bs-pontos">
+          <li>As consultas saem juntas, e as etapas mostram quais foram.</li>
+          <li>A resposta termina na causa provável e no registro que a sustenta.</li>
+          <li>Ela também consulta a frota (ordens de serviço e abastecimentos), mas esta investigação cruza programação, turno e almoxarifado.</li>
+        </ul>
+      </div>
+      <div class="bm-palco"><Conversa id="cena-atraso" altura={cv('cena-atraso').altura} alturaM={cv('cena-atraso').alturaM} /></div>
+    </div>
+  </section>
+
+  <section class="sec sec-justa bs-cena" id="agenda" aria-labelledby="h-agenda">
+    <div class="wrap g-5-7">
+      <div>
+        <h2 class="h2" id="h-agenda">A resposta vira uma agenda</h2>
+        <p class="lede">Peça a semana das equipes e a resposta é uma agenda: uma linha por equipe, uma barra por programação. Clique na barra e abra o registro, sem sair da conversa.</p>
+        <ul class="bs-pontos">
+          <li>A ficha abre só para leitura, com “Abrir no GEO” e “Voltar”.</li>
+          <li>Para mudar uma programação, você pede, e o cartão mostra o que era e o que passa a ser.</li>
+        </ul>
+      </div>
+      <div class="bm-palco"><Conversa id="cena-agenda" altura={cv('cena-agenda').altura} alturaM={cv('cena-agenda').alturaM} /></div>
+    </div>
+  </section>
+
+  <section class="sec sec-justa" id="nao-faz" aria-labelledby="h-nao">
+    <div class="wrap">
+      <div class="bs-cab2">
+        <h2 class="h2" id="h-nao">O que ela não faz</h2>
+        <p class="lede">Melhor saber agora do que na demonstração. Quando você pede algo fora disso, a Bússola diz em uma frase e entrega o que consegue.</p>
+      </div>
+      <dl class="bs-nao">
+        {NAO_FAZ.map((l) => (
+          <div><dt>{l.pedido}</dt><dd>{l.faz}</dd></div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="sec sec-justa" id="controle" aria-labelledby="h-ctl">
+    <div class="wrap">
+      <div class="bs-cab2">
+        <h2 class="h2" id="h-ctl">Controle e segurança</h2>
+        <p class="lede">A confirmação é a regra do produto, não uma opção. Seis coisas que você controla.</p>
+      </div>
+      <div class="bs-ctl">
+        {CONTROLE.map((c) => (<article><h3>{c.titulo}</h3><p>{c.texto}</p></article>))}
+      </div>
+      <div class="bs-anat bm-palco"><Conversa id="cena-cartao" altura={cv('cena-cartao').altura} alturaM={cv('cena-cartao').alturaM} classe="bu--solto" /></div>
+    </div>
+  </section>
+
+  <section class="sec sec-justa" id="conversas" aria-labelledby="h-conv">
+    <div class="wrap">
+      <div class="bs-cab2">
+        <h2 class="h2" id="h-conv">Conversas, por papel e por situação</h2>
+        <p class="lede">Dados fictícios do GEO. Cada conversa toca uma vez; use “Repetir” para rever.</p>
+      </div>
+      <BussolaPapeis itens={GALERIA} id="gal" />
+    </div>
+  </section>
+
+  <section class="sec sec-justa" id="faq" aria-labelledby="h-faq">
+    <div class="wrap g-5-7">
+      <div>
+        <h2 class="h2" id="h-faq">Perguntas sobre a Bússola</h2>
+        <p class="lede">Não achou a sua? Veja as <a class="sub" href="/bussola/perguntas/">perguntas que ela responde</a> ou <a class="sub" href="/contato/">fale com a gente</a>.</p>
+      </div>
+      <div class="faq">
+        {FAQ.map((q) => (<details><summary>{q.p}<i aria-hidden="true"></i></summary><p>{q.r}</p></details>))}
+      </div>
+    </div>
+  </section>
+
+  <CTA titulo="Veja a Bússola com uma obra como as suas." descricao="Na demonstração, perguntamos e pedimos no GEO da sua empresa, com o seu perfil, e você confirma cada cartão." />
+</Base>

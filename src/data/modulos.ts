@@ -69,7 +69,6 @@ export const SLUGS_MODULOS_DINAMICOS = new Set<string>([
   'chamados',
   'comunicacao',
   'automacoes',
-  'bussola',
   'painel',
   'acompanhamento',
   'administracao',
