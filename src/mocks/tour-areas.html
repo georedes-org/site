@@ -11,6 +11,7 @@
   .tour-lista b { display: block; font-size: 15px; font-weight: 600; } .tour-lista small { display: block; font-size: 12.5px; color: #666D68; } .tour-lista button[aria-selected="true"] small { color: rgba(255,255,255,.6); }
   .tour-lista button .prog { position: absolute; left: 12px; right: 12px; bottom: 0; height: 2px; }
   .tour.auto .tour-lista button[aria-selected="true"] .prog { background: #F2A900; transform-origin: left; animation: tour-corre var(--dur, 7s) linear both; }
+  html[data-anim-pausadas] .tour.auto .tour-lista button[aria-selected="true"] .prog { animation-play-state: paused; }
   @keyframes tour-corre { from { transform: scaleX(0); } }
   .tour-lista .mais { margin-top: 10px; padding: 12px; font-size: 13.5px; color: #5E6661; line-height: 1.5; } .tour-lista .mais a { color: #101512; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(16,21,18,.3); }
   .tour-palco { position: relative; border-radius: 24px; overflow: hidden; background: #E9EBE7; padding: 26px; min-height: 0; display: flex; flex-direction: column; justify-content: center; }
@@ -1117,7 +1118,8 @@
       { q: 'mural', r: [['com', 'Mural de comunicados', 'Comunicação, 7 vigentes', ''], ['mais', 'Novo comunicado', 'Comunicação, com público e vigência', ''], ['rel', 'Relatório de leitura', 'Quem confirmou, abriu ou nunca abriu', '']] },
       { q: 'medir', r: [['med', 'A medir', 'Medição, R$ 98.655,00 em 30 serviços', ''], ['med', 'Boletins do mês', 'Medição, parcial e por ciclo', ''], ['bus', 'Quanto falta medir da obra 7000001?', 'Perguntar à Bússola', '']] },
     ];
-    const espera = (ms) => new Promise((ok) => setTimeout(ok, ms));
+    // "Pausar animações" (src/scripts/pausa-animacoes.ts): o atributo no <html> segura o tour no próximo passo, e o evento geo:pausa o solta
+    const espera = async (ms) => { await new Promise((ok) => setTimeout(ok, ms)); while (document.documentElement.hasAttribute('data-anim-pausadas')) await new Promise((ok) => addEventListener('geo:pausa', ok, { once: true })); };
     const lista = (i, n) => { const x = P[i]; res.innerHTML = `<div class="g">${x.r[0][3] === 'Recente' ? 'Recentes' : 'Telas'}</div>` + x.r.slice(0, n).map(([ic, t, s, e], k) => `<div class="it${ic === 'bus' ? ' bus' : ''}${k === 0 ? ' on' : ''}"><i>${I[ic]}</i><span><b>${t}</b><small>${s}</small></span><em>${e === 'Recente' ? '' : e}</em></div>`).join(''); };
     // No celular a lista de abas rola na horizontal: leva só a lista (não a página) até a aba marcada.
     const trazer = (b) => { const l = b.parentElement; if (l.scrollWidth <= l.clientWidth) return; const a = b.getBoundingClientRect(), r = l.getBoundingClientRect(); if (a.left < r.left) l.scrollTo({ left: l.scrollLeft + a.left - r.left - 8, behavior: 'smooth' }); else if (a.right > r.right) l.scrollTo({ left: l.scrollLeft + a.right - r.right + 8, behavior: 'smooth' }); };

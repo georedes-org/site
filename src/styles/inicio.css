@@ -34,6 +34,7 @@ body.com-aviso .abertura .txt { padding-top: 172px; }
 .t-prog .ag-bar.novo.cresce { animation: desenha 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 @keyframes desenha { from { clip-path: inset(-6px 100% -6px -6px); } to { clip-path: inset(-6px -6px -6px -6px); } }
 .produto .nota { margin: 26px auto 0; text-align: center; font-size: 14px; color: var(--tinta-3); }
+.produto .pausa-anim { text-align: center; }
 
 /* Como funciona: abas com as telas de cada etapa */
 /* Respiro entre secoes: um unico espaco (--respiro) acima de cada bloco. Antes cada bloco tinha 120 px em cima e 120 embaixo, e dois

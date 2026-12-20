@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Migalha from '../components/Migalha.astro';
 import CTA from '../components/CTA.astro';
+import PausaAnimacoes from '../components/PausaAnimacoes.astro';
 import { MINIATURAS_TELAS, type NomeMiniaturaTela } from '../data/telas';
 import '../styles/prumo.css';
 
@@ -177,6 +178,7 @@ const softwareApplicationSchema = {
       <p class="tour-nota">
         A busca de telas (<kbd>Ctrl</kbd> <kbd>K</kbd>) leva a qualquer área. Clique numa área para ver a tela dela. Dados fictícios.
       </p>
+      <PausaAnimacoes />
     </div>
   </section>
 
