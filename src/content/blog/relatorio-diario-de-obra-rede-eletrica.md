@@ -100,4 +100,4 @@ O relatório diário do GEO cobre o que a equipe faz no turno: obras, pontos, oc
 
 ## No GEO
 
-O relatório diário nasce no [App de campo](/app-de-campo/), e o escritório o consulta no [Acompanhamento de campo](/acompanhamento/), junto do Boletim das Equipes. O passo a passo de quem fecha o dia no tablet está em [Fechar o dia com o relatório diário](/ajuda/fechar-o-dia/).
+O relatório diário nasce no [App de campo](/app-de-campo/), e o escritório o consulta no [Acompanhamento de campo](/acompanhamento/), junto do Boletim das Equipes. O passo a passo de quem fecha o dia no tablet está em [Fechar o dia com o relatório diário](/ajuda/fechar-o-dia/), e a APR do dia que aparece nesse relatório está explicada, com um modelo preenchido, em [Modelo de APR para obra de rede elétrica](/blog/modelo-de-apr-rede-eletrica/).

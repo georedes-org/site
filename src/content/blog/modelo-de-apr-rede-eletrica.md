@@ -20,13 +20,13 @@ A APR pertence à equipe que vai executar, e vale para aquele serviço, naquele 
 
 ## A APR é obrigatória em obra de rede elétrica?
 
-A norma de segurança em eletricidade pede que o serviço seja planejado e que o risco seja analisado e controlado antes de começar. A APR é a forma que o setor adotou para fazer essa análise, e os contratos com concessionárias costumam exigi-la por escrito, com formulário e regras próprios.
+A norma de segurança em eletricidade, a [NR-10](/blog/nr-10-obra-de-rede-de-distribuicao/), pede que o serviço seja planejado e que o risco seja analisado e controlado antes de começar. A APR é a forma que o setor adotou para fazer essa análise, e os contratos com concessionárias costumam exigi-la por escrito, com formulário e regras próprios.
 
 A resposta definitiva está no seu contrato e no procedimento da concessionária. Antes de adotar qualquer modelo, inclusive o deste texto, a área de segurança do trabalho da empresa deve compará-lo com o que a fiscalização cobra.
 
 ## Quando a APR é feita?
 
-Antes de cada serviço, em cada dia de trabalho. Também se refaz sempre que uma condição muda depois de ela ser assinada: o desligamento combinado não saiu e o serviço passa a ser em linha viva, a chuva começou, a equipe trocou de integrante ou a atividade é outra. A APR da manhã não cobre o que mudou à tarde.
+Antes de cada serviço, em cada dia de trabalho. Também se refaz sempre que uma condição muda depois de ela ser assinada: o desligamento combinado não saiu e o serviço passa a ser em [linha viva](/blog/linha-viva-e-linha-morta/), a chuva começou, a equipe trocou de integrante ou a atividade é outra. A APR da manhã não cobre o que mudou à tarde.
 
 ## Que campos um modelo de APR precisa ter?
 

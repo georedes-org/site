@@ -64,8 +64,8 @@ Cada linha aponta para o ponto do projeto e para o conjunto de fotos dele. Quem 
 A lista definitiva é a do seu contrato e da concessionária. Como ponto de partida, estes são os anexos que mais sustentam a cobrança em obra de rede de distribuição:
 
 - **Fotos por ponto**, no modelo que a obra pede (antes, durante e depois), com carimbo de obra, ponto, data e GPS. É o que prova que o serviço existe, onde e quando foi feito. O texto sobre a [foto com carimbo](/blog/foto-com-carimbo/) detalha o que cada foto deve mostrar.
-- **As built dos pontos medidos**, principalmente quando o que foi construído difere do projeto. Sem ele, a fiscalização compara a foto com um desenho que já não vale.
-- **Relatório diário ou folha de apontamento** dos dias do período, para mostrar quando cada serviço foi executado.
+- **[As built](/blog/as-built-obra-de-rede-eletrica/) dos pontos medidos**, principalmente quando o que foi construído difere do projeto. Sem ele, a fiscalização compara a foto com um desenho que já não vale.
+- **[Relatório diário](/blog/relatorio-diario-de-obra-rede-eletrica/) ou folha de apontamento** dos dias do período, para mostrar quando cada serviço foi executado.
 - **Série dos equipamentos instalados**, como religador, regulador e transformador, quando o contrato pede essa rastreabilidade.
 - **Planilha de orçado × executado × faturado**, nos contratos em que o contratante quer ver o saldo por serviço.
 - **APR dos dias de execução**, se o contrato exigir que a análise de risco acompanhe a cobrança.

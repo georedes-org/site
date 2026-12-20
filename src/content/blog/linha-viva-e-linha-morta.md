@@ -72,7 +72,7 @@ Algumas práticas reduzem o prejuízo quando a condição falha:
 
 Na linha viva, a segurança depende da pessoa e do equipamento: treinamento específico, autorização formal, procedimento, EPI e ferramentas isolantes com ensaio em dia, distâncias de segurança respeitadas e equipe com mais de uma pessoa. O serviço é suspenso com chuva, descarga atmosférica ou qualquer situação que ponha a equipe em perigo.
 
-Na linha morta, a segurança depende da sequência. A rede só está liberada depois do seccionamento, do bloqueio, da constatação de ausência de tensão e do aterramento temporário, e a reenergização só acontece quando todos já saíram da rede, com ferramentas e aterramentos recolhidos. A APR muda em cada caso, porque os riscos e as medidas das duas condições são diferentes. O que a NR-10 pede para cada uma está em [NR-10 em obra de rede de distribuição](/blog/nr-10-obra-de-rede-de-distribuicao/).
+Na linha morta, a segurança depende da sequência. A rede só está liberada depois do seccionamento, do bloqueio, da constatação de ausência de tensão e do aterramento temporário, e a reenergização só acontece quando todos já saíram da rede, com ferramentas e aterramentos recolhidos. A [APR](/blog/modelo-de-apr-rede-eletrica/) muda em cada caso, porque os riscos e as medidas das duas condições são diferentes. O que a NR-10 pede para cada uma está em [NR-10 em obra de rede de distribuição](/blog/nr-10-obra-de-rede-de-distribuicao/).
 
 ## Erros comuns
 
