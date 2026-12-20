@@ -1,4 +1,6 @@
 ---
+import { juntarComAEntidade } from '../data/entidade';
+
 export interface SEOProps {
   title: string;
   description: string;
@@ -26,7 +28,11 @@ const canonicalUrl = canonical
   ? new URL(canonical, siteUrl).toString()
   : new URL(Astro.url.pathname, siteUrl).toString();
 const ogImageUrl = new URL(ogImage, siteUrl).toString();
-const schemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const doPagina = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+// A entidade (Organization, WebSite e SoftwareApplication com @id) sai em toda página indexável,
+// para que publisher, isPartOf e about das páginas apontem para um nó que existe no mesmo documento.
+const { grafo, outros } = noindex ? { grafo: undefined, outros: doPagina } : juntarComAEntidade(doPagina);
+const schemas = grafo ? [grafo, ...outros] : outros;
 ---
 
 <title>{title}</title>

@@ -5,6 +5,7 @@ import Migalha from '../../components/Migalha.astro';
 import CTA from '../../components/CTA.astro';
 import CartaoPost from '../../components/CartaoPost.astro';
 import { ordenarPosts } from '../../data/conteudo';
+import { ID_ORG } from '../../data/entidade';
 
 const posts = ordenarPosts(await getCollection('blog'));
 const categorias = Array.from(new Set(posts.map((p) => p.data.categoria))).sort((a, b) =>
@@ -27,7 +28,7 @@ const blogJsonLd = {
   name: 'Blog do GEO',
   url: `${base}/blog/`,
   inLanguage: 'pt-BR',
-  publisher: { '@type': 'Organization', name: 'georedes', url: `${base}/` },
+  publisher: { '@type': 'Organization', '@id': ID_ORG, name: 'georedes', url: `${base}/` },
   blogPost: posts.map((p) => ({
     '@type': 'BlogPosting',
     headline: p.data.title,
