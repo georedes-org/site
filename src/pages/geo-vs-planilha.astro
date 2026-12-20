@@ -1,0 +1,349 @@
+---
+import Base from '../layouts/Base.astro';
+import Migalha from '../components/Migalha.astro';
+import CTA from '../components/CTA.astro';
+import '../styles/planilha.css';
+
+const URL_PAGINA = 'https://georedes.com.br/geo-vs-planilha/';
+const TITULO = 'GEO x planilha e WhatsApp na gestão da obra | GEO';
+const DESCRICAO =
+  'Programar, mandar a equipe, foto, APR, material, medir e fechar: o que se perde na planilha e no WhatsApp e como cada tarefa fica no GEO.';
+
+interface Linha {
+  tarefa: string;
+  hoje: string;
+  perde: string;
+  geo: string;
+  link: { texto: string; href: string };
+}
+
+const TAREFAS: Linha[] = [
+  {
+    tarefa: 'Programar a semana',
+    hoje: 'Uma planilha por programador, ou uma aba por semana. O valor de cada serviço fica em outra aba.',
+    perde:
+      'O conflito entre equipes só aparece quando duas pessoas escalam a mesma. Quando o plano muda, a célula é sobrescrita e o motivo não fica registrado.',
+    geo: 'Agenda por equipe, com conflitos sinalizados e equipes livres em destaque. Antes de confirmar, mostra a projeção da meta. O valor fica congelado ao programar, e reprogramar pede motivo e entra no histórico.',
+    link: { texto: 'Programação', href: '/programacao/' },
+  },
+  {
+    tarefa: 'Mandar a equipe',
+    hoje: 'Mensagem no grupo com a obra, os pontos, o endereço e o PDF do projeto.',
+    perde:
+      'Quando o plano muda, vem outra mensagem e a antiga continua lá. Não dá para saber quem leu, e o projeto fica solto no celular de cada um.',
+    geo: 'A equipe recebe a programação no app, também sem sinal, com aviso quando ela muda. A tela Hoje mostra as obras do dia na ordem, com as condições de cada uma, e o projeto aparece com os pontos coloridos.',
+    link: { texto: 'App de campo', href: '/app-de-campo/' },
+  },
+  {
+    tarefa: 'Foto',
+    hoje: 'Fotos no grupo ou na pasta do celular, organizadas por quem as manda.',
+    perde:
+      'A foto não diz sozinha de qual ponto é nem quando foi tirada. Na hora de medir, alguém procura no celular, e a foto ruim só é descoberta no fim.',
+    geo: 'O app pede as fotos de cada ponto, antes, durante e depois, e cada uma sai com carimbo de obra, ponto, data e GPS. A medição aprova ou reprova foto por foto, e a reprovada volta para a equipe com o motivo.',
+    link: { texto: 'Fotos e As Built', href: '/documentacao/' },
+  },
+  {
+    tarefa: 'APR',
+    hoje: 'Formulário em papel ou em arquivo, fotografado e enviado depois.',
+    perde:
+      'Fica difícil mostrar que a APR veio antes do serviço, e não depois. Os riscos do dia e as assinaturas ficam espalhados em vários arquivos.',
+    geo: 'A APR é feita no app, com os riscos e as medidas das condições do dia já marcados, e todos assinam na tela. Sem APR concluída no dia, o app não deixa apontar serviço.',
+    link: { texto: 'Segurança do trabalho', href: '/seguranca-do-trabalho/' },
+  },
+  {
+    tarefa: 'Material',
+    hoje: 'Pedido por mensagem e saldo numa planilha atualizada à mão.',
+    perde:
+      'O saldo da obra depende de alguém lembrar de lançar a entrega, o uso e a devolução. O número de série e a sucata se perdem pelo caminho.',
+    geo: 'A solicitação nasce da obra e passa por planejamento, separação e entrega com número de série. O que volta entra como novo ou como sucata, e o saldo de cada obra é o entregue, menos o aplicado, menos o devolvido.',
+    link: { texto: 'Almoxarifado', href: '/almoxarifado/' },
+  },
+  {
+    tarefa: 'Medir',
+    hoje: 'Uma planilha de medição que junta o que a equipe contou, o preço de outra planilha e as fotos do celular.',
+    perde:
+      'Serviço concluído pode ficar sem ser levado à medição. O preço pode mudar de uma planilha para outra, e a discussão com o cliente fica sem evidência na mão.',
+    geo: 'A fila A medir lista as obras com serviço concluído e ainda não medido, a mais valiosa primeiro, e mostra há quanto tempo cada uma espera. A medição, parcial ou por ciclo, usa o valor congelado, e só as fotos aprovadas entram no relatório.',
+    link: { texto: 'Medição e fechamento', href: '/medicao/' },
+  },
+  {
+    tarefa: 'Fechar',
+    hoje: 'No fim do ciclo, montar à mão o orçado, o executado e o faturado de cada obra.',
+    perde:
+      'Um trabalho de copiar e conferir números entre planilhas justamente no fim do ciclo, quando todo mundo está correndo.',
+    geo: 'O fechamento consolida a obra, e o relatório detalhado monta o orçado × executado × faturado por serviço, com assinaturas, data de corte e, se você quiser, as fotos aprovadas.',
+    link: { texto: 'Medição e fechamento', href: '/medicao/' },
+  },
+];
+
+// A linha do tempo única dos dados fictícios (obra 7000001, equipe FIC-02, pontos 14 a 16)
+const DIA = [
+  {
+    quando: 'Sexta, 20/11, 11:42',
+    tarefa: 'Programar',
+    planilha:
+      'O programador escreve FIC-02, 7000001, pontos 14 a 16, de 24 a 26/11, numa linha da planilha. Os valores (R$ 9.946,00, R$ 7.840,00 e R$ 5.632,00) ficam em outra aba.',
+    geo: 'O programador confirma a programação da FIC-02, e o valor de R$ 23.418,00 (R$ 9.946,00 + R$ 7.840,00 + R$ 5.632,00) fica congelado.',
+  },
+  {
+    quando: 'Sexta, depois da programação',
+    tarefa: 'Avisar a equipe',
+    planilha: 'Uma mensagem no grupo da FIC-02, com o PDF do projeto anexado.',
+    geo: 'A programação já está no tablet da equipe, mesmo sem sinal, e o app avisa se ela mudar.',
+  },
+  {
+    quando: 'Terça, 24/11, 06:52 a 06:58',
+    tarefa: 'Turno e APR',
+    planilha: 'A APR sai no papel e é fotografada para ser enviada depois.',
+    geo: 'Turno aberto às 06:52 e APR assinada na tela às 06:58. Só então o app libera o apontamento.',
+  },
+  {
+    quando: 'Terça, 24/11, 09:12 a 10:42',
+    tarefa: 'Sem sinal',
+    planilha:
+      'As fotos ficam no celular até o sinal voltar. Quando saem, a mensagem mostra a hora do envio, não a hora da foto.',
+    geo: 'O sinal cai às 09:12 e o trabalho segue: foto "durante" às 09:58, ponto 14 apontado às 10:30 e foto "depois" às 10:42, com carimbo de 24/11/2026 10:42.',
+  },
+  {
+    quando: 'Terça, 24/11, 13:05',
+    tarefa: 'O sinal volta',
+    planilha: 'Alguém no escritório vê as fotos chegarem, salva e anota na planilha que o ponto 14 está feito.',
+    geo: 'Os 3 registros guardados no tablet sobem sozinhos, uma vez só, com a hora em que foram feitos.',
+  },
+  {
+    quando: 'Depois, na medição',
+    tarefa: 'Medir',
+    planilha:
+      'Alguém precisa lembrar de levar o ponto 14 à planilha de medição, conferir o preço (R$ 9.946,00) e procurar as fotos no celular.',
+    geo: 'O ponto 14 já está na fila A medir pelo valor congelado de R$ 9.946,00, com as fotos do ponto ao lado para a medição aprovar.',
+  },
+];
+
+interface Pergunta {
+  p: string;
+  r: string;
+  link?: { texto: string; href: string };
+}
+
+const FAQS: Pergunta[] = [
+  {
+    p: 'O GEO substitui o WhatsApp?',
+    r: 'Não substitui a conversa entre as pessoas. Substitui o que o WhatsApp carrega à força: programação, foto, APR e pedido de material passam a ser registros ligados ao ponto da obra, e não mensagens soltas. O que precisa ser provado depois fica no GEO.',
+  },
+  {
+    p: 'Dá para continuar usando planilha?',
+    r: 'Dá. Obras, carteira, orçamento previsto e usuários entram no GEO por planilha, conferida linha a linha antes de gravar, e depois os dados entram e saem do GEO por planilha quando você precisar.',
+    link: { texto: 'Passo a passo da importação', href: '/ajuda/importar-obras-por-planilha/' },
+  },
+  {
+    p: 'Quanto tempo leva para sair da planilha?',
+    r: 'Depende do tamanho da operação: quantas bases, equipes, contratos e obras em carteira. O prazo é combinado no diagnóstico, antes de começar, e dá para começar por uma base ou um contrato e ampliar depois.',
+    link: { texto: 'Como é a implantação', href: '/implantacao/' },
+  },
+  {
+    p: 'Como os encarregados aprendem o app?',
+    r: 'O app foi desenhado para guiar: a tela Hoje mostra um botão com o próximo passo. No treinamento, os encarregados fazem um dia completo com uma obra da própria empresa.',
+  },
+  {
+    p: 'O app funciona sem sinal?',
+    r: 'Funciona. Abrir turno, fazer a APR, apontar os pontos e tirar as fotos não dependem de conexão. O que foi lançado fica no aparelho e sobe sozinho, na ordem e com a hora em que foi feito, quando o sinal volta.',
+    link: { texto: 'Como o app trabalha sem sinal', href: '/blog/campo-sem-sinal/' },
+  },
+  {
+    p: 'O que a Bússola muda em relação às planilhas?',
+    r: 'Em vez de abrir várias planilhas para saber o que está esperando medição, você pergunta à Bússola, que consulta os dados do GEO e mostra as etapas da consulta. Ela só vê o que o seu perfil permite, e nada é gravado sem a sua confirmação.',
+    link: { texto: 'Conheça a Bússola', href: '/bussola/' },
+  },
+  {
+    p: 'E a comparação com outro sistema, e não com a planilha?',
+    r: 'A comparação com o GPM, recurso por recurso, está em outra página. Do GPM, ela traz só o que o site público dele mostra, com a data da conferência.',
+    link: { texto: 'GEO x GPM', href: '/geo-vs-gpm/' },
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': `${URL_PAGINA}#pagina`,
+    url: URL_PAGINA,
+    name: TITULO,
+    description: DESCRICAO,
+    inLanguage: 'pt-BR',
+    isPartOf: { '@type': 'WebSite', name: 'georedes', url: 'https://georedes.com.br/' },
+    publisher: { '@id': 'https://georedes.com.br/#organizacao' },
+    about: { '@type': 'SoftwareApplication', name: 'GEO', applicationCategory: 'BusinessApplication', operatingSystem: 'Web' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: FAQS.map((q) => ({
+      '@type': 'Question',
+      name: q.p,
+      acceptedAnswer: { '@type': 'Answer', text: q.r },
+    })),
+  },
+];
+---
+
+<Base title={TITULO} description={DESCRICAO} classeBody="pg-planilha" jsonLd={jsonLd}>
+  <section class="pg-cab">
+    <div class="wrap">
+      <Migalha itens={[{ rotulo: 'GEO x planilha e WhatsApp' }]} />
+      <div class="pg-cab-g">
+        <div><h1>GEO x planilha e WhatsApp: a mesma obra, tarefa a tarefa.</h1></div>
+        <div>
+          <p class="lede">
+            Quem avalia o GEO, o <a class="sub" href="/software-gestao-de-obras-eletricas/">software de gestão de obras de rede elétrica</a> da georedes, quase sempre compara primeiro com o que já usa: a planilha e o grupo de mensagens. Eles funcionam. A pergunta é o que se perde, no caminho entre o escritório, a equipe e a medição, quando a obra vive neles.
+          </p>
+          <div class="acoes">
+            <a class="pill esc" href="/contato/">Agendar demonstração</a>
+            <a class="pill cla" href="#tabela">Ver a tabela</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-topo" aria-labelledby="h-bem">
+    <div class="wrap g-5-7">
+      <div>
+        <h2 class="h2" id="h-bem">Funcionam, e é por isso que ficam.</h2>
+      </div>
+      <div>
+        <p class="lede pl-bem-lede">
+          Ninguém usa planilha e WhatsApp por descuido. Eles resolvem de verdade, até um ponto.
+        </p>
+        <ul class="pl-bem">
+          <li>Custam pouco e todo mundo já sabe usar.</li>
+          <li>Aceitam qualquer formato, e a equipe responde na hora.</li>
+          <li>Com uma equipe e poucas obras, uma pessoa só consegue manter tudo em ordem.</li>
+        </ul>
+        <p class="pl-depois">
+          O problema aparece quando a informação passa por várias mãos: quem programa, quem está no campo, quem separa o material, quem mede e quem cobra. Cada uma guarda a sua versão, e a obra passa a existir em vários lugares ao mesmo tempo.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-justa" id="tabela" aria-labelledby="h-tab">
+    <div class="wrap">
+      <div class="cab-s">
+        <h2 class="h2" id="h-tab">O que se perde em cada tarefa, e como ela fica no GEO.</h2>
+        <p class="lede">
+          Sete tarefas do dia a dia da obra, da programação ao fechamento. Para cada uma: como costuma ser na planilha e no WhatsApp, o que se perde nesse caminho e o que o GEO faz no lugar.
+        </p>
+      </div>
+      <table class="pl-tab">
+        <caption class="sr">Comparação, tarefa a tarefa, entre planilha e WhatsApp e o GEO</caption>
+        <thead>
+          <tr>
+            <th scope="col" class="tarefa">Tarefa</th>
+            <th scope="col">Na planilha e no WhatsApp</th>
+            <th scope="col">O que se perde</th>
+            <th scope="col" class="geo">No GEO</th>
+          </tr>
+        </thead>
+        <tbody>
+          {TAREFAS.map((t) => (
+            <tr>
+              <th scope="row">{t.tarefa}</th>
+              <td data-rotulo="Na planilha e no WhatsApp">{t.hoje}</td>
+              <td data-rotulo="O que se perde">{t.perde}</td>
+              <td class="geo" data-rotulo="No GEO">
+                {t.geo}
+                <a href={t.link.href}>{t.link.texto}</a>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec sec-justa" aria-labelledby="h-dia">
+    <div class="wrap">
+      <div class="cab-s">
+        <h2 class="h2" id="h-dia">A mesma obra, nos dois jeitos.</h2>
+        <p class="lede">
+          Um exemplo com dados fictícios, os mesmos do resto do site: a obra 7000001, Jardim das Acácias, e a equipe FIC-02, do planejamento do ponto 14 à medição.
+        </p>
+      </div>
+      <ol class="pl-dia">
+        {DIA.map((d) => (
+          <li>
+            <div class="pl-quando"><b>{d.quando}</b><span>{d.tarefa}</span></div>
+            <div class="pl-a"><small>Na planilha e no WhatsApp, como costuma ser</small>{d.planilha}</div>
+            <div class="pl-b"><small>No GEO</small>{d.geo}</div>
+          </li>
+        ))}
+      </ol>
+      <p class="pl-dia-nota">
+        Dados fictícios. A coluna da planilha descreve a prática comum, não um cliente nem uma empresa específica.
+      </p>
+    </div>
+  </section>
+
+  <section class="sec sec-justa" aria-labelledby="h-basta">
+    <div class="wrap">
+      <div class="regra">
+        <span class="regra-rot">Quando a planilha basta</span>
+        <h2 id="h-basta">Uma pessoa só, uma mesa, poucas obras: a planilha pode bastar.</h2>
+        <p>
+          Se uma pessoa programa, mede e fala com a equipe, e a operação cabe numa mesa, a planilha pode servir por um tempo. O custo aparece quando a informação passa por várias mãos e alguém precisa provar o que foi feito: ao cliente, na medição, numa auditoria. Nessa hora, o ponto de partida deixa de ser a conversa e passa a ser o registro.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-justa" aria-labelledby="h-saida">
+    <div class="wrap">
+      <div class="cab-s">
+        <h2 class="h2" id="h-saida">Sair da planilha sem perder o que você tem.</h2>
+        <p class="lede">
+          A troca não começa do zero: os seus dados entram por planilha, e as primeiras obras rodam com o nosso time junto.
+        </p>
+      </div>
+      <div class="dif-g tres pl-saida">
+        <div>
+          <b>Os seus dados entram por planilha</b>
+          <p>Obras, carteira, orçamento previsto e usuários entram por importação, conferida linha a linha. Os erros aparecem antes de gravar.</p>
+        </div>
+        <div>
+          <b>O sistema fala a língua da empresa</b>
+          <p>Kits construtivos, contratos com o valor de cada serviço e perfis de acesso são configurados com você, no diagnóstico e na configuração.</p>
+        </div>
+        <div>
+          <b>As primeiras obras rodam acompanhadas</b>
+          <p>Os encarregados fazem um dia completo no app com uma obra da própria empresa, e a primeira medição é revisada junto com a sua equipe de medição.</p>
+        </div>
+      </div>
+      <p class="mais-l">
+        <a class="sub" href="/implantacao/">Como é a implantação</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="sec sec-justa" aria-labelledby="h-faq">
+    <div class="wrap g-5-7">
+      <div><h2 class="h2" id="h-faq">Perguntas sobre a troca da planilha pelo GEO</h2></div>
+      <div class="faq">
+        {FAQS.map((q) => (
+          <details>
+            <summary>
+              {q.p}
+              <i aria-hidden="true"></i>
+            </summary>
+            <p>{q.r}</p>
+            {q.link && <p><a class="sub" href={q.link.href}>{q.link.texto}</a></p>}
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTA
+    titulo="Leve a sua planilha para a demonstração."
+    descricao="Na demonstração, seguimos uma obra do PDF do projeto ao boletim de medição. Traga a planilha que você usa hoje e compare."
+  />
+</Base>
