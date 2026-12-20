@@ -24,13 +24,13 @@ export const GRUPOS_GLOSSARIO: GrupoGlossario[] = [
         termo: 'APR',
         definicao:
           'Análise Preliminar de Risco, feita pela equipe antes de executar: atividade, riscos, medidas de controle e assinaturas.',
-        href: '/blog/apr-no-tablet/',
+        href: '/blog/modelo-de-apr-rede-eletrica/',
       },
       {
         id: 't-as-built',
         termo: 'As Built',
         definicao: 'Registro de como a obra foi efetivamente construída, ponto a ponto.',
-        href: '/documentacao/',
+        href: '/blog/as-built-obra-de-rede-eletrica/',
       },
     ],
   },
@@ -47,7 +47,7 @@ export const GRUPOS_GLOSSARIO: GrupoGlossario[] = [
         termo: 'Boletim de medição',
         definicao:
           'Relatório que lista os serviços concluídos num período, com quantidade e valor, para a empreiteira cobrar da contratante. É o resultado da medição.',
-        href: '/medicao/',
+        href: '/blog/boletim-de-medicao-de-obra/',
       },
       {
         id: 't-book-de-fotos',
@@ -125,6 +125,7 @@ export const GRUPOS_GLOSSARIO: GrupoGlossario[] = [
         termo: 'Empreiteira',
         definicao:
           'Empresa contratada para executar uma obra ou parte dela, com equipe e meios próprios. No setor elétrico, é a que constrói e mantém rede de distribuição para a concessionária.',
+        href: '/blog/contrato-de-empreitada-obra-de-rede/',
       },
       {
         id: 't-equipe-e-encarregado',
@@ -132,11 +133,25 @@ export const GRUPOS_GLOSSARIO: GrupoGlossario[] = [
         definicao: 'Grupo de eletricistas com um veículo. O encarregado lidera a equipe e usa o app.',
       },
       {
+        id: 't-estorno',
+        termo: 'Estorno',
+        definicao:
+          'Desfaz uma medição já gerada, sempre com justificativa. Os serviços voltam para uma nova medição, e a anterior continua no histórico.',
+        href: '/ajuda/gerar-medicao/',
+      },
+      {
         id: 't-etapas',
         termo: 'Etapas',
         definicao:
           'O que a Bússola mostra em cada resposta: o que ela consultou e quanto tempo levou. Enquanto trabalha, mostra o que está fazendo, como "Consultando obras…".',
         href: '/bussola/',
+      },
+      {
+        id: 't-execucao-avulsa',
+        termo: 'Execução avulsa',
+        definicao:
+          'Apontamento de uma obra que não está na agenda da equipe, com o motivo escolhido no app. O que for apontado vai para a medição.',
+        href: '/ajuda/execucao-avulsa/',
       },
     ],
   },
@@ -154,6 +169,20 @@ export const GRUPOS_GLOSSARIO: GrupoGlossario[] = [
     letra: 'G',
     termos: [
       {
+        id: 't-geo',
+        termo: 'GEO',
+        definicao:
+          'O sistema de gestão de obras de rede elétrica da georedes: o escritório trabalha na web e a equipe, no app de campo. Não confundir com GEO, sigla de Generative Engine Optimization.',
+        href: '/sobre/',
+      },
+      {
+        id: 't-georedes',
+        termo: 'georedes',
+        definicao:
+          'A empresa que faz o GEO. Não é o Laboratório GeoRedes da UnB, o GeoRede (saneamento) nem a GeoReDUS (dados urbanos).',
+        href: '/sobre/',
+      },
+      {
         id: 't-glosa',
         termo: 'Glosa',
         definicao:
@@ -170,6 +199,7 @@ export const GRUPOS_GLOSSARIO: GrupoGlossario[] = [
         termo: 'Homem-hora (HH)',
         definicao:
           'Unidade de esforço de trabalho: uma pessoa trabalhando por uma hora. Multiplicando o número de pessoas pelas horas trabalhadas, ajuda a calcular o custo e a produtividade de uma equipe.',
+        href: '/modelos/calculadora-homem-hora/',
       },
     ],
   },
@@ -199,11 +229,13 @@ export const GRUPOS_GLOSSARIO: GrupoGlossario[] = [
         termo: 'Linha morta',
         definicao:
           'Trabalho com a rede desenergizada. Depois do desligamento, a rede é bloqueada e aterrada antes de a equipe executar o serviço.',
+        href: '/blog/linha-viva-e-linha-morta/',
       },
       {
         id: 't-linha-viva',
         termo: 'Linha viva',
         definicao: 'Trabalho com a rede energizada, feito por equipes e técnicas específicas.',
+        href: '/blog/linha-viva-e-linha-morta/',
       },
     ],
   },
@@ -227,6 +259,7 @@ export const GRUPOS_GLOSSARIO: GrupoGlossario[] = [
         termo: 'NR-10',
         definicao:
           'Norma Regulamentadora 10, de segurança em instalações e serviços em eletricidade. Trata de medidas de controle, procedimentos de trabalho e capacitação de quem atua na rede.',
+        href: '/blog/nr-10-obra-de-rede-de-distribuicao/',
       },
     ],
   },
@@ -255,6 +288,7 @@ export const GRUPOS_GLOSSARIO: GrupoGlossario[] = [
         termo: 'Permissão de trabalho',
         definicao:
           'Autorização formal, dada antes de um serviço de risco, que diz o que será feito, onde, por quem e em que condições de segurança. A equipe só começa depois que ela é emitida.',
+        href: '/blog/nr-10-obra-de-rede-de-distribuicao/',
       },
       {
         id: 't-plano',
@@ -297,19 +331,27 @@ export const GRUPOS_GLOSSARIO: GrupoGlossario[] = [
         termo: 'RDO',
         definicao:
           'Relatório diário de obra: o registro do que aconteceu na obra no dia, com obras, pontos feitos, ocorrências e pendências. No GEO, o app entrega o relatório do dia já montado.',
-        href: '/ajuda/fechar-o-dia/',
+        href: '/modelos/rdo/',
       },
       {
         id: 't-rede-de-distribuicao',
         termo: 'Rede de distribuição',
         definicao:
           'A parte da rede elétrica que leva a energia das subestações até casas, comércio e indústrias: postes, cabos, transformadores e chaves. É onde as empreiteiras que usam o GEO constroem e mantêm.',
+        href: '/blog/etapas-da-obra-de-rede-de-distribuicao/',
       },
     ],
   },
   {
     letra: 'S',
     termos: [
+      {
+        id: 't-sincronismo',
+        termo: 'Sincronismo',
+        definicao:
+          'O envio, ao servidor, do que a equipe lançou no app sem sinal: uma vez só, na ordem e com a hora em que foi feito. O que o servidor recusa aparece na tela de Sincronismo, com o motivo e o reenvio.',
+        href: '/ajuda/registro-recusado-no-sincronismo/',
+      },
       {
         id: 't-sla',
         termo: 'SLA',
@@ -326,6 +368,7 @@ export const GRUPOS_GLOSSARIO: GrupoGlossario[] = [
         termo: 'Subempreitada',
         definicao:
           'Contratação de outra empresa para executar parte de uma obra já empreitada. A empreiteira original segue respondendo pela obra perante a contratante.',
+        href: '/blog/contrato-de-empreitada-obra-de-rede/',
       },
     ],
   },

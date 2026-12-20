@@ -1,6 +1,6 @@
 # georedes (GEO)
 
-> O GEO organiza as obras de rede elétrica das prestadoras que constroem e mantêm redes de distribuição de energia, do projeto em PDF ao boletim de medição. O escritório planeja, programa, revisa fotos e acompanha todas as áreas no mesmo sistema; as equipes executam e registram no app de campo, mesmo sem sinal.
+> O GEO, da georedes, é o sistema de gestão de obras de rede elétrica para empreiteiras e prestadoras que constroem e mantêm redes de distribuição. O escritório planeja, programa, revisa fotos e mede no mesmo sistema; as equipes executam e registram no app de campo, mesmo sem sinal.
 
 Cada empresa cliente recebe uma instalação dedicada do GEO, configurada com seus contratos, kits construtivos, perfis de acesso e checklists. O sistema reúne dez áreas no mesmo login, o app de campo para tablet e celular (Android e iPhone, instalado pelo navegador) e a Bússola, assistente de IA que consulta os dados permitidos pelo perfil da pessoa e só grava depois da confirmação.
 
@@ -14,7 +14,7 @@ A versão consolidada com o texto completo das páginas de conteúdo (blog, cent
 - [Sobre a georedes e o GEO](https://georedes.com.br/sobre/): Quem faz o GEO, dados da empresa e o que não confundir com ele (Laboratório GeoRedes da UnB, GeoRede, GeoReDUS, GEOBRA).
 - [Para quem é](https://georedes.com.br/para-quem-e/): O que cada área da prestadora de redes elétricas faz no GEO.
 - [Implantação](https://georedes.com.br/implantacao/): Diagnóstico, configuração com kits e contratos, importação por planilha, treinamento e operação acompanhada.
-- [Segurança e dados](https://georedes.com.br/seguranca-e-dados/): Instalação dedicada por empresa, acesso por perfil, Bússola com confirmação, sincronismo sem perda e histórico de ações.
+- [Segurança e dados](https://georedes.com.br/seguranca-e-dados/): Instalação dedicada por empresa, acesso por perfil, Bússola com confirmação, sincronismo com reenvio e histórico de ações.
 - [GEO x GPM](https://georedes.com.br/geo-vs-gpm/): Comparativo entre o GEO e o GPM: programação e evidências por poste, Bússola para quem programa, app guiado sem sinal, implantação sem custo e ambiente próprio por empresa, a partir do site público do GPM.
 - [Software de gestão de obras de rede elétrica](https://georedes.com.br/software-gestao-de-obras-eletricas/): O GEO como software de gestão de obras de rede elétrica para empreiteiras, do projeto à medição, com perguntas frequentes.
 - [GEO x planilha e WhatsApp](https://georedes.com.br/geo-vs-planilha/): Comparação tarefa a tarefa entre a obra tocada em planilha e WhatsApp e a obra no GEO.
@@ -52,6 +52,7 @@ A versão consolidada com o texto completo das páginas de conteúdo (blog, cent
 ## Blog
 
 - [Blog do GEO](https://georedes.com.br/blog/): Artigos do time de produto sobre a obra de rede elétrica, do projeto à medição.
+- [Feed RSS do blog](https://georedes.com.br/blog/rss.xml): Artigos novos do blog, em RSS.
 - [A Bússola lê os pontos numerados do projeto](https://georedes.com.br/blog/bussola-le-o-projeto/): Leitura dos pontos numerados do PDF no planejamento com revisão e confirmação antes de gravar.
 - [Monte um resumo semanal de desvios por e-mail, sem programar](https://georedes.com.br/blog/automacao-resumo-de-desvios/): Passo a passo no editor visual de Automações com resumo pela Bússola.
 - [O Boletim das Equipes: a foto do dia da operação](https://georedes.com.br/blog/boletim-das-equipes/): Situação de cada equipe agora, meta do dia, APR pendente e turnos abertos.
