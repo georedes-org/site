@@ -17,7 +17,7 @@ for (const nome of nomes) {
   const fragmento = await (await fetch(`${base}/telas/${nome}.html`)).text();
   const p = await b.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 1.5, reducedMotion: 'reduce' });
   await p.goto(`${base}/plataforma/`, { waitUntil: 'load' });
-  await p.evaluate(({ html, w, h }) => {
+  await p.evaluate(({ html, w, h }: { html: string; w: number; h: number }) => {
     document.body.className = '';
     document.body.style.cssText = 'margin:0;background:#fff';
     document.body.innerHTML = `<div style="width:${w}px;height:${h}px;overflow:hidden">${html}</div>`;
