@@ -2,12 +2,11 @@
 import Logo from './Logo.astro';
 import { STATUS_ATIVO } from '../data/status';
 
-// Dados legais: preencher com os do contrato social. Enquanto vazios, a linha não aparece em produção;
+import { EMPRESA, MOSTRAR_PENDENTES as mostrarPendentes, TEM_IDENTIDADE as temIdentidade } from '../data/empresa';
+// Dados legais vêm de src/data/empresa.ts. Enquanto vazios, a linha não aparece em produção;
 // num build de revisão (PUBLIC_MOSTRAR_PENDENTES=1) ela aparece com os espaços marcados.
-const RAZAO_SOCIAL = '';
-const CNPJ = '';
-const mostrarPendentes = import.meta.env.PUBLIC_MOSTRAR_PENDENTES === '1';
-const temIdentidade = RAZAO_SOCIAL !== '' && CNPJ !== '';
+const RAZAO_SOCIAL = EMPRESA.razaoSocial;
+const CNPJ = EMPRESA.cnpj;
 ---
 
 <footer class="rodape">

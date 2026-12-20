@@ -2,9 +2,20 @@
 import Base from '../layouts/Base.astro';
 import Migalha from '../components/Migalha.astro';
 import CTA from '../components/CTA.astro';
+import { EMPRESA, PESSOAS, MOSTRAR_PENDENTES } from '../data/empresa';
 
-// Tudo o que aparece como <span class="ph"> é espaço reservado para material da equipe.
+// Dados vazios em src/data/empresa.ts não aparecem em produção. Num build de revisão
+// (PUBLIC_MOSTRAR_PENDENTES=1) viram <span class="ph">, espaço reservado para material da equipe.
 // Antes de publicar: `grep -r "material da equipe" dist` precisa voltar vazio.
+
+const dadosLegais = [
+  { rotulo: 'Razão social', valor: EMPRESA.razaoSocial, falta: 'razão social' },
+  { rotulo: 'CNPJ', valor: EMPRESA.cnpj, falta: 'CNPJ' },
+  { rotulo: 'Sede', valor: EMPRESA.sede, falta: 'cidade, estado e endereço' },
+  { rotulo: 'Começou em', valor: EMPRESA.inicio, falta: 'ano' },
+].filter((d) => d.valor !== '' || MOSTRAR_PENDENTES);
+const contatoDireto = [EMPRESA.email, EMPRESA.telefone].filter(Boolean).join(' · ');
+const mostrarPessoas = PESSOAS.length > 0 || MOSTRAR_PENDENTES;
 
 const descricaoCurta =
   'O GEO é o sistema de gestão de obras de rede elétrica da georedes, para empreiteiras e prestadoras que constroem e mantêm rede de distribuição.';
@@ -104,33 +115,25 @@ const parecidos = [
         <div class="sobre-card sobre-legal">
         <p class="sobre-rot">Dados da empresa</p>
         <dl class="sobre-lista">
-          <div>
-            <dt>Razão social</dt>
-            <dd><span class="ph">material da equipe: razão social</span></dd>
-          </div>
-          <div>
-            <dt>CNPJ</dt>
-            <dd><span class="ph">material da equipe: CNPJ</span></dd>
-          </div>
-          <div>
-            <dt>Sede</dt>
-            <dd><span class="ph">material da equipe: cidade, estado e endereço</span></dd>
-          </div>
-          <div>
-            <dt>Começou em</dt>
-            <dd><span class="ph">material da equipe: ano</span></dd>
-          </div>
+          {dadosLegais.map((d) => (
+            <div>
+              <dt>{d.rotulo}</dt>
+              <dd>{d.valor || <span class="ph">material da equipe: {d.falta}</span>}</dd>
+            </div>
+          ))}
           <div>
             <dt>Contato</dt>
             <dd>
               <a class="sub" href="/contato/">Formulário de contato</a>
-              <span class="ph">material da equipe: e-mail e telefone</span>
+              {contatoDireto && <span>{contatoDireto}</span>}
+              {!contatoDireto && MOSTRAR_PENDENTES && <span class="ph">material da equipe: e-mail e telefone</span>}
             </dd>
           </div>
           <div>
             <dt>Encarregado de dados</dt>
             <dd>
-              <span class="ph">material da equipe: nome e e-mail</span>
+              {EMPRESA.encarregado && <span>{EMPRESA.encarregado}</span>}
+              {!EMPRESA.encarregado && MOSTRAR_PENDENTES && <span class="ph">material da equipe: nome e e-mail</span>}
               <a class="sub" href="/privacidade/">Política de privacidade</a>
             </dd>
           </div>
@@ -163,26 +166,37 @@ const parecidos = [
     </div>
   </section>
 
+  {mostrarPessoas && (
   <section class="sec sec-justa" aria-labelledby="h-quem">
     <div class="wrap">
       <div class="sobre-quem-cab">
         <h2 class="h2" id="h-quem">Quem faz o GEO</h2>
         <p class="lede">
-          Quem responde pelo produto e pela implantação. <span class="ph">material da equipe: uma frase sobre a trajetória no setor elétrico</span>
+          Quem responde pelo produto e pela implantação. {EMPRESA.trajetoria || <span class="ph">material da equipe: uma frase sobre a trajetória no setor elétrico</span>}
         </p>
       </div>
       <ul class="sobre-pessoas">
-        {[1, 2, 3].map(() => (
-          <li>
-            <span class="ph-foto" aria-hidden="true"></span>
-            <b><span class="ph">material da equipe: nome e cargo</span></b>
-            <span><span class="ph">material da equipe: trajetória em duas linhas</span></span>
-            <span><span class="ph">material da equipe: link do LinkedIn</span></span>
-          </li>
-        ))}
+        {PESSOAS.length > 0
+          ? PESSOAS.map((p) => (
+              <li>
+                {p.foto ? <img src={p.foto} alt="" width="72" height="72" loading="lazy" /> : <span class="ph-foto" aria-hidden="true"></span>}
+                <b>{p.nome}, {p.cargo}</b>
+                <span>{p.trajetoria}</span>
+                {p.linkedin && <a class="sub" href={p.linkedin} rel="me noopener">LinkedIn</a>}
+              </li>
+            ))
+          : [1, 2, 3].map(() => (
+              <li>
+                <span class="ph-foto" aria-hidden="true"></span>
+                <b><span class="ph">material da equipe: nome e cargo</span></b>
+                <span><span class="ph">material da equipe: trajetória em duas linhas</span></span>
+                <span><span class="ph">material da equipe: link do LinkedIn</span></span>
+              </li>
+            ))}
       </ul>
     </div>
   </section>
+  )}
 
   <CTA titulo="Quer conhecer o GEO por dentro?" />
 </Base>
