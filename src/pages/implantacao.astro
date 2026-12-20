@@ -1,4 +1,5 @@
 ---
+import { IMPLANTACAO, MOSTRAR_PENDENTES } from '../data/empresa';
 import Base from '../layouts/Base.astro';
 import Migalha from '../components/Migalha.astro';
 import CTA from '../components/CTA.astro';
@@ -70,16 +71,18 @@ const faqJsonLd = {
       <dl class="imp-fatos">
         <div>
           <dt>Quanto tempo leva</dt>
-          <dd><span class="vaga-txt">[material da equipe: prazo típico em semanas, por porte da operação]</span> O prazo fica combinado no diagnóstico, antes de começar.</dd>
+          <dd>{IMPLANTACAO.prazoTipico && <>{IMPLANTACAO.prazoTipico} </>}{!IMPLANTACAO.prazoTipico && MOSTRAR_PENDENTES && <><span class="vaga-txt">[material da equipe: prazo típico em semanas, por porte da operação]</span> </>}O prazo fica combinado no diagnóstico, antes de começar.</dd>
         </div>
         <div>
           <dt>Quanto custa</dt>
           <dd>A implantação é sem custo. Ajustes para a sua operação entram sem custo adicional na maioria dos casos.</dd>
         </div>
+        {(IMPLANTACAO.esforcoCliente || MOSTRAR_PENDENTES) && (
         <div>
           <dt>O que pedimos da sua equipe</dt>
-          <dd><span class="vaga-txt">[material da equipe: horas do escritório e dos encarregados no diagnóstico e no treinamento]</span></dd>
+          <dd>{IMPLANTACAO.esforcoCliente || <span class="vaga-txt">[material da equipe: horas do escritório e dos encarregados no diagnóstico e no treinamento]</span>}</dd>
         </div>
+        )}
       </dl>
       <ol class="etapas-imp">
         <li>

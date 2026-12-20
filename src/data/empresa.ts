@@ -36,3 +36,9 @@ export const FORMULARIO = {
 };
 
 export const CONTATO_DIRETO = [EMPRESA.email, EMPRESA.telefone].filter(Boolean).join(' ou ');
+
+// Implantação (D10): prazo típico e esforço pedido ao cliente. Vazio não aparece em produção.
+export const IMPLANTACAO = {
+  prazoTipico: '',
+  esforcoCliente: '',
+};
