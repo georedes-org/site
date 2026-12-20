@@ -3,7 +3,7 @@ import { getCollection, render, type CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Migalha from '../../components/Migalha.astro';
 import CorpoArtigo from '../../components/CorpoArtigo.astro';
-import { formatarDataBr } from '../../data/navegacao';
+import Autoria from '../../components/Autoria.astro';
 import { ordenarAjuda } from '../../data/conteudo';
 
 export async function getStaticPaths() {
@@ -31,13 +31,15 @@ const relacionados = todos
 const siteUrl = Astro.site ?? new URL('https://georedes.com.br');
 const canonicalUrl = new URL(`/ajuda/${artigo.id}/`, siteUrl).toString();
 
+const autorPessoa = artigo.data.autorPessoa;
+
 const techArticleSchema = {
   '@context': 'https://schema.org',
   '@type': 'TechArticle',
   headline: artigo.data.title,
   description: artigo.data.description,
   datePublished: artigo.data.date,
-  dateModified: artigo.data.date,
+  dateModified: artigo.data.atualizado ?? artigo.data.date,
   inLanguage: 'pt-BR',
   mainEntityOfPage: {
     '@type': 'WebPage',
@@ -46,11 +48,29 @@ const techArticleSchema = {
   url: canonicalUrl,
   image: 'https://georedes.com.br/og-georedes.png',
   articleSection: artigo.data.categoria,
-  author: {
-    '@type': 'Organization',
-    name: artigo.data.autor,
-    url: 'https://georedes.com.br/',
-  },
+  author: autorPessoa
+    ? {
+        '@type': 'Person',
+        name: autorPessoa.nome,
+        jobTitle: autorPessoa.cargo,
+        ...(autorPessoa.url ? { url: autorPessoa.url } : {}),
+        worksFor: { '@id': 'https://georedes.com.br/#organizacao' },
+      }
+    : {
+        '@type': 'Organization',
+        name: artigo.data.autor,
+        url: 'https://georedes.com.br/',
+      },
+  ...(artigo.data.revisor
+    ? {
+        reviewedBy: {
+          '@type': 'Person',
+          name: artigo.data.revisor.nome,
+          jobTitle: artigo.data.revisor.cargo,
+          ...(artigo.data.revisor.url ? { url: artigo.data.revisor.url } : {}),
+        },
+      }
+    : {}),
   publisher: {
     '@type': 'Organization',
     name: 'georedes',
@@ -77,17 +97,19 @@ const techArticleSchema = {
         <Migalha
           itens={[
             { rotulo: 'Central de ajuda', href: '/ajuda/' },
-            { rotulo: artigo.data.categoria },
+            { rotulo: artigo.data.title },
           ]}
         />
         <h1>{artigo.data.title}</h1>
         <p class="lede">{artigo.data.resumo}</p>
-        <div class="art-meta">
-          <span>{artigo.data.onde}</span>
-          <span>
-            Atualizado em <time datetime={artigo.data.date}>{formatarDataBr(artigo.data.date)}</time>
-          </span>
-        </div>
+        <Autoria
+          autor={artigo.data.autor}
+          autorPessoa={artigo.data.autorPessoa}
+          revisor={artigo.data.revisor}
+          data={artigo.data.date}
+          atualizado={artigo.data.atualizado}
+          onde={artigo.data.onde}
+        />
       </div>
     </header>
 

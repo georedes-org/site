@@ -8,10 +8,11 @@
 .g-6-6 { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
 
 /* Cabecalho de pagina */
-.migalha { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 14px; color: var(--tinta-3); }
+.migalha { display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; min-width: 0; font-size: 14px; color: var(--tinta-3); }
+.migalha > a, .migalha > .sep { flex: none; }
 .migalha a:hover { color: var(--tinta); }
 .migalha .sep { color: #C4C8C2; }
-.migalha [aria-current] { color: var(--tinta-2); }
+.migalha [aria-current] { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--tinta-2); }
 /* Sem a categoria entre os dois (artigos de ajuda), o titulo ficava colado na migalha (o JSON-LD da migalha fica entre os dois) */
 .ajuda-art .art-cab h1 { margin-top: 28px; }
 @media (max-width: 960px), (hover: none) {
@@ -129,10 +130,20 @@ ul.ok li::before { content: ""; position: absolute; left: 0; top: 4px; width: 17
 .art-cat::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ambar); }
 .art-cab h1 { margin: 0; font: var(--peso-t) clamp(36px, 4.2vw, 58px)/1.06 var(--display); letter-spacing: var(--track-t); }
 .art-cab .lede { font-size: 19px; max-width: 60ch; }
-.art-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; margin-top: 28px; font-size: 14.5px; color: var(--tinta-3); }
-.art-meta .autor { display: inline-flex; align-items: center; gap: 10px; color: var(--tinta); font-weight: 500; }
-.art-meta .av { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--tinta); color: #fff; }
-.art-meta .av svg { width: 17px; height: 17px; }
+.art-meta { display: grid; gap: 14px; margin-top: 28px; font-size: 14.5px; color: var(--tinta-3); }
+.art-pessoas { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 36px; }
+.art-meta .autor { display: inline-flex; align-items: center; gap: 12px; color: var(--tinta); }
+.art-meta .av { width: 40px; height: 40px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--tinta); color: #fff; }
+.art-meta .av svg { width: 22px; height: 22px; }
+.art-meta .av-ini { font: 600 13.5px/1 var(--sans); letter-spacing: 0.02em; }
+.art-meta .autor-txt { display: grid; gap: 1px; line-height: 1.35; }
+.art-meta .autor-txt small { font-size: 12.5px; color: var(--tinta-3); }
+.art-meta .autor-txt b, .art-meta .autor-txt a { font-weight: 600; font-size: 15.5px; color: var(--tinta); }
+.art-meta .autor-txt a { text-decoration: underline; text-decoration-color: rgba(16, 21, 18, 0.3); text-underline-offset: 3px; }
+.art-meta .autor-txt em { font-style: normal; font-size: 13.5px; color: var(--tinta-3); }
+.art-datas em { font-style: normal; }
+.art-datas { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 22px; margin: 0; }
+.art-onde { padding: 2px 10px; border-radius: 999px; background: var(--fundo-2); box-shadow: inset 0 0 0 1px var(--linha); font-size: 13px; color: var(--tinta-2); }
 .art-capa { margin-bottom: 64px; }
 .art-g { display: grid; grid-template-columns: 220px minmax(0, 680px) 240px; justify-content: space-between; gap: 48px; align-items: start; padding-bottom: 96px; }
 .art-indice, .art-lado { position: sticky; top: 100px; transition: opacity 0.2s, visibility 0.2s; }

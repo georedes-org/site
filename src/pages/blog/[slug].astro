@@ -2,7 +2,7 @@
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Migalha from '../../components/Migalha.astro';
-import Logo from '../../components/Logo.astro';
+import Autoria from '../../components/Autoria.astro';
 import Tela from '../../components/Tela.astro';
 import CTA from '../../components/CTA.astro';
 import CartaoPost from '../../components/CartaoPost.astro';
@@ -36,13 +36,15 @@ const relacionados = [
 const siteUrl = Astro.site ?? new URL('https://georedes.com.br');
 const canonicalUrl = new URL(`/blog/${post.id}/`, siteUrl).toString();
 
+const autorPessoa = post.data.autorPessoa;
+
 const blogPostingSchema = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
   headline: post.data.title,
   description: post.data.description,
   datePublished: post.data.date,
-  dateModified: post.data.date,
+  dateModified: post.data.atualizado ?? post.data.date,
   inLanguage: 'pt-BR',
   mainEntityOfPage: {
     '@type': 'WebPage',
@@ -51,11 +53,29 @@ const blogPostingSchema = {
   url: canonicalUrl,
   image: 'https://georedes.com.br/og-georedes.png',
   articleSection: post.data.categoria,
-  author: {
-    '@type': 'Organization',
-    name: post.data.autor,
-    url: 'https://georedes.com.br/',
-  },
+  author: autorPessoa
+    ? {
+        '@type': 'Person',
+        name: autorPessoa.nome,
+        jobTitle: autorPessoa.cargo,
+        ...(autorPessoa.url ? { url: autorPessoa.url } : {}),
+        worksFor: { '@id': 'https://georedes.com.br/#organizacao' },
+      }
+    : {
+        '@type': 'Organization',
+        name: post.data.autor,
+        url: 'https://georedes.com.br/',
+      },
+  ...(post.data.revisor
+    ? {
+        reviewedBy: {
+          '@type': 'Person',
+          name: post.data.revisor.nome,
+          jobTitle: post.data.revisor.cargo,
+          ...(post.data.revisor.url ? { url: post.data.revisor.url } : {}),
+        },
+      }
+    : {}),
   publisher: {
     '@type': 'Organization',
     name: 'georedes',
@@ -79,20 +99,18 @@ const blogPostingSchema = {
   <article class="art">
     <header class="art-cab">
       <div class="wrap estreita">
-        <Migalha itens={[{ rotulo: 'Blog', href: '/blog/' }, { rotulo: post.data.categoria }]} />
+        <Migalha itens={[{ rotulo: 'Blog', href: '/blog/' }, { rotulo: post.data.title }]} />
         <p class="art-cat">{post.data.categoria}</p>
         <h1>{post.data.title}</h1>
         <p class="lede">{post.data.resumo}</p>
-        <div class="art-meta">
-          <span class="autor">
-            <span class="av">
-              <Logo somenteSimbolo maskId="geo-marca-mascara-autor" />
-            </span>
-            {post.data.autor}
-          </span>
-          <time datetime={post.data.date}>{formatarDataBr(post.data.date)}</time>
-          <span>{post.data.leitura} min de leitura</span>
-        </div>
+        <Autoria
+          autor={post.data.autor}
+          autorPessoa={post.data.autorPessoa}
+          revisor={post.data.revisor}
+          data={post.data.date}
+          atualizado={post.data.atualizado}
+          leitura={post.data.leitura}
+        />
       </div>
     </header>
 

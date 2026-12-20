@@ -1,0 +1,87 @@
+---
+import Logo from './Logo.astro';
+import { formatarDataBr } from '../data/navegacao';
+
+export interface Pessoa {
+  nome: string;
+  cargo: string;
+  url?: string;
+}
+
+interface Props {
+  autor: string;
+  autorPessoa?: Pessoa;
+  revisor?: Pessoa;
+  data: string;
+  atualizado?: string;
+  leitura?: number;
+  onde?: string;
+  maskId?: string;
+}
+
+const { autor, autorPessoa, revisor, data, atualizado, leitura, onde, maskId = 'geo-marca-mascara-autor' } = Astro.props;
+
+// Build de revisão (PUBLIC_MOSTRAR_PENDENTES=1): marca no lugar o que ainda falta da equipe.
+// Na build de produção não aparece nenhum espaço marcado: sem dado, o texto cai para o "Time de produto".
+const pendentes = import.meta.env.PUBLIC_MOSTRAR_PENDENTES === '1';
+const mudou = atualizado && atualizado !== data;
+const iniciais = (nome: string) =>
+  nome
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((p) => p[0])
+    .join('')
+    .toUpperCase();
+---
+
+<div class="art-meta">
+  <div class="art-pessoas">
+    <span class="autor">
+      {autorPessoa ? (
+        <span class="av av-ini" aria-hidden="true">{iniciais(autorPessoa.nome)}</span>
+      ) : (
+        <span class="av" aria-hidden="true"><Logo somenteSimbolo maskId={maskId} /></span>
+      )}
+      <span class="autor-txt">
+        <small>Por</small>
+        {autorPessoa ? (
+          <>
+            {autorPessoa.url ? <a href={autorPessoa.url} rel="author">{autorPessoa.nome}</a> : <b>{autorPessoa.nome}</b>}
+            <em>{autorPessoa.cargo}</em>
+          </>
+        ) : (
+          <>
+            <b>{autor}</b>
+            {pendentes && <em class="ph">material da equipe: nome e cargo de quem escreveu</em>}
+          </>
+        )}
+      </span>
+    </span>
+    {(revisor || pendentes) && (
+      <span class="autor autor-rev">
+        <span class="autor-txt">
+          <small>Revisado por</small>
+          {revisor ? (
+            <>
+              {revisor.url ? <a href={revisor.url}>{revisor.nome}</a> : <b>{revisor.nome}</b>}
+              <em>{revisor.cargo}</em>
+            </>
+          ) : (
+            <em class="ph">material da equipe: nome e cargo de quem revisou</em>
+          )}
+        </span>
+      </span>
+    )}
+  </div>
+  <p class="art-datas">
+    {onde && <span class="art-onde">{onde}</span>}
+    <span>Publicado em <time datetime={data}>{formatarDataBr(data)}</time></span>
+    {mudou ? (
+      <span>Atualizado em <time datetime={atualizado}>{formatarDataBr(atualizado!)}</time></span>
+    ) : (
+      pendentes && <span>Atualizado em <em class="ph">material da equipe: data da última revisão</em></span>
+    )}
+    {leitura && <span>{leitura} min de leitura</span>}
+  </p>
+</div>
