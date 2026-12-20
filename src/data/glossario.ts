@@ -43,6 +43,13 @@ export const GRUPOS_GLOSSARIO: GrupoGlossario[] = [
         definicao: 'Unidade física de onde as equipes saem: pátio, almoxarifado, escritório regional.',
       },
       {
+        id: 't-boletim-de-medicao',
+        termo: 'Boletim de medição',
+        definicao:
+          'Relatório que lista os serviços concluídos num período, com quantidade e valor, para a empreiteira cobrar da contratante. É o resultado da medição.',
+        href: '/medicao/',
+      },
+      {
         id: 't-book-de-fotos',
         termo: 'Book de fotos',
         definicao:
@@ -61,6 +68,13 @@ export const GRUPOS_GLOSSARIO: GrupoGlossario[] = [
   {
     letra: 'C',
     termos: [
+      {
+        id: 't-cartao-de-confirmacao',
+        termo: 'Cartão de confirmação',
+        definicao:
+          'O cartão que a Bússola mostra antes de gravar qualquer mudança, com o que vai acontecer, campo a campo. Os botões são Cancelar, Ajustar e Confirmar e criar, e nada é gravado até a pessoa confirmar.',
+        href: '/bussola/',
+      },
       {
         id: 't-carteira',
         termo: 'Carteira',
@@ -107,9 +121,22 @@ export const GRUPOS_GLOSSARIO: GrupoGlossario[] = [
     letra: 'E',
     termos: [
       {
+        id: 't-empreiteira',
+        termo: 'Empreiteira',
+        definicao:
+          'Empresa contratada para executar uma obra ou parte dela, com equipe e meios próprios. No setor elétrico, é a que constrói e mantém rede de distribuição para a concessionária.',
+      },
+      {
         id: 't-equipe-e-encarregado',
         termo: 'Equipe e encarregado',
         definicao: 'Grupo de eletricistas com um veículo. O encarregado lidera a equipe e usa o app.',
+      },
+      {
+        id: 't-etapas',
+        termo: 'Etapas',
+        definicao:
+          'O que a Bússola mostra em cada resposta: o que ela consultou e quanto tempo levou. Enquanto trabalha, mostra o que está fazendo, como "Consultando obras…".',
+        href: '/bussola/',
       },
     ],
   },
@@ -120,6 +147,29 @@ export const GRUPOS_GLOSSARIO: GrupoGlossario[] = [
         id: 't-fechamento',
         termo: 'Fechamento',
         definicao: 'Consolidado de planejado, executado e medido de uma ou várias obras.',
+      },
+    ],
+  },
+  {
+    letra: 'G',
+    termos: [
+      {
+        id: 't-glosa',
+        termo: 'Glosa',
+        definicao:
+          'Item da cobrança que a concessionária recusa ou desconta. Uma das causas é a falta de evidência, como a foto do ponto executado.',
+        href: '/blog/foto-com-carimbo/',
+      },
+    ],
+  },
+  {
+    letra: 'H',
+    termos: [
+      {
+        id: 't-homem-hora',
+        termo: 'Homem-hora (HH)',
+        definicao:
+          'Unidade de esforço de trabalho: uma pessoa trabalhando por uma hora. Multiplicando o número de pessoas pelas horas trabalhadas, ajuda a calcular o custo e a produtividade de uma equipe.',
       },
     ],
   },
@@ -145,6 +195,12 @@ export const GRUPOS_GLOSSARIO: GrupoGlossario[] = [
           'Marcação de pontos, vãos e kits sobre o projeto. Forma o previsto da obra.',
       },
       {
+        id: 't-linha-morta',
+        termo: 'Linha morta',
+        definicao:
+          'Trabalho com a rede desenergizada. Depois do desligamento, a rede é bloqueada e aterrada antes de a equipe executar o serviço.',
+      },
+      {
         id: 't-linha-viva',
         termo: 'Linha viva',
         definicao: 'Trabalho com a rede energizada, feito por equipes e técnicas específicas.',
@@ -160,6 +216,17 @@ export const GRUPOS_GLOSSARIO: GrupoGlossario[] = [
         definicao:
           'Levantamento dos serviços concluídos para cobrança, parcial ou por ciclo (competência).',
         href: '/medicao/',
+      },
+    ],
+  },
+  {
+    letra: 'N',
+    termos: [
+      {
+        id: 't-nr-10',
+        termo: 'NR-10',
+        definicao:
+          'Norma Regulamentadora 10, de segurança em instalações e serviços em eletricidade. Trata de medidas de controle, procedimentos de trabalho e capacitação de quem atua na rede.',
       },
     ],
   },
@@ -183,6 +250,19 @@ export const GRUPOS_GLOSSARIO: GrupoGlossario[] = [
   {
     letra: 'P',
     termos: [
+      {
+        id: 't-permissao-de-trabalho',
+        termo: 'Permissão de trabalho',
+        definicao:
+          'Autorização formal, dada antes de um serviço de risco, que diz o que será feito, onde, por quem e em que condições de segurança. A equipe só começa depois que ela é emitida.',
+      },
+      {
+        id: 't-plano',
+        termo: 'Plano',
+        definicao:
+          'Num pedido com várias gravações, a Bússola monta um plano em passos ("Passo 2 de 3") e abre um cartão de confirmação por vez. Cada gravação passa pela confirmação da pessoa.',
+        href: '/blog/pergunte-a-bussola-pedido-grande-vira-plano/',
+      },
       {
         id: 't-ponto',
         termo: 'Ponto',
@@ -210,6 +290,24 @@ export const GRUPOS_GLOSSARIO: GrupoGlossario[] = [
     ],
   },
   {
+    letra: 'R',
+    termos: [
+      {
+        id: 't-rdo',
+        termo: 'RDO',
+        definicao:
+          'Relatório diário de obra: o registro do que aconteceu na obra no dia, com obras, pontos feitos, ocorrências e pendências. No GEO, o app entrega o relatório do dia já montado.',
+        href: '/ajuda/fechar-o-dia/',
+      },
+      {
+        id: 't-rede-de-distribuicao',
+        termo: 'Rede de distribuição',
+        definicao:
+          'A parte da rede elétrica que leva a energia das subestações até casas, comércio e indústrias: postes, cabos, transformadores e chaves. É onde as empreiteiras que usam o GEO constroem e mantêm.',
+      },
+    ],
+  },
+  {
     letra: 'S',
     termos: [
       {
@@ -222,6 +320,12 @@ export const GRUPOS_GLOSSARIO: GrupoGlossario[] = [
         id: 't-sst',
         termo: 'SST',
         definicao: 'Saúde e Segurança do Trabalho.',
+      },
+      {
+        id: 't-subempreitada',
+        termo: 'Subempreitada',
+        definicao:
+          'Contratação de outra empresa para executar parte de uma obra já empreitada. A empreiteira original segue respondendo pela obra perante a contratante.',
       },
     ],
   },
