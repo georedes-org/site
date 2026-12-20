@@ -127,8 +127,8 @@ const parecidos = [
           <div>
             <dt>Encarregado de dados</dt>
             <dd>
-              {EMPRESA.encarregado && <span>{EMPRESA.encarregado}</span>}
-              {!EMPRESA.encarregado && MOSTRAR_PENDENTES && <span class="ph">material da equipe: nome e e-mail</span>}
+              {(EMPRESA.encarregado || EMPRESA.emailEncarregado) && <span>{[EMPRESA.encarregado, EMPRESA.emailEncarregado].filter(Boolean).join(' · ')}</span>}
+              {!(EMPRESA.encarregado || EMPRESA.emailEncarregado) && MOSTRAR_PENDENTES && <span class="ph">material da equipe: nome e e-mail</span>}
               <a class="sub" href="/privacidade/">Política de privacidade</a>
             </dd>
           </div>
