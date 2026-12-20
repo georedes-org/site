@@ -86,7 +86,7 @@
   .tb-mapa .quadra path { fill: none; stroke: var(--gf-g-300); stroke-width: 1; } .tb-mapa .quadra path.praca { fill: var(--gf-g-50); }
   .tb-mapa .lote { fill: none; stroke: var(--gf-g-200); stroke-width: .7; } .tb-mapa .edif { fill: var(--gf-g-50); stroke: var(--gf-g-200); stroke-width: .6; }
   .tb-mapa .via-borda { fill: none; stroke: var(--gf-g-300); stroke-linecap: round; stroke-linejoin: round; } .tb-mapa .via { fill: none; stroke: var(--gf-g-0); stroke-linecap: round; stroke-linejoin: round; }
-  .tb-mapa .base-osm, .tb-mapa .nivel, .tb-mapa .nivel-t, .tb-mapa .arvore, .tb-mapa .praca-in, .tb-mapa .canteiro, .tb-mapa .cota, .tb-mapa .atencao, .tb-mapa .eq-t, .tb-mapa #equipe, .tb-mapa .chamada, .tb-mapa .halo, .tb-mapa .rua, .tb-mapa .vao, .tb-mapa .num, .tb-mapa .trafo { display: none; }
+  .tb-mapa .base-osm, .tb-mapa .nivel, .tb-mapa .nivel-t, .tb-mapa .arvore, .tb-mapa .praca-in, .tb-mapa .canteiro, .tb-mapa .cota, .tb-mapa .atencao, .tb-mapa .eq-t, .tb-mapa .pr-equipe, .tb-mapa .chamada, .tb-mapa .halo, .tb-mapa .rua, .tb-mapa .vao, .tb-mapa .num, .tb-mapa .trafo { display: none; }
   .tb-mapa .rede-ex { fill: none; stroke: var(--gf-g-300); stroke-dasharray: 6 3; } .tb-mapa .poste-ex { fill: var(--gf-g-0); stroke: var(--gf-g-300); }
   .tb-mapa .rede { fill: none; stroke: var(--gf-g-900); stroke-width: 2.6; } .tb-mapa .rede-s { stroke-dasharray: 8 5; }
   /* pontos com as cores de situação do planejamento; o 14 é o do turno, em execução */
@@ -130,7 +130,7 @@
       <div class="tb-sinc"><svg class="gf-i gf-i--24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h.01"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/><path d="M5 12.859a10 10 0 0 1 5.17-2.69"/><path d="M19 12.859a10 10 0 0 0-2.007-1.523"/><path d="M2 8.82a15 15 0 0 1 4.177-2.643"/><path d="M22 8.82a15 15 0 0 0-11.288-3.764"/><path d="m2 2 20 20"/></svg><strong>Sem sinal desde 09:12</strong><p>3 registros guardados no tablet. Sobem sozinhos quando o sinal voltar.</p></div>
       <div class="tb-eu"><span class="gf-av gf-av--40 gf-av--5" title="Carlos Mendes">CM</span><span><b>Carlos</b><small>Encarregado</small></span></div>
     </aside>
-    <main class="tb-main">
+    <div class="tb-main">
       <div class="tb-corpo">
         <div class="tb-a">
           <div class="tb-cab"><div data-mh="1">Sexta, 20/11</div><p>2 obras, 5 pontos, caminhão RTX-4F21</p></div>
@@ -365,7 +365,7 @@
 <path class="trafo" d="M485.2 354.6 L494.2 370.6 L476.2 370.6 Z"/>
 <path class="chamada" d="M481.2 387.6 L485.2 370.6"/>
 <text class="cota" x="499.2" y="367.6">TR-1  75 kVA</text>
-<g id="postes">
+<g class="pr-postes">
 <g class="poste" data-s="c" data-n="1"><circle cx="-6.3" cy="441.0" r="6"/><path class="meia" d="M-6.3 435.0 A6 6 0 0 0 -6.3 447.0 Z"/></g>
 <g class="poste" data-s="c" data-n="2"><circle cx="55.3" cy="434.8" r="6"/><path class="meia" d="M55.3 428.8 A6 6 0 0 0 55.3 440.8 Z"/></g>
 <g class="poste" data-s="c" data-n="3"><circle cx="118.7" cy="428.3" r="6"/><path class="meia" d="M118.7 422.3 A6 6 0 0 0 118.7 434.3 Z"/></g>
@@ -425,7 +425,7 @@
 <text class="atencao at-x" x="367.1" y="157.8" text-anchor="start">Ponto 18 atrasado: programado até 18/11</text>
 <path class="chamada at-s" d="M730.2 388.7 L748.2 417.7 L762.2 417.7"/>
 <text class="atencao at-s" x="766.2" y="421.7" text-anchor="start">Ponto 13 sem kit</text>
-<g id="equipe" transform="translate(298.7 412.0)"><circle class="halo" r="16"/><circle class="eq" r="5"/></g>
+<g class="pr-equipe" transform="translate(298.7 412.0)"><circle class="halo" r="16"/><circle class="eq" r="5"/></g>
 <path class="chamada" d="M289.7 403.0 L264.7 368.0 L252.7 368.0"/>
 <text class="eq-t" x="248.7" y="372.0" text-anchor="end">Equipe FIC-02, em turno desde 07:12</text>
 <text class="base-osm" x="560" y="603" text-anchor="end">Base cartográfica: © colaboradores do OpenStreetMap</text><circle class="alvo14" cx="428.4" cy="334.4" r="15"/></svg><span class="rot">Você está aqui</span></div>
@@ -443,6 +443,6 @@
         <span class="tb-btn">Sem condição</span>
         <span class="tb-btn tb-btn--principal"><svg class="gf-i gf-i--24" viewBox="0 0 24 24" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>Apontar serviço no ponto 14</span>
       </div>
-    </main>
+    </div>
   </div></div>
 </div>

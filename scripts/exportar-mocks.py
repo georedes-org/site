@@ -95,7 +95,15 @@ def neutralizar_titulos_mock(texto: str) -> str:
     return "".join(partes)
 
 
-def expandir_mock(texto: str, prumo, prancha_svg: str) -> str:
+def carregar_ajustes():
+    """Ajustes de acessibilidade e HTML valido (scripts/ajustes-a11y.py, proposta P1-03)."""
+    spec = importlib.util.spec_from_file_location("ajustes_a11y", DESTINO / "scripts/ajustes-a11y.py")
+    modulo = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(modulo)
+    return modulo
+
+
+def expandir_mock(texto: str, prumo, prancha_svg: str, nome: str = "") -> str:
     texto = remover_inc_prumo(texto)
     for _ in range(8):
         novo = re.sub(
@@ -158,7 +166,7 @@ def expandir_mock(texto: str, prumo, prancha_svg: str) -> str:
         "const ajustar = () => { const w = caixa.clientWidth; if (w <= 0) return; const k = Math.min(1, w / 1160); esc.style.transform = `scale(${k})`; caixa.style.height = `${660 * k}px`; };\n    const secCv = tour.closest('[data-cv]');\n    let ativo = !(secCv && 'oncontentvisibilityautostatechange' in window);\n    if (!ativo) {\n      secCv.addEventListener('contentvisibilityautostatechange', (ev) => { ativo = !ev.skipped; if (ativo) ajustar(); });\n    } else {\n      ajustar();\n    }\n    addEventListener('resize', () => { if (ativo) ajustar(); });\n    new ResizeObserver(() => { if (ativo) ajustar(); }).observe(caixa);",
     )
 
-    return texto
+    return carregar_ajustes().ajustar(texto, nome)
 
 
 def conferir_mock(nome: str, texto: str) -> None:
@@ -198,6 +206,7 @@ def exportar_prumo_css() -> pathlib.Path:
         "/* Gerado por scripts/exportar-mocks.py a partir de direcao/src/parts/prumo.css.\n"
         "   Carregado apenas nas paginas que renderizam mocks do produto. */\n"
     )
+    css = carregar_ajustes().ajustar_css(css)
     destino = DESTINO / "src/styles/prumo.css"
     destino.parent.mkdir(parents=True, exist_ok=True)
     destino.write_text(cabecalho + css, encoding="utf-8")
@@ -218,7 +227,7 @@ def main() -> None:
     total_bytes = 0
     for nome in MOCKS:
         bruto = ler_origem(f"src/parts/{nome}.html")
-        expandido = expandir_mock(bruto, prumo, prancha_svg)
+        expandido = expandir_mock(bruto, prumo, prancha_svg, nome)
         conferir_mock(nome, expandido)
         saida = mocks_dir / f"{nome}.html"
         saida.write_text(expandido, encoding="utf-8")
