@@ -430,3 +430,7 @@
 
 .gf .gf-av--foto { overflow: hidden; padding: 0; background: var(--gf-fundo-sutil); }
 .gf .gf-av--foto img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+
+/* V-L10 (05/12/2026): no produto a cor de módulo é neutra nas telas. O trilho e a marca do caminho ficam em tinta; .gf[data-modulo-colorido] devolve a cor. */
+.gf:not([data-modulo-colorido]) .app-trilho i, .gf:not([data-modulo-colorido]) .gf-mod { --gf-mod: var(--gf-texto-2); }
+.gf:not([data-modulo-colorido]) .app-trilho i.on { --gf-mod: var(--gf-texto-1); }
