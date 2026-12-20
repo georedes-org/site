@@ -1,0 +1,74 @@
+/* Seção "O dia da equipe" da home (#campo). PILOTO: três variantes (.cpo-a, .cpo-b, .cpo-c), alternáveis por ?campo=a|b|c;
+   a escolhida fica e as outras saem. Nenhuma desenha aparelho: a moldura de tablet, reduzida a 55% para caber, deixava o texto
+   da tela com 5 a 7 px. Só tokens do site; as telas vêm de src/mocks (tablet-hoje, campo-passos, campo-momentos). */
+.cpo-v { display: none; min-width: 0; }
+.cpo[data-campo="a"] .cpo-a,
+.cpo[data-campo="b"] .cpo-b,
+.cpo[data-campo="c"] .cpo-c { display: block; }
+/* a variante A sai pela borda direita da página: o corte fica na borda da seção, sem rolagem lateral */
+body.inicio #campo { overflow-x: clip; }
+
+/* ---------------------------------------------------------------- A: a tela do tablet grande, sem aparelho */
+.cpo-a-palco { --k: 0.88; width: calc(100% + (100vw - min(var(--wrap), 100vw - 64px)) / 2); height: calc(670px * var(--k) + 72px); padding: 36px 0 0 36px; border-radius: 24px 0 0 24px; background: var(--nevoa); overflow: hidden; }
+.cpo-a-tela { width: 1010px; height: 670px; transform: scale(var(--k)); transform-origin: 0 0; }
+.cpo-a .gf.tablet { width: 1010px; height: 670px; padding: 0; border-radius: 16px; background: none;
+  box-shadow: 0 0 0 1px rgba(16, 21, 18, 0.1), 0 2px 4px rgba(16, 21, 18, 0.05), 0 40px 80px -36px rgba(16, 21, 18, 0.45); }
+.cpo-a .gf.tablet::before, .cpo-a .gf.tablet::after, .cpo-a .tb-moldura::before { display: none; }
+.cpo-a .tb-moldura { padding: 0; border-radius: 16px; background: none; box-shadow: none; }
+.cpo-a .tb-tela { border-radius: 16px; }
+
+/* ---------------------------------------------------------------- B: os passos trocam a tela do celular */
+.cpo-b-leg { display: none; }
+.cpo-b-palco { display: grid; align-items: center; min-height: 692px; padding: 36px 24px; border-radius: 24px; background: var(--nevoa); }
+.cpo[data-campo="b"] .passos-dia { gap: 6px; margin-top: 28px; }
+.cpo[data-campo="b"] .passos-dia li { padding: 12px 16px 14px 56px; border-radius: 14px; cursor: pointer; transition: background-color 0.2s ease; }
+.cpo[data-campo="b"] .passos-dia li::before { left: 16px; top: 13px; transition: background-color 0.2s ease, color 0.2s ease; }
+.cpo[data-campo="b"] .passos-dia li:hover { background: rgba(16, 21, 18, 0.03); }
+.cpo[data-campo="b"] .passos-dia li[aria-selected="true"] { background: var(--nevoa); }
+.cpo[data-campo="b"] .passos-dia li[aria-selected="true"]::before { background: var(--tinta); color: #fff; }
+.cpo[data-campo="b"] .passos-dia li:focus-visible { outline: 2px solid var(--tinta); outline-offset: 2px; }
+/* barra de progresso da troca automática: absoluta, para não mexer na altura da aba */
+.cpo-auto li[aria-selected="true"]::after { content: ""; position: absolute; left: 56px; right: 16px; bottom: 6px; height: 2px; border-radius: 2px; background: var(--ambar); transform-origin: 0 50%; animation: cpo-ciclo 6s linear both; }
+@keyframes cpo-ciclo { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* ---------------------------------------------------------------- C: três recortes do app, sem aparelho */
+.cpo-c-palco { position: relative; height: 600px; border-radius: 24px; background: var(--nevoa); }
+
+/* ---------------------------------------------------------------- barrinha do piloto (a de "Uma empresa" fica à direita) */
+.cpo-piloto { position: fixed; z-index: 60; left: 20px; bottom: 20px; display: flex; align-items: center; gap: 4px; padding: 6px 6px 6px 14px; border-radius: 999px; background: #1B231E; color: #fff; font-size: 13px; font-weight: 600; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25); }
+.cpo-piloto span { margin-right: 6px; color: rgba(255, 255, 255, 0.7); }
+.cpo-piloto a { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 999px; color: #fff; text-decoration: none; }
+.cpo-piloto[data-campo="a"] a[data-v="a"],
+.cpo-piloto[data-campo="b"] a[data-v="b"],
+.cpo-piloto[data-campo="c"] a[data-v="c"] { background: var(--ambar); color: var(--tinta); }
+
+@media (prefers-reduced-motion: reduce) {
+  .cpo[data-campo="b"] .passos-dia li, .cpo[data-campo="b"] .passos-dia li::before { transition: none; }
+}
+
+@media (max-width: 960px) {
+  /* empilhado: a tela do tablet continua saindo pela borda direita */
+  .cpo-a-palco { width: calc(100% + (100vw - 100%) / 2); }
+  .cpo[data-campo="b"] .passos-dia { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 24px; }
+  .cpo[data-campo="b"] .passos-dia li { display: flex; align-items: center; min-height: 56px; padding: 8px 10px 8px 46px; background: #fff; box-shadow: inset 0 0 0 1px var(--linha); }
+  .cpo[data-campo="b"] .passos-dia li::before { left: 10px; top: 50%; margin-top: -13px; }
+  .cpo[data-campo="b"] .passos-dia li[aria-selected="true"] { box-shadow: inset 0 0 0 1.5px var(--tinta); background: #fff; }
+  .cpo[data-campo="b"] .passos-dia b { font-size: 15.5px; line-height: 1.25; }
+  /* a descrição do passo continua na aba para leitor de tela; na tela, aparece a do passo escolhido, embaixo das abas */
+  .cpo[data-campo="b"] .passos-dia li span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .cpo-auto li[aria-selected="true"]::after { left: 10px; right: 10px; bottom: 5px; }
+  .cpo[data-campo="b"] .cpo-b-leg { display: block; min-height: calc(3 * 1.5em); margin: 0 0 16px; font-size: 16px; line-height: 1.5; color: var(--tinta-2); }
+  .cpo-b-palco { min-height: 660px; margin: 0 -16px; padding: 20px 16px; border-radius: 0; }
+  .cpo-c-palco { height: auto; min-height: 700px; margin: 0 -16px; padding: 20px 16px; border-radius: 0; }
+  .cpo-c-palco:not([aria-busy]) { min-height: 0; }
+  .cpo-piloto { left: 12px; bottom: 140px; }
+}
+
+@media (max-width: 640px) {
+  /* no celular, a variante A mostra a tela Hoje do celular (data-src-m), inteira e em tamanho real */
+  .cpo-a-palco { width: auto; height: auto; min-height: 672px; margin: 0 -16px; padding: 24px 16px; border-radius: 0; display: grid; justify-items: center; }
+  .cpo-a-tela { width: auto; height: auto; transform: none; }
+  .cpo-a .aparelho { padding: 0; background: none; box-shadow: none; }
+  .cpo-a .aparelho::before, .cpo-a .aparelho::after, .cpo-a .aparelho .ilha, .cpo-a .aparelho .home { display: none; }
+  .cpo-a .aparelho .tela { border-radius: 28px; box-shadow: 0 0 0 1px rgba(16, 21, 18, 0.1), 0 2px 4px rgba(16, 21, 18, 0.05), 0 30px 60px -28px rgba(16, 21, 18, 0.38); }
+}

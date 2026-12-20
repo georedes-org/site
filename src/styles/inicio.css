@@ -139,15 +139,13 @@ body.inicio .cab2 .lede { margin: 0; justify-self: end; }
 .numeros dd { margin: 0; font: 500 clamp(36px, 3.6vw, 52px)/1 var(--sans); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .prova-mais { margin: 28px 0 0; font-size: 15px; }
 
-/* App de campo no tablet */
+/* O dia da equipe (#campo): texto e passos; as telas estão em campo-piloto.css */
 .campo-g { display: grid; grid-template-columns: 1fr 1.35fr; gap: 56px; align-items: center; }
 .passos-dia { list-style: none; margin: 32px 0 0; padding: 0; counter-reset: d; display: grid; gap: 18px; }
 .passos-dia li { position: relative; padding-left: 42px; }
 .passos-dia li::before { counter-increment: d; content: counter(d); position: absolute; left: 0; top: 0; width: 26px; height: 26px; border-radius: 50%; background: var(--nevoa); font: 600 12.5px/26px var(--sans); text-align: center; }
 .passos-dia b { display: block; font-weight: 500; font-size: 17px; }
 .passos-dia span { color: var(--tinta-2); font-size: 15px; }
-.palco-tablet { border-radius: 24px; overflow: hidden; padding: 40px 32px 56px; background: #fff url("/assets/vale-heroi.webp") 50% 100% / cover no-repeat; image-rendering: pixelated; }
-.palco-tablet .tablet { image-rendering: auto; }
 
 /* Feed "Agora na operacao": a altura e fixa e o evento mais antigo sai pela base; o degrade mostra que o corte e de proposito */
 
@@ -231,7 +229,7 @@ body.inicio .form-demo .form-ok { gap: 6px; border-radius: 12px; }
 /* Mocks grandes abaixo da dobra na inicial: adia layout/pintura fora da tela sem mudar visual nem interacao.
    Alturas reservadas = alturas medidas em 1440 e 390 px depois dos blocos A a D */
 body.inicio #como { content-visibility: auto; contain-intrinsic-size: auto 1176px; }
-body.inicio #campo { content-visibility: auto; contain-intrinsic-size: auto 719px; }
+body.inicio #campo { content-visibility: auto; contain-intrinsic-size: auto 774px; }
 body.inicio #bussola { content-visibility: auto; contain-intrinsic-size: auto 955px; }
 body.inicio #areas-todas { content-visibility: auto; contain-intrinsic-size: auto 869px; }
 
@@ -265,7 +263,6 @@ body.inicio #areas-todas { content-visibility: auto; contain-intrinsic-size: aut
   .citacao .vaga-citacao { padding: 22px; min-height: 0; font-size: 20px; }
   .vaga-nota { text-align: left; }
   body.inicio .cab2 .lede { justify-self: start; }
-  .palco-tablet { padding: 20px 8px 32px; margin: 0 -16px; border-radius: 0; background-size: 260% auto; }
   /* .fecho-g e o proprio .wrap: largura total da tela, sem margem negativa que o desloca para a esquerda */
   .fecho-g { padding: 36px 16px 72px; width: auto; margin: 0; border-radius: 0; background-size: 240% auto; }
   /* O ceu claro da foto comecava no meio do formulario, numa emenda reta. O escuro agora cobre o ceu e a paisagem aparece so embaixo. */
@@ -296,7 +293,7 @@ body.inicio #areas-todas { content-visibility: auto; contain-intrinsic-size: aut
   .bh-post b { grid-area: tit; align-self: start; font-size: 17px; }
   .bh-post span.r { display: none; }
   body.inicio #como { contain-intrinsic-size: auto 1198px; }
-  body.inicio #campo { contain-intrinsic-size: auto 1416px; }
+  body.inicio #campo { contain-intrinsic-size: auto 1412px; }
   body.inicio #bussola { contain-intrinsic-size: auto 1302px; }
   body.inicio #areas-todas { contain-intrinsic-size: auto 903px; }
 }
