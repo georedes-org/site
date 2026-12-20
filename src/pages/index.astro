@@ -41,6 +41,14 @@ const imagensTelas: Record<string, ImageMetadata> = {
   'app-boletim': imgAppBoletim,
 };
 
+// Miniaturas do blog: cada tela entra ampliada numa janela, a partir deste ponto (em % da imagem de 1740 x 990), para mostrar
+// a parte que conta o assunto do artigo em vez da tela inteira reduzida a 22% (texto ilegível).
+const FOCO_TELAS: Record<string, [number, number]> = {
+  'bussola-chat': [26.3, 16], // o cartão da Bússola, do cabeçalho ao resumo da folha
+  'app-automacao': [5.2, 18.2], // o fluxo: agenda, dados do GEO e a Bússola resumindo
+  'app-boletim': [5.2, 7.6], // título, indicadores do dia e as primeiras equipes
+};
+
 const COMPARACAO: Array<[string, string]> = [
   ['Planilhas, grupos de mensagem e papel', 'Um sistema, ligado à ficha da obra'],
   ['O retorno do campo chega dias depois', 'Boletim do dia, na hora'],
@@ -432,7 +440,16 @@ const jsonLd: Array<Record<string, unknown>> = [
 
   <section class="sec" id="perguntas" aria-labelledby="h-faq">
     <div class="wrap faq-g">
-      <h2 id="h-faq">Perguntas frequentes.</h2>
+      <div class="faq-lado">
+        <h2 id="h-faq">Perguntas frequentes.</h2>
+        <div class="faq-mais">
+          <p><b>Ficou alguma dúvida?</b> Pergunte na demonstração. Respondemos com uma obra parecida com as suas.</p>
+          <div class="faq-acoes">
+            <a class="pill esc" href="#contato">Pedir demonstração</a>
+            <a class="faq-ajuda" href="/ajuda/">Central de ajuda</a>
+          </div>
+        </div>
+      </div>
       <div class="faq">
         {FAQS.map((item) => (
           <details open={item.aberta}>
@@ -466,18 +483,21 @@ const jsonLd: Array<Record<string, unknown>> = [
       <div class="bh-g">
         {POSTS_INICIO.map((post) => {
           const img = imagensTelas[post.tela];
+          const [fx, fy] = FOCO_TELAS[post.tela] ?? [0, 0];
           return (
             <a class="bh-post" href={`/blog/${post.slug}/`}>
-              <span class="bh-img">
+              <span class="bh-img" style={`--fx:${fx}%;--fy:${fy}%`}>
                 {img && (
-                  <Image
-                    src={img}
-                    format="webp"
-                    widths={[480, 800]}
-                    sizes="(max-width: 960px) calc(100vw - 32px), 380px"
-                    alt=""
-                    loading="lazy"
-                  />
+                  <span class="bh-jan">
+                    <Image
+                      src={img}
+                      format="webp"
+                      widths={[880, 1320, 1740]}
+                      sizes="(max-width: 960px) 340px, 840px"
+                      alt=""
+                      loading="lazy"
+                    />
+                  </span>
                 )}
               </span>
               <small>

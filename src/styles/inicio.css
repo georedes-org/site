@@ -161,9 +161,12 @@ body.inicio .cab2 .lede { margin: 0; justify-self: end; }
 /* Do blog do GEO */
 .bh-g { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 48px; }
 .bh-post { display: flex; flex-direction: column; gap: 6px; min-width: 0; color: inherit; }
-.bh-img { display: block; aspect-ratio: 1740 / 990; overflow: hidden; border-radius: 14px; background: #F5F6F3; box-shadow: inset 0 0 0 1px #E9EAE6; margin-bottom: 12px; }
-.bh-img img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 100% 0; transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
-.bh-post:hover .bh-img img { transform: scale(1.03); }
+/* Miniatura: a tela ampliada numa janela que entra pelo canto e sai pelas bordas, a partir do ponto --fx/--fy (FOCO_TELAS na inicial).
+   As tres ficam com o mesmo tratamento e o texto da tela legivel (~10 px no computador). */
+.bh-img { position: relative; display: block; aspect-ratio: 1740 / 990; overflow: hidden; border-radius: 14px; background: #ECEEEA; box-shadow: inset 0 0 0 1px #E3E5E0; margin-bottom: 12px; }
+.bh-jan { position: absolute; left: 18px; top: 18px; right: 0; bottom: 0; overflow: hidden; border-radius: 10px 0 0 0; background: #fff; box-shadow: 0 0 0 1px rgba(16, 21, 18, 0.07), 0 12px 32px -12px rgba(16, 21, 18, 0.3); transition: left 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), top 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.bh-jan img { display: block; width: 230%; max-width: none; height: auto; transform: translate(calc(var(--fx, 0%) * -1), calc(var(--fy, 0%) * -1)); }
+@media (hover: hover) and (min-width: 961px) { .bh-post:hover .bh-jan { left: 12px; top: 12px; } }
 .bh-post small { display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: #6B736D; }
 .bh-post small i { width: 3px; height: 3px; border-radius: 50%; background: currentColor; }
 .bh-post b { font-size: 20px; font-weight: 500; line-height: 1.25; letter-spacing: -0.01em; }
@@ -175,6 +178,14 @@ body.inicio .cab2 .lede { margin: 0; justify-self: end; }
 
 /* Perguntas frequentes na inicial */
 .faq-g { display: grid; grid-template-columns: 0.7fr 1.3fr; gap: 56px; align-items: start; }
+/* Coluna da esquerda: o titulo e, embaixo, o caminho para quem nao achou a resposta (antes, ~500 px vazios). Acompanha a lista ao rolar. */
+.faq-lado { position: sticky; top: 32px; }
+.faq-mais { max-width: 400px; margin-top: 36px; padding: 24px; border-radius: 16px; background: var(--nevoa); }
+.faq-mais p { margin: 0; font-size: 15.5px; line-height: 1.55; color: var(--tinta-2); }
+.faq-mais b { display: block; margin-bottom: 4px; font-size: 17px; font-weight: 500; color: var(--tinta); }
+.faq-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; margin-top: 18px; }
+.faq-ajuda { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; text-decoration: underline; text-decoration-color: rgba(16, 21, 18, 0.3); text-underline-offset: 3px; }
+.faq-ajuda:hover { text-decoration-color: var(--ambar); }
 body.inicio .faq summary { font-size: 17.5px; line-height: 1.55; }
 body.inicio .faq summary i { width: 26px; height: 26px; display: grid; place-items: center; background: var(--nevoa); box-shadow: none; font-style: normal; }
 body.inicio .faq summary i::before, body.inicio .faq summary i::after { display: none; }
@@ -216,7 +227,7 @@ body.inicio #areas-todas { content-visibility: auto; contain-intrinsic-size: aut
 
 @media (prefers-reduced-motion: reduce) {
   .abertura .vale { animation: none; }
-  .bh-img img { transition: none; }
+  .bh-jan { transition: none; }
 }
 
 @media (max-width: 960px) {
@@ -242,10 +253,12 @@ body.inicio #areas-todas { content-visibility: auto; contain-intrinsic-size: aut
   body.inicio .cab2 .lede { justify-self: start; }
   .palco-tablet { padding: 20px 8px 32px; margin: 0 -16px; border-radius: 0; background-size: 260% auto; }
   /* .fecho-g e o proprio .wrap: largura total da tela, sem margem negativa que o desloca para a esquerda */
-  .fecho-g { padding: 36px 16px 40px; width: auto; margin: 0; border-radius: 0; background-size: 240% auto; }
+  .fecho-g { padding: 36px 16px 72px; width: auto; margin: 0; border-radius: 0; background-size: 240% auto; }
+  /* O ceu claro da foto comecava no meio do formulario, numa emenda reta. O escuro agora cobre o ceu e a paisagem aparece so embaixo. */
+  .fecho-g::before { background: linear-gradient(180deg, var(--tinta) calc(100% - 300px), rgba(14, 20, 17, 0.6) 100%); }
   body.inicio .form-demo input, body.inicio .form-demo select { font-size: 16px; }
   .bh-mais { gap: 0 24px; }
-  .bh-mais a { padding: 10px 0; }
+  .bh-mais a { display: inline-flex; align-items: center; min-height: 44px; }
   .abas-como { grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 28px; }
   .abas-como button { padding: 12px 12px 14px; }
   .abas-como small { display: none; }
@@ -258,13 +271,18 @@ body.inicio #areas-todas { content-visibility: auto; contain-intrinsic-size: aut
   .bh-post { display: grid; grid-template-columns: 112px minmax(0, 1fr); grid-template-areas: "img meta" "img tit"; gap: 4px 14px; align-content: center; padding: 16px 0; border-top: 1px solid var(--linha); }
   .bh-post:last-child { border-bottom: 1px solid var(--linha); }
   .bh-img { grid-area: img; margin: 0; aspect-ratio: 16 / 10; border-radius: 10px; }
+  .bh-jan { left: 8px; top: 8px; border-radius: 6px 0 0 0; }
+  .bh-jan img { width: 330%; }
+  /* No celular nao ha coluna vazia, e a demonstracao e a Central de ajuda estao logo abaixo (links do blog e formulario) */
+  .faq-lado { position: static; }
+  .faq-mais { display: none; }
   .bh-post small { grid-area: meta; align-self: end; }
   .bh-post b { grid-area: tit; align-self: start; font-size: 17px; }
   .bh-post span.r { display: none; }
   body.inicio #como { contain-intrinsic-size: auto 1265px; }
   body.inicio #campo { contain-intrinsic-size: auto 1388px; }
   body.inicio #bussola { contain-intrinsic-size: auto 2557px; }
-  body.inicio #areas-todas { contain-intrinsic-size: auto 608px; }
+  body.inicio #areas-todas { contain-intrinsic-size: auto 903px; }
 }
 
 /* Celular deitado (844 x 390): a abertura nao fica com o minimo de 700 px, os dois botoes ficam lado a lado e o respiro de cima encolhe.

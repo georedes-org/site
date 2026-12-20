@@ -46,6 +46,18 @@
     .tour-lista button { flex: 0 0 auto; grid-template-columns: 28px auto; padding: 8px 12px 8px 8px; scroll-snap-align: start; } .tour-lista i { width: 28px; height: 28px; } .tour-lista small, .tour-lista .mais { display: none; }
     .tour-palco { padding: 12px; margin: 0 -16px; border-radius: 0; }
   }
+  .tour-mais-m { display: none; }
+  /* Celular: a faixa de abas vai até a borda da tela e some num degradê, para mostrar que rola; a tela do produto fica num recorte
+     legível (escala fixa de 0,78, texto de ~10 px, 500 px de altura) que sai pela direita da tela, em vez da tela inteira reduzida a 1/3 (texto de ~4 px). */
+  @media (max-width: 640px) {
+    .tour-lista { margin: 0 -16px; padding: 0 48px 0 16px; scroll-padding-inline: 16px 48px; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 56px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 56px), transparent); }
+    .tour-lista::-webkit-scrollbar { display: none; }
+    .tour-palco { padding: 16px 0 16px 16px; }
+    .tour-caixa { border-radius: var(--gf-r-lg) 0 0 var(--gf-r-lg); }
+    .tour-tecla { display: none; }
+    .tour-mais-m { display: block; margin: 0; font-size: 15px; line-height: 1.5; color: #5E6661; }
+    .tour-mais-m a { padding: 12px 0; color: #101512; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(16,21,18,.3); }
+  }
   @media (prefers-reduced-motion: reduce) { .tour-tela, .tour-veu, .tour-pl { transition: none; } }
 </style>
 <div class="tour" aria-label="Tour pelas áreas do GEO">
@@ -57,7 +69,7 @@
     <button role="tab" aria-selected="false" data-a="4"><i><svg viewBox="0 0 20 20"><rect x="3" y="4" width="14" height="12" rx="2"/><path d="M3 8h14M7 12h3"/></svg></i><span><b>Financeiro</b><small>Pedidos com aprovação</small></span><span class="prog"></span></button>
     <button role="tab" aria-selected="false" data-a="5"><i><svg viewBox="0 0 20 20"><path d="M4 4h12v9H8l-4 3z"/></svg></i><span><b>Comunicação</b><small>Mural com prova de leitura</small></span><span class="prog"></span></button>
     <button role="tab" aria-selected="false" data-a="6"><i><svg viewBox="0 0 20 20"><path d="M5 2.5h10v15l-2.5-1.5-2.5 1.5-2.5-1.5L5 17.5z"/><path d="M8 7h4M8 10h4"/></svg></i><span><b>Medição</b><small>Boletim pelo valor congelado</small></span><span class="prog"></span></button>
-    <div class="mais">E também Departamento Pessoal, Chamados, Automações e Administração. São dez áreas, mais o app de campo e a Bússola. <a href="/plataforma/#areas">Ver todas</a></div>
+    <div class="mais">E também Departamento Pessoal, Chamados e Administração. São dez áreas, além das Automações, do app de campo e da Bússola. <a href="/plataforma/#areas">Ver todas</a></div>
   </div>
   <div class="tour-palco">
     <div class="tour-caixa"><div class="tour-escala">
@@ -1087,13 +1099,16 @@
       <div class="gf tour-tecla"><kbd class="gf-tecla">Ctrl</kbd><kbd class="gf-tecla">K</kbd></div>
     </div></div>
   </div>
+  <p class="tour-mais-m">E também Departamento Pessoal, Chamados e Administração. São dez áreas, além das Automações, do app de campo e da Bússola. <a href="/plataforma/#areas">Ver todas</a></p>
 </div>
 <script>
   (() => {
     const tour = document.querySelector('.tour'); if (!tour || tour.dataset.vivo) return; tour.dataset.vivo = '1';
     const caixa = tour.querySelector('.tour-caixa'), esc = tour.querySelector('.tour-escala'), telas = [...tour.querySelectorAll('.tour-tela')], botoes = [...tour.querySelectorAll('.tour-lista button')];
     const pl = tour.querySelector('.tour-pl'), txt = pl.querySelector('.txt'), res = pl.querySelector('.res'), tecla = tour.querySelector('.tour-tecla');
-    const ajustar = () => { const w = caixa.clientWidth; if (w <= 0) return; const k = Math.min(1, w / 1160); esc.style.transform = `scale(${k})`; caixa.style.height = `${660 * k}px`; };
+    const celular = matchMedia('(max-width: 640px)');
+    // No celular, escala fixa e recorte de 500 px de altura (a tela sai pela direita); a paleta da busca vem para a parte visível.
+    const ajustar = () => { const w = caixa.clientWidth; if (w <= 0) return; const cel = celular.matches; const k = cel ? 0.78 : Math.min(1, w / 1160); esc.style.transform = `scale(${k})`; caixa.style.height = `${(cel ? 500 : 660) * k}px`; pl.style.left = cel ? '28px' : ''; pl.style.marginLeft = cel ? '0' : ''; pl.style.width = cel ? `${Math.min(600, Math.round(w / k) - 56)}px` : ''; pl.style.top = cel ? '64px' : ''; };
     const secCv = tour.closest('[data-cv]');
     let ativo = !(secCv && 'oncontentvisibilityautostatechange' in window);
     if (!ativo) {
@@ -1122,7 +1137,8 @@
     const espera = async (ms) => { await new Promise((ok) => setTimeout(ok, ms)); while (document.documentElement.hasAttribute('data-anim-pausadas')) await new Promise((ok) => addEventListener('geo:pausa', ok, { once: true })); };
     const lista = (i, n) => { const x = P[i]; res.innerHTML = `<div class="g">${x.r[0][3] === 'Recente' ? 'Recentes' : 'Telas'}</div>` + x.r.slice(0, n).map(([ic, t, s, e], k) => `<div class="it${ic === 'bus' ? ' bus' : ''}${k === 0 ? ' on' : ''}"><i>${I[ic]}</i><span><b>${t}</b><small>${s}</small></span><em>${e === 'Recente' ? '' : e}</em></div>`).join(''); };
     // No celular a lista de abas rola na horizontal: leva só a lista (não a página) até a aba marcada.
-    const trazer = (b) => { const l = b.parentElement; if (l.scrollWidth <= l.clientWidth) return; const a = b.getBoundingClientRect(), r = l.getBoundingClientRect(); if (a.left < r.left) l.scrollTo({ left: l.scrollLeft + a.left - r.left - 8, behavior: 'smooth' }); else if (a.right > r.right) l.scrollTo({ left: l.scrollLeft + a.right - r.right + 8, behavior: 'smooth' }); };
+    // As margens respeitam o recuo da faixa (16 px à esquerda, degradê de 56 px à direita no celular)
+    const trazer = (b) => { const l = b.parentElement; if (l.scrollWidth <= l.clientWidth) return; const a = b.getBoundingClientRect(), r = l.getBoundingClientRect(), cs = getComputedStyle(l); const ini = r.left + parseFloat(cs.paddingLeft), fim = r.right - Math.max(8, parseFloat(cs.paddingRight)); if (a.left < ini) l.scrollTo({ left: l.scrollLeft + a.left - ini, behavior: 'smooth' }); else if (a.right > fim) l.scrollTo({ left: l.scrollLeft + a.right - fim, behavior: 'smooth' }); };
     const marcar = (i) => { botoes.forEach((b, j) => b.setAttribute('aria-selected', i === j)); telas.forEach((t, j) => { t.classList.toggle('on', i === j); t.setAttribute('aria-hidden', i !== j); }); trazer(botoes[i]); };
     let atual = 0, rodada = 0, auto = true;
     const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
