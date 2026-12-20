@@ -1119,7 +1119,9 @@
     ];
     const espera = (ms) => new Promise((ok) => setTimeout(ok, ms));
     const lista = (i, n) => { const x = P[i]; res.innerHTML = `<div class="g">${x.r[0][3] === 'Recente' ? 'Recentes' : 'Telas'}</div>` + x.r.slice(0, n).map(([ic, t, s, e], k) => `<div class="it${ic === 'bus' ? ' bus' : ''}${k === 0 ? ' on' : ''}"><i>${I[ic]}</i><span><b>${t}</b><small>${s}</small></span><em>${e === 'Recente' ? '' : e}</em></div>`).join(''); };
-    const marcar = (i) => { botoes.forEach((b, j) => b.setAttribute('aria-selected', i === j)); telas.forEach((t, j) => { t.classList.toggle('on', i === j); t.setAttribute('aria-hidden', i !== j); }); };
+    // No celular a lista de abas rola na horizontal: leva só a lista (não a página) até a aba marcada.
+    const trazer = (b) => { const l = b.parentElement; if (l.scrollWidth <= l.clientWidth) return; const a = b.getBoundingClientRect(), r = l.getBoundingClientRect(); if (a.left < r.left) l.scrollTo({ left: l.scrollLeft + a.left - r.left - 8, behavior: 'smooth' }); else if (a.right > r.right) l.scrollTo({ left: l.scrollLeft + a.right - r.right + 8, behavior: 'smooth' }); };
+    const marcar = (i) => { botoes.forEach((b, j) => b.setAttribute('aria-selected', i === j)); telas.forEach((t, j) => { t.classList.toggle('on', i === j); t.setAttribute('aria-hidden', i !== j); }); trazer(botoes[i]); };
     let atual = 0, rodada = 0, auto = true;
     const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
     async function ir(i, r) {
