@@ -57,6 +57,12 @@ export const GRUPOS_GLOSSARIO: GrupoGlossario[] = [
         href: '/documentacao/',
       },
       {
+        id: 't-bt-e-mt',
+        termo: 'BT e MT',
+        definicao:
+          'BT e MT são as faixas de tensão da rede de distribuição. Baixa tensão (BT) vai até 1 kV e atende as unidades consumidoras. Média tensão (MT), acima de 1 kV e abaixo de 69 kV (13,8 kV e 34,5 kV, por exemplo), é a rede primária que alimenta os transformadores.',
+      },
+      {
         id: 't-bussola',
         termo: 'Bússola',
         definicao:
@@ -103,6 +109,12 @@ export const GRUPOS_GLOSSARIO: GrupoGlossario[] = [
     letra: 'D',
     termos: [
       {
+        id: 't-dan',
+        termo: 'daN',
+        definicao:
+          'daN (decanewton) é a unidade de força igual a 10 newtons, cerca de 1 kgf. Na rede de distribuição, é a unidade da resistência nominal do poste: um poste de 300 daN suporta essa força aplicada perto do topo.',
+      },
+      {
         id: 't-desligamento-e-manobra',
         termo: 'Desligamento e manobra',
         definicao:
@@ -126,6 +138,13 @@ export const GRUPOS_GLOSSARIO: GrupoGlossario[] = [
         definicao:
           'Empresa contratada para executar uma obra ou parte dela, com equipe e meios próprios. No setor elétrico, é a que constrói e mantém rede de distribuição para a concessionária.',
         href: '/blog/contrato-de-empreitada-obra-de-rede/',
+      },
+      {
+        id: 't-epi-e-epc',
+        termo: 'EPI e EPC',
+        definicao:
+          'EPI é o equipamento de proteção individual, de cada trabalhador (capacete, luvas isolantes, cinto). EPC é o equipamento de proteção coletiva, que protege quem está no local (sinalização, cobertura isolante, aterramento temporário). A APR registra os que a atividade exige.',
+        href: '/blog/modelo-de-apr-rede-eletrica/',
       },
       {
         id: 't-equipe-e-encarregado',
