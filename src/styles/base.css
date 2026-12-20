@@ -186,7 +186,10 @@ body.inicio .pill { height: 42px; }
 .form.enviado > :not(.form-ok) { display: none; }
 
 /* Rodape com paisagem pontilhada */
-.rodape { position: relative; padding: 90px 0 0; border-top: 1px solid var(--linha); background: #fff url("/assets/faixa-rodape.webp") 50% calc(100% - 52px) / 100% auto no-repeat; image-rendering: pixelated; }
+.rodape { position: relative; padding: 90px 0 0; border-top: 1px solid var(--linha); background: #fff 50% calc(100% - 52px) / 100% auto no-repeat; image-rendering: pixelated; }
+/* A faixa pontilhada (67 KB) so e pedida quando o rodape esta perto de entrar na janela (script de Rodape.astro); sem JavaScript, entra de uma vez */
+.rodape.com-faixa { background-image: url("/assets/faixa-rodape.webp"); }
+@media (scripting: none) { .rodape { background-image: url("/assets/faixa-rodape.webp"); } }
 .rodape .g { display: grid; grid-template-columns: 1.3fr repeat(4, 1fr); gap: 40px; font-size: 15px; padding-bottom: max(170px, 22vw); image-rendering: auto; }
 body.inicio .rodape .g { padding-bottom: max(170px, 24vw); }
 .rodape .marca p { margin: 16px 0 0; max-width: 30ch; color: var(--tinta-2); }

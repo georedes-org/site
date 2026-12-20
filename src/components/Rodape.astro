@@ -181,6 +181,26 @@ const CNPJ = EMPRESA.cnpj;
   celular.addEventListener('change', ajustarRodape);
   ajustarRodape();
 
+  // Faixa pontilhada do rodape: a imagem (67 KB) so e pedida quando o rodape esta a ~1200 px de entrar na janela
+  const rodapeFaixa = document.querySelector<HTMLElement>('.rodape');
+  if (rodapeFaixa) {
+    const mostrarFaixa = () => rodapeFaixa.classList.add('com-faixa');
+    if (typeof IntersectionObserver === 'undefined') {
+      mostrarFaixa();
+    } else {
+      const io = new IntersectionObserver(
+        (entradas) => {
+          if (entradas.some((e) => e.isIntersecting)) {
+            mostrarFaixa();
+            io.disconnect();
+          }
+        },
+        { rootMargin: '1200px 0px' },
+      );
+      io.observe(rodapeFaixa);
+    }
+  }
+
   // Voltar ao topo, no celular: aparece depois de rolar uma tela e meia
   const volta = document.querySelector<HTMLButtonElement>('.topo-volta');
   if (volta) {
