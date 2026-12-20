@@ -442,7 +442,7 @@
       </dl>
       <div class="serv">
         <div class="gf-secao-cab"><div data-mh="4">Serviços do kit</div><span class="gf-fim">6 itens</span></div>
-        <table class="gf-tabela"><tbody>
+        <table role="presentation" class="gf-tabela"><tbody>
           <tr><td>Transformador 75 kVA</td><td>1 un</td><td>4.210,00</td></tr>
           <tr><td>Estrutura N3 com cruzeta</td><td>1 cj</td><td>1.566,00</td></tr>
           <tr><td>Instalar chave fusível</td><td>3 un</td><td>1.236,00</td></tr>
@@ -898,7 +898,7 @@
       </div>
       <div class="fi-confere">
         <div class="gf-secao-cab"><div data-mh="4">Conferências</div><span class="gf-fim">2 de 2</span></div>
-        <table class="gf-tabela"><tbody>
+        <table role="presentation" class="gf-tabela"><tbody>
           <tr><td><svg class="gf-i gf-st-concluida gf-i--14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="M5 8.2l2.1 2.1L11 6.1" stroke="var(--gf-icone-sobre-solido)" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td>Nota fiscal 2231</td><td>conferida</td></tr>
           <tr><td><svg class="gf-i gf-st-concluida gf-i--14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="M5 8.2l2.1 2.1L11 6.1" stroke="var(--gf-icone-sobre-solido)" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td>Orçamento da oficina</td><td>anexado</td></tr>
         </tbody></table>
@@ -1039,7 +1039,7 @@
     <div class="md-centro">
       <div class="md-cab"><div><div data-mh="1" class="gf-titulo-tela">A medir</div><p><b><span class="gf-moeda">R$</span>98.655,00</b> em 30 serviços concluídos, com foto aprovada</p></div><div class="gf-visoes"><span class="gf-visao" data-sel="true">Parcial, até hoje</span><span class="gf-visao">Por ciclo</span></div></div>
       <div class="md-tab">
-        <table class="gf-tabela">
+        <table role="presentation" class="gf-tabela">
           <thead><tr><th>Obra</th><th>Execução</th><th class="gf-d">Serviços</th><th class="gf-d">A medir</th><th class="gf-d">Esperando</th></tr></thead>
           <tbody>
           <tr data-ativa><td><span class="gf-mono">7000001</span><span class="nm">Jardim das Acácias</span></td><td><span class="gf-pontos"><i data-e="c"></i><i data-e="c"></i><i data-e="c"></i><i data-e="c"></i><i data-e="c"></i><i data-e="c"></i><i data-e="c"></i><i data-e="c"></i><i data-e="c"></i><i data-e="c"></i><i data-e="c"></i><i data-e="c"></i><i data-e="c"></i><i data-e="c"></i><i data-e="c"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></td><td class="gf-d">12</td><td class="gf-d"><span class="gf-moeda">R$</span>38.420,00</td><td class="gf-d esp">9 dias</td></tr>
@@ -1063,7 +1063,7 @@
       </div>
       <div class="md-serv">
         <div class="gf-secao-cab"><div data-mh="4">Serviços nesta medição</div><span class="gf-fim">12</span></div>
-        <table class="gf-tabela"><tbody>
+        <table role="presentation" class="gf-tabela"><tbody>
           <tr><td class="gf-mono">P06</td><td>Estrutura N3 com cruzeta</td><td>1.566,00</td></tr>
           <tr><td class="gf-mono">P07</td><td>Poste DT 11 m, 300 daN</td><td>2.980,00</td></tr>
           <tr><td class="gf-mono">P07</td><td>Instalar chave fusível</td><td>1.236,00</td></tr>
@@ -1119,7 +1119,9 @@
     ];
     const espera = (ms) => new Promise((ok) => setTimeout(ok, ms));
     const lista = (i, n) => { const x = P[i]; res.innerHTML = `<div class="g">${x.r[0][3] === 'Recente' ? 'Recentes' : 'Telas'}</div>` + x.r.slice(0, n).map(([ic, t, s, e], k) => `<div class="it${ic === 'bus' ? ' bus' : ''}${k === 0 ? ' on' : ''}"><i>${I[ic]}</i><span><b>${t}</b><small>${s}</small></span><em>${e === 'Recente' ? '' : e}</em></div>`).join(''); };
-    const marcar = (i) => { botoes.forEach((b, j) => b.setAttribute('aria-selected', i === j)); telas.forEach((t, j) => { t.classList.toggle('on', i === j); t.setAttribute('aria-hidden', i !== j); }); };
+    // No celular a lista de abas rola na horizontal: leva só a lista (não a página) até a aba marcada.
+    const trazer = (b) => { const l = b.parentElement; if (l.scrollWidth <= l.clientWidth) return; const a = b.getBoundingClientRect(), r = l.getBoundingClientRect(); if (a.left < r.left) l.scrollTo({ left: l.scrollLeft + a.left - r.left - 8, behavior: 'smooth' }); else if (a.right > r.right) l.scrollTo({ left: l.scrollLeft + a.right - r.right + 8, behavior: 'smooth' }); };
+    const marcar = (i) => { botoes.forEach((b, j) => b.setAttribute('aria-selected', i === j)); telas.forEach((t, j) => { t.classList.toggle('on', i === j); t.setAttribute('aria-hidden', i !== j); }); trazer(botoes[i]); };
     let atual = 0, rodada = 0, auto = true;
     const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
     async function ir(i, r) {

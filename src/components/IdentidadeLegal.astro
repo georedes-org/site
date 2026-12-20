@@ -1,0 +1,16 @@
+---
+// Quem é "nós" nos textos legais: razão social, CNPJ e sede, vindos de src/data/empresa.ts.
+// Com o dado vazio, o texto continua inteiro ("a georedes") e nada de colchete vai ao ar.
+// No build de revisão (PUBLIC_MOSTRAR_PENDENTES=1) o que falta aparece como espaço marcado.
+// `de`: precede o nome com "de" ("da georedes", "de Empresa Ltda").
+import { EMPRESA, MOSTRAR_PENDENTES } from '../data/empresa';
+
+interface Props {
+  de?: boolean;
+}
+
+const { de = false } = Astro.props;
+const nome = EMPRESA.razaoSocial || 'a georedes';
+const preposicao = de ? (EMPRESA.razaoSocial ? 'de ' : 'd') : '';
+---
+{preposicao}{nome}{!EMPRESA.razaoSocial && MOSTRAR_PENDENTES && <> (<span class="ph">material da equipe: razão social</span>)</>}{EMPRESA.cnpj ? `, CNPJ ${EMPRESA.cnpj}` : MOSTRAR_PENDENTES ? <>, CNPJ <span class="ph">material da equipe: CNPJ</span></> : ''}{EMPRESA.sede ? `, com sede em ${EMPRESA.sede}` : MOSTRAR_PENDENTES ? <>, com sede em <span class="ph">material da equipe: endereço</span></> : ''}

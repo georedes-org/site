@@ -44,3 +44,5 @@ O painel de Programação usa esses motivos para mostrar por que a agenda muda e
 Se a programação foi cancelada enquanto a equipe estava sem sinal, o servidor pode recusar o que ela lançou quando a conexão voltar. O app mostra o motivo, e o caso vai para o backoffice resolver, sem perda de dado. Veja [Tratar um registro recusado no sincronismo](/ajuda/registro-recusado-no-sincronismo/).
 
 Para criar uma programação do zero, abra [Programar uma equipe](/ajuda/programar-uma-equipe/).
+
+Para ver por que o [valor congelado](/glossario/#t-valor-congelado) não muda quando a equipe ou a data mudam, leia o post [O preço do serviço não muda depois de programado](/blog/valor-congelado/).

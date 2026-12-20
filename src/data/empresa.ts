@@ -1,5 +1,5 @@
 // Dados da empresa: uma fonte só para /sobre/, rodapé, schema, termos e privacidade.
-// Preencher com os do contrato social. Campo vazio não aparece em produção;
+// Preencher com os do contrato social (`foro`: cidade da comarca eleita nos Termos). Campo vazio não aparece em produção;
 // num build de revisão (PUBLIC_MOSTRAR_PENDENTES=1) aparece como espaço marcado.
 
 export interface Pessoa {
@@ -18,6 +18,8 @@ export const EMPRESA = {
   email: '',
   telefone: '',
   encarregado: '',
+  emailEncarregado: '',
+  foro: '',
   trajetoria: '',
   linkedin: '',
 };

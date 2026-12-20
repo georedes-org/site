@@ -38,3 +38,5 @@ Sem APR concluída no dia, a equipe não aponta serviço. É uma exceção de se
 <aside class="nota"><p>Supervisores não abrem turno nem preenchem APR pela web. As duas etapas são da equipe, no app.</p></aside>
 
 No acompanhamento de campo, o escritório consulta a APR completa de cada turno: atividade, riscos, medidas e participantes. Com a APR concluída, siga para [Apontar pontos e tirar as fotos pedidas](/ajuda/apontar-pontos-e-fotos/).
+
+Para entender por que a [APR](/glossario/#t-apr) vem antes de qualquer apontamento, leia o post [A APR em passos no tablet, antes de qualquer apontamento](/blog/apr-no-tablet/).

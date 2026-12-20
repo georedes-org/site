@@ -95,7 +95,7 @@
       { q: ic.prog, t: '<b>FIC-03</b> chegou à obra 7000002', s: 'Cheguei registrado às 10:58', e: ['FIC-03', ''] },
     ];
     const hora = ['agora', '1 min', '2 min', '4 min', '6 min', '9 min', '12 min', '15 min'];
-    const item = (x) => { const d = document.createElement('div'); d.className = 'av-ev'; d.innerHTML = `<span class="q ${x.k || ''}">${x.q}</span><span class="t">${x.t}<small>${x.s}</small></span><span class="h"></span>`; return d; };
+    const item = (x) => { const d = document.createElement('div'); d.className = 'av-ev'; d.innerHTML = `<span class="q ${x.k || ''}">${x.q}</span><span class="t">${x.t}<small title="${x.s}">${x.s}</small></span><span class="h"></span>`; return d; };
     const rotular = () => [...lista.children].forEach((c, i) => { c.querySelector('.h').textContent = hora[i] || ''; });
     let i = 0;
     const somar = (x) => {

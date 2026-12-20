@@ -41,3 +41,5 @@ Quando uma medição precisa ser desfeita, faça o estorno e escreva a justifica
 ## Depois de medir
 
 No fechamento de obras, você cola os códigos de várias obras e recebe o consolidado de execução, kits, planejado, executado, já medido, serviços, materiais e medições, exportável em Excel. O relatório detalhado monta, a partir de uma planilha de orçado e faturado, o pacote orçado × executado × faturado por serviço. Os dois estão descritos em [Medição e fechamento](/medicao/). Para os termos medição e competência, consulte o [glossário](/glossario/).
+
+Para entender por que a medição usa o valor da programação, leia o post [O preço do serviço não muda depois de programado](/blog/valor-congelado/).
