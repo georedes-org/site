@@ -4,6 +4,7 @@ import { limparMarkdownParaLlms, ordenarAjuda, ordenarPosts } from '../data/cont
 import { GRUPOS_GLOSSARIO } from '../data/glossario';
 import { MODULOS_MENU, formatarDataBr } from '../data/navegacao';
 import { NOVIDADES } from '../data/novidades';
+import { AREAS, CONTROLE, DEFINICAO, FAQ, FAZ, NAO_FAZ, PERGUNTAS_PUBLICAS } from '../data/bussola';
 
 export const prerender = true;
 
@@ -28,6 +29,38 @@ export const GET: APIRoute = async ({ site }) => {
       'Cada empresa cliente recebe uma instalação dedicada do GEO, configurada com seus contratos, kits construtivos, perfis de acesso e checklists. O sistema reúne dez áreas no mesmo login, o app de campo para tablet e celular (Android e iPhone, instalado pelo navegador) e a Bússola, assistente de IA que consulta os dados permitidos pelo perfil da pessoa e só grava depois da confirmação.',
       '',
       ...MODULOS_MENU.map((m) => `- ${m.nome} (${base}/${m.slug}/): ${m.resumo}.`),
+    ].join('\n'),
+  );
+
+  // Bússola (proposta P6): definição, o que faz e com quem confirma, o que não faz, controle, perguntas por área
+  secoes.push(
+    [
+      '## Bússola',
+      '',
+      `Páginas: ${base}/bussola/ e ${base}/bussola/perguntas/`,
+      DEFINICAO,
+      '',
+      '### O que ela faz, e quem confirma',
+      '',
+      ...FAZ.map((f) => `- ${f.pedido}: ${f.faz} Quem confirma: ${f.quem}.`),
+      '',
+      '### O que ela não faz',
+      '',
+      ...NAO_FAZ.map((f) => `- ${f.pedido}: ${f.faz}`),
+      '',
+      '### Controle e segurança',
+      '',
+      ...CONTROLE.map((c) => `- ${c.titulo}: ${c.texto}`),
+      '',
+      '### Perguntas frequentes',
+      '',
+      ...FAQ.flatMap((f) => [`**${f.p}**`, f.r, '']),
+      '### Perguntas que ela responde, por área',
+      '',
+      ...AREAS.flatMap((a) => {
+        const itens = PERGUNTAS_PUBLICAS.filter((q) => q.area === a.id);
+        return itens.length ? [`#### ${a.rotulo}`, '', ...itens.map((q) => `- ${q.p} ${q.r}`), ''] : [];
+      }),
     ].join('\n'),
   );
 

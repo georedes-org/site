@@ -11,10 +11,15 @@ const slugDaTela = new Map(MODULOS.map((m) => [m.nome, m.slug]));
 const rotulo = { consulta: 'Só consulta', cartao: 'Com cartão de confirmação', limite: 'Ela não faz' } as const;
 const areas = AREAS.map((a) => ({ ...a, itens: PERGUNTAS_PUBLICAS.filter((q) => q.area === a.id) })).filter((a) => a.itens.length > 0);
 const total = PERGUNTAS_PUBLICAS.length;
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: PERGUNTAS_PUBLICAS.map((q) => ({ '@type': 'Question', name: q.p, acceptedAnswer: { '@type': 'Answer', text: q.r } })),
+};
 const descricao = `${total} perguntas que a Bússola, a assistente de IA do GEO, responde, com a resposta em uma linha e a marca do que ela só consulta ou faz com cartão.`;
 ---
 
-<Base classeBody="pg-modulo pg-bussola" title="O que perguntar à Bússola: perguntas por área | GEO" description={descricao}>
+<Base classeBody="pg-modulo pg-bussola" title="O que perguntar à Bússola: perguntas por área | GEO" description={descricao} jsonLd={faqLd}>
   <section class="pg-cab pg-mod">
     <div class="wrap">
       <Migalha itens={[{ rotulo: 'Plataforma', href: '/plataforma/' }, { rotulo: 'Bússola', href: '/bussola/' }, { rotulo: 'Perguntas' }]} />

@@ -37,7 +37,8 @@ A versão consolidada com o texto completo das páginas de conteúdo (blog, cent
 - [Chamados](https://georedes.com.br/chamados/): Chamados por tópico, com protocolo, fila da central e SLA.
 - [Comunicação](https://georedes.com.br/comunicacao/): Mural com "Li e entendi", público por perfil e notificações em tempo real.
 - [Administração](https://georedes.com.br/administracao/): Usuários, perfis de acesso, sincronismo do app e status do sistema.
-- [Bússola](https://georedes.com.br/bussola/): Assistente de IA que responde com os dados da operação.
+- [Bússola](https://georedes.com.br/bussola/): A Bússola é a assistente de IA do GEO: responde, com os dados que o seu perfil pode ver, sobre obras, medição, almoxarifado, frota, segurança do trabalho e financeiro, e prepara as alterações num cartão que só grava depois da sua confirmação.
+- [Perguntas que a Bússola responde](https://georedes.com.br/bussola/perguntas/): 64 perguntas por área, cada uma com a resposta em uma linha e a marca de quando ela só consulta, de quando prepara um cartão de confirmação e do que ela não faz.
 - [Automações](https://georedes.com.br/automacoes/): Editor visual de fluxos com gatilhos, consultas, IA, e-mail e aprovações.
 
 ## Blog

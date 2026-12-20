@@ -7,7 +7,7 @@ import CTA from '../../components/CTA.astro';
 import Conversa from '../../components/Conversa.astro';
 import BussolaPapeis from '../../components/BussolaPapeis.astro';
 import { ICONES } from '../../data/navegacao';
-import { AREAS, CONTROLE, CONVERSAS, DEFINICAO, FAQ, FAZ, GALERIA, NAO_FAZ, PERGUNTAS_PUBLICAS } from '../../data/bussola';
+import { AREAS, CONTROLE, CONVERSAS, DEFINICAO, FAQ, FAZ, GALERIA, NAO_FAZ, PERGUNTAS_PUBLICAS, jsonLdBussola } from '../../data/bussola';
 import '../../styles/bussola-bloco.css';
 import '../../styles/bussola-modulo.css';
 import '../../styles/bussola-pagina.css';
@@ -21,6 +21,7 @@ const areasMostradas = AREAS.filter((a) => a.id !== 'limites');
   classeBody="pg-modulo pg-bussola"
   title="Bússola, a assistente de IA do GEO | GEO"
   description="A Bússola é a assistente de IA do GEO: responde com os dados que o seu perfil vê e prepara alterações num cartão que só grava depois da sua confirmação."
+  jsonLd={jsonLdBussola(FAQ)}
 >
   <section class="pg-cab pg-mod bs-cab">
     <div class="wrap">
