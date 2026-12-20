@@ -288,6 +288,7 @@ const jsonLd: Array<Record<string, unknown>> = [
         </button>
       </div>
       <div class="palco-como">
+        <button class="como-pausa" type="button" aria-pressed="false" hidden>Pausar</button>
         <div class="painel" role="tabpanel" id="p1" aria-labelledby="t1">
           <div class="escala-caixa" style="--w:1160;--h:660;--hm:620">
             <div class="escala" data-src="/telas/app-programacao.html" data-src-m="/telas/app-programacao.m.html" aria-busy="true"></div>
@@ -676,7 +677,8 @@ const jsonLd: Array<Record<string, unknown>> = [
   iniciarEscalas();
   iniciarTelasSobDemanda();
 
-  // Abas do "como funciona": trocam sozinhas a cada 7 s ate a pessoa escolher uma
+  // Abas do "como funciona". A troca automatica so roda no computador (mouse), com a secao na tela e sem pausa:
+  // no celular ela empurrava o texto de baixo ~600 px enquanto a pessoa lia (o painel 2 tem 869 px e os outros 270 px).
   const lista = document.querySelector<HTMLElement>('.abas-como');
   if (lista) {
     const abas = Array.from(lista.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
@@ -693,30 +695,67 @@ const jsonLd: Array<Record<string, unknown>> = [
       if (foco) abas[i]?.focus();
     };
 
+    const secao = document.querySelector<HTMLElement>('#como');
+    const botaoPausa = document.querySelector<HTMLButtonElement>('.como-pausa');
+    const podeGirar =
+      window.matchMedia('(min-width: 961px) and (hover: hover) and (pointer: fine)').matches &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     let atual = 0;
     let timer: ReturnType<typeof setInterval> | undefined;
-    const calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const parar = () => {
+    let emTela = false;
+    let emUso = false; // mouse ou foco nas abas ou nas telas
+    let pausado = false; // botao Pausar
+    let escolheu = false; // a pessoa clicou numa aba: nunca mais troca sozinha
+
+    const rodar = () => {
       clearInterval(timer);
-      lista.classList.remove('auto');
-    };
-    if (!calmo) {
-      lista.classList.add('auto');
+      const gira = podeGirar && emTela && !emUso && !pausado && !escolheu;
+      lista.classList.toggle('auto', gira);
+      if (!gira) return;
       timer = setInterval(() => {
         atual = (atual + 1) % abas.length;
         mostrar(atual);
       }, 7000);
+    };
+
+    if (podeGirar && secao) {
+      new IntersectionObserver(
+        (es) => {
+          emTela = es[0]?.isIntersecting ?? false;
+          rodar();
+        },
+        { threshold: 0.4 },
+      ).observe(secao);
+      // pausa so com o mouse sobre as abas ou as telas (a secao inteira cobre a janela e nunca giraria) ou com o foco nelas
+      [lista, document.querySelector<HTMLElement>('.palco-como')].forEach((alvo) => {
+        alvo?.addEventListener('pointerenter', () => ((emUso = true), rodar()));
+        alvo?.addEventListener('pointerleave', () => ((emUso = false), rodar()));
+        alvo?.addEventListener('focusin', () => ((emUso = true), rodar()));
+        alvo?.addEventListener('focusout', () => ((emUso = false), rodar()));
+      });
+      if (botaoPausa) {
+        botaoPausa.hidden = false;
+        botaoPausa.addEventListener('click', () => {
+          pausado = !pausado;
+          botaoPausa.setAttribute('aria-pressed', String(pausado));
+          botaoPausa.textContent = pausado ? 'Continuar' : 'Pausar';
+          rodar();
+        });
+      }
     }
     abas.forEach((t, i) =>
       t.addEventListener('click', () => {
-        parar();
+        escolheu = true;
+        rodar();
         atual = i;
         mostrar(i);
       }),
     );
     lista.addEventListener('keydown', (e) => {
       if (!['ArrowRight', 'ArrowLeft'].includes(e.key)) return;
-      parar();
+      escolheu = true;
+      rodar();
       atual = (atual + (e.key === 'ArrowRight' ? 1 : abas.length - 1)) % abas.length;
       mostrar(atual, true);
     });

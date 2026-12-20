@@ -52,6 +52,8 @@ body.com-aviso .abertura .txt { padding-top: 172px; }
 .abas-como.auto button[aria-selected="true"] .prog::after { animation: corre 7s linear both; }
 @keyframes corre { from { transform: scaleX(0); } }
 .palco-como { position: relative; margin-top: 20px; border-radius: 24px; overflow: hidden; padding: 48px 40px 0; background: var(--nevoa); }
+.como-pausa { position: absolute; z-index: 3; top: 10px; right: 14px; height: 32px; padding: 0 14px; border: 0; border-radius: 999px; background: #fff; box-shadow: 0 0 0 1px var(--linha); font: 500 13px/1 var(--sans); color: var(--tinta-2); cursor: pointer; }
+.como-pausa:hover { color: var(--tinta); box-shadow: 0 0 0 1px #CFD2CC; }
 .palco-como .painel { padding-bottom: 48px; animation: entra 0.45s ease both; }
 @keyframes entra { from { opacity: 0; transform: translateY(8px); } }
 
