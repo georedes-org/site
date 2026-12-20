@@ -77,7 +77,8 @@ body.inicio { --respiro: clamp(64px, 8vw, 112px); }
 /* Bussola */
 .bus { padding: var(--respiro) 0 0; }
 .bus h2 { margin: 0; font: 500 clamp(32px, 3.4vw, 50px)/1.06 var(--sans); letter-spacing: -0.028em; text-wrap: balance; max-width: 20ch; }
-.bus .lede { margin: 16px 0 40px; max-width: 62ch; font-size: 18px; color: var(--tinta-2); }
+.bus .lede { max-width: 62ch; font-size: 18px; color: var(--tinta-2); }
+.bus .cab2 { margin-bottom: 32px; }
 
 /* Secoes da pagina inicial */
 body.inicio .sec { padding: var(--respiro) 0 0; }
