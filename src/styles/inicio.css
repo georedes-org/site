@@ -153,7 +153,6 @@ body.inicio .cab2 .lede { margin: 0; justify-self: end; }
 .palco-tablet .tablet { image-rendering: auto; }
 
 /* Feed "Agora na operacao": a altura e fixa e o evento mais antigo sai pela base; o degrade mostra que o corte e de proposito */
-.av-feed .av-lista { -webkit-mask-image: linear-gradient(#000 calc(100% - 48px), transparent); mask-image: linear-gradient(#000 calc(100% - 48px), transparent); }
 
 /* Tablet deitado (acima de 960 px, sem mouse): os links do fim do blog com area de toque maior */
 @media (hover: none) and (min-width: 961px) { .bh-mais a { padding: 4px 0; } }
@@ -223,7 +222,6 @@ body.inicio .form-demo .form-ok { gap: 6px; border-radius: 12px; }
 
 /* Mocks grandes abaixo da dobra na inicial: adia layout/pintura fora da tela sem mudar visual nem interacao.
    Alturas reservadas = alturas medidas em 1440 e 390 px depois dos blocos A a D */
-body.inicio #vivo { content-visibility: auto; contain-intrinsic-size: auto 741px; }
 body.inicio #como { content-visibility: auto; contain-intrinsic-size: auto 1179px; }
 body.inicio #campo { content-visibility: auto; contain-intrinsic-size: auto 691px; }
 body.inicio #bussola { content-visibility: auto; contain-intrinsic-size: auto 2118px; }
@@ -276,9 +274,18 @@ body.inicio #areas-todas { content-visibility: auto; contain-intrinsic-size: aut
   .bh-post small { grid-area: meta; align-self: end; }
   .bh-post b { grid-area: tit; align-self: start; font-size: 17px; }
   .bh-post span.r { display: none; }
-  body.inicio #vivo { contain-intrinsic-size: auto 1201px; }
   body.inicio #como { contain-intrinsic-size: auto 1265px; }
   body.inicio #campo { contain-intrinsic-size: auto 1388px; }
   body.inicio #bussola { contain-intrinsic-size: auto 2557px; }
   body.inicio #areas-todas { contain-intrinsic-size: auto 608px; }
 }
+
+/* Seção "Uma empresa, uma instalação, os seus dados" e faixa do comparativo (estrutura B da home) */
+.gpm-sec { padding-top: 0; }
+.gpm-sec .vs-chamada { margin-top: 0; }
+.conf-g { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; margin: 40px 0 0; padding: 0; list-style: none; background: var(--linha); border: 1px solid var(--linha); border-radius: 18px; overflow: hidden; }
+.conf-g li { display: grid; gap: 8px; align-content: start; padding: 28px; background: #fff; }
+.conf-g b { font: 500 19px/1.25 var(--sans); letter-spacing: -0.01em; }
+.conf-g span { color: var(--tinta-2); font-size: 15.5px; line-height: 1.5; }
+.conf-g a { margin-top: 4px; font-size: 14.5px; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 900px) { .conf-g { grid-template-columns: minmax(0, 1fr); } .conf-g li { padding: 22px 20px; } }

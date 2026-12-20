@@ -227,6 +227,34 @@ const jsonLd: Array<Record<string, unknown>> = [
     <p class="nota">Planejamento da obra 7000001. Dados fictícios.</p>
   </section>
 
+  <section class="sec conf" id="confianca" aria-labelledby="h-conf">
+    <div class="wrap">
+      <div class="cab2">
+        <h2 id="h-conf">Uma empresa, uma instalação, os seus dados.</h2>
+        <p class="lede">O GEO é da georedes, feito para empreiteiras de rede de distribuição. Cada empresa tem o seu GEO, e cada pessoa vê o que o perfil dela permite. <a class="sub" href="/sobre/">Sobre a georedes</a></p>
+      </div>
+      <ul class="conf-g">
+        <li><b>Instalação dedicada</b><span>A sua instalação, com o seu banco de dados, os seus usuários e o seu endereço. Nada em comum com outra empresa.</span><a href="/seguranca-e-dados/">Segurança e dados</a></li>
+        <li><b>Perfil por módulo e ação</b><span>Ler, escrever, executar e aprovar, por módulo. O menu, a busca e a Bússola seguem o mesmo perfil.</span><a href="/seguranca-e-dados/">Como funcionam os perfis</a></li>
+        <li><b>Nada gravado sem você</b><span>A Bússola sugere e mostra num cartão o que vai mudar. Só grava depois que você confirma.</span><a href="/bussola/">A Bússola</a></li>
+        <li><b>Sem sinal, sem perda</b><span>O app guarda no aparelho o que a equipe lança e envia na ordem, com a hora certa, quando a conexão volta.</span><a href="/app-de-campo/">App de campo</a></li>
+        <li><b>Implantação sem custo</b><span>As primeiras obras rodam com o nosso time junto, do planejamento à primeira medição.</span><a href="/implantacao/">Como é a implantação</a></li>
+        <li><b>Valor congelado</b><span>O preço de cada serviço fica fixo ao programar e é o mesmo na medição, mesmo se a equipe ou a data mudar.</span><a href="/blog/valor-congelado/">Por que isso importa</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec gpm-sec" id="gpm" aria-label="Comparativo GEO x GPM">
+    <div class="wrap">
+      <a class="vs-chamada" href="/geo-vs-gpm/">
+        <span class="rot">Comparativo</span>
+        <b>Avaliando o GPM? Veja o GEO x GPM, recurso por recurso.</b>
+        <span class="r">Programação e evidências por poste, a Bússola para quem programa e o app guiado sem sinal. Implantação sem custo.</span>
+        <span class="seta">Ver o comparativo <i aria-hidden="true">→</i></span>
+      </a>
+    </div>
+  </section>
+
   {LOGOS.length > 0 && (
   <section class="prova-faixa" aria-label="Empresas que usam o GEO">
     <div class="wrap">
@@ -236,6 +264,7 @@ const jsonLd: Array<Record<string, unknown>> = [
     </div>
   </section>
   )}
+
   {LOGOS.length === 0 && MOSTRAR_PENDENTES && (
   <section class="prova-faixa" aria-label="Empresas que usam o GEO">
     <div class="wrap">
@@ -252,20 +281,6 @@ const jsonLd: Array<Record<string, unknown>> = [
     </div>
   </section>
   )}
-
-  <section class="sec vivo" id="vivo" aria-labelledby="h-vivo" data-cv>
-    <div class="wrap">
-      <div class="cab2">
-        <h2 id="h-vivo">Um dia na operação.</h2>
-        <p class="lede">
-          Do campo ao escritório, cada registro aparece para quem precisa, na hora em que acontece. Exemplo com dados fictícios.
-        </p>
-      </div>
-      <div style="margin-top:44px">
-        <div class="tela-slot tela-slot--vivo" data-src="/telas/ao-vivo.html" aria-busy="true"></div>
-      </div>
-    </div>
-  </section>
 
   <section class="como" id="como" aria-labelledby="h-como" data-cv>
     <div class="wrap">
@@ -349,12 +364,6 @@ const jsonLd: Array<Record<string, unknown>> = [
           </div>
         ))}
       </div>
-      <a class="vs-chamada" href="/geo-vs-gpm/">
-        <span class="rot">Comparativo</span>
-        <b>Avaliando o GPM? Veja o GEO x GPM, recurso por recurso.</b>
-        <span class="r">Programação e evidências por poste, a Bússola para quem programa e o app guiado sem sinal. Implantação sem custo.</span>
-        <span class="seta">Ver o comparativo <i aria-hidden="true">→</i></span>
-      </a>
     </div>
   </section>
 
@@ -383,6 +392,7 @@ const jsonLd: Array<Record<string, unknown>> = [
     </div>
   </section>
   )}
+
   {!DEPOIMENTO && MOSTRAR_PENDENTES && (
   <section class="sec prova" id="prova" aria-labelledby="h-prova">
     <div class="wrap">
@@ -476,6 +486,31 @@ const jsonLd: Array<Record<string, unknown>> = [
     </div>
   </section>
 
+  <section class="sec" id="perguntas" aria-labelledby="h-faq">
+    <div class="wrap faq-g">
+      <h2 id="h-faq">Perguntas frequentes.</h2>
+      <div class="faq">
+        {FAQS.map((item) => (
+          <details open={item.aberta}>
+            <summary>
+              {item.pergunta}
+              <i aria-hidden="true">+</i>
+            </summary>
+            <p>
+              {item.respostaTexto}
+              {item.link && (
+                <>
+                  {' '}
+                  <a class="sub" href={item.link.href}>{item.link.texto}</a>
+                </>
+              )}
+            </p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <section class="sec" id="novidades" aria-labelledby="h-nov" data-secao="blog">
     <div class="wrap">
       <div class="cab2">
@@ -517,31 +552,6 @@ const jsonLd: Array<Record<string, unknown>> = [
         <a href="/novidades/">O que mudou no GEO</a>
         <a href="/ajuda/">Central de ajuda</a>
       </p>
-    </div>
-  </section>
-
-  <section class="sec" id="perguntas" aria-labelledby="h-faq">
-    <div class="wrap faq-g">
-      <h2 id="h-faq">Perguntas frequentes.</h2>
-      <div class="faq">
-        {FAQS.map((item) => (
-          <details open={item.aberta}>
-            <summary>
-              {item.pergunta}
-              <i aria-hidden="true">+</i>
-            </summary>
-            <p>
-              {item.respostaTexto}
-              {item.link && (
-                <>
-                  {' '}
-                  <a class="sub" href={item.link.href}>{item.link.texto}</a>
-                </>
-              )}
-            </p>
-          </details>
-        ))}
-      </div>
     </div>
   </section>
 
