@@ -39,7 +39,7 @@
 .faq details > p + p { margin-top: -6px; }
 
 /* Escritório e equipe */
-.sw-papeis { display: grid; grid-template-columns: 7fr 5fr; gap: 20px; }
+.sw-papeis { display: grid; grid-template-columns: 7fr 5fr; gap: 20px; align-items: start; }
 .sw-painel { padding: 32px; border-radius: var(--r-cont); background: var(--nevoa); }
 .sw-painel header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; padding-bottom: 18px; border-bottom: 1px solid var(--tinta); }
 .sw-painel h3 { margin: 0; font: var(--peso-t) 24px/1.2 var(--display); letter-spacing: -0.015em; }
@@ -70,7 +70,7 @@
 .sw-bus .mais-l { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 8px 24px; }
 
 /* A conversa de exemplo, desenhada como o cartão do produto */
-.sw-chat { border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px rgba(16, 21, 18, 0.09), 0 30px 60px -30px rgba(16, 21, 18, 0.3); font: 14px/1.45 "Inter", system-ui, sans-serif; overflow: hidden; }
+.sw-chat { position: sticky; top: 24px; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px rgba(16, 21, 18, 0.09), 0 30px 60px -30px rgba(16, 21, 18, 0.3); font: 14px/1.45 "Inter", system-ui, sans-serif; overflow: hidden; }
 .sw-chat-cab { display: flex; justify-content: space-between; gap: 12px; padding: 13px 18px; border-bottom: 1px solid #ECEDE9; }
 .sw-chat-cab b { font-size: 15px; }
 .sw-chat-cab span { color: #6E756F; font-size: 12.5px; }
@@ -100,6 +100,7 @@
   .sw-cmp { grid-template-columns: minmax(0, 1fr); }
   .sw-painel { padding: 24px 20px; }
   .sw-bus { grid-template-columns: minmax(0, 1fr); gap: 36px; padding: 28px 20px; }
+  .sw-chat { position: static; }
   .sw-imp-fatos { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .sw-imp-fatos li { padding: 16px 0 12px; }
   .sw-areas, .sw-areas tbody, .sw-areas tr, .sw-areas th, .sw-areas td { display: block; }
