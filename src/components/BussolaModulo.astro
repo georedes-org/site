@@ -1,0 +1,37 @@
+---
+// Bloco "Pergunte à Bússola" das páginas de módulo: 3 perguntas da área (da tabela de perguntas) e, onde existe, 1 conversa curta.
+import '../styles/bussola-bloco.css';
+import '../styles/bussola-modulo.css';
+import Conversa from './Conversa.astro';
+import { CONVERSAS, MODULO_CONVERSA, idDaPergunta, perguntasDoModulo } from '../data/bussola';
+
+interface Props { slug: string; nome: string }
+const { slug, nome } = Astro.props;
+const perguntas = perguntasDoModulo(slug);
+const cfg = MODULO_CONVERSA[slug];
+const conv = cfg?.conv ? CONVERSAS[cfg.conv] : undefined;
+const href = (q: string) => `/bussola/perguntas/#${idDaPergunta(q) ?? ''}`.replace(/#$/, '');
+---
+
+{perguntas.length > 0 && (
+  <section class={`sec sec-justa bm ${conv ? '' : 'bm-solo'}`} id="pergunte-a-bussola" aria-labelledby="h-bm">
+    <div class={conv ? 'wrap g-5-7' : 'wrap'}>
+      <div>
+        <h2 class="h2" id="h-bm">Pergunte à Bússola</h2>
+        <p class="lede">
+          {cfg?.fecha ?? `Estas são perguntas de ${nome} que a Bússola responde com os dados do GEO.`}
+        </p>
+        <ul class="bm-perg">
+          {perguntas.map((q) => (<li><a href={href(q)}>{q}</a></li>))}
+        </ul>
+        <p class="bm-nota">Ela vê só o que o seu perfil permite. Nada é gravado sem a sua confirmação.</p>
+        <a class="bm-mais" href="/bussola/">Ver tudo o que a Bússola faz</a>
+      </div>
+      {conv && (
+        <div class="bm-palco">
+          <Conversa id={conv.id} altura={conv.altura} alturaM={conv.alturaM} classe={conv.classe} />
+        </div>
+      )}
+    </div>
+  </section>
+)}

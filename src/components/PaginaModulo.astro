@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Migalha from './Migalha.astro';
 import Tela from './Tela.astro';
+import BussolaModulo from './BussolaModulo.astro';
 import CTA from './CTA.astro';
 import { ICONES, MODULOS_MENU, type ModuloNav } from '../data/navegacao';
 import { TELA2_MODULOS, type Modulo } from '../data/modulos';
@@ -174,6 +175,8 @@ const faqJsonLd =
       </div>
     </section>
   )}
+
+  {m.slug !== 'bussola' && <BussolaModulo slug={m.slug} nome={m.nome} />}
 
   <section class="sec sec-justa" aria-labelledby="h-quem">
     <div class="wrap g-5-7">
