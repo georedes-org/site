@@ -1,6 +1,7 @@
 ---
 import '../styles/tokens.css';
 import '../styles/base.css';
+import '../styles/achados.css';
 import SEO, { type SEOProps } from '../components/SEO.astro';
 import Topo from '../components/Topo.astro';
 import Rodape from '../components/Rodape.astro';
@@ -69,8 +70,9 @@ const classes = [inicio ? 'inicio' : 'interna', 'com-aviso', classeBody].filter(
     <slot name="head" />
   </head>
   <body class={classes}>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
     <Topo />
-    <main id="conteudo">
+    <main id="conteudo" tabindex="-1">
       <slot />
     </main>
     <Rodape />

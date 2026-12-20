@@ -1,0 +1,15 @@
+/* Link "Pular para o conteúdo" (Estrutura.astro): fora da tela até receber o foco do teclado. */
+.pular {
+  position: absolute;
+  top: -72px;
+  left: 12px;
+  z-index: 1000;
+  padding: 12px 18px;
+  border-radius: 10px;
+  background: #101512;
+  color: #fff;
+  font: 600 15px/1.2 var(--sans);
+  text-decoration: none;
+}
+.pular:focus { top: 12px; outline: 2px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 4px #101512; }
+#conteudo:focus { outline: none; }

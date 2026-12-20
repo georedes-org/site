@@ -1,0 +1,9 @@
+/* Alvos de toque de 44 px onde o dedo é o ponteiro. Importado depois de paginas.css (Base.astro), que tem as regras de 36 px e 32 px. */
+@media (pointer: coarse) {
+  .migalha a { padding: 11px 0; margin: -11px 0; }
+  .filtros button, .util button { height: 44px; }
+}
+@media (pointer: coarse) and (max-width: 960px) {
+  .gl-letras { grid-template-columns: repeat(auto-fill, 44px); }
+  .gl-letras a { width: 44px; height: 44px; }
+}
