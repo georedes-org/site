@@ -4,6 +4,10 @@ import Migalha from '../components/Migalha.astro';
 import Tela from '../components/Tela.astro';
 import CTA from '../components/CTA.astro';
 import { ICONES } from '../data/navegacao';
+import modulosRaw from '../data/modulos.json';
+
+// Mesmo seoTitle que o módulo tem em src/data/modulos.json (esta página tem modelo próprio).
+const seoTitle = (modulosRaw as Array<{ slug: string; seoTitle?: string }>).find((m) => m.slug === 'documentacao')?.seoTitle ?? 'Fotos e As Built | GEO';
 
 const BLOCOS = [
   {
@@ -192,7 +196,7 @@ const faqSchema = {
 ---
 
 <Base
-  title="Fotos e As Built | GEO"
+  title={seoTitle}
   description="Book de fotos por ponto com carimbo de obra, data e GPS, revisão antes de medir e ficha As Built ponto a ponto no GEO."
   classeBody="pg-modulo"
   jsonLd={faqSchema}
