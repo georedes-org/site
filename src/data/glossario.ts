@@ -53,7 +53,7 @@ export const GRUPOS_GLOSSARIO: GrupoGlossario[] = [
         id: 't-bussola',
         termo: 'Bússola',
         definicao:
-          'A assistente de IA do GEO. Conversa com os dados da operação, analisa painéis, gera relatórios e lê o projeto da obra em PDF.',
+          'A assistente de IA do GEO. Responde com os dados que o perfil da pessoa pode ver, analisa painéis e prepara alterações num cartão que só grava depois da confirmação. No Planejamento, lê a folha do projeto para a pessoa revisar.',
         href: '/bussola/',
       },
     ],
