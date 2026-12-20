@@ -173,8 +173,14 @@ body.inicio .rodape .g { padding-bottom: max(170px, 24vw); }
 .rodape .marca p { margin: 16px 0 0; max-width: 30ch; color: var(--tinta-2); }
 body.inicio .rodape .marca p { max-width: 32ch; }
 .rodape h2, .rodape h3 { margin: 0 0 14px; font-size: 14px; font-weight: 500; }
-.rodape h2.h3b, .rodape h3.h3b { margin-top: 28px; }
-.rodape ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; color: var(--tinta-2); }
+.rodape ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; color: var(--tinta-2); }
+.rodape ul a { display: inline-block; padding: 5px 0; }
+/* Cada grupo e um botao de acordeao so no celular; no desktop e um titulo comum */
+.rodape .rod-col .rod-g + .rod-g { margin-top: 24px; }
+.rodape .rod-tog { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: default; }
+.rodape .rod-tog i { display: none; width: 7px; height: 7px; margin: -3px 4px 0 0; border: solid currentColor; border-width: 0 1.6px 1.6px 0; opacity: 0.6; transform: rotate(45deg); transition: transform 0.2s; }
+.rodape .rod-tog[aria-expanded="true"] i { margin-top: 3px; transform: rotate(225deg); }
+.rodape .rod-legal { display: block; margin-top: 2px; font-size: 12.5px; color: rgba(255, 255, 255, 0.6); }
 .rodape ul a:hover { color: var(--tinta); }
 /* Cartao do comparativo GEO x GPM, embaixo da marca no rodape */
 .rodape .rod-cmp { position: relative; display: grid; gap: 2px; max-width: 300px; margin-top: 24px; padding: 16px 44px 16px 18px; border-radius: 14px; background: var(--tinta); color: #fff; transition: background 0.2s; }
@@ -189,6 +195,8 @@ body.inicio .rodape .marca p { max-width: 32ch; }
 .rodape .base { background: var(--tinta); color: rgba(255, 255, 255, 0.72); image-rendering: auto; }
 .rodape .base .wrap { display: flex; justify-content: space-between; align-items: center; min-height: 52px; font-size: 13.5px; }
 .rodape .base .links { display: flex; gap: 20px; }
+.rodape .base .links a { display: inline-flex; align-items: center; min-height: 40px; }
+.rodape .marca .logo { display: inline-flex; align-items: center; min-height: 44px; }
 .rodape .base a:hover { color: #fff; }
 
 /* Cabecalho responsivo: abaixo de 1180 px vira o botao Menu */
@@ -246,8 +254,16 @@ body.inicio .rodape .marca p { max-width: 32ch; }
 @media (max-width: 960px) {
   .wrap { width: calc(100% - 32px); }
   .topo .pill { padding: 0 14px; }
-  .rodape .g { grid-template-columns: 1fr 1fr; gap: 32px 20px; }
-  body.inicio .rodape .g { gap: 40px; padding-bottom: 52vw; }
+  .rodape .g { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .rodape .marca { padding-bottom: 20px; }
+  .rodape .rod-g { border-top: 1px solid var(--linha); }
+  .rodape .rod-col .rod-g + .rod-g { margin-top: 0; }
+  .rodape .g > .rod-g:last-child { border-bottom: 1px solid var(--linha); }
+  .rodape h2 { margin: 0; }
+  .rodape .rod-tog { min-height: 56px; cursor: pointer; font-size: 15px; font-weight: 500; }
+  .rodape .rod-tog i { display: block; }
+  .rodape ul { padding-bottom: 8px; }
+  body.inicio .rodape .g { padding-bottom: 52vw; }
   body.inicio .rodape { background-size: 210% auto; }
   .rodape .marca { grid-column: 1 / -1; }
   /* No celular, o cartao do comparativo ocupa a largura da grade, escuro e compacto */
@@ -273,9 +289,9 @@ body.inicio .rodape .marca p { max-width: 32ch; }
 
 /* Toque no celular: alvos maiores sem mudar o desenho, e campos com 16 px para o iPhone nao dar zoom */
 @media (max-width: 960px), (hover: none) {
-  .rodape ul a { padding: 4px 0; }
+  .rodape ul a { display: flex; align-items: center; min-height: 44px; padding: 0; }
   /* Termos, Privacidade e Status tinham 21 px de altura: a area de toque cresce sem mudar a linha */
-  .rodape .base .links a { padding: 6px 0; margin: -6px 0; }
+  .rodape .base .links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0; margin: 0; }
   /* link solto (a.sub) e caixa de selecao com o texto ao lado: pelo menos 24 px de toque, sem mudar a linha */
   a.sub { padding: 3px 0; }
   .form .ck { padding: 4px 0; }

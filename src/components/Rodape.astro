@@ -1,6 +1,13 @@
 ---
 import Logo from './Logo.astro';
 import { STATUS_ATIVO } from '../data/status';
+
+// Dados legais: preencher com os do contrato social. Enquanto vazios, a linha não aparece em produção;
+// num build de revisão (PUBLIC_MOSTRAR_PENDENTES=1) ela aparece com os espaços marcados.
+const RAZAO_SOCIAL = '';
+const CNPJ = '';
+const mostrarPendentes = import.meta.env.PUBLIC_MOSTRAR_PENDENTES === '1';
+const temIdentidade = RAZAO_SOCIAL !== '' && CNPJ !== '';
 ---
 
 <footer class="rodape">
@@ -17,9 +24,9 @@ import { STATUS_ATIVO } from '../data/status';
         <i aria-hidden="true">→</i>
       </a>
     </div>
-    <div>
-      <h2>Plataforma</h2>
-      <ul>
+    <div class="rod-g">
+      <h2><button class="rod-tog" type="button" aria-expanded="true" aria-controls="rod-plat" disabled>Plataforma<i aria-hidden="true"></i></button></h2>
+      <ul id="rod-plat">
         <li><a href="/plataforma/">Visão geral</a></li>
         <li><a href="/planejamento/">Planejamento</a></li>
         <li><a href="/programacao/">Programação</a></li>
@@ -29,9 +36,9 @@ import { STATUS_ATIVO } from '../data/status';
         <li><a href="/painel/">Painéis da diretoria</a></li>
       </ul>
     </div>
-    <div>
-      <h2>Áreas</h2>
-      <ul>
+    <div class="rod-g">
+      <h2><button class="rod-tog" type="button" aria-expanded="true" aria-controls="rod-areas" disabled>Áreas<i aria-hidden="true"></i></button></h2>
+      <ul id="rod-areas">
         <li><a href="/almoxarifado/">Almoxarifado</a></li>
         <li><a href="/frota/">Frota</a></li>
         <li><a href="/seguranca-do-trabalho/">Segurança do trabalho</a></li>
@@ -42,15 +49,18 @@ import { STATUS_ATIVO } from '../data/status';
         <li><a href="/administracao/">Administração</a></li>
       </ul>
     </div>
-    <div>
-      <h2>Campo e IA</h2>
-      <ul>
+    <div class="rod-col">
+    <div class="rod-g">
+      <h2><button class="rod-tog" type="button" aria-expanded="true" aria-controls="rod-campo" disabled>Campo e IA<i aria-hidden="true"></i></button></h2>
+      <ul id="rod-campo">
         <li><a href="/app-de-campo/">App de campo</a></li>
         <li><a href="/bussola/">Bússola</a></li>
         <li><a href="/automacoes/">Automações</a></li>
       </ul>
-      <h2 class="h3b">Empresa</h2>
-      <ul>
+    </div>
+    <div class="rod-g">
+      <h2><button class="rod-tog" type="button" aria-expanded="true" aria-controls="rod-emp" disabled>Empresa<i aria-hidden="true"></i></button></h2>
+      <ul id="rod-emp">
         <li><a href="/sobre/">Sobre a georedes</a></li>
         <li><a href="/para-quem-e/">Para quem é</a></li>
         <li><a href="/implantacao/">Implantação</a></li>
@@ -58,9 +68,10 @@ import { STATUS_ATIVO } from '../data/status';
         <li><a href="/contato/">Contato</a></li>
       </ul>
     </div>
-    <div>
-      <h2>Recursos</h2>
-      <ul>
+    </div>
+    <div class="rod-g">
+      <h2><button class="rod-tog" type="button" aria-expanded="true" aria-controls="rod-rec" disabled>Recursos<i aria-hidden="true"></i></button></h2>
+      <ul id="rod-rec">
         <li><a href="/blog/">Blog</a></li>
         <li><a href="/ajuda/">Central de ajuda</a></li>
         <li><a href="/novidades/">Novidades</a></li>
@@ -72,11 +83,16 @@ import { STATUS_ATIVO } from '../data/status';
   </div>
   <div class="base">
     <div class="wrap">
-      <span>© 2026 GEO. Obras, equipes e valores deste site são fictícios.</span>
+      <span class="rod-id">
+        © 2026 GEO. Obras, equipes e valores deste site são fictícios.
+        {temIdentidade && <span class="rod-legal">{RAZAO_SOCIAL} · CNPJ {CNPJ}</span>}
+        {!temIdentidade && mostrarPendentes && (
+          <span class="rod-legal"><span class="ph">material da equipe: razão social</span> · CNPJ <span class="ph">material da equipe: CNPJ</span></span>
+        )}
+      </span>
       <span class="links">
         <a href="/termos/">Termos de uso</a>
         <a href="/privacidade/">Privacidade</a>
-        <a href="/status/">Status</a>
       </span>
     </div>
   </div>
@@ -138,6 +154,29 @@ import { STATUS_ATIVO } from '../data/status';
     addEventListener('resize', agendar);
     cruzar();
   }
+
+  // Rodape no celular: cada grupo vira uma linha de 56 px que abre e fecha. No desktop o botao fica desligado
+  // (fora do Tab) e a lista sempre aberta. Sem JavaScript, tudo continua aberto.
+  const celular = window.matchMedia('(max-width: 960px)');
+  const grupos = [...document.querySelectorAll<HTMLElement>('.rodape .rod-g')];
+  const definir = (g: HTMLElement, abrir: boolean) => {
+    g.querySelector('.rod-tog')?.setAttribute('aria-expanded', String(abrir));
+    g.querySelector<HTMLElement>('ul')!.hidden = !abrir;
+  };
+  const ajustarRodape = () => {
+    grupos.forEach((g) => {
+      g.querySelector<HTMLButtonElement>('.rod-tog')!.disabled = !celular.matches;
+      definir(g, !celular.matches);
+    });
+  };
+  grupos.forEach((g) => {
+    g.querySelector('.rod-tog')?.addEventListener('click', (e) => {
+      const aberto = (e.currentTarget as HTMLElement).getAttribute('aria-expanded') === 'true';
+      definir(g, !aberto);
+    });
+  });
+  celular.addEventListener('change', ajustarRodape);
+  ajustarRodape();
 
   // Voltar ao topo, no celular: aparece depois de rolar uma tela e meia
   const volta = document.querySelector<HTMLButtonElement>('.topo-volta');
