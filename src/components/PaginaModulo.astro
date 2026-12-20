@@ -79,6 +79,16 @@ const faqJsonLd =
     </div>
   </section>
 
+  {m.tela_extra && (
+    <section class="sec sec-justa" aria-labelledby="h-extra">
+      <div class="wrap">
+        <h2 class="h2" id="h-extra">{m.tela_extra.titulo}</h2>
+        <p class="lede lede-tela">{m.tela_extra.texto}</p>
+        <Tela nome={m.tela_extra.nome} legenda={m.tela_extra.legenda} />
+      </div>
+    </section>
+  )}
+
   <section class="sec" aria-label="Como funciona">
     <div class="wrap docs">
       <aside class="docs-lado">

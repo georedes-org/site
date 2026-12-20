@@ -43,6 +43,7 @@ export interface Modulo {
   descricao: string;
   resumo: string;
   legenda_tela?: string;
+  tela_extra?: { nome: string; titulo: string; texto: string; legenda: string };
   blocos: ModuloBloco[];
   fluxo: ModuloFluxo | null;
   quem: ModuloQuem[];

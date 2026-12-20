@@ -5,6 +5,7 @@ export const TELA_CELULAR: Record<string, { fragmento: string; altura: number }>
   'app-medicao': { fragmento: 'app-medicao', altura: 640 },
   'app-programacao': { fragmento: 'app-programacao', altura: 620 },
   'app-painel': { fragmento: 'app-painel', altura: 700 },
+  'app-aprovacoes': { fragmento: 'app-aprovacoes', altura: 700 },
   'app-fotos': { fragmento: 'app-fotos', altura: 720 },
   'tablet-hoje': { fragmento: 'campo-celulares-hoje', altura: 624 },
   'campo-celulares': { fragmento: 'campo-celulares-camera', altura: 624 },

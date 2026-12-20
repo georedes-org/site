@@ -1438,6 +1438,12 @@
     "lede": "Pedidos de compra e de pagamento seguem em etapas até a aprovação, e o aprovador pode decidir pelo link do e-mail, sem entrar no sistema. O módulo guarda também o preço de cada serviço por contrato, que alimenta kits, orçamento e medição.",
     "resumo": "Pedidos de compra e pagamento, aprovação por e-mail e contratos.",
     "legenda_tela": "Painel do financeiro: pedido × autorizado e fila de decisão. Dados fictícios.",
+    "tela_extra": {
+      "nome": "app-aprovacoes",
+      "titulo": "Tudo o que espera a sua decisão, numa fila só.",
+      "texto": "Pedidos de pagamento e de compra, solicitações de material, abastecimentos e descontos em folha chegam à mesma lista. Você escolhe o item, vê o pedido ao lado e decide ali, sem abrir uma tela por área. Cada pessoa vê só o que o perfil dela pode aprovar, e ninguém aprova o próprio pedido.",
+      "legenda": "Central de aprovações: a fila única de pendências, com o pedido ao lado. Dados fictícios."
+    },
     "blocos": [
       {
         "titulo": "Pedidos de compra e de pagamento em etapas",

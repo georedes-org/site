@@ -562,3 +562,4 @@ ul.ok li::before { content: ""; position: absolute; left: 0; top: 4px; width: 17
   .post .mini, .mod .mini { transition: none; }
   .et-mapa .pulsa { animation: none; }
 }
+.lede-tela { margin-bottom: 32px; }
