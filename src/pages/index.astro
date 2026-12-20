@@ -40,7 +40,7 @@ const imagensTelas: Record<string, ImageMetadata> = {
 const COMPARACAO: Array<[string, string]> = [
   ['Planilhas, grupos de mensagem e papel', 'Um sistema, ligado à ficha da obra'],
   ['O retorno do campo chega dias depois', 'Boletim do dia, na hora'],
-  ['O aplicativo trava sem sinal', 'O dia inteiro funciona sem sinal'],
+  ['O aplicativo trava sem sinal', 'Turno, APR, apontamento e foto funcionam sem sinal'],
   ['Planejamento refeito à mão', 'Pontos e kits marcados no PDF'],
   ['O preço muda até a cobrança', 'Valor congelado ao programar'],
   ['Boletim de medição glosado por falta de foto', 'Foto com carimbo, revisada antes de medir'],
@@ -122,7 +122,7 @@ const jsonLd: Array<Record<string, unknown>> = [
     '@type': 'SoftwareApplication',
     name: 'GEO',
     applicationCategory: 'BusinessApplication',
-    operatingSystem: 'Web, Android',
+    operatingSystem: 'Web, Android, iOS',
     url: 'https://georedes.com.br/',
     description:
       'GEO, da georedes, é o sistema de gestão de obras de rede elétrica para empreiteiras que constroem e mantêm rede de distribuição, do projeto à medição. O escritório planeja e acompanha; a equipe executa e registra no app, mesmo sem sinal.',
@@ -442,7 +442,7 @@ const jsonLd: Array<Record<string, unknown>> = [
       <div>
         <h2 id="h-campo">O dia da equipe, guiado no tablet.</h2>
         <p class="lede">
-          O app vem preenchido, mostra o próximo passo e nunca trava por falta de sinal. É instalado pelo navegador, sem loja, em Android e iPhone.
+          O app vem preenchido, mostra o próximo passo e continua funcionando sem sinal: o que a equipe lança fica no aparelho e sobe quando a conexão volta. É instalado pelo navegador, sem loja, em Android e iPhone.
         </p>
         <ol class="passos-dia">
           <li><b>Hoje</b><span>O próximo passo e as obras do dia, com as condições e as pendências.</span></li>
