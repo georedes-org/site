@@ -102,6 +102,27 @@ body.inicio .cab2 .lede { margin: 0; justify-self: end; }
   .cmp .geo:not(.h) { padding: 6px 0 18px; }
 }
 
+/* Prova de uso: espacos reservados (.vaga) ate a equipe entregar o material. Nada aqui e dado inventado. */
+.vaga { color: var(--tinta-3); font: 400 14px/1.45 var(--sans); background: repeating-linear-gradient(135deg, #F5F6F3 0 9px, #F0F1EC 9px 18px); outline: 1.5px dashed #B7BDB6; outline-offset: -1.5px; border-radius: 8px; }
+.vaga-txt { color: var(--tinta-3); font-style: normal; }
+.prova-faixa { padding: 8px 0 24px; }
+.logos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+.logos .vaga { display: grid; place-items: center; height: 56px; }
+.vaga-nota { margin: 14px 0 0; text-align: center; font-size: 13.5px; }
+.prova-g { display: grid; grid-template-columns: 1.25fr 1fr; gap: 72px; margin-top: 56px; align-items: start; }
+.citacao { margin: 0; }
+.citacao blockquote { margin: 0; }
+.citacao .vaga-citacao { margin: 0; padding: 32px; min-height: 200px; border-radius: 16px; font: 500 clamp(22px, 2vw, 28px)/1.28 var(--sans); letter-spacing: -0.02em; text-wrap: pretty; }
+.citacao figcaption { display: flex; align-items: center; gap: 14px; margin-top: 22px; }
+.citacao .vaga-foto { flex: none; width: 52px; height: 52px; border-radius: 50%; }
+.citacao figcaption b { display: block; font-weight: 500; font-size: 16px; }
+.citacao figcaption small { display: block; margin-top: 2px; font-size: 14px; }
+.numeros { margin: 0; }
+.numeros > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 24px; align-items: center; padding: 22px 0; border-top: 1px solid var(--tinta); }
+.numeros dt { margin: 0; font-size: 15px; line-height: 1.45; }
+.numeros dd { margin: 0; font: 500 clamp(36px, 3.6vw, 52px)/1 var(--sans); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.prova-mais { margin: 28px 0 0; font-size: 15px; }
+
 /* Chamada para o comparativo GEO x GPM, no fim de "O que muda na operacao" */
 .vs-chamada { display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: "rot b seta" "rot r seta"; gap: 4px 28px; align-items: center; margin-top: 40px; padding: 26px 32px; border-radius: 18px; background: var(--tinta); color: #fff; transition: background 0.2s; }
 .vs-chamada:hover { background: #1B231E; }
@@ -224,6 +245,13 @@ body.inicio #areas-todas { content-visibility: auto; contain-intrinsic-size: aut
   .bus { padding: 24px 0 72px; }
   body.inicio .sec { padding: 72px 0; }
   .cab2, .campo-g, .faq-g, .fecho-g { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .prova-g { grid-template-columns: minmax(0, 1fr); gap: 36px; margin-top: 32px; }
+  .logos { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .logos .vaga { height: 48px; }
+  .logos li:nth-child(n + 4) { display: none; }
+  .numeros dd { font-size: 34px; }
+  .citacao .vaga-citacao { padding: 22px; min-height: 0; font-size: 20px; }
+  .vaga-nota { text-align: left; }
   body.inicio .cab2 .lede { justify-self: start; }
   body.inicio .passos { grid-template-columns: 1fr 1fr; gap: 32px 16px; }
   .palco-tablet { padding: 20px 8px 32px; margin: 0 -16px; border-radius: 0; background-size: 260% auto; }
