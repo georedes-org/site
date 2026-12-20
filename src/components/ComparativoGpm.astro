@@ -4,7 +4,11 @@
 // A fonte aparece uma vez, no pé da seção; a página de origem de cada linha fica no comparativo completo.
 // A situação de cada linha vem de src/data/geo-vs-gpm.ts, pelo nome do recurso (o build falha se o nome sumir de lá).
 // Mudou o texto curto do GPM? Confira a célula correspondente no arquivo de dados e a linha em gpm-revisao-juridica.md.
+// Logo do GPM: o PNG do cabeçalho do site público (gpmsolucoes.com/assets/img/logo-gpm-solucoes.01464a6908.png, baixado em
+// 20/12/2026), sem alteração de cor ou forma. Uso da marca de terceiro: decisão D12 (revisão jurídica) antes de publicar.
 import '../styles/comparativo-gpm.css';
+import Logo from './Logo.astro';
+import logoGpm from '../assets/marcas/gpm-solucoes.png';
 import { COMPARATIVO, DATA_CONSULTA, type Situacao } from '../data/geo-vs-gpm';
 
 interface Props {
@@ -81,8 +85,12 @@ const ICONE: Record<Situacao, string> = {
       <thead>
         <tr>
           <th scope="col"><span class="sr">Recurso</span></th>
-          <th scope="col" class="geo">GEO</th>
-          <th scope="col" class="gpm">GPM</th>
+          <th scope="col" class="geo">
+            <span class="cgpm-marca cgpm-marca-geo"><span class="ic"><Logo somenteSimbolo /></span>GEO</span>
+          </th>
+          <th scope="col" class="gpm">
+            <span class="cgpm-marca cgpm-marca-gpm"><img src={logoGpm.src} width="74" height="32" alt="GPM" decoding="async" /></span>
+          </th>
         </tr>
       </thead>
       <tbody>

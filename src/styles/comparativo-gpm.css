@@ -19,6 +19,11 @@
 .cgpm-tab thead th { padding: 18px 24px 14px; border-bottom: 1px solid var(--tinta); vertical-align: bottom; text-align: left; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--tinta-3); }
 .cgpm-tab thead th:first-child { width: 24%; padding-left: 0; }
 .cgpm-tab thead th.geo { border-radius: 16px 16px 0 0; background: var(--nevoa); color: var(--tinta); }
+/* Marcas no cabeçalho: o símbolo do GEO como no topo do site e a logo do GPM sem alteração */
+.cgpm-marca { display: inline-flex; align-items: center; gap: 8px; height: 32px; font: 600 21px/1 var(--sans); letter-spacing: -0.01em; text-transform: none; color: var(--tinta); }
+.cgpm-marca .ic { display: inline-grid; place-items: center; width: 34px; height: 34px; color: var(--tinta); }
+.cgpm-marca .ic svg.geo-g { width: 34px; height: 34px; overflow: visible; }
+.cgpm-marca img { display: block; width: 74px; height: 32px; }
 .cgpm-tab tbody th { padding: 22px 24px 22px 0; border-bottom: 1px solid var(--linha); vertical-align: top; text-align: left; font-size: 17px; font-weight: 500; line-height: 1.35; letter-spacing: -0.01em; }
 .cgpm-tab td { position: relative; padding: 22px 24px 22px 54px; border-bottom: 1px solid var(--linha); vertical-align: top; }
 .cgpm-tab td .ico { position: absolute; left: 24px; top: 25px; }
@@ -38,7 +43,14 @@
   .cgpm-cab { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-bottom: 24px; }
   /* No celular cada linha vira um bloco: o recurso, o GEO em destaque e o GPM logo abaixo */
   .cgpm-tab, .cgpm-tab tbody, .cgpm-tab tr, .cgpm-tab th, .cgpm-tab td { display: block; width: auto; }
-  .cgpm-tab thead { display: none; }
+  /* As duas marcas aparecem uma vez, acima das linhas */
+  .cgpm-tab thead { display: block; }
+  .cgpm-tab thead tr { display: flex; align-items: center; padding: 0 0 18px; }
+  .cgpm-tab thead th { padding: 0; border: 0; }
+  .cgpm-tab thead th:first-child { display: none; }
+  .cgpm-tab thead th.geo { padding: 8px 14px 8px 8px; border-radius: 12px; }
+  .cgpm-tab thead th.gpm { position: relative; margin-left: 36px; padding: 8px 12px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--linha); }
+  .cgpm-tab thead th.gpm::before { content: "x"; position: absolute; left: -23px; top: 50%; transform: translateY(-55%); font-size: 16px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--tinta-3); }
   .cgpm-tab tbody tr { padding: 18px 0; border-top: 1px solid var(--linha); }
   .cgpm-tab tbody tr:last-child { border-bottom: 1px solid var(--linha); }
   .cgpm-tab tbody th { padding: 0 0 10px; border: 0; }
