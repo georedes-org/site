@@ -62,7 +62,7 @@ const faqJsonLd =
           <p class="lede">{m.lede}</p>
           <div class="acoes">
             <a class="pill esc" href="/contato/">Agendar demonstração</a>
-            <a class="pill cla" href="#tudo">Tudo o que tem</a>
+            <a class="pill cla" href="#b1">Ver como funciona</a>
           </div>
         </div>
       </div>
@@ -94,7 +94,7 @@ const faqJsonLd =
       <aside class="docs-lado">
         <p class="docs-tit">{m.nome}</p>
         <p class="docs-res">{m.resumo}</p>
-        <nav aria-label="Nesta página">
+        <nav class="docs-nav" aria-label="Nesta página">
           {m.blocos.map((b, idx) => (
             <a href={`#b${idx + 1}`}>{b.titulo}</a>
           ))}
@@ -177,12 +177,18 @@ const faqJsonLd =
 
   <section class="sec sec-justa" id="tudo" aria-labelledby="h-tudo">
     <div class="wrap">
-      <h2 class="h2" id="h-tudo">Tudo o que tem em {m.nome}</h2>
-      <ul class="tudo-lista">
-        {m.detalhes.map((d) => (
-          <li>{d}</li>
-        ))}
-      </ul>
+      <details class="tudo-det" id="tudo-det">
+        <summary>
+          <h2 class="h2 h2-p" id="h-tudo">Tudo o que tem em {m.nome}</h2>
+          <span class="tudo-conta">{m.detalhes.length} itens</span>
+          <i aria-hidden="true"></i>
+        </summary>
+        <ul class="tudo-lista">
+          {m.detalhes.map((d) => (
+            <li>{d}</li>
+          ))}
+        </ul>
+      </details>
     </div>
   </section>
 
@@ -233,3 +239,13 @@ const faqJsonLd =
 
   <CTA />
 </Base>
+
+<script>
+  // "Tudo o que tem" fica recolhido; o link do indice e do endereco (#tudo) abre a lista
+  const abrirLista = () => {
+    const det = document.getElementById('tudo-det') as HTMLDetailsElement | null;
+    if (det && location.hash === '#tudo') det.open = true;
+  };
+  addEventListener('hashchange', abrirLista);
+  abrirLista();
+</script>

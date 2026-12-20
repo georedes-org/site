@@ -81,8 +81,18 @@ ul.ok li::before { content: ""; position: absolute; left: 0; top: 4px; width: 17
 .quem-lista em { font-style: normal; align-self: start; padding: 2px 9px; border-radius: 999px; background: var(--fundo-2); box-shadow: inset 0 0 0 1px var(--linha); font-size: 13px; color: var(--tinta-2); white-space: nowrap; }
 .quem-lista span { grid-column: 1 / -1; color: var(--tinta-2); font-size: 15.5px; }
 
-/* Tudo o que tem */
-.tudo-lista { list-style: none; margin: 40px 0 0; padding: 0; columns: 3; column-gap: 40px; }
+/* Tudo o que tem: recolhido, porque 7 em cada 10 itens ja aparecem nos blocos acima */
+.tudo-det { border-top: 1px solid var(--tinta); border-bottom: 1px solid var(--linha); }
+.tudo-det summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 16px; padding: 22px 0; }
+.tudo-det summary::-webkit-details-marker { display: none; }
+.tudo-det summary h2 { margin: 0; max-width: none; flex: 1; }
+.tudo-conta { font-size: 14.5px; color: var(--tinta-3); white-space: nowrap; }
+.tudo-det summary i { position: relative; flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--fundo-2); box-shadow: inset 0 0 0 1px var(--linha); }
+.tudo-det summary i::before, .tudo-det summary i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 1.6px; margin: -0.8px 0 0 -6px; border-radius: 1px; background: var(--tinta); }
+.tudo-det summary i::after { transform: rotate(90deg); transition: transform 0.25s; }
+.tudo-det[open] summary i::after { transform: rotate(0); }
+.tudo-det summary:hover h2 { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 6px; text-decoration-color: var(--ambar); }
+.tudo-lista { list-style: none; margin: 8px 0 28px; padding: 0; columns: 3; column-gap: 40px; }
 .tudo-lista li { break-inside: avoid; position: relative; padding: 11px 0 11px 22px; border-top: 1px solid var(--linha); font-size: 15.5px; line-height: 1.45; }
 .tudo-lista li::before { content: ""; position: absolute; left: 2px; top: 19px; width: 7px; height: 7px; border-radius: 2px; background: var(--tinta); }
 
@@ -517,9 +527,15 @@ ul.ok li::before { content: ""; position: absolute; left: 0; top: 4px; width: 17
   .art-lado { position: static; grid-template-columns: 1fr 1fr; }
   /* 100vw inclui a barra de rolagem e fazia a figura passar da borda; 100% acompanha o texto */
   .prosa { --fig: calc(100% + 32px); }
-  .docs { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-  .docs-lado { position: static; }
-  .docs-lado nav { display: none; }
+  /* Celular e tablet: o indice vira uma barra de capitulos que acompanha a rolagem da secao */
+  .docs { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .docs-lado { display: contents; }
+  .docs-tit { margin: 0; }
+  .docs-res { margin: 8px 0 20px; max-width: none; }
+  .docs-lado nav { display: flex; gap: 8px; overflow-x: auto; border-left: 0; position: sticky; top: 0; z-index: 5; margin: 0 -16px 32px; padding: 8px 16px; background: #fff; box-shadow: 0 1px 0 var(--linha); scrollbar-width: none; }
+  .docs-lado nav a { flex: none; display: inline-flex; align-items: center; min-height: 44px; margin: 0; padding: 0 16px; border: 0; border-radius: var(--r-ctl); background: var(--fundo-2); box-shadow: inset 0 0 0 1px var(--linha); font-size: 14.5px; color: var(--tinta-2); white-space: nowrap; }
+  .docs-lado nav a:hover { color: var(--tinta); border: 0; }
+  .bloco { scroll-margin-top: 72px; }
   .fases-11 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .etapas-imp, .dif-g { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .papeis-g, .prob-l { grid-template-columns: minmax(0, 1fr); }
@@ -545,6 +561,7 @@ ul.ok li::before { content: ""; position: absolute; left: 0; top: 4px; width: 17
   .regra-rot { grid-row: auto; }
   .passos, .passos.n3, .passos.n5, .passos.n6 { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .tudo-lista { columns: 1; }
+  .tudo-conta { display: none; }
   .rel-g { grid-template-columns: minmax(0, 1fr); }
   .cta-g { grid-template-columns: minmax(0, 1fr); padding: 32px 20px; margin: 0 -16px; border-radius: 0; }
   .cta .acoes { justify-content: flex-start; }

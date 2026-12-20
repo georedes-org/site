@@ -91,7 +91,7 @@ import { STATUS_ATIVO } from '../data/status';
 <script>
   // Tabelas do texto, filtros do blog e abas do tour: quando passam da largura, degrade na borda que tem mais (rola-esq, rola-dir). A tabela que rola vira regiao com nome e foco, para rolar pelo teclado; a que
   // cabe fica fora da ordem do Tab.
-  document.querySelectorAll<HTMLElement>('.tabela-rola, .filtros, .tour-lista').forEach((el) => {
+  document.querySelectorAll<HTMLElement>('.tabela-rola, .filtros, .tour-lista, .docs-nav').forEach((el) => {
     const tabela = el.classList.contains('tabela-rola');
     const ver = () => {
       const fim = el.scrollWidth - el.clientWidth;
