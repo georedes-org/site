@@ -133,6 +133,7 @@ export const MODULO_CONVERSA: Record<string, { conv?: string; fecha?: string; te
   acompanhamento: { conv: 'cena-atraso', fecha: 'Por que a obra não andou: programação, turno e almoxarifado cruzados.' },
   painel: { conv: 'cena-painel', fecha: 'O botão “Analisar com a Bússola” leva o período e os filtros do painel.' },
   planejamento: { conv: 'cena-projeto', fecha: 'No Planejamento, “Planejar com a Bússola” lê a folha e você revisa antes de criar.' },
+  'app-de-campo': { conv: 'papel-campo', fecha: 'No celular da equipe: o que falta fazer hoje e uma ocorrência registrada no turno.' },
   bussola: { conv: 'cena-agenda', fecha: 'A agenda das equipes dentro da conversa.' },
 };
 
