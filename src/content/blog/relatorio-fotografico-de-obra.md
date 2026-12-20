@@ -38,7 +38,7 @@ Além do que aparece na imagem, o sistema guarda quando a foto foi tirada e quan
 
 ## Seis erros que derrubam um relatório fotográfico
 
-1. **Foto sem ponto.** O arquivo se chama IMG_4821 e está numa pasta por data. Na hora de montar o relatório, alguém precisa descobrir de que poste ela é. O ponto tem de entrar na imagem quando ela é tirada, e não quando o relatório é montado.
+1. **Foto sem ponto.** O arquivo se chama IMG_4821 e está numa pasta por data. Na hora de montar o relatório, alguém precisa descobrir de que poste ela é. O ponto tem de entrar na imagem quando ela é tirada, e não quando o relatório é montado. O texto sobre [planilha e WhatsApp na medição](/blog/planilha-e-whatsapp-na-medicao/) mostra quanto custa a foto sem ponto.
 2. **Só a foto do depois.** Sem o antes, o relatório mostra um poste novo e não prova que havia algo a trocar. O conjunto antes, durante e depois é o mínimo do ponto.
 3. **Número do poste ilegível.** Foto fora de foco, longe demais ou contra o sol é o motivo mais comum de reprovação. Uma foto de aproximação, em que a plaqueta se lê com zoom, evita boa parte desses casos.
 4. **Câmera comum.** A foto tirada fora do app não traz ponto nem GPS no carimbo, e a data é a do relógio do aparelho, que pode estar errada. Para o conferente, é uma imagem sem procedência.
@@ -80,4 +80,4 @@ Uma lista curta, que cabe na cabeça do encarregado:
 
 As fotos pedidas saem do app com o carimbo e entram no book do ponto. Uma foto que falta vira pendência na tela Hoje e não bloqueia o serviço, e uma foto reprovada volta com o motivo. O relatório detalhado de medição pode levar as fotos aprovadas do book, com saída em Excel, PDF e fotos. Visita prévia, As Built e book também saem como relatório técnico, com carimbo técnico nas fotos.
 
-Veja a página [Fotos e As Built](/documentacao/), o texto sobre a [foto com carimbo e a revisão antes de medir](/blog/foto-com-carimbo/) e o passo a passo de [revisar fotos antes de medir](/ajuda/revisar-fotos/).
+Veja a página [Fotos e As Built](/documentacao/), o texto sobre a [foto com carimbo e a revisão antes de medir](/blog/foto-com-carimbo/) e o passo a passo de [revisar fotos antes de medir](/ajuda/revisar-fotos/). O book do ponto é a etapa 9 das [etapas da obra de rede de distribuição](/blog/etapas-da-obra-de-rede-de-distribuicao/).

@@ -72,4 +72,4 @@ As planilhas não saem de cena. Obras, carteira, orçamento previsto e usuários
 
 A fila A medir lista as obras com serviço concluído e ainda não medido, e a medição, parcial ou por ciclo, usa o valor congelado na programação. Só a foto aprovada entra no relatório, e a revisão acontece antes de medir, quando a equipe ainda pode corrigir.
 
-Veja a página [Medição e fechamento](/medicao/), o texto sobre a [foto com carimbo](/blog/foto-com-carimbo/) e o passo a passo de [gerar uma medição parcial ou por ciclo](/ajuda/gerar-medicao/).
+Veja a página [Medição e fechamento](/medicao/), o texto sobre a [foto com carimbo](/blog/foto-com-carimbo/) e o passo a passo de [gerar uma medição parcial ou por ciclo](/ajuda/gerar-medicao/). Para montar a prova de cada ponto, veja o [relatório fotográfico de obra](/blog/relatorio-fotografico-de-obra/) e o guia do [contrato de empreitada](/blog/contrato-de-empreitada-obra-de-rede/). A medição é a etapa 10 das [etapas da obra de rede de distribuição](/blog/etapas-da-obra-de-rede-de-distribuicao/).

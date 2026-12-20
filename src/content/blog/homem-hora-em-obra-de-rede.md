@@ -67,4 +67,4 @@ Segue o mesmo raciocínio da projeção que o GEO mostra antes de confirmar uma 
 
 O GEO registra os dois lados da conta. Do lado do esforço, o turno da equipe, com a APR, a composição da equipe e a hora em que ele abre e fecha. Do lado da produção, o apontamento por ponto, com o valor congelado na programação. O Boletim das Equipes compara o executado com o programado de cada equipe, e o Dashboard Operacional compara a produção com a meta. As horas pagas continuam vindo do controle de ponto e da folha da empresa.
 
-Veja [Programação](/programacao/), [Acompanhamento de campo](/acompanhamento/) e o texto sobre [o preço do serviço, que não muda depois de programado](/blog/valor-congelado/).
+Veja [Programação](/programacao/), [Acompanhamento de campo](/acompanhamento/) e o texto sobre [o preço do serviço, que não muda depois de programado](/blog/valor-congelado/). A programação é a etapa 7 das [etapas da obra de rede de distribuição](/blog/etapas-da-obra-de-rede-de-distribuicao/).

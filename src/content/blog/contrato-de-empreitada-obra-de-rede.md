@@ -93,4 +93,4 @@ São perguntas para organizar a conversa, e não um parecer.
 
 O GEO guarda o preço de cada serviço por contrato e vigência, e o valor fica congelado ao programar. A medição soma os apontamentos concluídos por esse valor, parcial ou por ciclo, e o estorno com justificativa devolve os serviços para nova medição, com o histórico mantido. As fotos passam pela revisão antes de medir, e o relatório detalhado leva o pacote orçado × executado × faturado, com as fotos aprovadas, se a pessoa quiser.
 
-Veja [Medição e fechamento](/medicao/), [Financeiro](/financeiro/), onde ficam os contratos e os valores, e o passo a passo de [gerar uma medição](/ajuda/gerar-medicao/).
+Veja [Medição e fechamento](/medicao/), [Financeiro](/financeiro/), onde ficam os contratos e os valores, e o passo a passo de [gerar uma medição](/ajuda/gerar-medicao/). Para a prova por foto, veja o [relatório fotográfico de obra](/blog/relatorio-fotografico-de-obra/), e para o que se perde quando ela falta, [planilha e WhatsApp na medição](/blog/planilha-e-whatsapp-na-medicao/). O caminho completo está nas [etapas da obra de rede de distribuição](/blog/etapas-da-obra-de-rede-de-distribuicao/).

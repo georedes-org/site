@@ -90,4 +90,4 @@ Quem olha esses sinais toda semana raramente é pego de surpresa no inventário.
 
 O almoxarifado do GEO acompanha a solicitação de material em etapas, da separação à entrega, com o número de série e entrega parcial quando falta item. A devolução entra como novo ou como sucata, com as séries conferidas contra o saldo da obra. Os saldos aparecem por estoque ou por equipe, com alerta de saldo negativo e de sucata, e a entrada e a baixa avulsas pedem motivo e justificativa. No app, a equipe vê o material previsto contra o saldo do caminhão.
 
-Veja a página [Almoxarifado](/almoxarifado/), o texto sobre o [saldo de material por obra](/blog/saldo-de-material-por-obra/) e o [App de campo](/app-de-campo/), onde a equipe confere o caminhão.
+Veja a página [Almoxarifado](/almoxarifado/), o texto sobre o [saldo de material por obra](/blog/saldo-de-material-por-obra/) e o [App de campo](/app-de-campo/), onde a equipe confere o caminhão. O material da obra é a etapa 6 das [etapas da obra de rede de distribuição](/blog/etapas-da-obra-de-rede-de-distribuicao/).
