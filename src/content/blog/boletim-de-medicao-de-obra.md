@@ -51,12 +51,12 @@ Cada linha aponta para o ponto do projeto e para o conjunto de fotos dele. Quem 
 ## Como montar o boletim, passo a passo
 
 1. **Defina a data de corte.** Só entra serviço concluído até esse dia. Um serviço feito no dia seguinte espera o próximo boletim.
-2. **Levante o executado por ponto.** Parta do apontamento de campo, e não da memória de quem fechou o dia. O que não foi apontado não deve ir para o boletim.
+2. **Levante o executado por ponto.** Parta do apontamento de campo. O que não foi apontado não deve ir para o boletim, por mais que alguém se lembre de ter sido feito.
 3. **Confira o preço de cada serviço.** Use o valor do contrato vigente na data da execução, não o da última tabela que alguém abriu.
 4. **Confira a evidência antes de calcular.** Para cada ponto, veja se existem as fotos pedidas, se elas mostram o serviço e se carregam obra, ponto, data e coordenadas. Foto fora de foco ou do ponto errado deve voltar ao campo antes da medição, enquanto ainda dá para refazer.
 5. **Calcule quantidade vezes preço**, o acumulado e o saldo do contrato.
 6. **Monte o pacote.** O boletim vai com os anexos da próxima seção.
-7. **Colha as assinaturas** e envie a versão fechada. Qualquer correção posterior deve gerar uma nova versão, não uma edição silenciosa da que já foi enviada.
+7. **Colha as assinaturas** e envie a versão fechada. Qualquer correção posterior deve gerar uma nova versão, com a anterior preservada.
 8. **Guarde o retorno da fiscalização.** O que ela recusar ou descontar precisa de uma resposta registrada, e o serviço glosado volta para uma nova medição quando for corrigido.
 
 ## O que anexar em obra de rede elétrica
