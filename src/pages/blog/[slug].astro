@@ -11,6 +11,8 @@ import { formatarDataBr } from '../../data/navegacao';
 import { ordenarPosts } from '../../data/conteudo';
 import { GUIAS } from '../../data/guias';
 import { BASE, ID_GEO, ID_ORG } from '../../data/entidade';
+import { RESPOSTAS_CURTAS } from '../../data/respostas-curtas';
+import '../../styles/resposta-curta.css';
 import { MODULOS_MENU, ICONES } from '../../data/navegacao';
 
 export async function getStaticPaths() {
@@ -27,6 +29,7 @@ interface Props {
 }
 
 const { post, todos } = Astro.props;
+const respostaCurta = RESPOSTAS_CURTAS[post.id];
 const { headings } = await render(post);
 const indice = headings.filter((h) => h.depth === 2);
 const htmlCorpo = post.rendered?.html ?? '';
@@ -162,6 +165,13 @@ const blogPostingSchema = {
               ))}
             </nav>
           </details>
+        )}
+
+        {respostaCurta && (
+          <aside class="resposta-curta" aria-label="Resposta curta">
+            <b>Resposta curta</b>
+            <p>{respostaCurta}</p>
+          </aside>
         )}
 
         <div class="prosa">
