@@ -223,11 +223,11 @@ body.inicio .form-demo .form-ok { gap: 6px; border-radius: 12px; }
 
 /* Mocks grandes abaixo da dobra na inicial: adia layout/pintura fora da tela sem mudar visual nem interacao.
    Alturas reservadas = alturas medidas em 1440 e 390 px depois dos blocos A a D */
-body.inicio #vivo { content-visibility: auto; contain-intrinsic-size: auto 740px; }
-body.inicio #como { content-visibility: auto; contain-intrinsic-size: auto 1158px; }
-body.inicio #campo { content-visibility: auto; contain-intrinsic-size: auto 665px; }
-body.inicio #bussola { content-visibility: auto; contain-intrinsic-size: auto 1560px; }
-body.inicio #areas-todas { content-visibility: auto; contain-intrinsic-size: auto 997px; }
+body.inicio #vivo { content-visibility: auto; contain-intrinsic-size: auto 741px; }
+body.inicio #como { content-visibility: auto; contain-intrinsic-size: auto 1179px; }
+body.inicio #campo { content-visibility: auto; contain-intrinsic-size: auto 691px; }
+body.inicio #bussola { content-visibility: auto; contain-intrinsic-size: auto 2118px; }
+body.inicio #areas-todas { content-visibility: auto; contain-intrinsic-size: auto 869px; }
 
 @media (prefers-reduced-motion: reduce) {
   .abertura .vale { animation: none; }
@@ -276,9 +276,9 @@ body.inicio #areas-todas { content-visibility: auto; contain-intrinsic-size: aut
   .bh-post small { grid-area: meta; align-self: end; }
   .bh-post b { grid-area: tit; align-self: start; font-size: 17px; }
   .bh-post span.r { display: none; }
-  body.inicio #vivo { contain-intrinsic-size: auto 1228px; }
-  body.inicio #como { contain-intrinsic-size: auto 758px; }
-  body.inicio #campo { contain-intrinsic-size: auto 967px; }
-  body.inicio #bussola { contain-intrinsic-size: auto 2100px; }
-  body.inicio #areas-todas { contain-intrinsic-size: auto 688px; }
+  body.inicio #vivo { contain-intrinsic-size: auto 1201px; }
+  body.inicio #como { contain-intrinsic-size: auto 1265px; }
+  body.inicio #campo { contain-intrinsic-size: auto 1388px; }
+  body.inicio #bussola { contain-intrinsic-size: auto 2557px; }
+  body.inicio #areas-todas { contain-intrinsic-size: auto 608px; }
 }
