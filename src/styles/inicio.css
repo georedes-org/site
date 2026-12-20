@@ -36,7 +36,10 @@ body.com-aviso .abertura .txt { padding-top: 172px; }
 .produto .nota { margin: 26px auto 0; text-align: center; font-size: 14px; color: var(--tinta-3); }
 
 /* Como funciona: abas com as telas de cada etapa */
-.como { padding: 120px 0 120px; }
+/* Respiro entre secoes: um unico espaco (--respiro) acima de cada bloco. Antes cada bloco tinha 120 px em cima e 120 embaixo, e dois
+   brancos seguidos somavam 240 px (144 px no celular) de pagina vazia. */
+body.inicio { --respiro: clamp(64px, 8vw, 112px); }
+.como { padding: var(--respiro) 0 0; }
 .como h2 { text-wrap: balance; margin: 0; font: 500 clamp(32px, 3.4vw, 50px)/1.06 var(--sans); letter-spacing: -0.028em; }
 .como .lede { margin: 16px 0 0; max-width: 56ch; font-size: 18px; color: var(--tinta-2); }
 .abas-como { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 48px; }
@@ -71,14 +74,13 @@ body.com-aviso .abertura .txt { padding-top: 172px; }
 .turno time { font-variant-numeric: tabular-nums; color: var(--tinta); font-weight: 500; }
 
 /* Bussola */
-.bus { padding: 40px 0 120px; }
+.bus { padding: var(--respiro) 0 0; }
 .bus h2 { margin: 0; font: 500 clamp(32px, 3.4vw, 50px)/1.06 var(--sans); letter-spacing: -0.028em; text-wrap: balance; max-width: 20ch; }
 .bus .lede { margin: 16px 0 40px; max-width: 62ch; font-size: 18px; color: var(--tinta-2); }
 
 /* Secoes da pagina inicial */
-body.inicio .sec { padding: 120px 0; }
-body.inicio .sec.vivo { padding: 100px 0 40px; }
-body.inicio .sec h2, .fecho h2 { margin: 0; font: 500 clamp(32px, 3.4vw, 50px)/1.06 var(--sans); letter-spacing: -0.028em; text-wrap: balance; max-width: 20ch; }
+body.inicio .sec { padding: var(--respiro) 0 0; }
+body.inicio .sec h2, .fecho h2 { margin: 0; font: 500 clamp(32px, 3.4vw, 50px)/1.06 var(--sans); letter-spacing: -0.028em; text-wrap: balance; max-width: 22ch; }
 body.inicio .sec .lede, .fecho .lede { margin: 16px 0 0; max-width: 50ch; font-size: 18px; color: var(--tinta-2); }
 .cab2 { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: end; }
 body.inicio .cab2 .lede { margin: 0; justify-self: end; }
@@ -202,7 +204,7 @@ body.inicio .faq summary i::before, body.inicio .faq summary i::after { display:
 body.inicio .faq details[open] summary i { transform: rotate(45deg); background: var(--tinta); color: #fff; }
 
 /* Fecho com formulario */
-.fecho { padding: 40px 0 120px; text-align: center; }
+.fecho { padding: var(--respiro) 0; text-align: center; }
 .fecho p { margin: 16px auto 0; max-width: 48ch; font-size: 18px; color: var(--tinta-2); }
 .fecho-g { display: grid; grid-template-columns: 1fr 460px; gap: 64px; align-items: center; text-align: left; padding: 64px; border-radius: 24px; background: var(--tinta) url("/assets/vale-heroi.webp") 50% 100% / 100% auto no-repeat; image-rendering: pixelated; color: #fff; position: relative; overflow: hidden; isolation: isolate; }
 .fecho-g::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, var(--tinta) 45%, rgba(14, 20, 17, 0.72) 100%); }
@@ -228,10 +230,11 @@ body.inicio .form-demo .pill { height: 46px; }
 body.inicio .form-demo small.pe { font-size: 12.5px; color: #6B736D; }
 body.inicio .form-demo .form-ok { gap: 6px; border-radius: 12px; }
 
-/* Mocks grandes abaixo da dobra na inicial: adia layout/pintura fora da tela sem mudar visual nem interacao */
-body.inicio #vivo { content-visibility: auto; contain-intrinsic-size: auto 628px; }
-body.inicio #como { content-visibility: auto; contain-intrinsic-size: auto 1046px; }
-body.inicio #campo { content-visibility: auto; contain-intrinsic-size: auto 553px; }
+/* Mocks grandes abaixo da dobra na inicial: adia layout/pintura fora da tela sem mudar visual nem interacao.
+   Alturas reservadas = alturas medidas em 1440 e 390 px depois dos blocos A a D */
+body.inicio #vivo { content-visibility: auto; contain-intrinsic-size: auto 740px; }
+body.inicio #como { content-visibility: auto; contain-intrinsic-size: auto 1158px; }
+body.inicio #campo { content-visibility: auto; contain-intrinsic-size: auto 665px; }
 body.inicio #bussola { content-visibility: auto; contain-intrinsic-size: auto 1560px; }
 body.inicio #areas-todas { content-visibility: auto; contain-intrinsic-size: auto 997px; }
 
@@ -252,8 +255,6 @@ body.inicio #areas-todas { content-visibility: auto; contain-intrinsic-size: aut
   .abertura .vale { height: 360px; top: auto; object-position: 36% 100%; }
   .abertura::before { background: none; }
   .produto { margin-top: -60px; }
-  .bus { padding: 24px 0 72px; }
-  body.inicio .sec { padding: 72px 0; }
   .cab2, .campo-g, .faq-g, .fecho-g { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .prova-g { grid-template-columns: minmax(0, 1fr); gap: 36px; margin-top: 32px; }
   .logos { grid-template-columns: repeat(3, 1fr); gap: 10px; }
@@ -270,8 +271,6 @@ body.inicio #areas-todas { content-visibility: auto; contain-intrinsic-size: aut
   body.inicio .form-demo input, body.inicio .form-demo select { font-size: 16px; }
   .bh-mais { gap: 0 24px; }
   .bh-mais a { padding: 10px 0; }
-  .como { padding: 80px 0; }
-  .fecho { padding: 24px 0 80px; }
   .abas-como { grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 28px; }
   .abas-como button { padding: 12px 12px 14px; }
   .abas-como small { display: none; }
@@ -280,9 +279,9 @@ body.inicio #areas-todas { content-visibility: auto; contain-intrinsic-size: aut
   .palco-como .painel { padding-bottom: 24px; }
   .turno { margin: 0 16px; }
   .bh-g { grid-template-columns: minmax(0, 1fr); gap: 32px; margin-top: 28px; }
-  body.inicio #vivo { contain-intrinsic-size: auto 1132px; }
-  body.inicio #como { contain-intrinsic-size: auto 1119px; }
-  body.inicio #campo { contain-intrinsic-size: auto 1146px; }
+  body.inicio #vivo { contain-intrinsic-size: auto 1228px; }
+  body.inicio #como { contain-intrinsic-size: auto 758px; }
+  body.inicio #campo { contain-intrinsic-size: auto 967px; }
   body.inicio #bussola { contain-intrinsic-size: auto 2100px; }
   body.inicio #areas-todas { contain-intrinsic-size: auto 688px; }
 }
