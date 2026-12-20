@@ -3,29 +3,7 @@ import { IMPLANTACAO, MOSTRAR_PENDENTES } from '../data/empresa';
 import Base from '../layouts/Base.astro';
 import Migalha from '../components/Migalha.astro';
 import CTA from '../components/CTA.astro';
-
-const FAQS = [
-  {
-    p: 'Quanto tempo leva?',
-    r: 'Depende do tamanho da operação: quantas bases, equipes, contratos e obras em carteira. O prazo é combinado no diagnóstico, antes de começar.',
-  },
-  {
-    p: 'Precisamos de alguém de TI?',
-    r: 'Não para usar. O sistema web roda no navegador e o app é instalado pelo navegador. A instalação dedicada da empresa fica com o nosso time.',
-  },
-  {
-    p: 'O que acontece com as nossas planilhas?',
-    r: 'Obras, carteira, orçamento previsto e usuários entram por importação, conferida linha a linha. Depois disso, os dados entram e saem do GEO por planilha quando precisar.',
-  },
-  {
-    p: 'Dá para começar por uma base ou um contrato?',
-    r: 'Sim. É comum começar por uma parte da operação na fase acompanhada e ampliar depois. Isso é combinado no diagnóstico.',
-  },
-  {
-    p: 'Como os encarregados aprendem o app?',
-    r: 'O app foi desenhado para guiar: a tela Hoje mostra um botão com o próximo passo. No treinamento, os encarregados fazem um dia completo com uma obra da própria empresa.',
-  },
-];
+import { FAQS_IMPLANTACAO as FAQS } from '../data/paginas';
 
 const faqJsonLd = {
   '@context': 'https://schema.org',

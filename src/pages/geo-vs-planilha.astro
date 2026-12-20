@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Migalha from '../components/Migalha.astro';
 import CTA from '../components/CTA.astro';
 import '../styles/planilha.css';
+import { FAQS_PLANILHA as FAQS } from '../data/paginas';
 
 const URL_PAGINA = 'https://georedes.com.br/geo-vs-planilha/';
 const TITULO = 'GEO x planilha e WhatsApp na gestão da obra | GEO';
@@ -116,48 +117,6 @@ const DIA = [
     planilha:
       'Alguém precisa lembrar de levar o ponto 14 à planilha de medição, conferir o preço (R$ 9.946,00) e procurar as fotos no celular.',
     geo: 'O ponto 14 já está na fila A medir pelo valor congelado de R$ 9.946,00, com as fotos do ponto ao lado para a medição aprovar.',
-  },
-];
-
-interface Pergunta {
-  p: string;
-  r: string;
-  link?: { texto: string; href: string };
-}
-
-const FAQS: Pergunta[] = [
-  {
-    p: 'O GEO substitui o WhatsApp?',
-    r: 'Não substitui a conversa entre as pessoas. Substitui o que o WhatsApp carrega à força: programação, foto, APR e pedido de material passam a ser registros ligados ao ponto da obra, e não mensagens soltas. O que precisa ser provado depois fica no GEO.',
-  },
-  {
-    p: 'Dá para continuar usando planilha?',
-    r: 'Dá. Obras, carteira, orçamento previsto e usuários entram no GEO por planilha, conferida linha a linha antes de gravar, e depois os dados entram e saem do GEO por planilha quando você precisar.',
-    link: { texto: 'Passo a passo da importação', href: '/ajuda/importar-obras-por-planilha/' },
-  },
-  {
-    p: 'Quanto tempo leva para sair da planilha?',
-    r: 'Depende do tamanho da operação: quantas bases, equipes, contratos e obras em carteira. O prazo é combinado no diagnóstico, antes de começar, e dá para começar por uma base ou um contrato e ampliar depois.',
-    link: { texto: 'Como é a implantação', href: '/implantacao/' },
-  },
-  {
-    p: 'Como os encarregados aprendem o app?',
-    r: 'O app foi desenhado para guiar: a tela Hoje mostra um botão com o próximo passo. No treinamento, os encarregados fazem um dia completo com uma obra da própria empresa.',
-  },
-  {
-    p: 'O app funciona sem sinal?',
-    r: 'Funciona. Abrir turno, fazer a APR, apontar os pontos e tirar as fotos não dependem de conexão. O que foi lançado fica no aparelho e sobe sozinho, na ordem e com a hora em que foi feito, quando o sinal volta.',
-    link: { texto: 'Como o app trabalha sem sinal', href: '/blog/campo-sem-sinal/' },
-  },
-  {
-    p: 'O que a Bússola muda em relação às planilhas?',
-    r: 'Em vez de abrir várias planilhas para saber o que está esperando medição, você pergunta à Bússola, que consulta os dados do GEO e mostra as etapas da consulta. Ela só vê o que o seu perfil permite, e nada é gravado sem a sua confirmação.',
-    link: { texto: 'Conheça a Bússola', href: '/bussola/' },
-  },
-  {
-    p: 'E a comparação com outro sistema, e não com a planilha?',
-    r: 'A comparação com o GPM, recurso por recurso, está em outra página. Do GPM, ela traz só o que o site público dele mostra, com a data da conferência.',
-    link: { texto: 'GEO x GPM', href: '/geo-vs-gpm/' },
   },
 ];
 

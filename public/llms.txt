@@ -4,7 +4,7 @@
 
 Cada empresa cliente recebe uma instalação dedicada do GEO, configurada com seus contratos, kits construtivos, perfis de acesso e checklists. O sistema reúne dez áreas no mesmo login, o app de campo para tablet e celular (Android e iPhone, instalado pelo navegador) e a Bússola, assistente de IA que consulta os dados permitidos pelo perfil da pessoa e só grava depois da confirmação.
 
-A versão consolidada com o texto completo das páginas de conteúdo (blog, central de ajuda, glossário e novidades) está disponível em [llms-full.txt](https://georedes.com.br/llms-full.txt).
+A versão consolidada com o texto completo (nome e identidade, plataforma e módulos página a página, páginas comerciais com as perguntas frequentes, Bússola, blog, central de ajuda, glossário e novidades) está disponível em [llms-full.txt](https://georedes.com.br/llms-full.txt).
 
 ## Páginas principais
 
@@ -108,7 +108,7 @@ A versão consolidada com o texto completo das páginas de conteúdo (blog, cent
 
 ## Optional
 
-- [Versão completa para LLMs (llms-full.txt)](https://georedes.com.br/llms-full.txt): Texto consolidado do blog, da central de ajuda, do glossário e das novidades do GEO.
+- [Versão completa para LLMs (llms-full.txt)](https://georedes.com.br/llms-full.txt): Texto consolidado: identidade, módulos, páginas comerciais e perguntas frequentes, Bússola, blog, central de ajuda, glossário e novidades do GEO.
 - [Política de privacidade](https://georedes.com.br/privacidade/): Dados pessoais tratados no GEO, finalidades, prazos e direitos conforme a LGPD.
 - [Termos de uso](https://georedes.com.br/termos/): Regras de uso do sistema web, do app de campo e da Bússola.
 - [Entrar no GEO](https://georedes.com.br/entrar/): Como acessar o endereço dedicado da empresa no sistema web e no app de campo.
