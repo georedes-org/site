@@ -27,3 +27,12 @@ export const PESSOAS: Pessoa[] = [];
 export const MOSTRAR_PENDENTES = import.meta.env.PUBLIC_MOSTRAR_PENDENTES === '1';
 
 export const TEM_IDENTIDADE = EMPRESA.razaoSocial !== '' && EMPRESA.cnpj !== '';
+
+// Formulário de demonstração e contato (D1). Sem destino, o envio falha com aviso honesto:
+// o site nunca diz "Pedido enviado" sem resposta 2xx (src/scripts/form-envio.ts).
+export const FORMULARIO = {
+  destino: '',
+  prazoResposta: '',
+};
+
+export const CONTATO_DIRETO = [EMPRESA.email, EMPRESA.telefone].filter(Boolean).join(' ou ');

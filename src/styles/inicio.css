@@ -187,7 +187,9 @@ body.inicio .faq details[open] summary i { transform: rotate(45deg); background:
 /* Formulario de demonstracao da inicial */
 body.inicio .form-demo { display: grid; gap: 14px; padding: 26px; border-radius: 18px; }
 body.inicio .form-demo label { font-size: 13px; }
-body.inicio .form-demo input, body.inicio .form-demo select { height: 44px; border-radius: 10px; border-color: #D9DCD6; font-size: 15px; }
+body.inicio .form-demo input, body.inicio .form-demo select { height: 44px; border-radius: 10px; font-size: 15px; }
+/* A cor da borda so vale fora do erro: antes esta regra (0,2,2) vencia .form label.erro input (0,2,2, mais cedo) e o campo errado nao ficava vermelho */
+body.inicio .form-demo label:not(.erro) input:not([type="checkbox"]), body.inicio .form-demo label:not(.erro) select { border-color: #D9DCD6; }
 body.inicio .form-demo .ck { font-size: 13px; color: #4A524D; }
 body.inicio .form-demo .ck input { width: 18px; height: 18px; min-width: 18px; padding: 0; accent-color: #101412; }
 body.inicio .form-demo .ck a { text-decoration: underline; text-underline-offset: 2px; }

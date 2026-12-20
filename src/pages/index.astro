@@ -1,4 +1,5 @@
 ---
+import { FORMULARIO, CONTATO_DIRETO, MOSTRAR_PENDENTES } from '../data/empresa';
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Estrutura from '../layouts/Estrutura.astro';
@@ -148,8 +149,8 @@ const jsonLd: Array<Record<string, unknown>> = [
 <Estrutura
   inicio={true}
   preloadImagem="/assets/vale-heroi.webp"
-  title="GEO | Gestão de obras de rede elétrica"
-  description="GEO, da georedes, é o sistema de gestão de obras de rede elétrica para empreiteiras de rede de distribuição, do projeto à medição. O escritório planeja e a equipe registra no app, mesmo sem sinal."
+  title="GEO, da georedes | Gestão de obras de rede elétrica"
+  description="GEO, da georedes: gestão de obras de rede elétrica para empreiteiras de rede de distribuição. Do projeto à medição, com app de campo que roda sem sinal."
   jsonLd={jsonLd}
 >
   <section class="abertura" aria-labelledby="h1">
@@ -480,11 +481,11 @@ const jsonLd: Array<Record<string, unknown>> = [
         </p>
       </div>
 
-      <form class="form form-demo" data-envio novalidate>
+      <form class="form form-demo" data-envio action={FORMULARIO.destino || undefined} method="post" novalidate>
         <div class="dois">
           <label>
             Nome
-            <input type="text" name="nome" autocomplete="name" placeholder="Seu nome" required />
+            <input type="text" name="nome" autocomplete="name" placeholder="Seu nome" required data-erro="Informe o seu nome." />
           </label>
           <label>
             Cargo
@@ -500,6 +501,7 @@ const jsonLd: Array<Record<string, unknown>> = [
               autocomplete="organization"
               placeholder="Nome da prestadora"
               required
+              data-erro="Informe o nome da empresa."
             />
           </label>
           <label>
@@ -521,6 +523,8 @@ const jsonLd: Array<Record<string, unknown>> = [
               autocomplete="email"
               placeholder="voce@empresa.com.br"
               required
+              data-erro="Informe o e-mail da empresa."
+              data-erro-formato="Use um e-mail como voce@empresa.com.br."
             />
           </label>
           <label>
@@ -529,18 +533,29 @@ const jsonLd: Array<Record<string, unknown>> = [
           </label>
         </div>
         <label class="ck">
-          <input type="checkbox" name="lgpd" required />
+          <input type="checkbox" name="lgpd" required data-erro="Marque a autorização para podermos responder." />
           <span>
             Concordo com o uso destes dados para o contato sobre a demonstração, conforme a{' '}
             <a href="/privacidade/">política de privacidade</a>.
           </span>
         </label>
-        <p class="form-msg" hidden></p>
+        <div class="form-falha" role="alert" tabindex="-1" hidden>
+          <b>O pedido não foi enviado.</b>
+          <span data-motivo></span>
+          {CONTATO_DIRETO && <span>Se preferir, escreva para {CONTATO_DIRETO}.</span>}
+          {!CONTATO_DIRETO && MOSTRAR_PENDENTES && <span>Se preferir, escreva para <span class="ph">material da equipe: e-mail ou WhatsApp do comercial</span>.</span>}
+        </div>
+        <p class="form-msg" role="alert" hidden></p>
         <button class="pill esc" type="submit">Pedir demonstração</button>
         <small class="pe">Respondemos pelo e-mail informado.</small>
-        <div class="form-ok" hidden tabindex="-1">
-          <b>Pedido recebido.</b>
-          <span>Vamos responder no e-mail informado para combinar o dia da demonstração.</span>
+        <div class="form-ok" role="status" hidden tabindex="-1">
+          <svg class="ok-i" viewBox="0 0 28 28" aria-hidden="true">
+            <circle cx="14" cy="14" r="13" fill="#2F9E5B" />
+            <path d="M8.5 14.4l3.8 3.8 7.2-7.7" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <b>Pedido enviado.</b>
+          <span>Vamos responder em <strong data-email></strong> para combinar o dia da demonstração.</span>
+          <small>{FORMULARIO.prazoResposta && <>Prazo de resposta: {FORMULARIO.prazoResposta}. </>}{!FORMULARIO.prazoResposta && MOSTRAR_PENDENTES && <>Prazo de resposta: <span class="ph">material da equipe: prazo do comercial</span>. </>}Enquanto isso, veja <a href="/plataforma/">a plataforma</a> ou <a href="/implantacao/">como é a implantação</a>.</small>
         </div>
       </form>
     </div>
@@ -550,6 +565,7 @@ const jsonLd: Array<Record<string, unknown>> = [
 <script>
   import { ajustarEscalas, iniciarEscalas } from '../scripts/escala';
   import { iniciarTelasSobDemanda } from '../scripts/tela-sob-demanda';
+  import { iniciarFormularioEnvio } from '../scripts/form-envio';
 
   iniciarEscalas();
   iniciarTelasSobDemanda();
@@ -721,37 +737,5 @@ const jsonLd: Array<Record<string, unknown>> = [
     ).observe(demo);
   })();
 
-  // Validacao do formulario de demonstracao
-  document.querySelectorAll<HTMLFormElement>('form[data-envio]').forEach((f) => {
-    f.addEventListener('submit', (e) => {
-      e.preventDefault();
-      let ok = true;
-      f.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('[required]').forEach(
-        (c) => {
-          const vale =
-            c instanceof HTMLInputElement && c.type === 'checkbox'
-              ? c.checked
-              : c.value.trim() !== '' && c.checkValidity();
-          c.closest('label')?.classList.toggle('erro', !vale);
-          if (!vale) ok = false;
-        },
-      );
-      const msg = f.querySelector<HTMLElement>('.form-msg');
-      if (!ok) {
-        if (msg) {
-          msg.hidden = false;
-          msg.textContent = 'Preencha os campos marcados para enviar.';
-          msg.className = 'form-msg erro';
-        }
-        f.querySelector<HTMLElement>('.erro input, .erro select, .erro textarea')?.focus();
-        return;
-      }
-      f.classList.add('enviado');
-      const conf = f.querySelector<HTMLElement>('.form-ok');
-      if (conf) {
-        conf.hidden = false;
-        conf.focus?.();
-      }
-    });
-  });
+  iniciarFormularioEnvio();
 </script>
