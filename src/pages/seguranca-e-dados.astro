@@ -3,29 +3,7 @@ import { STATUS_ATIVO } from '../data/status';
 import Base from '../layouts/Base.astro';
 import Migalha from '../components/Migalha.astro';
 import CTA from '../components/CTA.astro';
-
-const FAQS = [
-  {
-    pergunta: 'Outra empresa pode ver os nossos dados?',
-    resposta:
-      'Não. Cada empresa tem a sua própria instalação do GEO, com os dados separados. Não é um ambiente compartilhado entre empresas.',
-  },
-  {
-    pergunta: 'A Bússola pode alterar dados sozinha?',
-    resposta:
-      'Não. Ela só grava algo depois que a pessoa confirma num cartão de confirmação, e só vê o que o perfil da pessoa permite.',
-  },
-  {
-    pergunta: 'Quem decide o que cada pessoa vê?',
-    resposta:
-      'O administrador do GEO na sua empresa, nos perfis de acesso, com permissões por módulo e ação. Usuários de campo usam o app; usuários administrativos usam o sistema web.',
-  },
-  {
-    pergunta: 'O que acontece se o tablet for perdido?',
-    resposta:
-      'O acesso é por usuário. O administrador pode desativar o usuário no GEO. O que já tinha sido sincronizado está no servidor da empresa.',
-  },
-];
+import { FAQS_SEGURANCA as FAQS } from '../data/paginas';
 
 const faqSchema = {
   '@context': 'https://schema.org',
