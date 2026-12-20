@@ -8,6 +8,7 @@ import { ICONES, MODULOS_MENU, type ModuloNav } from '../data/navegacao';
 import { TELA2_MODULOS, type Modulo } from '../data/modulos';
 import { getEntry } from 'astro:content';
 import { CADEIA, GUIAS } from '../data/guias';
+import { MODELOS } from '../data/modelos';
 
 interface Props {
   modulo: Modulo;
@@ -25,7 +26,14 @@ const relacionados = (m.relacionados ?? [])
   .map((slug) => modulosPorSlug.get(slug))
   .filter((item): item is ModuloNav => item !== undefined);
 
-const guias = (
+const modelosDoModulo = MODELOS.filter((x) => x.geo.href === `/${m.slug}/`).map((x) => ({
+  tipo: 'modelo' as const,
+  href: `/modelos/${x.slug}/`,
+  titulo: `Modelo gratuito: ${x.nome}`,
+  resumo: x.chamada,
+}));
+
+const guiasConteudo = (
   await Promise.all(
     (GUIAS[m.slug] ?? []).map(async (g) => {
       const e = await getEntry(g.tipo, g.slug);
@@ -33,6 +41,7 @@ const guias = (
     }),
   )
 ).filter((g): g is { tipo: 'ajuda' | 'blog'; href: string; titulo: string; resumo: string } => g !== null);
+const guias: { tipo: 'ajuda' | 'blog' | 'modelo'; href: string; titulo: string; resumo: string }[] = [...modelosDoModulo, ...guiasConteudo];
 
 // Posição do módulo no caminho da obra (só para os cinco módulos da cadeia)
 const iCadeia = (CADEIA as readonly string[]).indexOf(m.slug);
@@ -251,7 +260,7 @@ const faqJsonLd =
           {guias.map((g) => (
             <li>
               <a href={g.href}>
-                <span class={`guia-tag guia-${g.tipo}`}>{g.tipo === 'ajuda' ? 'Ajuda' : 'Blog'}</span>
+                <span class={`guia-tag guia-${g.tipo}`}>{g.tipo === 'ajuda' ? 'Ajuda' : g.tipo === 'modelo' ? 'Modelo' : 'Blog'}</span>
                 <b>{g.titulo}</b>
                 <span class="guia-res">{g.resumo}</span>
               </a>

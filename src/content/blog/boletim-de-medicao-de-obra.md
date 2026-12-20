@@ -88,6 +88,8 @@ Glosa é o nome que o setor dá ao item que o contratante recusa ou desconta. Es
 | Quantidade acima do projeto | Ponto medido além do que o as built mostra | Conferir o as built antes de fechar a quantidade |
 | Medição sem retorno do que foi glosado | O mesmo item volta sem correção | Registrar o motivo e remedir só o que foi corrigido |
 
+Para começar hoje, baixe o [modelo de boletim de medição](/modelos/boletim-de-medicao/), em folha A4 e CSV. Se a medição ainda roda em planilha, veja [o que muda da planilha e do WhatsApp para o GEO](/geo-vs-planilha/).
+
 ## No GEO
 
 Na [Medição](/medicao/), a fila **A medir** lista as obras com serviço concluído e ainda não medido, a mais valiosa primeiro, com o tempo que cada uma espera. Você escolhe a medição parcial ou por ciclo, e o valor vem da soma dos apontamentos pelo valor congelado. Antes de medir, a revisão de fotos aprova ou reprova cada imagem, e só as aprovadas entram no relatório. O relatório detalhado monta o orçado × executado × faturado por serviço, com assinaturas, data de corte e, se você quiser, as fotos aprovadas do book, em Excel, PDF e fotos. O passo a passo na tela está em [Gerar uma medição parcial ou por ciclo](/ajuda/gerar-medicao/).

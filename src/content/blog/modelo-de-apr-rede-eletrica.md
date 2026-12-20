@@ -104,6 +104,8 @@ Nada disso depende de sinal: o turno abre e a APR se conclui sem conexão. No es
 - **Não refazer a APR quando a condição muda**, por exemplo com o desligamento que não saiu.
 - **Assinar sem ler**, porque a lista já vinha pronta.
 
+Para imprimir ou adaptar, use o [modelo de APR](/modelos/apr/), em folha A4 e CSV. O padrão da concessionária continua valendo.
+
 ## No GEO
 
 Na [Segurança do trabalho](/seguranca-do-trabalho/), a APR no app é a primeira barreira do dia, e depois dela vêm as inspeções, os desvios com responsável e prazo, os eventos de segurança e os painéis de acidentalidade. O fluxo completo da APR no tablet, com o que acontece quando a equipe registra que não há condição de executar, está em [A APR em passos no tablet](/blog/apr-no-tablet/), e o passo a passo de abertura do turno, na [central de ajuda](/ajuda/abrir-turno-e-apr/).

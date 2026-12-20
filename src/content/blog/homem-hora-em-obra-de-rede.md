@@ -63,6 +63,8 @@ A capacidade de uma equipe é o HH disponível por dia multiplicado pelos dias �
 
 Segue o mesmo raciocínio da projeção que o GEO mostra antes de confirmar uma programação: capacidade por dia, dias úteis, meta do período, o que já está programado e o que a nova programação acrescenta. Para fazer a conta com os seus números, use a calculadora de homem-hora do GEO.
 
+Para fazer a conta sem planilha, use a [calculadora de homem-hora](/modelos/calculadora-homem-hora/).
+
 ## No GEO
 
 O GEO registra os dois lados da conta. Do lado do esforço, o turno da equipe, com a APR, a composição da equipe e a hora em que ele abre e fecha. Do lado da produção, o apontamento por ponto, com o valor congelado na programação. O Boletim das Equipes compara o executado com o programado de cada equipe, e o Dashboard Operacional compara a produção com a meta. As horas pagas continuam vindo do controle de ponto e da folha da empresa.

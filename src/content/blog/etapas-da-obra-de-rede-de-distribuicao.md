@@ -138,6 +138,8 @@ O atraso quase nunca aparece na etapa em que nasceu. A causa e o sintoma ficam a
 
 Para não depender dessa busca, confira cada etapa pelo que ela deve entregar à seguinte, além da data em que foi concluída.
 
+Os modelos de boletim de medição, APR, RDO e checklist de veículo estão na [central de modelos](/modelos/), em folha A4 e CSV.
+
 ## No GEO
 
 As onze etapas ficam no mesmo login, e a ficha da obra mostra o próximo passo, os pontos de atenção e os atalhos já filtrados para ela. Em cada serviço, no planejamento e no app, uma cor mostra a situação: sem kit, pendente, programado, em andamento, concluído ou atrasado. O princípio é orientar e quase nunca travar, com a segurança como exceção: sem APR concluída no dia, a equipe não aponta serviço.

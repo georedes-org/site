@@ -98,6 +98,8 @@ O relatório diário do GEO cobre o que a equipe faz no turno: obras, pontos, oc
 - **Registrar só o que deu certo.** O RDO que omite a parada deixa a empreiteira sem prova quando o prazo for discutido.
 - **Deixar a pendência sem dono.** Uma pendência de foto sem responsável pode virar glosa na medição.
 
+Para quem ainda preenche no papel, o [modelo de RDO](/modelos/rdo/) está em folha A4 e CSV.
+
 ## No GEO
 
 O relatório diário nasce no [App de campo](/app-de-campo/), e o escritório o consulta no [Acompanhamento de campo](/acompanhamento/), junto do Boletim das Equipes. O passo a passo de quem fecha o dia no tablet está em [Fechar o dia com o relatório diário](/ajuda/fechar-o-dia/), e a APR do dia que aparece nesse relatório está explicada, com um modelo preenchido, em [Modelo de APR para obra de rede elétrica](/blog/modelo-de-apr-rede-eletrica/).

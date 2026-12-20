@@ -68,6 +68,8 @@ O caminho da obra é o mesmo do exemplo, com as identificações feitas na orige
 
 As planilhas não saem de cena. Obras, carteira, orçamento previsto e usuários entram no GEO por importação, conferida linha a linha, e os dados entram e saem do sistema por planilha quando for preciso. A página de [Implantação](/implantacao/) explica como isso funciona.
 
+Tarefa por tarefa, a comparação está em [GEO x planilha e WhatsApp](/geo-vs-planilha/). Se a planilha fica por enquanto, comece pelo [modelo de boletim de medição](/modelos/boletim-de-medicao/).
+
 ## No GEO
 
 A fila A medir lista as obras com serviço concluído e ainda não medido, e a medição, parcial ou por ciclo, usa o valor congelado na programação. Só a foto aprovada entra no relatório, e a revisão acontece antes de medir, quando a equipe ainda pode corrigir.

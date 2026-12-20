@@ -89,6 +89,8 @@ Uma lista de perguntas que a operação costuma querer ver respondidas por escri
 
 São perguntas para organizar a conversa, e não um parecer.
 
+Para organizar o que vai para a cobrança, use o [modelo de boletim de medição](/modelos/boletim-de-medicao/).
+
 ## No GEO
 
 O GEO guarda o preço de cada serviço por contrato e vigência, e o valor fica congelado ao programar. A medição soma os apontamentos concluídos por esse valor, parcial ou por ciclo, e o estorno com justificativa devolve os serviços para nova medição, com o histórico mantido. As fotos passam pela revisão antes de medir, e o relatório detalhado leva o pacote orçado × executado × faturado, com as fotos aprovadas, se a pessoa quiser.

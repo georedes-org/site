@@ -88,6 +88,8 @@ Leve três cenários, de preferência tirados da sua última semana, e peça que
 
 Convide também quem vai usar o sistema, além de quem assina: o programador, o encarregado, quem faz a medição, o almoxarife. Cada um descobre uma falta diferente.
 
+Para ver como o GEO responde a cada critério, leia [software de gestão de obras de rede elétrica](/software-gestao-de-obras-eletricas/).
+
 ## No GEO
 
 O GEO planeja e programa por ponto e vão sobre o PDF do projeto, fixa o preço do serviço ao programar, carimba as fotos com obra, ponto, data e GPS e roda o dia da equipe no app mesmo sem sinal. A medição usa o valor congelado, e só a foto aprovada entra no relatório. A implantação segue diagnóstico, configuração, treinamento e operação acompanhada, com dados importados por planilha. Cada empresa tem a sua instalação, a Bússola só vê o que o perfil permite e nada é gravado sem a confirmação de quem a usa.

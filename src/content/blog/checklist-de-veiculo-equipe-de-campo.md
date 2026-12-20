@@ -110,6 +110,8 @@ Três cuidados deixam o checklist útil depois do dia em que foi feito:
 - **Deixar o checklist para depois da saída.** O objetivo é decidir antes se o veículo sai.
 - **Não ligar a pendência ao veículo.** Uma anotação sem placa não vira manutenção.
 
+A mesma lista está no [modelo de checklist de veículo](/modelos/checklist-de-veiculo/), em folha A4 e CSV.
+
 ## No GEO
 
 No GEO, o encarregado faz o checklist diário do veículo no app, com fotos. Quando a frota da empresa exige, o checklist vem antes de a equipe abrir o turno, como mostra o passo a passo de [abrir o turno e fazer a APR](/ajuda/abrir-turno-e-apr/).
