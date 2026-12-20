@@ -117,7 +117,12 @@
     return el._bu;
   }
 
+  // o CSS só é pedido quando a primeira conversa chega a 900 px da tela (a página que não chega lá não paga os 47 KB)
+  function folha() {
+    if (css && !document.querySelector(`link[href="${css}"]`)) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = css; document.head.append(l); }
+  }
   function carregar(el) {
+    folha();
     const url = el.dataset.bussola;
     if (!url) return montar(el);
     if (!cache.has(url)) cache.set(url, fetch(url).then((r) => { if (!r.ok) throw 0; return r.text(); }));
@@ -127,9 +132,6 @@
 
   function iniciar(raiz = document) {
     const els = [...raiz.querySelectorAll('.bu')];
-    if (css && !document.querySelector(`link[href="${css}"]`) && els.length) {
-      const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = css; document.head.append(l);
-    }
     const io = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); carregar(e.target); } }), { rootMargin: '900px 0px' }) : null;
     els.forEach((el) => { if (el._bu) return; io ? io.observe(el) : carregar(el); });
   }

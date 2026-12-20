@@ -1,0 +1,884 @@
+{
+ "areas": [
+  {
+   "id": "obras",
+   "rotulo": "Obras e programação",
+   "intro": "Consulte atrasos e a agenda das equipes e peça mudanças na programação: a Bússola prepara o cartão e você confirma."
+  },
+  {
+   "id": "medicao",
+   "rotulo": "Medição e fechamento",
+   "intro": "Consulte as medições por competência, confira uma planilha com o que está no GEO e leve o resultado para a tela Medição."
+  },
+  {
+   "id": "almoxarifado",
+   "rotulo": "Almoxarifado",
+   "intro": "Veja saldo, série e solicitações, e peça pedidos, transferências e cancelamentos que passam por um cartão de confirmação."
+  },
+  {
+   "id": "frota",
+   "rotulo": "Frota",
+   "intro": "Consulte ordens de serviço, preventivas e consumo, e abra uma OS ou um pedido de abastecimento pelo cartão."
+  },
+  {
+   "id": "sst",
+   "rotulo": "Segurança do trabalho",
+   "intro": "Acompanhe desvios, APR e metas de inspeção e registre a tratativa de um desvio com um cartão de confirmação."
+  },
+  {
+   "id": "financeiro",
+   "rotulo": "Financeiro e aprovações",
+   "intro": "Decida aprovações, cancele pedidos em aberto, deixe compras em rascunho e procure registros fora do padrão."
+  },
+  {
+   "id": "pessoas",
+   "rotulo": "Pessoas, chamados e comunicação",
+   "intro": "Descontos em folha, quadro de pessoal, fila de chamados e comunicados, só no que o seu perfil permite."
+  },
+  {
+   "id": "paineis",
+   "rotulo": "Painéis e diretoria",
+   "intro": "Pergunte sobre o que você vê nos painéis e compare períodos, com o recorte do painel levado para a conversa."
+  },
+  {
+   "id": "campo",
+   "rotulo": "App de campo",
+   "intro": "Perguntas da equipe, feitas no app de campo, sobre o turno, as obras do dia e as pendências."
+  },
+  {
+   "id": "planejamento",
+   "rotulo": "Planejamento e documentação",
+   "intro": "Pontos, kits, orçamento e As Built de cada obra. A leitura do projeto é um botão do Planejamento, não do chat."
+  },
+  {
+   "id": "cadastros",
+   "rotulo": "Cadastros, automações e a própria Bússola",
+   "intro": "Quantos cadastros existem, o que roda nas automações e como a Bússola trabalha."
+  },
+  {
+   "id": "limites",
+   "rotulo": "Limites: o que a Bússola não faz",
+   "intro": "O que a Bússola não faz, dito com clareza, e a tela do GEO em que cada coisa se resolve."
+  }
+ ],
+ "perguntas": [
+  {
+   "id": "obras-01",
+   "area": "obras",
+   "p": "Quais obras e programações estão atrasadas?",
+   "r": "Lista as obras e as programações atrasadas e mostra o que falta em cada uma, com as consultas à vista nas etapas da resposta.",
+   "tipo": "consulta",
+   "tela": "Programação",
+   "frase": "levantamento 01/12",
+   "status": "producao-levantamento-0112"
+  },
+  {
+   "id": "obras-02",
+   "area": "obras",
+   "p": "Por que a obra 7000001 atrasou?",
+   "r": "Cruza o que foi programado, o que a equipe apontou no turno e o que o almoxarifado separou, e mostra de onde vem a diferença.",
+   "tipo": "consulta",
+   "tela": "Acompanhamento de campo",
+   "frase": "frase 8; C06",
+   "status": "producao"
+  },
+  {
+   "id": "obras-03",
+   "area": "obras",
+   "p": "Mostre a agenda das equipes desta semana",
+   "r": "Responde com uma agenda: uma linha por equipe e uma barra por programação; clique na barra para abrir o registro sem sair da conversa.",
+   "tipo": "consulta",
+   "tela": "Programação",
+   "frase": "frase 9; C07; C08",
+   "status": "producao"
+  },
+  {
+   "id": "obras-04",
+   "area": "obras",
+   "p": "E só na equipe FIC-02?",
+   "r": "Usa o que já foi consultado na conversa e filtra pela equipe, sem refazer a pesquisa inteira.",
+   "tipo": "consulta",
+   "tela": null,
+   "frase": "frase 17; C11",
+   "status": "producao"
+  },
+  {
+   "id": "obras-05",
+   "area": "obras",
+   "p": "Programa a FIC-02 na obra 7000001 de segunda a quarta",
+   "r": "Mostra um cartão com equipe, período, turno e itens pendentes da obra; o valor congela ao programar e nada é gravado até você confirmar.",
+   "tipo": "cartao",
+   "tela": "Programação",
+   "frase": "levantamento 01/12",
+   "status": "producao-levantamento-0112"
+  },
+  {
+   "id": "obras-06",
+   "area": "obras",
+   "p": "Remarca a FIC-02 da obra 7000001 para a semana que vem",
+   "r": "Mostra um cartão com equipe e período, antes e depois, e pede o motivo; o valor congelado não muda. Nada é gravado até você confirmar.",
+   "tipo": "cartao",
+   "tela": "Programação",
+   "frase": "frases 3, 4 e 5; C01",
+   "status": "producao"
+  },
+  {
+   "id": "medicao-01",
+   "area": "medicao",
+   "p": "Quais medições foram geradas nesta competência?",
+   "r": "Consulta as medições da competência, com tipo (parcial ou ciclo), status e valor total, e leva você à tela Medição para medir o que falta.",
+   "tipo": "consulta",
+   "tela": "Medição e fechamento",
+   "frase": "levantamento 01/12",
+   "status": "producao-levantamento-0112"
+  },
+  {
+   "id": "medicao-02",
+   "area": "medicao",
+   "p": "Qual o valor medido por base na competência?",
+   "r": "Soma o valor das medições por base na competência e mostra, nas etapas e nos dados usados, de onde saiu cada número.",
+   "tipo": "consulta",
+   "tela": "Medição e fechamento",
+   "frase": "levantamento 01/12",
+   "status": "producao-levantamento-0112"
+  },
+  {
+   "id": "medicao-03",
+   "area": "medicao",
+   "p": "Existe medição estornada na obra 7000001?",
+   "r": "Lista as medições da obra com competência, tipo, status (gerada ou estornada) e valor total.",
+   "tipo": "consulta",
+   "tela": "Medição e fechamento",
+   "frase": "levantamento 01/12",
+   "status": "producao-levantamento-0112"
+  },
+  {
+   "id": "medicao-04",
+   "area": "medicao",
+   "p": "Exporta em planilha as medições da competência",
+   "r": "Monta uma planilha com uma aba por resultado e uma aba com a procedência dos dados; a medição em si continua na tela Medição.",
+   "tipo": "consulta",
+   "tela": "Medição e fechamento",
+   "frase": "frase 20",
+   "status": "a-confirmar"
+  },
+  {
+   "id": "medicao-05",
+   "area": "medicao",
+   "p": "Compara a planilha que enviei com as medições do GEO",
+   "r": "Lê a planilha anexada e aponta o que confere, o que diverge acima da tolerância e o que existe só de um lado. Não grava nada.",
+   "tipo": "consulta",
+   "tela": "Medição e fechamento",
+   "frase": "C13; levantamento 01/12",
+   "status": "producao"
+  },
+  {
+   "id": "almoxarifado-01",
+   "area": "almoxarifado",
+   "p": "Quais materiais estão abaixo do estoque mínimo?",
+   "r": "Compara o saldo de cada material com o mínimo cadastrado e lista os que estão abaixo, por estoque.",
+   "tipo": "consulta",
+   "tela": "Almoxarifado",
+   "frase": "C13",
+   "status": "producao"
+  },
+  {
+   "id": "almoxarifado-02",
+   "area": "almoxarifado",
+   "p": "Quanto material a obra 7000001 recebeu, aplicou e devolveu?",
+   "r": "Mostra o saldo da obra por material: o que foi entregue, o que foi aplicado e o que voltou, a partir das fontes de material da obra.",
+   "tipo": "consulta",
+   "tela": "Almoxarifado",
+   "frase": "levantamento 01/12",
+   "status": "producao-levantamento-0112"
+  },
+  {
+   "id": "almoxarifado-03",
+   "area": "almoxarifado",
+   "p": "Em que nota foi aplicado o medidor de série 0047120?",
+   "r": "Rastreia o número de série e mostra a nota, a data, a equipe, a base e o material em que foi aplicado ou retirado.",
+   "tipo": "consulta",
+   "tela": "Almoxarifado",
+   "frase": "levantamento 01/12",
+   "status": "producao-levantamento-0112"
+  },
+  {
+   "id": "almoxarifado-04",
+   "area": "almoxarifado",
+   "p": "Pede 20 metros de cabo e 1 transformador para a FIC-02, amanhã",
+   "r": "Mostra um cartão com a solicitação de material, que segue para aprovação como na tela; nada é gravado até você confirmar.",
+   "tipo": "cartao",
+   "tela": "Almoxarifado",
+   "frase": "levantamento 01/12",
+   "status": "producao-levantamento-0112"
+  },
+  {
+   "id": "almoxarifado-06",
+   "area": "almoxarifado",
+   "p": "Cancela o inventário aberto do almoxarifado de Juazeiro",
+   "r": "Mostra um cartão com o inventário e o motivo do cancelamento; só vale para inventário ainda não concluído. Nada é gravado até você confirmar.",
+   "tipo": "cartao",
+   "tela": "Almoxarifado",
+   "frase": "frase 10; C03",
+   "status": "producao"
+  },
+  {
+   "id": "frota-01",
+   "area": "frota",
+   "p": "Quais veículos estão com ordem de serviço aberta?",
+   "r": "Lista as ordens de serviço abertas por veículo, com tipo, prioridade e situação; é só consulta, nada é alterado.",
+   "tipo": "consulta",
+   "tela": "Frota",
+   "frase": "levantamento 01/12",
+   "status": "producao-levantamento-0112"
+  },
+  {
+   "id": "frota-02",
+   "area": "frota",
+   "p": "Quais preventivas estão vencidas?",
+   "r": "Mostra os veículos com preventiva vencida e os veículos parados, a partir do panorama da frota.",
+   "tipo": "consulta",
+   "tela": "Frota",
+   "frase": "levantamento 01/12",
+   "status": "producao-levantamento-0112"
+  },
+  {
+   "id": "frota-03",
+   "area": "frota",
+   "p": "Compare o combustível da base Norte com o mês passado",
+   "r": "Compara os dois períodos e mostra a variação absoluta e a percentual em cada linha, sem sair da conversa.",
+   "tipo": "consulta",
+   "tela": "Frota",
+   "frase": "levantamento 01/12",
+   "status": "producao-levantamento-0112"
+  },
+  {
+   "id": "frota-04",
+   "area": "frota",
+   "p": "Abre uma OS corretiva urgente para o caminhão RTX4F21: freio dianteiro",
+   "r": "Mostra um cartão com veículo, tipo, prioridade, itens e previsão da OS; nada é gravado até você confirmar.",
+   "tipo": "cartao",
+   "tela": "Frota",
+   "frase": "levantamento 01/12",
+   "status": "producao-levantamento-0112"
+  },
+  {
+   "id": "sst-01",
+   "area": "sst",
+   "p": "Quais desvios de SST estão em aberto?",
+   "r": "Lista os desvios de segurança ainda em aberto, com status e prazo, e leva você à tela Segurança do trabalho para tratar.",
+   "tipo": "consulta",
+   "tela": "Segurança do trabalho",
+   "frase": "levantamento 01/12",
+   "status": "producao-levantamento-0112"
+  },
+  {
+   "id": "sst-02",
+   "area": "sst",
+   "p": "Qual equipe tem mais desvios?",
+   "r": "Usa o ranking oficial de desvios por equipe do módulo, em vez de recalcular o número por conta própria.",
+   "tipo": "consulta",
+   "tela": "Segurança do trabalho",
+   "frase": "levantamento 01/12",
+   "status": "producao-levantamento-0112"
+  },
+  {
+   "id": "sst-03",
+   "area": "sst",
+   "p": "Quais turnos estão sem APR concluída hoje?",
+   "r": "Consulta os turnos do dia e as APRs e lista os que ainda não têm APR concluída; quem faz a APR é a equipe, no app.",
+   "tipo": "consulta",
+   "tela": "Acompanhamento de campo",
+   "frase": "levantamento 01/12",
+   "status": "producao-levantamento-0112"
+  },
+  {
+   "id": "sst-04",
+   "area": "sst",
+   "p": "Registra a tratativa do desvio da falta de cone",
+   "r": "Mostra um cartão com status, ação corretiva e prazo da tratativa; nada é gravado até você confirmar.",
+   "tipo": "cartao",
+   "tela": "Segurança do trabalho",
+   "frase": "levantamento 01/12",
+   "status": "producao-levantamento-0112"
+  },
+  {
+   "id": "sst-05",
+   "area": "sst",
+   "p": "Quais inspetores estão abaixo da meta de inspeções?",
+   "r": "Usa o atingimento oficial das metas de inspeção e lista quem está abaixo, sem recalcular o número.",
+   "tipo": "consulta",
+   "tela": "Segurança do trabalho",
+   "frase": "levantamento 01/12",
+   "status": "producao-levantamento-0112"
+  },
+  {
+   "id": "financeiro-01",
+   "area": "financeiro",
+   "p": "Quais aprovações estão esperando por mim?",
+   "r": "Lista, de todos os módulos em que você aprova, o que espera a sua decisão, da solicitação mais antiga para a mais nova.",
+   "tipo": "consulta",
+   "tela": "Financeiro",
+   "frase": "levantamento 01/12",
+   "status": "producao-levantamento-0112"
+  },
+  {
+   "id": "financeiro-02",
+   "area": "financeiro",
+   "p": "Aprova as duas primeiras compras da fila e rejeita a terceira",
+   "r": "Mostra um cartão com a lista exata do que será aprovado e rejeitado; rejeitar pede motivo. Nada é gravado até você confirmar.",
+   "tipo": "cartao",
+   "tela": "Financeiro",
+   "frase": "levantamento 01/12",
+   "status": "producao-levantamento-0112"
+  },
+  {
+   "id": "financeiro-03",
+   "area": "financeiro",
+   "p": "Cancela a solicitação de pagamento que abri por engano",
+   "r": "Mostra um cartão com o pedido e o motivo; só cancela o que está em aberto, e só quem abriu ou quem administra. Nada é gravado até você confirmar.",
+   "tipo": "cartao",
+   "tela": "Financeiro",
+   "frase": "frases 10 e 11; C02",
+   "status": "producao"
+  },
+  {
+   "id": "financeiro-05",
+   "area": "financeiro",
+   "p": "Tem compra fora do padrão este mês?",
+   "r": "Compara cada compra com as do mesmo tipo e lista as que fogem do padrão, com o motivo de cada uma.",
+   "tipo": "consulta",
+   "tela": "Financeiro",
+   "frase": "levantamento 01/12",
+   "status": "producao-levantamento-0112"
+  },
+  {
+   "id": "financeiro-06",
+   "area": "financeiro",
+   "p": "Quais compras e pagamentos estão em aberto?",
+   "r": "Lista as solicitações de compra e de pagamento que estão em rascunho ou aguardando aprovação.",
+   "tipo": "consulta",
+   "tela": "Financeiro",
+   "frase": "C13",
+   "status": "producao"
+  },
+  {
+   "id": "pessoas-01",
+   "area": "pessoas",
+   "p": "Quais descontos em folha estão em aberto?",
+   "r": "Lista os descontos em folha ainda em andamento, com etapa e valor, e leva você à tela Departamento Pessoal.",
+   "tipo": "consulta",
+   "tela": "Departamento Pessoal",
+   "frase": "C13",
+   "status": "producao"
+  },
+  {
+   "id": "pessoas-02",
+   "area": "pessoas",
+   "p": "Solicita um desconto em folha pela perda de um alicate",
+   "r": "Mostra um cartão com colaborador, valor, parcelas e motivo do desconto; nada é gravado até você confirmar.",
+   "tipo": "cartao",
+   "tela": "Departamento Pessoal",
+   "frase": "levantamento 01/12",
+   "status": "producao-levantamento-0112"
+  },
+  {
+   "id": "pessoas-03",
+   "area": "pessoas",
+   "p": "Quantos colaboradores estão cadastrados?",
+   "r": "Conta os colaboradores cadastrados, e também usuários, equipes, materiais, estoques, contratos e chamados, no que o seu perfil permite.",
+   "tipo": "consulta",
+   "tela": "Departamento Pessoal",
+   "frase": "levantamento 01/12",
+   "status": "producao-levantamento-0112"
+  },
+  {
+   "id": "pessoas-04",
+   "area": "pessoas",
+   "p": "Mostre a fila de chamados em aberto",
+   "r": "Lista os chamados em aberto com tópico, prazo e quem atende, e leva você à tela Chamados.",
+   "tipo": "consulta",
+   "tela": "Chamados",
+   "frase": "C13",
+   "status": "producao"
+  },
+  {
+   "id": "pessoas-05",
+   "area": "pessoas",
+   "p": "Abre um chamado sobre erro no app de campo",
+   "r": "Mostra um cartão com o tópico e a descrição do chamado; nada é gravado até você confirmar.",
+   "tipo": "cartao",
+   "tela": "Chamados",
+   "frase": "levantamento 01/12",
+   "status": "producao-levantamento-0112"
+  },
+  {
+   "id": "paineis-01",
+   "area": "paineis",
+   "p": "Como está a carteira de obras hoje?",
+   "r": "Mostra o panorama da carteira de obras, com as obras atrasadas e as programações atrasadas à parte.",
+   "tipo": "consulta",
+   "tela": "Painéis da diretoria",
+   "frase": "levantamento 01/12",
+   "status": "producao-levantamento-0112"
+  },
+  {
+   "id": "paineis-02",
+   "area": "paineis",
+   "p": "Quantas obras estão paralisadas e por quê?",
+   "r": "Conta as obras paralisadas e mostra o motivo que está registrado no histórico de status de cada uma.",
+   "tipo": "consulta",
+   "tela": "Painéis da diretoria",
+   "frase": "levantamento 01/12",
+   "status": "producao-levantamento-0112"
+  },
+  {
+   "id": "paineis-03",
+   "area": "paineis",
+   "p": "Compare as medições deste mês com as do mês passado",
+   "r": "Compara os dois períodos e mostra a variação absoluta e a percentual em cada linha.",
+   "tipo": "consulta",
+   "tela": "Painéis da diretoria",
+   "frase": "levantamento 01/12",
+   "status": "producao-levantamento-0112"
+  },
+  {
+   "id": "paineis-05",
+   "area": "paineis",
+   "p": "Monte um relatório executivo em PDF da carteira de obras",
+   "r": "Monta um PDF com resumo, indicadores, gráficos e a procedência dos dados, aberto ao lado da conversa; não grava nada no GEO.",
+   "tipo": "consulta",
+   "tela": "Painéis da diretoria",
+   "frase": "frase 20",
+   "status": "a-confirmar"
+  },
+  {
+   "id": "paineis-06",
+   "area": "paineis",
+   "p": "Monte um painel de obras com atraso, medição e equipes",
+   "r": "Monta um painel com abas, filtros, indicadores e gráficos, aberto ao lado da conversa ou em tela cheia; não grava nada no GEO.",
+   "tipo": "consulta",
+   "tela": "Painéis da diretoria",
+   "frase": "frase 20",
+   "status": "a-confirmar"
+  },
+  {
+   "id": "campo-01",
+   "area": "campo",
+   "p": "Quais obras estão programadas para a minha equipe hoje?",
+   "r": "Lista as obras programadas para a sua equipe hoje, a partir do contexto do turno que o app já leva para a conversa.",
+   "tipo": "consulta",
+   "tela": "App de campo",
+   "frase": "levantamento 01/12",
+   "status": "producao-levantamento-0112"
+  },
+  {
+   "id": "campo-02",
+   "area": "campo",
+   "p": "Quais pendências de APR e fotos tenho hoje?",
+   "r": "Mostra o que está pendente de APR e de foto no dia da equipe, para você resolver no app.",
+   "tipo": "consulta",
+   "tela": "App de campo",
+   "frase": "levantamento 01/12",
+   "status": "producao-levantamento-0112"
+  },
+  {
+   "id": "campo-03",
+   "area": "campo",
+   "p": "Como está o turno da minha equipe hoje?",
+   "r": "Consulta o turno do dia da equipe e mostra o que já foi apontado e o que ainda falta.",
+   "tipo": "consulta",
+   "tela": "App de campo",
+   "frase": "levantamento 01/12",
+   "status": "producao-levantamento-0112"
+  },
+  {
+   "id": "campo-04",
+   "area": "campo",
+   "p": "Registra uma ocorrência de cava em rocha no ponto 14 da obra 7000001",
+   "r": "Mostra um cartão com a ocorrência ligada ao turno e ao ponto; só quem é da equipe do turno registra, e nada é gravado até você confirmar.",
+   "tipo": "cartao",
+   "tela": "App de campo",
+   "frase": "frase 25; C16",
+   "status": "a-confirmar"
+  },
+  {
+   "id": "limites-01",
+   "area": "limites",
+   "p": "Posso pedir à Bússola que gere o boletim de medição?",
+   "r": "Não. A Bússola consulta as medições, mas não gera nem estorna medição; isso se faz na tela Medição.",
+   "tipo": "limite",
+   "tela": "Medição e fechamento",
+   "frase": "frases §3; capacidades-delta §6",
+   "status": "producao"
+  },
+  {
+   "id": "limites-02",
+   "area": "limites",
+   "p": "Posso pedir à Bússola que aprove as fotos do dia?",
+   "r": "Não. A Bússola não aprova nem reprova foto; a revisão é feita na tela Fotos e As Built, antes de medir.",
+   "tipo": "limite",
+   "tela": "Fotos e As Built",
+   "frase": "frases §3; capacidades-delta §6",
+   "status": "producao"
+  },
+  {
+   "id": "limites-03",
+   "area": "limites",
+   "p": "A Bússola abre o turno e faz a APR da minha equipe?",
+   "r": "Não. Turno e APR são da equipe, feitos no app de campo; a Bússola só consulta, por exemplo, quais APRs estão pendentes.",
+   "tipo": "limite",
+   "tela": "App de campo",
+   "frase": "frases §3; capacidades-delta §6",
+   "status": "producao"
+  },
+  {
+   "id": "limites-04",
+   "area": "limites",
+   "p": "Posso pedir à Bússola que publique o comunicado?",
+   "r": "Não. Ela prepara só o rascunho; você revisa e publica na tela Comunicação.",
+   "tipo": "limite",
+   "tela": "Comunicação",
+   "frase": "frases §3; capacidades-delta §6",
+   "status": "producao"
+  },
+  {
+   "id": "limites-05",
+   "area": "limites",
+   "p": "Posso pedir à Bússola que altere o valor congelado?",
+   "r": "Não. Ao remarcar, o valor congelado na confirmação não muda, e não existe operação para alterá-lo; a programação continua na tela Programação.",
+   "tipo": "limite",
+   "tela": "Programação",
+   "frase": "frases §3 e 4; capacidades-delta §6",
+   "status": "producao"
+  },
+  {
+   "id": "limites-06",
+   "area": "limites",
+   "p": "A Bússola responde quando estou sem sinal?",
+   "r": "Não. A Bússola precisa de conexão para responder; os seus registros de campo continuam salvos no aparelho.",
+   "tipo": "limite",
+   "tela": "App de campo",
+   "frase": "frases §3; C35",
+   "status": "producao"
+  },
+  {
+   "id": "planejamento-01",
+   "area": "planejamento",
+   "p": "Quais pontos da obra 7000001 já têm kit aplicado?",
+   "r": "Lista os pontos da obra com o kit aplicado e os que ainda estão sem kit, a partir dos itens planejados.",
+   "tipo": "consulta",
+   "tela": "Planejamento",
+   "frase": "levantamento 01/12",
+   "status": "producao-levantamento-0112"
+  },
+  {
+   "id": "planejamento-02",
+   "area": "planejamento",
+   "p": "Qual o orçamento previsto da obra 7000001?",
+   "r": "Mostra o orçamento da obra e as revisões, com o previsto por serviço.",
+   "tipo": "consulta",
+   "tela": "Planejamento",
+   "frase": "levantamento 01/12",
+   "status": "producao-levantamento-0112"
+  },
+  {
+   "id": "planejamento-03",
+   "area": "planejamento",
+   "p": "Quais pontos da obra 7000001 já têm As Built?",
+   "r": "Lista os pontos com ficha As Built e os que ainda não têm.",
+   "tipo": "consulta",
+   "tela": "Fotos e As Built",
+   "frase": "levantamento 01/12",
+   "status": "producao-levantamento-0112"
+  },
+  {
+   "id": "planejamento-04",
+   "area": "planejamento",
+   "p": "Quais pontos da obra 7000001 já foram concluídos?",
+   "r": "Mostra os pontos concluídos e os que faltam, a partir do avanço e dos apontamentos da obra.",
+   "tipo": "consulta",
+   "tela": "Acompanhamento de campo",
+   "frase": "levantamento 01/12",
+   "status": "producao-levantamento-0112"
+  },
+  {
+   "id": "planejamento-05",
+   "area": "planejamento",
+   "p": "Posso pedir à Bússola que leia o projeto no chat?",
+   "r": "No chat, não. No Planejamento, o botão “Planejar com a Bússola” lê a folha e você revisa antes de criar.",
+   "tipo": "limite",
+   "tela": "Planejamento",
+   "frase": "frases §3 (leitura do projeto); C33",
+   "status": "producao-levantamento-0112"
+  },
+  {
+   "id": "obras-08",
+   "area": "obras",
+   "p": "Quais equipes programadas hoje não abriram turno?",
+   "r": "Compara as programações do dia com os turnos abertos e lista as equipes que ainda não abriram turno.",
+   "tipo": "consulta",
+   "tela": "Acompanhamento de campo",
+   "frase": "C06 (programação × turnos)",
+   "status": "producao-levantamento-0112"
+  },
+  {
+   "id": "pessoas-06",
+   "area": "pessoas",
+   "p": "Quais chamados estão vencidos?",
+   "r": "Lista os chamados com prazo de resposta vencido, com tópico e quem atende.",
+   "tipo": "consulta",
+   "tela": "Chamados",
+   "frase": "levantamento 01/12",
+   "status": "producao-levantamento-0112"
+  },
+  {
+   "id": "pessoas-07",
+   "area": "pessoas",
+   "p": "Prepara um rascunho de comunicado de manutenção programada",
+   "r": "Mostra um cartão com título, conteúdo, tipo e público; ele fica só como rascunho, e quem publica é você. Nada é gravado até você confirmar.",
+   "tipo": "cartao",
+   "tela": "Comunicação",
+   "frase": "levantamento 01/12",
+   "status": "producao-levantamento-0112"
+  },
+  {
+   "id": "pessoas-08",
+   "area": "pessoas",
+   "p": "Quais comunicados estão publicados no mural?",
+   "r": "Lista os comunicados publicados, com tipo e público.",
+   "tipo": "consulta",
+   "tela": "Comunicação",
+   "frase": "levantamento 01/12",
+   "status": "producao-levantamento-0112"
+  },
+  {
+   "id": "cadastros-01",
+   "area": "cadastros",
+   "p": "Quais automações estão ativas?",
+   "r": "Lista as automações ativas, com nome e situação.",
+   "tipo": "consulta",
+   "tela": "Automações",
+   "frase": "levantamento 01/12",
+   "status": "producao-levantamento-0112"
+  },
+  {
+   "id": "cadastros-02",
+   "area": "cadastros",
+   "p": "Quais automações estão pausadas?",
+   "r": "Lista as automações pausadas, com nome e situação.",
+   "tipo": "consulta",
+   "tela": "Automações",
+   "frase": "levantamento 01/12",
+   "status": "producao-levantamento-0112"
+  },
+  {
+   "id": "cadastros-03",
+   "area": "cadastros",
+   "p": "A Bússola funciona dentro das automações?",
+   "r": "Funciona: dentro de um fluxo ela resume, classifica e analisa. Quem monta e ativa a automação é você, no editor.",
+   "tipo": "consulta",
+   "tela": "Automações",
+   "frase": "levantamento 01/12",
+   "status": "producao-levantamento-0112"
+  },
+  {
+   "id": "cadastros-04",
+   "area": "cadastros",
+   "p": "Que áreas a Bússola consegue consultar para o meu perfil?",
+   "r": "Consulta as áreas que o seu perfil permite. O que o perfil não vê, ela não mostra.",
+   "tipo": "consulta",
+   "tela": "Bússola",
+   "frase": "frase 2",
+   "status": "producao-levantamento-0112"
+  },
+  {
+   "id": "cadastros-05",
+   "area": "cadastros",
+   "p": "De onde vêm os números desta resposta?",
+   "r": "Das consultas aos dados do GEO: a linha “N etapas” da resposta mostra o que foi consultado e quanto tempo levou.",
+   "tipo": "consulta",
+   "tela": "Bússola",
+   "frase": "frase 13",
+   "status": "producao-levantamento-0112"
+  },
+  {
+   "id": "cadastros-06",
+   "area": "cadastros",
+   "p": "Posso conectar meu assistente de IA ao GEO?",
+   "r": "Pode. Ele consulta com as suas permissões e, se for gravar, só abre um cartão para você confirmar no GEO.",
+   "tipo": "consulta",
+   "tela": "Bússola",
+   "frase": "frase 19",
+   "status": "producao"
+  },
+  {
+   "id": "cadastros-07",
+   "area": "cadastros",
+   "p": "Quantos usuários estão cadastrados?",
+   "r": "Conta os usuários cadastrados, no que o seu perfil permite.",
+   "tipo": "consulta",
+   "tela": "Administração",
+   "frase": "levantamento 01/12",
+   "status": "producao-levantamento-0112"
+  },
+  {
+   "id": "cadastros-08",
+   "area": "cadastros",
+   "p": "Quantas equipes e contratos estão cadastrados?",
+   "r": "Conta as equipes e os contratos cadastrados, no que o seu perfil permite.",
+   "tipo": "consulta",
+   "tela": "Administração",
+   "frase": "levantamento 01/12",
+   "status": "producao-levantamento-0112"
+  },
+  {
+   "id": "cadastros-09",
+   "area": "cadastros",
+   "p": "Quantos materiais e estoques estão cadastrados?",
+   "r": "Conta os materiais e os estoques cadastrados, no que o seu perfil permite.",
+   "tipo": "consulta",
+   "tela": "Administração",
+   "frase": "levantamento 01/12",
+   "status": "producao-levantamento-0112"
+  }
+ ],
+ "modulos": [
+  {
+   "slug": "planejamento",
+   "perguntas": [
+    "Quais pontos da obra 7000001 já têm kit aplicado?",
+    "Qual o orçamento previsto da obra 7000001?",
+    "Posso pedir à Bússola que leia o projeto no chat?"
+   ]
+  },
+  {
+   "slug": "programacao",
+   "perguntas": [
+    "Mostre a agenda das equipes desta semana",
+    "Remarca a FIC-02 da obra 7000001 para a semana que vem",
+    "Quais obras e programações estão atrasadas?"
+   ]
+  },
+  {
+   "slug": "acompanhamento",
+   "perguntas": [
+    "Por que a obra 7000001 atrasou?",
+    "Quais equipes programadas hoje não abriram turno?",
+    "Quais turnos estão sem APR concluída hoje?"
+   ]
+  },
+  {
+   "slug": "documentacao",
+   "perguntas": [
+    "Quais pontos da obra 7000001 já têm As Built?",
+    "Quais pontos da obra 7000001 já foram concluídos?",
+    "Posso pedir à Bússola que aprove as fotos do dia?"
+   ]
+  },
+  {
+   "slug": "medicao",
+   "perguntas": [
+    "Quais medições foram geradas nesta competência?",
+    "Qual o valor medido por base na competência?",
+    "Existe medição estornada na obra 7000001?"
+   ]
+  },
+  {
+   "slug": "app-de-campo",
+   "perguntas": [
+    "Quais obras estão programadas para a minha equipe hoje?",
+    "Quais pendências de APR e fotos tenho hoje?",
+    "Como está o turno da minha equipe hoje?"
+   ]
+  },
+  {
+   "slug": "almoxarifado",
+   "perguntas": [
+    "Quais materiais estão abaixo do estoque mínimo?",
+    "Quanto material a obra 7000001 recebeu, aplicou e devolveu?",
+    "Em que nota foi aplicado o medidor de série 0047120?"
+   ]
+  },
+  {
+   "slug": "frota",
+   "perguntas": [
+    "Quais veículos estão com ordem de serviço aberta?",
+    "Quais preventivas estão vencidas?",
+    "Compare o combustível da base Norte com o mês passado"
+   ]
+  },
+  {
+   "slug": "seguranca-do-trabalho",
+   "perguntas": [
+    "Quais desvios de SST estão em aberto?",
+    "Qual equipe tem mais desvios?",
+    "Quais inspetores estão abaixo da meta de inspeções?"
+   ]
+  },
+  {
+   "slug": "financeiro",
+   "perguntas": [
+    "Quais aprovações estão esperando por mim?",
+    "Quais compras e pagamentos estão em aberto?",
+    "Cancela a solicitação de pagamento que abri por engano"
+   ]
+  },
+  {
+   "slug": "departamento-pessoal",
+   "perguntas": [
+    "Quais descontos em folha estão em aberto?",
+    "Solicita um desconto em folha pela perda de um alicate",
+    "Quantos colaboradores estão cadastrados?"
+   ]
+  },
+  {
+   "slug": "chamados",
+   "perguntas": [
+    "Mostre a fila de chamados em aberto",
+    "Quais chamados estão vencidos?",
+    "Abre um chamado sobre erro no app de campo"
+   ]
+  },
+  {
+   "slug": "comunicacao",
+   "perguntas": [
+    "Prepara um rascunho de comunicado de manutenção programada",
+    "Quais comunicados estão publicados no mural?",
+    "Posso pedir à Bússola que publique o comunicado?"
+   ]
+  },
+  {
+   "slug": "automacoes",
+   "perguntas": [
+    "Quais automações estão ativas?",
+    "Quais automações estão pausadas?",
+    "A Bússola funciona dentro das automações?"
+   ]
+  },
+  {
+   "slug": "bussola",
+   "perguntas": [
+    "Que áreas a Bússola consegue consultar para o meu perfil?",
+    "De onde vêm os números desta resposta?",
+    "Posso conectar meu assistente de IA ao GEO?"
+   ]
+  },
+  {
+   "slug": "administracao",
+   "perguntas": [
+    "Quantos usuários estão cadastrados?",
+    "Quantas equipes e contratos estão cadastrados?",
+    "Quantos materiais e estoques estão cadastrados?"
+   ]
+  },
+  {
+   "slug": "painel",
+   "perguntas": [
+    "Como está a carteira de obras hoje?",
+    "Quantas obras estão paralisadas e por quê?",
+    "Compare as medições deste mês com as do mês passado"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,69 @@
+---
+// Abas por papel: cada uma toca uma conversa da Bússola que termina com algo feito. A conversa só é buscada quando a seção
+// chega perto da tela (bussola.js), e a de cada aba só quando a aba abre. O HTML da página traz só as abas e as perguntas prontas.
+import '../styles/bussola-bloco.css';
+import { CONVERSAS, idDaPergunta, type Papel } from '../data/bussola';
+
+interface Props { itens: Papel[]; id: string }
+const { itens, id } = Astro.props;
+const info = (p: Papel) => CONVERSAS[p.conv];
+const href = (q: string) => `/bussola/perguntas/#${idDaPergunta(q) ?? ''}`.replace(/#$/, '');
+const primeira = itens[0];
+---
+
+<div class="bp" data-bp>
+  <div class="bp-abas" role="tablist" aria-label="Escolha o seu papel">
+    {itens.map((p, k) => (
+      <button role="tab" class="bp-aba" aria-selected={k === 0 ? 'true' : 'false'} data-c={`${p.conv}|${info(p).altura}|${info(p).alturaM}|${info(p).classe ?? ''}`}>{p.rotulo}</button>
+    ))}
+  </div>
+  <div class="bp-g" role="tabpanel">
+    <div class="bp-info">
+      {itens.map((p, k) => (
+        <div class="bp-card" hidden={k !== 0}>
+          <h3 class="bp-pede">{p.pede}</h3>
+          <p class="bp-termina"><b>{p.termina}</b></p>
+          {p.perguntas.length > 0 && (
+            <ul class="bp-chips" aria-label="Perguntas prontas">
+              {p.perguntas.slice(0, 3).map((q) => (<li><a href={href(q)}>{q}</a></li>))}
+            </ul>
+          )}
+        </div>
+      ))}
+      <a class="bp-mais" href="/bussola/">Ver tudo o que a Bússola faz</a>
+    </div>
+    <div class="bp-palco">
+      <div
+        class={`bu bu--vazio ${info(primeira).classe ?? ''}`} data-bussola={`/bussola/conversas/${primeira.conv}.html`}
+        style={`--bu-h:${info(primeira).altura}px;--bu-hm:${info(primeira).alturaM}px`}
+      ></div>
+    </div>
+  </div>
+  <script is:inline src="/bussola/bussola.js" data-css="/bussola/bussola.css" defer></script>
+</div>
+
+<script>
+  // Troca de aba: mostra o cartão do papel e põe a conversa dele no palco (a página não carrega as outras)
+  document.querySelectorAll<HTMLElement>('[data-bp]').forEach((raiz) => {
+    const abas = [...raiz.querySelectorAll<HTMLButtonElement>('[role=tab]')];
+    abas.forEach((a, i) => { a.id = `${raiz.closest('section')?.id ?? 'bp'}-aba-${i}`; a.tabIndex = i ? -1 : 0; });
+    raiz.querySelector('[role=tabpanel]')!.setAttribute('aria-labelledby', abas[0].id);
+    const palco = raiz.querySelector<HTMLElement>('.bp-palco')!;
+    const painel = raiz.querySelector<HTMLElement>('[role=tabpanel]')!;
+    const abrir = (aba: HTMLButtonElement, foco = false) => {
+      abas.forEach((a) => { const sel = a === aba; a.setAttribute('aria-selected', String(sel)); a.tabIndex = sel ? 0 : -1; });
+      raiz.querySelectorAll<HTMLElement>('.bp-card').forEach((c, i) => { c.hidden = i !== abas.indexOf(aba); });
+      painel.setAttribute('aria-labelledby', aba.id);
+      const [conv, h, hm, cl] = aba.dataset.c!.split('|');
+      palco.innerHTML = `<div class="bu bu--vazio ${cl}" data-bussola="/bussola/conversas/${conv}.html" style="min-height:${h}px;--bu-h:${h}px;--bu-hm:${hm}px"></div>`;
+      (window as any).Bussola?.iniciar(palco);
+      if (foco) aba.focus();
+    };
+    abas.forEach((a) => a.addEventListener('click', () => abrir(a)));
+    raiz.querySelector('.bp-abas')!.addEventListener('keydown', (e) => {
+      const k = (e as KeyboardEvent).key; const i = Math.max(0, abas.indexOf(document.activeElement as HTMLButtonElement));
+      const j = k === 'ArrowRight' ? (i + 1) % abas.length : k === 'ArrowLeft' ? (i + abas.length - 1) % abas.length : k === 'Home' ? 0 : k === 'End' ? abas.length - 1 : -1;
+      if (j >= 0) { e.preventDefault(); abrir(abas[j], true); }
+    });
+  });
+</script>

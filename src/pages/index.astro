@@ -3,6 +3,8 @@ import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Estrutura from '../layouts/Estrutura.astro';
 import Logo from '../components/Logo.astro';
+import BussolaPapeis from '../components/BussolaPapeis.astro';
+import { PAPEIS } from '../data/bussola';
 import { POSTS_INICIO, formatarDataBr } from '../data/navegacao';
 import '../styles/inicio.css';
 import '../styles/prumo.css';
@@ -13,7 +15,6 @@ import imgAppBoletim from '../assets/telas/app-boletim.jpg';
 
 import mockPlanejamento from '../mocks/app-planejamento.html?raw';
 import mockProgramacao from '../mocks/app-programacao.html?raw';
-import mockBussolaChat from '../mocks/bussola-chat.html?raw';
 
 // Evita duplicar blocos <style> identicos quando o mesmo mock entra mais de uma vez na inicial
 const estilosVistos = new Set<string>();
@@ -27,7 +28,6 @@ const dedupEstilos = (html: string): string =>
 
 const htmlPlanejamento = dedupEstilos(mockPlanejamento);
 const htmlProgramacaoDemo = dedupEstilos(mockProgramacao);
-const htmlBussolaChat = dedupEstilos(mockBussolaChat);
 
 const imagensTelas: Record<string, ImageMetadata> = {
   'bussola-chat': imgBussolaChat,
@@ -347,16 +347,12 @@ const jsonLd: Array<Record<string, unknown>> = [
   </section>
 
   <section class="bus" id="bussola" aria-labelledby="h-bus" data-cv>
-    <div class="wrap bus-g">
-      <div class="bus-txt">
-        <h2 id="h-bus">Pergunte à Bússola em vez de pedir relatório.</h2>
-        <p class="lede">
-          A assistente do GEO lê projetos e fotos, responde com os números da operação e propõe o próximo passo. Ela vê só o que você pode ver e só grava depois que você confirma.
-        </p>
-      </div>
-      <div class="bus-palco">
-        <Fragment set:html={htmlBussolaChat} />
-      </div>
+    <div class="wrap">
+      <h2 id="h-bus">A Bússola responde e faz. Você confirma.</h2>
+      <p class="lede">
+        Escolha o seu papel. Cada conversa termina com algo feito no GEO. A Bússola vê só o que o seu perfil permite e só grava depois que você confirma.
+      </p>
+      <BussolaPapeis itens={PAPEIS} id="home" />
     </div>
   </section>
 

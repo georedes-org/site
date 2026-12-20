@@ -1,10 +1,10 @@
 ---
 // Conversa de exemplo da Bússola (proposta P5-01). Carrega o HTML da conversa só quando a pessoa chega perto dela.
 // Uso: <Conversa id="m2" />   (ids em public/bussola/conversas/). API completa: base/LEIA.md da proposta.
-interface Props { id: string; altura?: number; classe?: string; }
-const { id, altura = 720, classe = '' } = Astro.props;
+interface Props { id: string; altura?: number; alturaM?: number; classe?: string; }
+const { id, altura = 720, alturaM, classe = '' } = Astro.props;
 const VARIANTES: Record<string, string> = { m4: 'bu--larga', m7: 'bu--fone', m9: 'bu--solto' };
 const cls = ['bu', 'bu--vazio', VARIANTES[id], classe].filter(Boolean).join(' ');
 ---
-<div class={cls} data-bussola={`/bussola/conversas/${id}.html`} style={`min-height:${altura}px;--bu-h:${altura}px`}></div>
+<div class={cls} data-bussola={`/bussola/conversas/${id}.html`} style={`min-height:${altura}px;--bu-h:${altura}px;--bu-hm:${alturaM ?? altura}px`}></div>
 <script is:inline src="/bussola/bussola.js" data-css="/bussola/bussola.css" defer></script>
