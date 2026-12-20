@@ -229,7 +229,7 @@ body.inicio .form-demo .form-ok { gap: 6px; border-radius: 12px; }
 /* Mocks grandes abaixo da dobra na inicial: adia layout/pintura fora da tela sem mudar visual nem interacao.
    Alturas reservadas = alturas medidas em 1440 e 390 px depois dos blocos A a D */
 body.inicio #como { content-visibility: auto; contain-intrinsic-size: auto 1176px; }
-body.inicio #campo { content-visibility: auto; contain-intrinsic-size: auto 774px; }
+body.inicio #campo { content-visibility: auto; contain-intrinsic-size: auto 800px; }
 body.inicio #bussola { content-visibility: auto; contain-intrinsic-size: auto 955px; }
 body.inicio #areas-todas { content-visibility: auto; contain-intrinsic-size: auto 869px; }
 
@@ -293,7 +293,7 @@ body.inicio #areas-todas { content-visibility: auto; contain-intrinsic-size: aut
   .bh-post b { grid-area: tit; align-self: start; font-size: 17px; }
   .bh-post span.r { display: none; }
   body.inicio #como { contain-intrinsic-size: auto 1198px; }
-  body.inicio #campo { contain-intrinsic-size: auto 1412px; }
+  body.inicio #campo { contain-intrinsic-size: auto 1428px; }
   body.inicio #bussola { contain-intrinsic-size: auto 1302px; }
   body.inicio #areas-todas { contain-intrinsic-size: auto 903px; }
 }

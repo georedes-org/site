@@ -5,17 +5,22 @@
 .cpo[data-campo="a"] .cpo-a,
 .cpo[data-campo="b"] .cpo-b,
 .cpo[data-campo="c"] .cpo-c { display: block; }
-/* a variante A sai pela borda direita da página: o corte fica na borda da seção, sem rolagem lateral */
+/* a tela da variante A passa um pouco da coluna à direita; o recorte da seção evita rolagem lateral quando a barra de rolagem ocupa espaço */
 body.inicio #campo { overflow-x: clip; }
 
-/* ---------------------------------------------------------------- A: a tela do tablet grande, sem aparelho */
-.cpo-a-palco { --k: 0.88; width: calc(100% + (100vw - min(var(--wrap), 100vw - 64px)) / 2); height: calc(670px * var(--k) + 72px); padding: 36px 0 0 36px; border-radius: 24px 0 0 24px; background: var(--nevoa); overflow: hidden; }
-.cpo-a-tela { width: 1010px; height: 670px; transform: scale(var(--k)); transform-origin: 0 0; }
+/* ---------------------------------------------------------------- A: a tela do tablet inteira, sem aparelho, reduzida para caber */
+/* o quadro tem o tamanho da tela (no máximo 1010 px): os números se posicionam em % dele */
+.cpo-a-quadro { position: relative; max-width: 1010px; margin-inline: auto; }
 .cpo-a .gf.tablet { width: 1010px; height: 670px; padding: 0; border-radius: 16px; background: none;
-  box-shadow: 0 0 0 1px rgba(16, 21, 18, 0.1), 0 2px 4px rgba(16, 21, 18, 0.05), 0 40px 80px -36px rgba(16, 21, 18, 0.45); }
+  box-shadow: 0 0 0 1px rgba(16, 21, 18, 0.1), 0 2px 4px rgba(16, 21, 18, 0.05), 0 32px 64px -30px rgba(16, 21, 18, 0.42); }
 .cpo-a .gf.tablet::before, .cpo-a .gf.tablet::after, .cpo-a .tb-moldura::before { display: none; }
 .cpo-a .tb-moldura { padding: 0; border-radius: 16px; background: none; box-shadow: none; }
 .cpo-a .tb-tela { border-radius: 16px; }
+/* os números da lista de passos aparecem na tela, no lugar de cada passo; a lista ganha a mesma cor para ligar os dois */
+.cpo-a-pinos { margin: 0; padding: 0; list-style: none; }
+/* 28 px com a tela a 0,86 (1440 px); diminui com ela até 22 px, para não cobrir os rótulos quando a tela encolhe */
+.cpo-a-pinos li { position: absolute; left: var(--x); top: var(--y); display: grid; place-items: center; width: clamp(22px, 3.25%, 28px); aspect-ratio: 1; border-radius: 50%; background: var(--tinta); color: #fff; font: 600 12.5px/1 var(--sans); transform: translate(-50%, -50%); box-shadow: 0 0 0 3px #fff, 0 6px 14px -4px rgba(16, 21, 18, 0.45); }
+.cpo[data-campo="a"] .passos-dia li::before { background: var(--tinta); color: #fff; }
 
 /* ---------------------------------------------------------------- B: os passos trocam a tela do celular */
 .cpo-b-leg { display: none; }
@@ -46,9 +51,19 @@ body.inicio #campo { overflow-x: clip; }
   .cpo[data-campo="b"] .passos-dia li, .cpo[data-campo="b"] .passos-dia li::before { transition: none; }
 }
 
+/* A, lado a lado (1200 px ou mais): coluna de texto estreita e a tela passa até 80 px da coluna, sem encostar na borda da janela.
+   A 1440 px a tela fica com 0,85 do tamanho real e o menor texto dela com 11 px */
+@media (min-width: 1200px) {
+  .cpo[data-campo="a"] .campo-g { grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 56px; }
+  .cpo[data-campo="a"] .cpo-a { margin-right: calc(-1 * max(0px, min(80px, (100vw - min(var(--wrap), 100vw - 64px)) / 2 - 40px))); }
+}
+/* A, empilhada (641 a 1199 px): o texto em cima, os passos em duas colunas e a tela na largura toda */
+@media (max-width: 1199px) {
+  .cpo[data-campo="a"] .campo-g { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .cpo[data-campo="a"] .passos-dia { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; row-gap: 22px; }
+}
+
 @media (max-width: 960px) {
-  /* empilhado: a tela do tablet continua saindo pela borda direita */
-  .cpo-a-palco { width: calc(100% + (100vw - 100%) / 2); }
   .cpo[data-campo="b"] .passos-dia { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 24px; }
   .cpo[data-campo="b"] .passos-dia li { display: flex; align-items: center; min-height: 56px; padding: 8px 10px 8px 46px; background: #fff; box-shadow: inset 0 0 0 1px var(--linha); }
   .cpo[data-campo="b"] .passos-dia li::before { left: 10px; top: 50%; margin-top: -13px; }
@@ -65,10 +80,20 @@ body.inicio #campo { overflow-x: clip; }
 }
 
 @media (max-width: 640px) {
-  /* no celular, a variante A mostra a tela Hoje do celular (data-src-m), inteira e em tamanho real */
-  .cpo-a-palco { width: auto; height: auto; min-height: 672px; margin: 0 -16px; padding: 24px 16px; border-radius: 0; display: grid; justify-items: center; }
-  .cpo-a-tela { width: auto; height: auto; transform: none; }
+  /* no celular, a variante A mostra a tela Hoje do celular (data-src-m), inteira e em tamanho real, logo depois da abertura:
+     antes ela vinha só depois dos quatro passos, a ~720 px do título */
+  .cpo[data-campo="a"] .campo-g { gap: 0; }
+  .cpo[data-campo="a"] .campo-g > div:first-child { display: contents; }
+  .cpo[data-campo="a"] .campo-g h2 { order: 0; }
+  .cpo[data-campo="a"] .campo-g .lede { order: 1; }
+  .cpo[data-campo="a"] .cpo-a { order: 2; margin: 28px -16px 0; padding: 24px 16px; background: var(--nevoa); }
+  .cpo[data-campo="a"] .passos-dia { order: 3; grid-template-columns: minmax(0, 1fr); margin-top: 32px; }
+  .cpo-a-caixa { display: grid; justify-items: center; }
+  /* a tela do celular tem outro desenho: os números da tela do tablet não valem para ela */
+  .cpo-a-pinos { display: none; }
   .cpo-a .aparelho { padding: 0; background: none; box-shadow: none; }
   .cpo-a .aparelho::before, .cpo-a .aparelho::after, .cpo-a .aparelho .ilha, .cpo-a .aparelho .home { display: none; }
+  /* a tela do celular tem 300 px: a 320 px de janela, a margem de 16 px a empurrava 4 px para a direita do centro */
+  @media (max-width: 340px) { .cpo[data-campo="a"] .cpo-a { padding-inline: 10px; } }
   .cpo-a .aparelho .tela { border-radius: 28px; box-shadow: 0 0 0 1px rgba(16, 21, 18, 0.1), 0 2px 4px rgba(16, 21, 18, 0.05), 0 30px 60px -28px rgba(16, 21, 18, 0.38); }
 }

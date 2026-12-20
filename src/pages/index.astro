@@ -400,7 +400,7 @@ const jsonLd: Array<Record<string, unknown>> = [
     </script>
     <div class="wrap campo-g">
       <div>
-        <h2 id="h-campo">O dia da equipe, guiado no tablet.</h2>
+        <h2 id="h-campo">O dia da equipe, guiado no app.</h2>
         <p class="lede">
           O app vem preenchido, mostra o próximo passo e continua funcionando sem sinal: o que a equipe lança fica no aparelho e sobe quando a conexão volta. É instalado pelo navegador, sem loja, em Android e iPhone.
         </p>
@@ -411,10 +411,19 @@ const jsonLd: Array<Record<string, unknown>> = [
           <li><b>Fechar o dia</b><span>O relatório diário, o diário de obra da equipe, vem montado para revisar.</span></li>
         </ol>
       </div>
-      {/* A: a tela do tablet grande, sem aparelho, saindo pela borda direita (no celular, a tela Hoje do celular) */}
+      {/* A: a tela do tablet inteira, sem aparelho, reduzida para caber; os números marcam na tela os passos da lista (no celular, a tela Hoje do celular) */}
       <div class="cpo-v cpo-a">
-        <div class="cpo-a-palco">
-          <div class="cpo-a-tela" data-src="/telas/tablet-hoje.html" data-src-m="/telas/campo-celulares-hoje.m.html" aria-busy="true"></div>
+        <div class="cpo-a-quadro">
+          <div class="escala-caixa cpo-a-caixa" style="--w:1010;--h:670;--hm:624">
+            <div class="escala" data-w="1010" data-h="670" data-src="/telas/tablet-hoje.html" data-src-m="/telas/campo-celulares-hoje.m.html" aria-busy="true"></div>
+          </div>
+          {/* cada número fica na borda esquerda do seu trecho, na altura do rótulo, em % da tela (1010 x 670): "Próximo passo", linha da APR, "Ponto 14 no projeto", linha "Fechar o dia" */}
+          <ol class="cpo-a-pinos" aria-hidden="true">
+            <li style="--x:24.36%;--y:18.33%">1</li>
+            <li style="--x:24.36%;--y:53.73%">2</li>
+            <li style="--x:58.02%;--y:50.60%">3</li>
+            <li style="--x:24.36%;--y:80.15%">4</li>
+          </ol>
         </div>
       </div>
       {/* B: cada passo da lista mostra a sua tela de celular, em tamanho real */}
