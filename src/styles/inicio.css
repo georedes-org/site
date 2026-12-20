@@ -281,6 +281,14 @@ body.inicio #areas-todas { content-visibility: auto; contain-intrinsic-size: aut
   body.inicio #areas-todas { contain-intrinsic-size: auto 608px; }
 }
 
+/* Celular deitado (844 x 390): a abertura nao fica com o minimo de 700 px, os dois botoes ficam lado a lado e o respiro de cima encolhe.
+   O resto (altura reservada para a paisagem e a janela do produto) segue como no celular em pe. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .abertura { min-height: 0; }
+  body.com-aviso .abertura .txt { padding-top: 148px; }
+  .abertura .acoes { flex-direction: row; justify-content: center; width: auto; max-width: none; margin-top: 24px; }
+}
+
 /* Seção "Uma empresa, uma instalação, os seus dados" e faixa do comparativo (estrutura B da home) */
 .gpm-sec { padding-top: 0; }
 .gpm-sec .vs-chamada { margin-top: 0; }
