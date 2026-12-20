@@ -43,7 +43,7 @@ const COMPARACAO: Array<[string, string]> = [
   ['O aplicativo trava sem sinal', 'O dia inteiro funciona sem sinal'],
   ['Planejamento refeito à mão', 'Pontos e kits marcados no PDF'],
   ['O preço muda até a cobrança', 'Valor congelado ao programar'],
-  ['Glosa por falta de evidência', 'Foto com carimbo, revisada antes de medir'],
+  ['Boletim de medição glosado por falta de foto', 'Foto com carimbo, revisada antes de medir'],
   ['Material sem rastro', 'Saldo de material por obra'],
   ['APR feita depois, ou não feita', 'Sem APR, nada é apontado'],
 ];
@@ -278,7 +278,7 @@ const jsonLd: Array<Record<string, unknown>> = [
           <span class="n">1</span><b>Programar a equipe</b><small>O valor de cada ponto fica congelado.</small><i class="prog"></i>
         </button>
         <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">
-          <span class="n">2</span><b>Executar no campo</b><small>APR, serviço e foto, mesmo sem sinal.</small><i class="prog"></i>
+          <span class="n">2</span><b>Executar no campo</b><small>Análise de risco (APR), serviço e foto, sem sinal.</small><i class="prog"></i>
         </button>
         <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">
           <span class="n">3</span><b>Revisar as fotos</b><small>Só a foto aprovada vai para a medição.</small><i class="prog"></i>
@@ -436,9 +436,9 @@ const jsonLd: Array<Record<string, unknown>> = [
         </p>
         <ol class="passos-dia">
           <li><b>Hoje</b><span>O próximo passo e as obras do dia, com as condições e as pendências.</span></li>
-          <li><b>Abrir turno e APR</b><span>Veículo e pessoas já vêm do último turno. A APR assinada libera os serviços.</span></li>
+          <li><b>Abrir turno e APR</b><span>Veículo e pessoas já vêm do último turno. A Análise Preliminar de Risco (APR) assinada libera os serviços.</span></li>
           <li><b>Pontos e fotos</b><span>O projeto com os pontos coloridos e as fotos com carimbo.</span></li>
-          <li><b>Fechar o dia</b><span>O relatório diário vem montado para revisar.</span></li>
+          <li><b>Fechar o dia</b><span>O relatório diário, o diário de obra da equipe, vem montado para revisar.</span></li>
         </ol>
       </div>
       <div class="palco-tablet">
