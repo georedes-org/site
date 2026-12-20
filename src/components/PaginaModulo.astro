@@ -9,6 +9,7 @@ import { TELA2_MODULOS, type Modulo } from '../data/modulos';
 import { getEntry } from 'astro:content';
 import { CADEIA, GUIAS } from '../data/guias';
 import { MODELOS } from '../data/modelos';
+import { BASE, ID_GEO, ID_SITE } from '../data/entidade';
 
 interface Props {
   modulo: Modulo;
@@ -67,6 +68,20 @@ const faqJsonLd =
         })),
       }
     : undefined;
+
+// A página do módulo como WebPage, ligada ao site e ao produto (achado 273). Sem dateModified: o site não tem data real de revisão por módulo.
+const paginaJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  '@id': `${BASE}/${m.slug}/#pagina`,
+  url: `${BASE}/${m.slug}/`,
+  name: m.nome,
+  description: m.descricao,
+  inLanguage: 'pt-BR',
+  isPartOf: { '@id': ID_SITE },
+  about: { '@id': ID_GEO },
+};
+const jsonLd = faqJsonLd ? [paginaJsonLd, faqJsonLd] : [paginaJsonLd];
 ---
 
 <Base
@@ -74,7 +89,7 @@ const faqJsonLd =
   preloadImagem="/assets/vale-heroi.webp"
   title={m.seoTitle ?? `${m.nome} | GEO`}
   description={m.descricao}
-  jsonLd={faqJsonLd}
+  jsonLd={jsonLd}
 >
   <section class="pg-cab pg-mod">
     <div class="wrap">
