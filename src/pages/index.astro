@@ -189,8 +189,10 @@ const jsonLd: Array<Record<string, unknown>> = [
         c.style.height = 660 * k + 'px';
       })();
     </script>
-    <p class="nota">Planejamento da obra 7000001. Dados fictícios.</p>
-    <PausaAnimacoes />
+    <div class="legenda-demo">
+      <p class="nota">Planejamento da obra 7000001. Dados fictícios.</p>
+      <PausaAnimacoes />
+    </div>
   </section>
 
   <Confianca />
@@ -295,7 +297,7 @@ const jsonLd: Array<Record<string, unknown>> = [
         <div class="cmp-row cmp-cab" role="row">
           <div class="h" role="columnheader">Como costuma ser</div>
           <div class="h geo" role="columnheader">
-            <Logo somenteSimbolo maskId="geo-marca-mascara-cmp" />
+            <span class="ic"><Logo somenteSimbolo /></span>
             Com o GEO
           </div>
         </div>
