@@ -11,6 +11,7 @@ A versão consolidada com o texto completo das páginas de conteúdo (blog, cent
 - [Início](https://georedes.com.br/): Visão geral do GEO, demonstração interativa, fluxo da obra, app de campo, Bússola, dez áreas, implantação e perguntas frequentes.
 - [Plataforma](https://georedes.com.br/plataforma/): As dez áreas do GEO, o app de campo e a Bússola no mesmo login, com as onze etapas da obra em quatro fases.
 - [App de campo](https://georedes.com.br/app-de-campo/): Turno, APR, pontos, fotos com carimbo e relatório do dia no tablet ou celular, com ou sem sinal.
+- [Sobre a georedes e o GEO](https://georedes.com.br/sobre/): Quem faz o GEO, dados da empresa e o que não confundir com ele (Laboratório GeoRedes da UnB, GeoRede, GeoReDUS, GEOBRA).
 - [Para quem é](https://georedes.com.br/para-quem-e/): O que cada área da prestadora de redes elétricas faz no GEO.
 - [Implantação](https://georedes.com.br/implantacao/): Diagnóstico, configuração com kits e contratos, importação por planilha, treinamento e operação acompanhada.
 - [Segurança e dados](https://georedes.com.br/seguranca-e-dados/): Instalação dedicada por empresa, acesso por perfil, Bússola com confirmação, sincronismo sem perda e histórico de ações.
