@@ -12,3 +12,9 @@
 .bm-limites { margin: 16px 0 0; padding: 0; list-style: none; max-width: 52ch; display: grid; gap: 10px; }
 .bm-limites li { position: relative; padding-left: 16px; font-size: 15px; line-height: 1.5; color: var(--tinta-2); }
 .bm-limites li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 6px; height: 6px; background: var(--tinta-3); }
+
+/* App de campo: o celular da Bússola a 0,72 no palco da paisagem, que fica na altura do texto ao lado
+   (antes o celular crescia com a conversa e passava de 1.300 px; a 1:1 ele tem 372 x 760) */
+.bm-campo .bm-palco { display: flex; justify-content: center; padding: 32px 32px 64px; }
+.bm-campo .bu--fone { zoom: 0.72; }
+@media (max-width: 700px) { .bm-campo .bm-palco { padding: 20px 12px 64px; } }

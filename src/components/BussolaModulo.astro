@@ -15,7 +15,7 @@ const href = (q: string) => `/bussola/perguntas/#${idDaPergunta(q) ?? ''}`.repla
 ---
 
 {perguntas.length > 0 && (
-  <section class={`sec sec-justa bm ${conv ? '' : 'bm-solo'}`} id="pergunte-a-bussola" aria-labelledby="h-bm">
+  <section class={`sec sec-justa bm ${conv ? '' : 'bm-solo'} ${campo ? 'bm-campo' : ''}`} id="pergunte-a-bussola" aria-labelledby="h-bm">
     <div class={conv ? 'wrap g-5-7' : 'wrap'}>
       <div>
         <h2 class="h2" id="h-bm">{campo ? 'A Bússola no celular da equipe' : 'Pergunte à Bússola'}</h2>
