@@ -1,0 +1,219 @@
+<style>
+  /* App de campo no tablet, tela Hoje da FIC-02 no tema escuro (dados fictícios). Só a home usa esta tela, na seção
+     "O dia da equipe", com o celular na frente (campo-escuro-celular.html). Desenho escolhido em 20/12/2026 entre 5 variações
+     (site-propostas: i-propostas/v2/tablet-ui/). Texto de 16 px ou mais: na home o tablet aparece a 0,62.
+     O aparelho (moldura de vidro preto, 1080 x 740) envolve a tela de 1010 x 670. */
+  .ce-ap-tablet { position: relative; width: 1080px; height: 740px; padding: 3px; border-radius: var(--gf-hw-raio-tablet); background: var(--gf-g-700); box-shadow: 0 36px 70px -34px rgba(16, 21, 18, 0.55); }
+  .ce-ap-tablet::before { content: ""; position: absolute; top: -3px; left: 168px; width: 58px; height: 3px; border-radius: 2px 2px 0 0; background: var(--gf-g-700); box-shadow: 70px 0 0 var(--gf-g-700); }
+  .ce-ap-tablet .ce-ap-moldura { position: relative; height: 100%; padding: 32px; border-radius: 51px; background: var(--gf-g-950); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14), inset 0 0 0 2px var(--gf-g-950); }
+  .ce-ap-tablet .ce-ap-moldura::before { content: ""; position: absolute; top: 13px; left: 50%; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%; background: #1d2029; box-shadow: inset 0 0 0 1.5px #2a2e39; }
+  .ce-ap-tablet .ce-ap-tela { position: relative; width: 1010px; height: 670px; border-radius: var(--gf-hw-raio-tablet-tela); overflow: hidden; background: var(--gf-g-950); }
+.ce-tab, .ce-tab * { box-sizing: border-box; }
+.ce-tab {
+  --ce-fundo: var(--gf-g-950);
+  --ce-tile: #1c1f28;
+  --ce-alto: #272b36;
+  --ce-fixo: var(--gf-g-800);
+  --ce-t1: #fff;
+  --ce-t2: var(--gf-g-300);
+  --ce-t3: var(--gf-g-400);
+  --ce-ambar: #F2A900;
+  --ce-tinta: #0E1411;
+  --ce-ok: #4ccf8a;
+  --ce-prog: #7da4f7;
+  --ce-display: "Geist", var(--gf-fonte-ui);
+  position: relative; width: 100%; height: 100%; overflow: hidden;
+  display: grid; grid-template-columns: 148px 1fr; grid-template-rows: 34px 1fr;
+  background: var(--ce-fundo); color: var(--ce-t1);
+  font-family: var(--gf-fonte-ui); font-size: 18px; line-height: 1.25;
+}
+.ce-tab svg.i { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.ce-tab b, .ce-tab strong { font-weight: 600; }
+
+/* barra de status */
+.ce-tab .ce-sb { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; padding: 6px 30px 0 32px; font-size: 16px; font-weight: 500; color: var(--ce-t1); }
+.ce-tab .ce-sb b { font-weight: 600; margin-right: 10px; }
+.ce-tab .ce-sb .d { color: var(--ce-t2); }
+.ce-tab .ce-sb .dir { display: flex; align-items: center; gap: 9px; }
+.ce-tab .ce-sb .dir .sem { color: var(--ce-t2); }
+.ce-tab .ce-sb .sig rect { fill: var(--gf-g-500); }
+.ce-tab .ce-sb .bat .corpo { fill: none; stroke: var(--gf-g-400); }
+.ce-tab .ce-sb .bat .nivel { fill: #fff; }
+.ce-tab .ce-sb .bat .ponta { fill: var(--gf-g-400); }
+
+/* trilho de navegação */
+.ce-tab .ce-rail { display: flex; flex-direction: column; padding: 8px 10px 26px; }
+.ce-tab .ce-marca { display: flex; align-items: center; gap: 7px; height: 56px; padding: 0 2px 0 6px; margin-bottom: 14px; color: #fff; font-size: 16px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; }
+.ce-tab .ce-marca svg { flex: none; }
+.ce-tab .ce-nav { display: flex; flex-direction: column; gap: 6px; }
+.ce-tab .ce-it { position: relative; height: 62px; border-radius: 18px; display: flex; align-items: center; gap: 12px; padding: 0 12px; color: var(--ce-t3); font-size: 18px; font-weight: 500; }
+.ce-tab .ce-it.on em { box-shadow: 0 0 0 3px var(--ce-alto); }
+.ce-tab .ce-it.on { background: var(--ce-alto); color: #fff; font-weight: 600; }
+.ce-tab .ce-it em { position: absolute; top: 7px; left: 29px; min-width: 22px; height: 22px; padding: 0 5px; border-radius: 11px; background: var(--gf-g-600); color: #fff; font-style: normal; font-size: 16px; font-weight: 600; line-height: 22px; text-align: center; box-shadow: 0 0 0 3px var(--ce-fundo); }
+.ce-tab .ce-eu { margin-top: auto; margin-left: 8px; width: 52px; height: 52px; border-radius: 50%; background: var(--ce-fixo); color: #fff; display: grid; place-items: center; font-size: 18px; font-weight: 600; letter-spacing: 0.02em; }
+
+/* corpo */
+.ce-tab .ce-main { display: flex; flex-direction: column; gap: 16px; min-width: 0; padding: 2px 24px 24px 8px; }
+.ce-tab .ce-cab { display: flex; align-items: center; justify-content: space-between; height: 62px; flex: none; }
+.ce-tab .ce-cab .ce-h1 { font: 600 36px/1.05 var(--ce-display); letter-spacing: -0.025em; }
+.ce-tab .ce-cab p { margin-top: 6px; font-size: 18px; color: var(--ce-t2); }
+.ce-tab .ce-off { display: flex; align-items: center; gap: 14px; height: 62px; padding: 0 22px 0 18px; border-radius: 20px; background: var(--ce-tile); }
+.ce-tab .ce-off > svg { color: var(--ce-t2); }
+.ce-tab .ce-off b { display: block; font-size: 18px; line-height: 1.2; }
+.ce-tab .ce-off span { display: block; font-size: 16px; line-height: 1.25; color: var(--ce-t2); }
+.ce-tab .ce-off .fila { display: flex; gap: 5px; margin-left: 4px; }
+.ce-tab .ce-off .fila i { width: 10px; height: 22px; border-radius: 3px; background: var(--gf-g-500); }
+
+.ce-tab .ce-grade { flex: 1; min-height: 0; display: grid; grid-template-columns: 528px 1fr; gap: 16px; }
+
+/* ficha do próximo passo */
+.ce-tab .ce-hero { position: relative; border-radius: 28px; background: var(--ce-tile); overflow: hidden; display: flex; flex-direction: column; padding: 20px; }
+.ce-tab .ce-foto { position: absolute; left: 0; top: 0; width: 100%; height: 330px; object-fit: cover; object-position: 50% 50%; }
+.ce-tab .ce-veu { position: absolute; left: 0; top: 0; width: 100%; height: 330px; background: linear-gradient(to bottom, rgba(13,14,18,0.35) 0, rgba(28,31,40,0) 20%, rgba(28,31,40,0.3) 52%, rgba(28,31,40,0.82) 76%, var(--ce-tile) 100%); }
+.ce-tab .ce-hero > * { position: relative; }
+.ce-tab .ce-hero > .ce-foto, .ce-tab .ce-hero > .ce-veu { position: absolute; }
+.ce-tab .ce-topo { display: flex; justify-content: space-between; align-items: flex-start; }
+.ce-tab .ce-pil { display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 20px 0 15px; border-radius: 26px; background: rgba(13,14,18,0.82); color: #fff; font-size: 18px; font-weight: 600; }
+.ce-tab .ce-pil.am svg { color: var(--ce-ambar); }
+.ce-tab .ce-pil.am { padding-left: 13px; }
+.ce-tab .ce-bloco { margin-top: auto; }
+.ce-tab .ce-tit { display: flex; align-items: flex-end; justify-content: space-between; }
+.ce-tab .ce-tit .ce-h2 { font: 600 68px/0.95 var(--ce-display); letter-spacing: -0.035em; }
+.ce-tab .ce-trilha { display: flex; flex-direction: column; align-items: flex-end; gap: 7px; padding-bottom: 4px; }
+.ce-tab .ce-nos { display: flex; align-items: center; }
+.ce-tab .ce-no { font-variant-numeric: tabular-nums; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-size: 18px; font-weight: 700; color: var(--ce-t2); box-shadow: inset 0 0 0 2px var(--gf-g-500); background: var(--ce-tile); }
+.ce-tab .ce-no.ag { background: var(--ce-ambar); color: var(--ce-tinta); }
+.ce-tab .ce-no { position: relative; }
+.ce-tab .ce-no.ag::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 2px solid var(--ce-ambar); opacity: 0.45; animation: ce-pulso 2.6s ease-out infinite; }
+.ce-tab .ce-fio { width: 22px; height: 3px; background: var(--gf-g-500); border-radius: 2px; }
+.ce-tab .ce-trilha span { font-size: 16px; color: var(--ce-t2); }
+@keyframes ce-pulso { 0% { transform: scale(0.9); opacity: 0.7; } 80%, 100% { transform: scale(1.3); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .ce-tab .ce-no.ag::after { animation: none; transform: none; opacity: 0.45; } }
+.ce-tab .ce-kit { margin-top: 12px; font-size: 28px; font-weight: 600; letter-spacing: -0.01em; }
+.ce-tab .ce-obra { margin-top: 8px; font-size: 20px; color: #fff; display: flex; align-items: baseline; gap: 12px; }
+.ce-tab .ce-obra .cod { font-family: var(--gf-fonte-mono); font-size: 17px; color: var(--ce-t2); }
+.ce-tab .ce-rua { margin-top: 4px; font-size: 18px; color: var(--ce-t2); }
+.ce-tab .ce-acoes { display: flex; gap: 12px; margin-top: 20px; }
+.ce-tab .ce-apontar { flex: 1; height: 88px; border-radius: 24px; background: var(--ce-ambar); color: var(--ce-tinta); display: flex; align-items: center; gap: 14px; padding: 0 14px 0 22px; font-size: 25px; font-weight: 700; line-height: 1.1; letter-spacing: -0.012em; box-shadow: 0 16px 30px -14px rgba(0,0,0,0.65); text-align: left; }
+.ce-tab .ce-apontar .seta { margin-left: auto; width: 48px; height: 48px; border-radius: 50%; background: rgba(14,20,17,0.14); display: grid; place-items: center; }
+.ce-tab .ce-sec { width: 124px; height: 88px; border-radius: 24px; background: var(--ce-fixo); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; font-size: 17px; font-weight: 600; }
+
+/* coluna do dia */
+.ce-tab .ce-dia { display: grid; grid-template-rows: auto auto 1fr; gap: 16px; min-height: 0; }
+.ce-tab .ce-t { border-radius: 24px; background: var(--ce-tile); overflow: hidden; }
+.ce-tab .ce-turno { padding: 12px 20px; }
+.ce-tab .ce-lin { display: flex; align-items: center; gap: 14px; height: 54px; font-size: 21px; }
+.ce-tab .ce-lin b { font-weight: 600; }
+.ce-tab .ce-lin .h { margin-left: auto; font-size: 20px; color: var(--ce-t2); font-variant-numeric: tabular-nums; }
+.ce-tab .ce-lin .ok { color: var(--ce-ok); }
+.ce-tab .ce-tarde { display: flex; align-items: center; gap: 14px; padding: 0 20px; height: 94px; }
+.ce-tab .ce-tarde svg { color: var(--ce-prog); }
+.ce-tab .ce-tarde b { display: block; font-size: 22px; line-height: 1.2; }
+.ce-tab .ce-tarde span { display: block; margin-top: 3px; font-size: 18px; color: var(--ce-prog); font-weight: 500; }
+.ce-tab .ce-obra2 { display: flex; flex-direction: column; }
+.ce-tab .ce-obra2 .cima { padding: 20px 20px 0; }
+.ce-tab .ce-obra2 .ce-h3 { font-size: 23px; font-weight: 600; line-height: 1.15; letter-spacing: -0.01em; }
+.ce-tab .ce-obra2 .meta { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
+.ce-tab .ce-obra2 .cod { font-family: var(--gf-fonte-mono); font-size: 17px; color: var(--ce-t2); }
+.ce-tab .ce-obra2 .st { display: inline-flex; align-items: center; gap: 7px; font-size: 17px; font-weight: 600; color: var(--ce-prog); }
+.ce-tab .ce-obra2 .pt { display: flex; align-items: center; gap: 12px; margin-top: 18px; font-size: 20px; font-weight: 600; }
+.ce-tab .ce-obra2 .nos2 { display: flex; gap: 6px; }
+.ce-tab .ce-obra2 .nos2 i { width: 24px; height: 24px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--gf-g-500); }
+.ce-tab .ce-obra2 .fin { margin-top: 8px; font-size: 18px; color: var(--ce-t2); }
+.ce-tab .ce-deslig { margin-top: auto; padding: 18px 20px 20px; background: var(--ce-alto); }
+.ce-tab .ce-deslig .rot { display: flex; align-items: center; gap: 9px; font-size: 18px; color: var(--ce-t2); font-weight: 500; }
+.ce-tab .ce-deslig .rot svg { color: var(--ce-t2); }
+.ce-tab .ce-deslig strong { display: block; margin-top: 8px; font: 600 34px/1 var(--ce-display); font-variant-numeric: tabular-nums; letter-spacing: -0.025em; }
+</style>
+<div class="gf ce-ap-tablet" role="img" aria-label="App de campo do GEO num tablet, em tema escuro: a tela Hoje do Carlos, equipe FIC-02, terça 24/11, sem sinal desde 09:12 com 3 registros guardados. Em destaque o ponto 14 em andamento, com a foto do poste, o kit TR 75 kVA, a obra 7000001 Jardim das Acácias e o botão Apontar serviço no ponto 14; ao lado, turno aberto às 06:52 e APR feita às 06:58, os pontos 15 e 16 à tarde e a obra Reforço da Av. Brasil programada, com desligamento das 14:00 às 16:30.">
+  <div class="ce-ap-moldura"><div class="ce-ap-tela">
+<div class="ce-tab">
+  <div class="ce-sb">
+    <span><b>10:44</b><span class="d">ter. 24 de nov.</span></span>
+    <span class="dir">
+      <svg class="sig" width="19" height="13" viewBox="0 0 17 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="4.6" y="5.5" width="3" height="6.5" rx="1"/><rect x="9.2" y="3" width="3" height="9" rx="1"/><rect x="13.8" y="0" width="3" height="12" rx="1"/></svg>
+      <span class="sem">Sem serviço</span>
+      <svg class="bat" width="30" height="14" viewBox="0 0 27 13" aria-hidden="true"><rect class="corpo" x=".5" y=".5" width="23" height="12" rx="3.5"/><rect class="nivel" x="2" y="2" width="14" height="9" rx="2"/><rect class="ponta" x="24.5" y="4.5" width="2" height="4" rx="1"/></svg>
+    </span>
+  </div>
+
+  <nav class="ce-rail" aria-label="Principal">
+    <div class="ce-marca"><svg viewBox="0 0 100 100" width="28" height="28" aria-hidden="true"><polyline points="22,70 38,36 60,56 80,26" fill="none" stroke="currentColor" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="22" cy="70" r="10" fill="currentColor"/><circle cx="38" cy="36" r="10" fill="currentColor"/><circle cx="60" cy="56" r="10" fill="currentColor"/><circle cx="80" cy="26" r="11" fill="#F2A900"/></svg>GEO Campo</div>
+    <div class="ce-nav">
+      <div class="ce-it on"><svg class="i" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg>Hoje</div>
+      <div class="ce-it"><svg class="i" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg>Obras<em>2</em></div>
+      <div class="ce-it"><svg class="i" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Pontos</div>
+      <div class="ce-it"><svg class="i" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>Fotos<em>1</em></div>
+      <div class="ce-it"><svg class="i" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>Fila<em>3</em></div>
+    </div>
+    <div class="ce-eu">CM</div>
+  </nav>
+
+  <main class="ce-main">
+    <header class="ce-cab">
+      <div>
+        <div class="ce-h1">Terça, 24/11</div>
+        <p>Carlos, Encarregado · FIC-02, linha viva</p>
+      </div>
+      <div class="ce-off">
+        <svg class="i" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h.01"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/><path d="M5 12.859a10 10 0 0 1 5.17-2.69"/><path d="M19 12.859a10 10 0 0 0-2.007-1.523"/><path d="M2 8.82a15 15 0 0 1 4.177-2.643"/><path d="M22 8.82a15 15 0 0 0-11.288-3.764"/><path d="m2 2 20 20"/></svg>
+        <div><b>Sem sinal desde 09:12</b><span>3 registros guardados</span></div>
+      </div>
+    </header>
+
+    <div class="ce-grade">
+      <section class="ce-hero">
+        <img class="ce-foto" src="/fotos/foto-ponto14.webp" alt="">
+        <div class="ce-veu"></div>
+        <div class="ce-topo">
+          <div class="ce-pil am"><svg width="26" height="26" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 4.4a3.6 3.6 0 0 1 0 7.2z" fill="currentColor"/></svg>Em andamento</div>
+          <div class="ce-pil"><svg class="i" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>Como chegar</div>
+        </div>
+        <div class="ce-bloco">
+          <div class="ce-tit">
+            <div class="ce-h2">Ponto 14</div>
+            <div class="ce-trilha">
+              <div class="ce-nos"><div class="ce-no ag">14</div><div class="ce-fio"></div><div class="ce-no">15</div><div class="ce-fio"></div><div class="ce-no">16</div></div>
+              <span>1 de 3 pontos</span>
+            </div>
+          </div>
+          <div class="ce-kit">Kit TR 75 kVA</div>
+          <div class="ce-obra"><b>Jardim das Acácias</b><span class="cod">7000001</span></div>
+          <div class="ce-rua">Rua das Acácias, em frente ao 214</div>
+          <div class="ce-acoes">
+            <button class="ce-apontar" type="button">
+              <svg class="i" width="36" height="36" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width:1.8"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>
+              <span>Apontar serviço<br>no ponto 14</span>
+              <span class="seta"><svg class="i" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width:2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+            </button>
+            <button class="ce-sec" type="button"><svg class="i" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></svg>Sem condição</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="ce-dia">
+        <section class="ce-t ce-turno">
+          <div class="ce-lin"><svg class="ok" width="32" height="32" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="M5 8.2l2.1 2.1L11 6.1" stroke="#0d0e12" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Turno aberto</b><span class="h">06:52</span></div>
+          <div class="ce-lin"><svg class="ok" width="32" height="32" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="M5 8.2l2.1 2.1L11 6.1" stroke="#0d0e12" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><b>APR feita</b><span class="h">06:58</span></div>
+        </section>
+        <section class="ce-t ce-tarde">
+          <svg class="i" width="32" height="32" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width:1.7"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <div><b>Pontos 15 e 16</b><span>À tarde</span></div>
+        </section>
+        <section class="ce-t ce-obra2">
+          <div class="cima">
+            <div class="ce-h3">Reforço da Av. Brasil</div>
+            <div class="meta"><span class="cod">7000004</span><span class="st"><svg class="i" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width:2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Programada</span></div>
+            <div class="pt"><div class="nos2" aria-hidden="true"><i></i><i></i></div><span>0 de 2 pontos</span></div><p class="fin">Finaliza a obra</p>
+          </div>
+          <div class="ce-deslig">
+            <div class="rot"><svg class="i" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width:2.2"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.77.04"/></svg>Desligamento</div>
+            <strong>14:00 às 16:30</strong>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+  </div></div>
+</div>

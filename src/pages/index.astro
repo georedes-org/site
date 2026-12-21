@@ -390,14 +390,7 @@ const jsonLd: Array<Record<string, unknown>> = [
   </section>
   )}
 
-  {/* PILOTO da apresentação do tablet: três variantes por ?tablet=a|b|c; a escolhida fica e as outras saem. */}
-  <section class="sec campo" id="campo" aria-labelledby="h-campo" data-cv data-tablet="a">
-    <script is:inline>
-      (function () {
-        var v = new URLSearchParams(location.search).get('tablet');
-        if (v && /^[abc]$/.test(v)) document.currentScript.parentElement.dataset.tablet = v;
-      })();
-    </script>
+  <section class="sec campo" id="campo" aria-labelledby="h-campo" data-cv>
     <div class="wrap campo-g">
       <div>
         <h2 id="h-campo">O dia da equipe, guiado no app.</h2>
@@ -411,53 +404,18 @@ const jsonLd: Array<Record<string, unknown>> = [
           <li><b>Fechar o dia</b><span>O relatório diário, o diário de obra da equipe, vem montado para revisar.</span></li>
         </ol>
       </div>
-      {/* a tela do tablet inteira, sem aparelho, reduzida para caber; os números marcam na tela os passos da lista (no celular, a tela Hoje do celular) */}
+      {/* o tablet com a tela Hoje do app (moldura de 1080 x 740, reduzida para caber) e o celular na frente; no celular, só a tela Hoje do celular */}
       <div class="campo-tela">
         <div class="campo-quadro">
-          <div class="escala-caixa" style="--w:1010;--h:670;--hm:624">
-            <div class="escala" data-w="1010" data-h="670" data-src="/telas/tablet-hoje.html" data-src-m="/telas/campo-celulares-hoje.m.html" aria-busy="true"></div>
+          <div class="escala-caixa" style="--w:1080;--h:740;--hm:624">
+            <div class="escala" data-w="1080" data-h="740" data-src="/telas/campo-escuro-tablet.html" data-src-m="/telas/campo-escuro-celular.html" aria-busy="true"></div>
           </div>
-          {/* cada número fica na borda esquerda do seu trecho, na altura do rótulo, em % da tela (1010 x 670): "Próximo passo", linha da APR, "Ponto 14 no projeto", linha "Fechar o dia" */}
-          <ol class="campo-pinos" aria-hidden="true">
-            <li style="--x:24.36%;--y:18.33%">1</li>
-            <li style="--x:24.36%;--y:53.73%">2</li>
-            <li style="--x:58.02%;--y:50.60%">3</li>
-            <li style="--x:24.36%;--y:80.15%">4</li>
-          </ol>
         </div>
-        {/* C: o celular na frente do tablet, com a tela Hoje do celular (só no computador) */}
-        <div class="campo-fone tela-slot" data-src="/telas/campo-celulares-hoje.m.html" aria-hidden="true" aria-busy="true"></div>
+        {/* só no computador: a tela do tablet já descreve o dia, por isso o celular fica fora da leitura de tela */}
+        <div class="campo-fone tela-slot" data-src="/telas/campo-escuro-celular.html" aria-hidden="true" aria-busy="true"></div>
       </div>
     </div>
   </section>
-  <nav class="campo-piloto" aria-label="Variantes do piloto do tablet">
-    <span>Tablet</span>
-    <a href="?tablet=a#campo" data-v="a">A</a>
-    <a href="?tablet=b#campo" data-v="b">B</a>
-    <a href="?tablet=c#campo" data-v="c">C</a>
-  </nav>
-  <script is:inline>
-    (function () {
-      var v = new URLSearchParams(location.search).get('tablet');
-      if (!v || !/^[abc]$/.test(v)) v = 'a';
-      var nav = document.querySelector('.campo-piloto');
-      nav.dataset.tablet = v;
-      nav.querySelectorAll('a').forEach(function (a) {
-        var p = new URLSearchParams(location.search);
-        p.set('tablet', a.dataset.v);
-        a.href = '?' + p.toString() + '#campo';
-        if (a.dataset.v === v) a.setAttribute('aria-current', 'true');
-      });
-      // C mostra a moldura do mock, que tem 1080 x 740 (a tela de 1010 x 670 mais o vidro): a escala precisa da medida inteira
-      if (v === 'c') {
-        var esc = document.querySelector('#campo .escala');
-        esc.dataset.w = '1080';
-        esc.dataset.h = '740';
-        esc.parentElement.style.setProperty('--w', '1080');
-        esc.parentElement.style.setProperty('--h', '740');
-      }
-    })();
-  </script>
 
   <section class="bus" id="bussola" aria-labelledby="h-bus" data-cv>
     <div class="wrap">
