@@ -1,17 +1,13 @@
-/* Seção "Uma empresa, uma instalação, os seus dados" da home (src/components/Confianca.astro). Só tokens do site.
-   PILOTO: três variantes (.cf-a, .cf-b, .cf-c); a escolhida fica e as outras saem. */
-.cf { position: relative; }
-.cf-v { display: none; margin-top: 40px; }
-.cf[data-variante="a"] .cf-a,
-.cf[data-variante="b"] .cf-b,
-.cf[data-variante="c"] .cf-c { display: block; }
+/* Seção "Uma empresa, uma instalação, os seus dados" da home (src/components/Confianca.astro): seis cartões, cada promessa
+   com um desenho do produto. Só tokens do site. */
+.cf-a { margin-top: 40px; }
 .cf h3 { margin: 0; font: 500 19px/1.25 var(--sans); letter-spacing: -0.01em; }
-.cf-txt p, .cf-lista p { margin: 0; color: var(--tinta-2); font-size: 15.5px; line-height: 1.5; }
-.cf-txt a, .cf-lista a { font-size: 14.5px; text-decoration: underline; text-decoration-color: rgba(16, 21, 18, 0.3); text-underline-offset: 3px; }
-.cf-txt a:hover, .cf-lista a:hover { text-decoration-color: var(--ambar); }
+.cf-txt p { margin: 0; color: var(--tinta-2); font-size: 15.5px; line-height: 1.5; }
+.cf-txt a { font-size: 14.5px; text-decoration: underline; text-decoration-color: rgba(16, 21, 18, 0.3); text-underline-offset: 3px; }
+.cf-txt a:hover { text-decoration-color: var(--ambar); }
 .cf svg { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 
-/* ---------------------------------------------------------------- A: bento com mini-telas */
+/* ---------------------------------------------------------------- bento com mini-telas */
 .cf-bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
 .cf-t { display: grid; grid-template-rows: auto 1fr; gap: 22px; padding: 16px 16px 26px; border: 1px solid var(--linha); border-radius: 20px; background: #fff; }
 .cf-t-ded { grid-column: span 7; }
@@ -83,50 +79,8 @@
 .cf-etapas li:last-child span { background: var(--ambar); box-shadow: none; }
 .cf-etapas li:not(:last-child)::after { content: ""; position: absolute; top: 14px; left: 34px; right: -6px; height: 1.5px; background: #C9CDC6; }
 
-/* ---------------------------------------------------------------- B: diagrama da instalação */
-.cf-b-g { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; align-items: start; }
-.cf-diag { display: grid; grid-template-columns: minmax(0, 1fr) 44px minmax(0, 0.42fr); margin: 0; padding: 28px; border-radius: 24px; background: var(--nevoa); }
-.cf-diag .dg-sua { padding: 20px; border-radius: 18px; background: #fff; box-shadow: inset 0 0 0 1.5px var(--tinta), 0 18px 40px -28px rgba(14, 20, 17, 0.45); }
-.cf-diag .dg-rot { display: grid; gap: 2px; margin-bottom: 16px; }
-.cf-diag .dg-rot b { font-size: 15px; font-weight: 600; }
-.cf-diag .dg-rot span { font-size: 12.5px; color: var(--tinta-3); }
-.cf-diag .dg-blocos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.cf-diag .dg-b { display: grid; grid-template-columns: 20px minmax(0, 1fr); column-gap: 10px; align-items: center; min-height: 48px; padding: 12px; border-radius: 12px; background: var(--nevoa); font-size: 14px; font-weight: 500; }
-.cf-diag .dg-b svg { width: 20px; height: 20px; grid-row: span 2; }
-.cf-diag .dg-b small { grid-column: 2; font-size: 12px; font-weight: 400; line-height: 1.35; color: var(--tinta-2); }
-.cf-diag .dg-campo { margin-top: 14px; padding-top: 14px; border-top: 1px dashed #C9CDC6; }
-.cf-diag .dg-app { background: #FFF6DB; }
-.cf-diag .dg-muro { position: relative; display: grid; place-items: center; }
-.cf-diag .dg-muro::before { content: ""; position: absolute; top: 8px; bottom: 8px; left: 50%; width: 6px; margin-left: -3px; border-radius: 3px; background: repeating-linear-gradient(135deg, #C9CDC6 0 4px, transparent 4px 8px); }
-.cf-diag .dg-muro span { position: relative; padding: 8px 3px; background: var(--nevoa); writing-mode: vertical-rl; transform: rotate(180deg); font-size: 11.5px; font-weight: 600; letter-spacing: 0.04em; color: var(--tinta-3); }
-.cf-diag .dg-outra { display: grid; align-content: start; gap: 10px; padding: 20px 16px; border-radius: 18px; box-shadow: inset 0 0 0 1px #DDE0DA; }
-.cf-diag .dg-outra .dg-rot { margin-bottom: 6px; }
-.cf-diag .dg-outra .dg-rot b, .cf-diag .dg-outra .dg-rot span { color: var(--tinta-3); }
-.cf-diag .dg-outra .dg-b { min-height: 48px; background: #ECEDE9; }
-
-.cf-lista { display: grid; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--linha); }
-.cf-lista li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--linha); }
-.cf-lista .ico { width: 22px; height: 22px; margin-top: 1px; color: var(--tinta); }
-.cf-lista h3 { font-size: 16.5px; }
-.cf-lista li > div { display: grid; gap: 4px; }
-.cf-lista p { font-size: 15px; }
-
-/* ---------------------------------------------------------------- C: tela real + lista */
-.cf-c-g { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: center; }
-.cf-tela { margin: 0; }
-.cf-tela img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--linha); box-shadow: 0 1px 2px rgba(14, 20, 17, 0.06), 0 30px 60px -30px rgba(14, 20, 17, 0.35); }
-.cf-tela figcaption { margin-top: 12px; font-size: 13.5px; color: var(--tinta-3); }
-
-/* ---------------------------------------------------------------- barrinha do piloto */
-.cf-piloto { position: fixed; z-index: 60; right: 20px; bottom: 20px; display: flex; align-items: center; gap: 4px; padding: 6px 6px 6px 14px; border-radius: 999px; background: #1B231E; color: #fff; font-size: 13px; font-weight: 600; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25); }
-.cf-piloto span { margin-right: 6px; color: rgba(255, 255, 255, 0.7); }
-.cf-piloto a { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 999px; color: #fff; }
-.cf[data-variante="a"] .cf-piloto a[data-v="a"],
-.cf[data-variante="b"] .cf-piloto a[data-v="b"],
-.cf[data-variante="c"] .cf-piloto a[data-v="c"] { background: var(--ambar); color: var(--tinta); }
-
 @media (max-width: 960px) {
-  .cf-v { margin-top: 28px; }
+  .cf-a { margin-top: 28px; }
   .cf-bento { gap: 12px; }
   .cf-t, .cf-t-ded, .cf-t-perfil, .cf-t-bus, .cf-t-sinal, .cf-t-valor, .cf-t-impl { grid-column: span 12; }
   .cf-t-impl { grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 16px 16px 26px; }
@@ -136,16 +90,6 @@
   .cf-ded .col span { padding: 8px 9px; font-size: 12.5px; }
   .cf-etapas { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 18px; }
   .cf-etapas li:nth-child(2)::after { display: none; }
-  .cf-b-g, .cf-c-g { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-  .cf-diag { grid-template-columns: minmax(0, 1fr); padding: 16px; }
-  .cf-diag .dg-blocos { grid-template-columns: minmax(0, 1fr); }
-  .cf-diag .dg-muro { height: 44px; }
-  .cf-diag .dg-muro::before { top: 50%; bottom: auto; left: 8px; right: 8px; width: auto; height: 6px; margin: -3px 0 0; }
-  .cf-diag .dg-muro span { writing-mode: horizontal-tb; transform: none; padding: 3px 8px; }
-  .cf-diag .dg-outra { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 14px; }
-  .cf-diag .dg-outra .dg-rot { grid-column: 1 / -1; }
-  .cf-tela { order: -1; }
-  .cf-piloto { right: 12px; bottom: 84px; }
 }
 
 /* Celular: cartões mais justos; as duas instalações lado a lado sem cortar o texto; a matriz com o nome inteiro do módulo. */

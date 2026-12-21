@@ -11,7 +11,7 @@ import { PAPEIS } from '../data/bussola';
 import { POSTS_INICIO, formatarDataBr } from '../data/navegacao';
 import '../styles/inicio.css';
 import '../styles/prumo.css';
-import '../styles/campo-piloto.css';
+import '../styles/campo.css';
 
 import imgBussolaChat from '../assets/telas/bussola-chat.jpg';
 import imgAppAutomacao from '../assets/telas/app-automacao.jpg';
@@ -390,35 +390,28 @@ const jsonLd: Array<Record<string, unknown>> = [
   </section>
   )}
 
-  {/* PILOTO de "O dia da equipe": três variantes alternáveis por ?campo=a|b|c; a escolhida fica e as outras saem. */}
-  <section class="sec campo cpo" id="campo" aria-labelledby="h-campo" data-cv data-campo="a">
-    <script is:inline>
-      (function () {
-        var v = new URLSearchParams(location.search).get('campo');
-        if (v && /^[abc]$/.test(v)) document.currentScript.parentElement.dataset.campo = v;
-      })();
-    </script>
+  <section class="sec campo" id="campo" aria-labelledby="h-campo" data-cv>
     <div class="wrap campo-g">
       <div>
         <h2 id="h-campo">O dia da equipe, guiado no app.</h2>
         <p class="lede">
           O app vem preenchido, mostra o próximo passo e continua funcionando sem sinal: o que a equipe lança fica no aparelho e sobe quando a conexão volta. É instalado pelo navegador, sem loja, em Android e iPhone.
         </p>
-        <ol class="passos-dia" id="campo-passos">
+        <ol class="passos-dia">
           <li><b>Hoje</b><span>O próximo passo e as obras do dia, com as condições e as pendências.</span></li>
           <li><b>Abrir turno e APR</b><span>Veículo e pessoas já vêm do último turno. A Análise Preliminar de Risco (APR) assinada libera os serviços.</span></li>
           <li><b>Pontos e fotos</b><span>O projeto com os pontos coloridos e as fotos com carimbo.</span></li>
           <li><b>Fechar o dia</b><span>O relatório diário, o diário de obra da equipe, vem montado para revisar.</span></li>
         </ol>
       </div>
-      {/* A: a tela do tablet inteira, sem aparelho, reduzida para caber; os números marcam na tela os passos da lista (no celular, a tela Hoje do celular) */}
-      <div class="cpo-v cpo-a">
-        <div class="cpo-a-quadro">
-          <div class="escala-caixa cpo-a-caixa" style="--w:1010;--h:670;--hm:624">
+      {/* a tela do tablet inteira, sem aparelho, reduzida para caber; os números marcam na tela os passos da lista (no celular, a tela Hoje do celular) */}
+      <div class="campo-tela">
+        <div class="campo-quadro">
+          <div class="escala-caixa" style="--w:1010;--h:670;--hm:624">
             <div class="escala" data-w="1010" data-h="670" data-src="/telas/tablet-hoje.html" data-src-m="/telas/campo-celulares-hoje.m.html" aria-busy="true"></div>
           </div>
           {/* cada número fica na borda esquerda do seu trecho, na altura do rótulo, em % da tela (1010 x 670): "Próximo passo", linha da APR, "Ponto 14 no projeto", linha "Fechar o dia" */}
-          <ol class="cpo-a-pinos" aria-hidden="true">
+          <ol class="campo-pinos" aria-hidden="true">
             <li style="--x:24.36%;--y:18.33%">1</li>
             <li style="--x:24.36%;--y:53.73%">2</li>
             <li style="--x:58.02%;--y:50.60%">3</li>
@@ -426,93 +419,8 @@ const jsonLd: Array<Record<string, unknown>> = [
           </ol>
         </div>
       </div>
-      {/* B: cada passo da lista mostra a sua tela de celular, em tamanho real */}
-      <div class="cpo-v cpo-b">
-        <p class="cpo-b-leg" id="campo-b-leg" aria-hidden="true"></p>
-        <div class="cpo-b-palco" id="campo-b-palco" data-passo="1">
-          <div class="cpo-b-tela" data-src="/telas/campo-passos.html" aria-busy="true"></div>
-        </div>
-      </div>
-      {/* C: três recortes do app em tamanho real, sem aparelho */}
-      <div class="cpo-v cpo-c">
-        <div class="cpo-c-palco" data-src="/telas/campo-momentos.html" aria-busy="true"></div>
-      </div>
     </div>
   </section>
-  <nav class="cpo-piloto" id="campo-piloto" aria-label="Variantes do piloto de O dia da equipe" data-campo="a">
-    <span>Campo</span>
-    <a href="?campo=a#campo" data-v="a">A</a>
-    <a href="?campo=b#campo" data-v="b">B</a>
-    <a href="?campo=c#campo" data-v="c">C</a>
-  </nav>
-  <script is:inline>
-    (function () {
-      var q = new URLSearchParams(location.search);
-      var v = q.get('campo');
-      if (!v || !/^[abc]$/.test(v)) v = 'a';
-      var nav = document.getElementById('campo-piloto');
-      nav.dataset.campo = v;
-      // os links mantêm os outros parâmetros (o piloto de "Uma empresa" usa ?variante=)
-      nav.querySelectorAll('a').forEach(function (a) {
-        var p = new URLSearchParams(location.search);
-        p.set('campo', a.dataset.v);
-        a.href = '?' + p.toString() + '#campo';
-        if (a.dataset.v === v) a.setAttribute('aria-current', 'true');
-      });
-      if (v !== 'b') return;
-      // B: a lista de passos vira abas; cada aba troca a tela do celular ao lado
-      var lista = document.getElementById('campo-passos');
-      var palco = document.getElementById('campo-b-palco');
-      var leg = document.getElementById('campo-b-leg');
-      var abas = Array.prototype.slice.call(lista.children);
-      lista.setAttribute('role', 'tablist');
-      lista.setAttribute('aria-label', 'Passos do dia da equipe');
-      palco.setAttribute('role', 'tabpanel');
-      palco.setAttribute('aria-live', 'polite');
-      var auto = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var timer = 0;
-      function escolher(i, foco) {
-        abas.forEach(function (li, k) {
-          li.setAttribute('aria-selected', k === i ? 'true' : 'false');
-          li.tabIndex = k === i ? 0 : -1;
-        });
-        palco.dataset.passo = String(i + 1);
-        leg.textContent = abas[i].querySelector('span').textContent;
-        if (foco) abas[i].focus();
-      }
-      function parar() { auto = false; clearInterval(timer); lista.classList.remove('cpo-auto'); }
-      abas.forEach(function (li, k) {
-        li.id = 'campo-aba-' + (k + 1);
-        li.setAttribute('role', 'tab');
-        li.setAttribute('aria-controls', 'campo-b-palco');
-        li.addEventListener('click', function () { parar(); atual = k; escolher(k, false); });
-        li.addEventListener('keydown', function (ev) {
-          var n = abas.length, alvo = -1;
-          if (ev.key === 'ArrowDown' || ev.key === 'ArrowRight') alvo = (k + 1) % n;
-          else if (ev.key === 'ArrowUp' || ev.key === 'ArrowLeft') alvo = (k - 1 + n) % n;
-          else if (ev.key === 'Home') alvo = 0;
-          else if (ev.key === 'End') alvo = n - 1;
-          else if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); parar(); escolher(k, false); return; }
-          if (alvo < 0) return;
-          ev.preventDefault(); parar(); escolher(alvo, true);
-        });
-      });
-      escolher(0, false);
-      if (!auto) return;
-      // troca sozinha a cada 6 s enquanto a seção está na tela; para de vez no primeiro toque ou tecla
-      var atual = 0;
-      lista.classList.add('cpo-auto');
-      function seguir() { atual = (atual + 1) % abas.length; escolher(atual, false); }
-      var io = new IntersectionObserver(function (es) {
-        es.forEach(function (e) {
-          clearInterval(timer);
-          if (e.isIntersecting && auto) timer = setInterval(seguir, 6000);
-        });
-      }, { threshold: 0.4 });
-      io.observe(palco);
-      lista.addEventListener('pointerdown', parar, { once: true });
-    })();
-  </script>
 
   <section class="bus" id="bussola" aria-labelledby="h-bus" data-cv>
     <div class="wrap">
