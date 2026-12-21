@@ -4,7 +4,23 @@
   .chat-cab { display: flex; align-items: center; gap: var(--gf-e-3); height: 48px; padding: 0 var(--gf-e-5); border-bottom: var(--gf-borda-largura) solid var(--gf-borda-sutil); } .chat-cab b { font-weight: var(--gf-peso-forte); font-size: var(--gf-t-14); } .chat-cab small { margin-left: auto; color: var(--gf-texto-3); font-size: var(--gf-t-12); }
   .msg { margin: var(--gf-e-5) var(--gf-e-5) 0; }
   .msg.eu { margin-left: auto; max-width: 78%; padding: var(--gf-e-3) var(--gf-e-4); border-radius: var(--gf-r-md); background: var(--gf-fundo-grupo); color: var(--gf-texto-1); display: grid; gap: var(--gf-e-3); width: fit-content; }
-  .msg.eu .anexo { width: fit-content; background: var(--gf-fundo-tela); }
+  /* o PDF enviado aparece como no app: a miniatura da folha do projeto, o nome e o tamanho (antes, uma etiqueta com ícone de arquivo) */
+  .chat .msg.eu .anexo { display: grid; grid-template-columns: 112px minmax(0, 1fr); align-items: center; gap: var(--gf-e-3); max-width: 340px; padding: var(--gf-e-2); border: var(--gf-borda-largura) solid var(--gf-borda); border-radius: var(--gf-r-md); background: var(--gf-fundo-tela); }
+  .chat .pdf-mini { position: relative; display: block; border-radius: 3px; box-shadow: 0 1px 2px rgb(22 24 30 / 0.08), 0 6px 14px -6px rgb(22 24 30 / 0.22); }
+  .chat .pdf-mini svg { display: block; width: 100%; height: auto; }
+  .chat .pdf-mini .p-folha { fill: var(--gf-g-0); stroke: var(--gf-g-200); }
+  .chat .pdf-mini .p-margem, .chat .pdf-mini .p-carimbo-l { fill: none; stroke: var(--gf-g-300); stroke-width: 0.6; }
+  .chat .pdf-mini .p-via { fill: none; stroke: var(--gf-g-100); stroke-width: 7; }
+  .chat .pdf-mini .p-rede { fill: none; stroke: var(--gf-g-900); stroke-width: 1.4; stroke-linejoin: round; }
+  .chat .pdf-mini .p-poste { fill: var(--gf-g-900); }
+  .chat .pdf-mini .p-novo { fill: var(--gf-g-0); stroke: var(--gf-g-900); stroke-width: 1.2; }
+  .chat .pdf-mini .p-carimbo { fill: var(--gf-g-50); stroke: var(--gf-g-300); stroke-width: 0.6; }
+  .chat .pdf-mini > b { position: absolute; left: 4px; bottom: 4px; padding: 1px 4px; border-radius: 3px; background: var(--gf-g-900); color: var(--gf-texto-inverso); font-size: 9px; font-weight: var(--gf-peso-forte); letter-spacing: 0.04em; line-height: 1.35; }
+  .chat .anexo .nome { display: grid; gap: 2px; min-width: 0; }
+  .chat .anexo .nome b { font-size: var(--gf-t-13); font-weight: var(--gf-peso-forte); }
+  /* no celular o nome quebra só depois do número da obra */
+  .chat .anexo .nome b span { white-space: nowrap; }
+  .chat .anexo .nome small { font-size: var(--gf-t-12); color: var(--gf-texto-3); }
   .msg.ela p { line-height: var(--gf-entrelinha-texto); } .msg.ela b { font-weight: var(--gf-peso-forte); }
   .achado { display: grid; grid-template-columns: 220px 1fr; gap: var(--gf-e-5); align-items: center; margin-top: var(--gf-e-4); padding: var(--gf-e-3); border: var(--gf-borda-largura) solid var(--gf-borda); border-radius: var(--gf-r-md); }
   .achado .mini { width: 100%; height: auto; display: block; }
@@ -24,12 +40,12 @@
   .chat.pensando .digitando { display: flex; }
   @keyframes pula { 0%, 60%, 100% { transform: none; opacity: .5; } 30% { transform: translateY(-3px); opacity: 1; } }
   .acao-bus .bts .gf-btn--primario { transition: background var(--gf-dur-3), color var(--gf-dur-3); } .acao-bus .bts .gf-btn--primario.feito { background: var(--gf-st-concluida-fundo); color: var(--gf-st-concluida-texto); }
-  @media (max-width: 700px) { .achado { grid-template-columns: 1fr; } .acao-bus { flex-direction: column; align-items: flex-start; } .acao-bus .bts { margin-left: 0; } .chat-cab small { display: none; } }
+  @media (max-width: 700px) { .chat .msg.eu .anexo { grid-template-columns: 88px minmax(0, 1fr); } .achado { grid-template-columns: 1fr; } .acao-bus { flex-direction: column; align-items: flex-start; } .acao-bus .bts { margin-left: 0; } .chat-cab small { display: none; } }
   @media (prefers-reduced-motion: reduce) { .chat .passo { transition: none; } .chat .digitando i { animation: none; } }
 </style>
 <div class="gf chat" role="img" aria-label="Conversa com a Bússola: ela lê a folha 3 do projeto da obra 7000008, encontra 18 pontos e 17 vãos e pede confirmação antes de criar os pontos no planejamento.">
           <div class="chat-cab"><svg class="gf-i gf-i--16" viewBox="0 0 24 24" aria-hidden="true"><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/><circle cx="12" cy="12" r="10"/></svg><b>Bússola</b><small>Vê só o que o seu perfil permite</small></div>
-          <div class="msg eu passo" data-p="1"><span class="gf-etiqueta anexo"><svg class="gf-i gf-i--12" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>projeto-7000008-rev-b.pdf</span>Lê a folha 3 e marca os pontos no planejamento.</div>
+          <div class="msg eu passo" data-p="1"><span class="anexo"><span class="pdf-mini"><svg viewBox="0 0 120 85" aria-hidden="true"><rect class="p-folha" x=".5" y=".5" width="119" height="84" rx="2"/><rect class="p-margem" x="4" y="4" width="112" height="77"/><path class="p-via" d="M4 36H116M4 70H116M34 4V81M78 4V81"/><path class="p-rede" d="M12 66L26 63L40 59.5L54 56L68 52.5L82 49L96 46L108 43M54 56V75"/><circle class="p-poste" cx="12" cy="66" r="2.3"/><circle class="p-poste" cx="26" cy="63" r="2.3"/><circle class="p-novo" cx="40" cy="59.5" r="2.3"/><circle class="p-poste" cx="54" cy="56" r="2.3"/><circle class="p-poste" cx="68" cy="52.5" r="2.3"/><circle class="p-novo" cx="82" cy="49" r="2.3"/><circle class="p-poste" cx="96" cy="46" r="2.3"/><circle class="p-poste" cx="108" cy="43" r="2.3"/><circle class="p-poste" cx="54" cy="66" r="2.3"/><circle class="p-novo" cx="54" cy="75" r="2.3"/><rect class="p-carimbo" x="86" y="66" width="30" height="15"/><path class="p-carimbo-l" d="M86 71H116M86 76H116M101 66V81"/></svg><b>PDF</b></span><span class="nome"><b><span>projeto-7000008-</span><wbr><span>rev-b.pdf</span></b><small>PDF · 6 folhas · 4,2 MB</small></span></span>Lê a folha 3 e marca os pontos no planejamento.</div>
           <span class="digitando" aria-hidden="true"><i></i><i></i><i></i></span>
   <div class="msg ela passo" data-p="2">
             <p>Li a folha 3. Encontrei <b>18 pontos</b> e <b>17 vãos</b>. Sugeri kit para 15 pontos; em 3 o poste não está especificado no projeto.</p>
