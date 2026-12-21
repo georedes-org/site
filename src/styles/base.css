@@ -279,6 +279,7 @@ body.inicio .rodape .marca p { max-width: 32ch; }
 @media (max-width: 960px) {
   .wrap { width: calc(100% - 32px); }
   .topo .pill { padding: 0 14px; }
+  .rodape { padding-top: 56px; }
   .rodape .g { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .rodape .marca { padding-bottom: 20px; }
   .rodape .rod-g { border-top: 1px solid var(--linha); }

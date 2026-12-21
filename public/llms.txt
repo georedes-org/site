@@ -82,6 +82,8 @@ A versão consolidada com o texto completo (nome e identidade, plataforma e mód
 - [Onde a medição perde dinheiro quando a obra roda em planilha e WhatsApp](https://georedes.com.br/blog/planilha-e-whatsapp-na-medicao/): Foto sem ponto, planilha em duas versões, preço que muda e glosa: onde a medição de obra de rede perde dinheiro, com um exemplo fictício.
 - [Relatório diário de obra (RDO) em obra de rede elétrica: modelo e como montar](https://georedes.com.br/blog/relatorio-diario-de-obra-rede-eletrica/): O que entra no relatório diário de obra (RDO) de uma obra de rede elétrica, um modelo campo a campo e como o app do GEO monta o relatório do dia da equipe.
 - [Relatório fotográfico de obra, ponto a ponto: antes, durante e depois](https://georedes.com.br/blog/relatorio-fotografico-de-obra/): Como montar o relatório fotográfico de uma obra de rede elétrica: uma sequência por ponto, antes, durante e depois, com carimbo de obra, ponto, data e GPS.
+- [Como trocar de sistema de gestão de obras sem parar a operação](https://georedes.com.br/blog/trocar-de-sistema-no-meio-do-contrato/): Passo a passo da troca, o que fazer com o histórico e erros comuns.
+- [O que perguntar na demonstração de um software de gestão de obras](https://georedes.com.br/blog/o-que-perguntar-na-demonstracao-de-software-de-obras/): Vinte perguntas para fazer a qualquer fornecedor.
 
 ## Central de ajuda
 
