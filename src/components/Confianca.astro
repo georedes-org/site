@@ -1,0 +1,112 @@
+---
+// Seção "Uma empresa, uma instalação, os seus dados" da home: seis cartões, cada promessa com um desenho do produto.
+// Os textos das seis promessas são os mesmos de antes. As ilustrações usam só dados fictícios da linha do tempo única
+// (obra 7000001, FIC-02, pontos 14 a 16, programada na sexta 20/11, executada na terça 24/11) e o exemplo de perfil de
+// /seguranca-e-dados/. "Implantação sem custo" depende da decisão D10.
+import '../styles/confianca.css';
+
+const ITENS = [
+  { k: 'ded', titulo: 'Instalação dedicada', texto: 'A sua instalação, com o seu banco de dados, os seus usuários e o seu endereço. Nada em comum com outra empresa.', href: '/seguranca-e-dados/', link: 'Segurança e dados' },
+  { k: 'perfil', titulo: 'Perfil por módulo e ação', texto: 'Ler, escrever, executar e aprovar, por módulo. O menu, a busca e a Bússola seguem o mesmo perfil.', href: '/seguranca-e-dados/', link: 'Como funcionam os perfis' },
+  { k: 'bus', titulo: 'Nada gravado sem você', texto: 'A Bússola sugere e mostra num cartão o que vai mudar. Só grava depois que você confirma.', href: '/bussola/', link: 'A Bússola' },
+  { k: 'sinal', titulo: 'Sem sinal, sem perda', texto: 'O app guarda no aparelho o que a equipe lança e envia na ordem, com a hora certa, quando a conexão volta.', href: '/app-de-campo/', link: 'App de campo' },
+  { k: 'valor', titulo: 'Valor congelado', texto: 'O preço de cada serviço fica fixo ao programar e é o mesmo na medição, mesmo se a equipe ou a data mudar.', href: '/blog/valor-congelado/', link: 'Por que isso importa' },
+  { k: 'impl', titulo: 'Implantação sem custo', texto: 'As primeiras obras rodam com o nosso time junto, do planejamento à primeira medição.', href: '/implantacao/', link: 'Como é a implantação' },
+] as const;
+type Chave = (typeof ITENS)[number]['k'];
+const item = (k: Chave) => ITENS.find((i) => i.k === k)!;
+
+// Ícones de traço, no mesmo desenho dos ícones de módulo (viewBox 20, traço 1.5)
+const ICO_VALOR = '<rect x="4" y="9" width="12" height="8.5" rx="2"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9M10 12.3v2.2"/>';
+const ICO_BUSSOLA = '<circle cx="10" cy="10" r="7"/><path d="m12.8 7.2-1.6 4-4 1.6 1.6-4z"/>';
+const ICO_SEM_SINAL = '<path d="M2.5 7.5a11 11 0 0 1 4-2.4M10 4.5c2.9 0 5.5 1.1 7.5 3M5 10.5a7 7 0 0 1 3.2-1.8M12.6 9a7 7 0 0 1 2.4 1.5M7.8 13.5a3.4 3.4 0 0 1 4.4 0M3 3l14 14"/><circle cx="10" cy="16.3" r=".6"/>';
+
+const MATRIZ: [string, ...boolean[]][] = [
+  ['Programação', true, true, true, false],
+  ['Almoxarifado', true, true, false, false],
+  ['Medição', true, false, false, false],
+  ['Financeiro', false, false, false, false],
+];
+const ETAPAS = ['Diagnóstico', 'Configuração', 'Treinamento', 'Operação acompanhada'];
+---
+
+<section class="sec conf cf" id="confianca" aria-labelledby="h-conf">
+  <div class="wrap">
+    <div class="cab2">
+      <h2 id="h-conf">Uma empresa, uma instalação, os seus dados.</h2>
+      <p class="lede">O GEO é da georedes, feito para empreiteiras de rede de distribuição. Cada empresa tem o seu GEO, e cada pessoa vê o que o perfil dela permite. <a class="sub" href="/sobre/">Sobre a georedes</a></p>
+    </div>
+
+    <div class="cf-a">
+      <div class="cf-bento">
+        <article class="cf-t cf-t-ded">
+          <div class="cf-vis cf-ded" aria-hidden="true">
+            <div class="col">
+              <b>Sua prestadora</b>
+              <span><i class="g"></i>Instalação do GEO</span>
+              <span><i class="b"></i>Banco de dados</span>
+              <span><i class="u"></i>Usuários e perfis</span>
+            </div>
+            <div class="muro"><span>Nada em comum</span></div>
+            <div class="col outra">
+              <b>Outra prestadora</b>
+              <span><i class="g"></i>Instalação do GEO</span>
+              <span><i class="b"></i>Banco de dados</span>
+              <span><i class="u"></i>Usuários e perfis</span>
+            </div>
+          </div>
+          <div class="cf-txt"><h3>{item('ded').titulo}</h3><p>{item('ded').texto}</p><a href={item('ded').href}>{item('ded').link}</a></div>
+        </article>
+
+        <article class="cf-t cf-t-perfil">
+          <div class="cf-vis cf-mz" aria-hidden="true">
+            <div class="mz-t"><b>Perfil: Programação</b><span>exemplo</span></div>
+            <div class="mz-g">
+              <span></span><span class="c">Ler</span><span class="c" data-c="Escr.">Escrever</span><span class="c" data-c="Exec.">Executar</span><span class="c" data-c="Aprov.">Aprovar</span>
+              {MATRIZ.map(([m, ...p]) => (
+                <Fragment>
+                  <span class="m">{m}</span>
+                  {p.map((s) => <i class={s ? 's' : 'n'}></i>)}
+                </Fragment>
+              ))}
+            </div>
+          </div>
+          <div class="cf-txt"><h3>{item('perfil').titulo}</h3><p>{item('perfil').texto}</p><a href={item('perfil').href}>{item('perfil').link}</a></div>
+        </article>
+
+        <article class="cf-t cf-t-bus">
+          <div class="cf-vis cf-card" aria-hidden="true">
+            <div class="cc-cab"><svg viewBox="0 0 20 20" set:html={ICO_BUSSOLA} />Bússola</div>
+            <div class="cc-corpo"><b>Criar a programação da FIC-02</b><span>Obra 7000001, pontos 14 a 16, terça 24/11</span></div>
+            <div class="cc-bts"><span>Cancelar</span><span>Ajustar</span><span class="pri">Confirmar e criar</span></div>
+          </div>
+          <div class="cf-txt"><h3>{item('bus').titulo}</h3><p>{item('bus').texto}</p><a href={item('bus').href}>{item('bus').link}</a></div>
+        </article>
+
+        <article class="cf-t cf-t-sinal">
+          <div class="cf-vis cf-fila" aria-hidden="true">
+            <div class="fl-cab"><svg viewBox="0 0 20 20" set:html={ICO_SEM_SINAL} /><b>Sem sinal desde 09:12</b></div>
+            <span class="fl-l">3 registros guardados no tablet</span>
+            <span class="fl-l">Sobem sozinhos quando o sinal voltar</span>
+          </div>
+          <div class="cf-txt"><h3>{item('sinal').titulo}</h3><p>{item('sinal').texto}</p><a href={item('sinal').href}>{item('sinal').link}</a></div>
+        </article>
+
+        <article class="cf-t cf-t-valor">
+          <div class="cf-vis cf-preco" aria-hidden="true">
+            <div class="pr-l"><span>Valor do ponto 14</span><b>R$ 9.946,00</b></div>
+            <div class="pr-selo"><svg viewBox="0 0 20 20" set:html={ICO_VALOR} />Valor congelado em 20/11/2026, quando a FIC-02 foi programada.</div>
+          </div>
+          <div class="cf-txt"><h3>{item('valor').titulo}</h3><p>{item('valor').texto}</p><a href={item('valor').href}>{item('valor').link}</a></div>
+        </article>
+
+        <article class="cf-t cf-t-impl">
+          <div class="cf-txt"><h3>{item('impl').titulo}</h3><p>{item('impl').texto}</p><a href={item('impl').href}>{item('impl').link}</a></div>
+          <ol class="cf-vis cf-etapas" aria-hidden="true">
+            {ETAPAS.map((e, i) => <li><span>{i + 1}</span>{e}</li>)}
+          </ol>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>

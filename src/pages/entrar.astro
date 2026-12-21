@@ -2,12 +2,14 @@
 import Base from '../layouts/Base.astro';
 import Migalha from '../components/Migalha.astro';
 import Logo from '../components/Logo.astro';
+import { STATUS_ATIVO } from '../data/status';
 ---
 
 <Base
-  title="Entrar no GEO"
+  title="Como entrar no GEO, na web e no app de campo | GEO"
   description="Cada empresa tem o seu próprio endereço do GEO. Veja como entrar no sistema web e no app de campo."
   classeBody="pg-entrar"
+  noindex={true}
 >
   <section class="sec sec-topo">
     <div class="wrap entrar-g">
@@ -36,12 +38,16 @@ import Logo from '../components/Logo.astro';
             </span>
           </li>
         </ul>
+        <p class="entrar-novo">
+          Ainda não usa o GEO? <a class="sub" href="/contato/">Agendar demonstração</a>
+        </p>
       </div>
 
+      <figure class="entrar-fig">
       <div
         class="entrar-tela"
         role="img"
-        aria-label="Tela de entrada do GEO com o mapa de campo ao fundo e o status do sistema visível."
+        aria-label={STATUS_ATIVO ? 'Tela de entrada do GEO com o mapa de campo ao fundo e o status do sistema visível.' : 'Tela de entrada do GEO com o mapa de campo ao fundo, usuário, senha e o botão Entrar.'}
       >
         <div class="et-mapa">
           <svg viewBox="0 0 400 300" aria-hidden="true">
@@ -73,14 +79,32 @@ import Logo from '../components/Logo.astro';
           <span class="et-in">Usuário</span>
           <span class="et-in">Senha</span>
           <span class="et-bt">Entrar</span>
-          <span class="et-st"><i></i>Todos os sistemas operando</span>
+          {STATUS_ATIVO && <span class="et-st"><i></i>Todos os sistemas operando</span>}
         </div>
       </div>
+      <figcaption>Exemplo da tela de entrada. Para entrar de verdade, use o endereço da sua empresa.</figcaption>
+      </figure>
     </div>
   </section>
 </Base>
 
 <style>
+  .entrar-fig {
+    margin: 0;
+  }
+  .entrar-fig figcaption {
+    margin-top: 12px;
+    font-size: 13.5px;
+    line-height: 1.45;
+    color: var(--tinta-2);
+  }
+  .entrar-novo {
+    margin: 28px 0 0;
+    padding-top: 20px;
+    border-top: 1px solid var(--linha);
+    font-size: 15.5px;
+    color: var(--tinta-2);
+  }
   .et-logo :global(svg.geo-ass) {
     width: 128px;
     height: 21px;

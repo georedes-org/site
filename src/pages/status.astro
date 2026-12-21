@@ -77,82 +77,82 @@ import { STATUS_API_URL, STATUS_ATIVO } from '../data/status';
       </dl>
     </div>
   </section>
-</Base>
 
-<script>
-  // Só roda quando a página foi construída com PUBLIC_STATUS_API_URL. Só texto: nada do JSON vira HTML.
-  type Estado = 'UP' | 'DOWN' | 'DEGRADED' | 'UNKNOWN';
-  interface Componente { key: string; label: string; status: Estado; observedAt: string; message: string }
-  interface Resposta { generatedAt: string; overallStatus: Estado; components: Componente[] }
+  <script>
+    // Só roda quando a página foi construída com PUBLIC_STATUS_API_URL. Só texto: nada do JSON vira HTML.
+    type Estado = 'UP' | 'DOWN' | 'DEGRADED' | 'UNKNOWN';
+    interface Componente { key: string; label: string; status: Estado; observedAt: string; message: string }
+    interface Resposta { generatedAt: string; overallStatus: Estado; components: Componente[] }
 
-  const caixa = document.querySelector<HTMLElement>('[data-status-url]');
-  const url = caixa?.dataset.statusUrl;
-  const titulo = document.getElementById('st-titulo');
-  const sub = document.getElementById('st-sub');
-  const lista = document.getElementById('st-comps');
-  const FRESCOR_MS = 5 * 60 * 1000;
+    const caixa = document.querySelector<HTMLElement>('[data-status-url]');
+    const url = caixa?.dataset.statusUrl;
+    const titulo = document.getElementById('st-titulo');
+    const sub = document.getElementById('st-sub');
+    const lista = document.getElementById('st-comps');
+    const FRESCOR_MS = 5 * 60 * 1000;
 
-  const ROTULO: Record<Estado, [string, string]> = {
-    UP: ['Todos os sistemas operando', 'ok'],
-    DEGRADED: ['Lentidão ou falha parcial', 'aviso'],
-    DOWN: ['Parte do sistema fora do ar', 'fora'],
-    UNKNOWN: ['Sem leitura do monitor', 'sem'],
-  };
-  const PILULA: Record<Estado, string> = { UP: 'Operando', DEGRADED: 'Lentidão', DOWN: 'Fora do ar', UNKNOWN: 'Sem leitura' };
-  const hora = (iso: string) =>
-    new Date(iso).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+    const ROTULO: Record<Estado, [string, string]> = {
+      UP: ['Todos os sistemas operando', 'ok'],
+      DEGRADED: ['Lentidão ou falha parcial', 'aviso'],
+      DOWN: ['Parte do sistema fora do ar', 'fora'],
+      UNKNOWN: ['Sem leitura do monitor', 'sem'],
+    };
+    const PILULA: Record<Estado, string> = { UP: 'Operando', DEGRADED: 'Lentidão', DOWN: 'Fora do ar', UNKNOWN: 'Sem leitura' };
+    const hora = (iso: string) =>
+      new Date(iso).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
 
-  function pintar(classe: string) {
-    caixa!.className = `st-agora st-${classe}`;
-  }
-  function falhou() {
-    pintar('sem');
-    if (titulo) titulo.textContent = 'Não foi possível consultar o monitor agora';
-    if (sub) sub.textContent = 'Isso não quer dizer que o GEO esteja fora do ar. Tente de novo em alguns minutos.';
-    if (lista) lista.hidden = true;
-  }
-
-  async function ler() {
-    try {
-      const r = await fetch(url!, { cache: 'no-store' });
-      if (!r.ok) throw new Error(String(r.status));
-      const dados = (await r.json()) as Resposta;
-      const idade = Date.now() - new Date(dados.generatedAt).getTime();
-      const velho = !(idade < FRESCOR_MS);
-      const [texto, classe] = velho ? ['Leitura desatualizada', 'sem'] : ROTULO[dados.overallStatus] ?? ROTULO.UNKNOWN;
-      pintar(classe);
-      if (titulo) titulo.textContent = texto;
-      if (sub) sub.textContent = `Última leitura em ${hora(dados.generatedAt)}.`;
-      if (lista) {
-        lista.replaceChildren(
-          ...dados.components.map((c) => {
-            const linha = document.createElement('div');
-            linha.className = 'st-comp';
-            const l1 = document.createElement('div');
-            l1.className = 'st-l1';
-            const nome = document.createElement('b');
-            nome.textContent = c.label;
-            const pil = document.createElement('span');
-            pil.className = `st-ok st-p-${c.status === 'UP' ? 'ok' : c.status === 'DEGRADED' ? 'aviso' : c.status === 'DOWN' ? 'fora' : 'sem'}`;
-            pil.textContent = PILULA[c.status] ?? PILULA.UNKNOWN;
-            l1.append(nome, pil);
-            const msg = document.createElement('small');
-            msg.textContent = c.message;
-            linha.append(l1, msg);
-            return linha;
-          }),
-        );
-        lista.hidden = dados.components.length === 0;
-      }
-    } catch {
-      falhou();
+    function pintar(classe: string) {
+      caixa!.className = `st-agora st-${classe}`;
     }
-  }
+    function falhou() {
+      pintar('sem');
+      if (titulo) titulo.textContent = 'Não foi possível consultar o monitor agora';
+      if (sub) sub.textContent = 'Isso não quer dizer que o GEO esteja fora do ar. Tente de novo em alguns minutos.';
+      if (lista) lista.hidden = true;
+    }
 
-  if (caixa && url) {
-    ler();
-    window.setInterval(() => {
-      if (document.visibilityState === 'visible') ler();
-    }, 60_000);
-  }
-</script>
+    async function ler() {
+      try {
+        const r = await fetch(url!, { cache: 'no-store' });
+        if (!r.ok) throw new Error(String(r.status));
+        const dados = (await r.json()) as Resposta;
+        const idade = Date.now() - new Date(dados.generatedAt).getTime();
+        const velho = !(idade < FRESCOR_MS);
+        const [texto, classe] = velho ? ['Leitura desatualizada', 'sem'] : ROTULO[dados.overallStatus] ?? ROTULO.UNKNOWN;
+        pintar(classe);
+        if (titulo) titulo.textContent = texto;
+        if (sub) sub.textContent = `Última leitura em ${hora(dados.generatedAt)}.`;
+        if (lista) {
+          lista.replaceChildren(
+            ...dados.components.map((c) => {
+              const linha = document.createElement('div');
+              linha.className = 'st-comp';
+              const l1 = document.createElement('div');
+              l1.className = 'st-l1';
+              const nome = document.createElement('b');
+              nome.textContent = c.label;
+              const pil = document.createElement('span');
+              pil.className = `st-ok st-p-${c.status === 'UP' ? 'ok' : c.status === 'DEGRADED' ? 'aviso' : c.status === 'DOWN' ? 'fora' : 'sem'}`;
+              pil.textContent = PILULA[c.status] ?? PILULA.UNKNOWN;
+              l1.append(nome, pil);
+              const msg = document.createElement('small');
+              msg.textContent = c.message;
+              linha.append(l1, msg);
+              return linha;
+            }),
+          );
+          lista.hidden = dados.components.length === 0;
+        }
+      } catch {
+        falhou();
+      }
+    }
+
+    if (caixa && url) {
+      ler();
+      window.setInterval(() => {
+        if (document.visibilityState === 'visible') ler();
+      }, 60_000);
+    }
+  </script>
+</Base>

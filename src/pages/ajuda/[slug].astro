@@ -5,6 +5,7 @@ import Migalha from '../../components/Migalha.astro';
 import CorpoArtigo from '../../components/CorpoArtigo.astro';
 import Autoria from '../../components/Autoria.astro';
 import { ordenarAjuda } from '../../data/conteudo';
+import { BASE, ID_GEO, ID_ORG } from '../../data/entidade';
 
 export async function getStaticPaths() {
   const todos = ordenarAjuda(await getCollection('ajuda'));
@@ -54,12 +55,12 @@ const techArticleSchema = {
         name: autorPessoa.nome,
         jobTitle: autorPessoa.cargo,
         ...(autorPessoa.url ? { url: autorPessoa.url } : {}),
-        worksFor: { '@id': 'https://georedes.com.br/#organizacao' },
+        worksFor: { '@id': ID_ORG },
       }
     : {
         '@type': 'Organization',
         name: artigo.data.autor,
-        url: 'https://georedes.com.br/',
+        parentOrganization: { '@id': ID_ORG },
       },
   ...(artigo.data.revisor
     ? {
@@ -71,13 +72,16 @@ const techArticleSchema = {
         },
       }
     : {}),
+  isPartOf: { '@type': 'CollectionPage', '@id': `${BASE}/ajuda/#colecao`, name: 'Central de ajuda do GEO', url: `${BASE}/ajuda/` },
+  about: { '@id': ID_GEO },
   publisher: {
     '@type': 'Organization',
+    '@id': ID_ORG,
     name: 'georedes',
-    url: 'https://georedes.com.br/',
+    url: `${BASE}/`,
     logo: {
       '@type': 'ImageObject',
-      url: 'https://georedes.com.br/assets/georedes-logo.png',
+      url: `${BASE}/assets/georedes-logo.png`,
     },
   },
 };
@@ -155,9 +159,9 @@ const techArticleSchema = {
       </aside>
     </div>
   </article>
-</Base>
 
-<script>
-  import { iniciarArtigo } from '../../scripts/artigo';
-  iniciarArtigo();
-</script>
+  <script>
+    import { iniciarArtigo } from '../../scripts/artigo';
+    iniciarArtigo();
+  </script>
+</Base>

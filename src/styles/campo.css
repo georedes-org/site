@@ -1,0 +1,51 @@
+/* Seção "O dia da equipe" da home (#campo): a tela do tablet inteira, sem aparelho, reduzida para caber na coluna pela
+   caixa de escala do site (src/scripts/escala.ts). A moldura de tablet desenhada, reduzida a 55%, deixava o texto da tela
+   com 5 a 7 px, e a tela sem moldura que saía pela borda direita cortava a terceira coluna. No celular, a tela Hoje do
+   celular (data-src-m), em tamanho real. Texto e passos: inicio.css. */
+
+/* a tela passa um pouco da coluna à direita; o recorte da seção evita rolagem lateral quando a barra de rolagem ocupa espaço */
+body.inicio #campo { overflow-x: clip; }
+
+.campo .gf.tablet { width: 1010px; height: 670px; padding: 0; border-radius: 16px; background: none;
+  box-shadow: 0 0 0 1px rgba(16, 21, 18, 0.1), 0 2px 4px rgba(16, 21, 18, 0.05), 0 32px 64px -30px rgba(16, 21, 18, 0.42); }
+.campo .gf.tablet::before, .campo .gf.tablet::after, .campo .tb-moldura::before { display: none; }
+.campo .tb-moldura { padding: 0; border-radius: 16px; background: none; box-shadow: none; }
+.campo .tb-tela { border-radius: 16px; }
+
+/* o quadro tem o tamanho da tela (no máximo 1010 px): os números se posicionam em % dele */
+.campo-quadro { position: relative; max-width: 1010px; margin-inline: auto; }
+/* os números da lista de passos aparecem na tela, no lugar de cada passo; a lista ganha a mesma cor para ligar os dois.
+   28 px com a tela a 0,86 (1440 px); diminuem com ela até 22 px, para não cobrir os rótulos quando a tela encolhe */
+.campo-pinos { margin: 0; padding: 0; list-style: none; }
+.campo-pinos li { position: absolute; left: var(--x); top: var(--y); display: grid; place-items: center; width: clamp(22px, 3.25%, 28px); aspect-ratio: 1; border-radius: 50%; background: var(--tinta); color: #fff; font: 600 12.5px/1 var(--sans); transform: translate(-50%, -50%); box-shadow: 0 0 0 3px #fff, 0 6px 14px -4px rgba(16, 21, 18, 0.45); }
+.campo .passos-dia li::before { background: var(--tinta); color: #fff; }
+
+/* lado a lado (1200 px ou mais): coluna de texto estreita e a tela passa até 80 px da coluna, sem encostar na borda da janela.
+   A 1440 px a tela fica com 0,86 do tamanho real e o menor texto dela com 11 px */
+@media (min-width: 1200px) {
+  .campo .campo-g { grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 56px; }
+  .campo-tela { margin-right: calc(-1 * max(0px, min(80px, (100vw - min(var(--wrap), 100vw - 64px)) / 2 - 40px))); }
+}
+/* empilhada (641 a 1199 px): o texto em cima, os passos em duas colunas e a tela na largura toda */
+@media (max-width: 1199px) {
+  .campo .campo-g { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .campo .passos-dia { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; row-gap: 22px; }
+}
+
+@media (max-width: 640px) {
+  /* no celular, a tela Hoje do celular vem logo depois da abertura, antes dos quatro passos */
+  .campo .campo-g { gap: 0; }
+  .campo .campo-g > div:first-child { display: contents; }
+  .campo .campo-g h2 { order: 0; }
+  .campo .campo-g .lede { order: 1; }
+  .campo-tela { order: 2; margin: 28px -16px 0; padding: 24px 16px; background: var(--nevoa); }
+  .campo .passos-dia { order: 3; grid-template-columns: minmax(0, 1fr); margin-top: 32px; }
+  .campo-quadro .escala-caixa { display: grid; justify-items: center; }
+  /* a tela do celular tem outro desenho: os números da tela do tablet não valem para ela */
+  .campo-pinos { display: none; }
+  .campo .aparelho { padding: 0; background: none; box-shadow: none; }
+  .campo .aparelho::before, .campo .aparelho::after, .campo .aparelho .ilha, .campo .aparelho .home { display: none; }
+  .campo .aparelho .tela { border-radius: 28px; box-shadow: 0 0 0 1px rgba(16, 21, 18, 0.1), 0 2px 4px rgba(16, 21, 18, 0.05), 0 30px 60px -28px rgba(16, 21, 18, 0.38); }
+}
+/* a tela do celular tem 300 px: a 320 px de janela, a margem de 16 px a empurrava 4 px para a direita do centro */
+@media (max-width: 340px) { .campo-tela { padding-inline: 10px; } }

@@ -2,11 +2,14 @@
 import Base from '../layouts/Base.astro';
 import Migalha from './Migalha.astro';
 import Tela from './Tela.astro';
+import BussolaModulo from './BussolaModulo.astro';
 import CTA from './CTA.astro';
 import { ICONES, MODULOS_MENU, type ModuloNav } from '../data/navegacao';
 import { TELA2_MODULOS, type Modulo } from '../data/modulos';
 import { getEntry } from 'astro:content';
 import { CADEIA, GUIAS } from '../data/guias';
+import { MODELOS } from '../data/modelos';
+import { BASE, ID_GEO, ID_SITE } from '../data/entidade';
 
 interface Props {
   modulo: Modulo;
@@ -24,7 +27,14 @@ const relacionados = (m.relacionados ?? [])
   .map((slug) => modulosPorSlug.get(slug))
   .filter((item): item is ModuloNav => item !== undefined);
 
-const guias = (
+const modelosDoModulo = MODELOS.filter((x) => x.geo.href === `/${m.slug}/`).map((x) => ({
+  tipo: 'modelo' as const,
+  href: `/modelos/${x.slug}/`,
+  titulo: `Modelo gratuito: ${x.nome}`,
+  resumo: x.chamada,
+}));
+
+const guiasConteudo = (
   await Promise.all(
     (GUIAS[m.slug] ?? []).map(async (g) => {
       const e = await getEntry(g.tipo, g.slug);
@@ -32,6 +42,7 @@ const guias = (
     }),
   )
 ).filter((g): g is { tipo: 'ajuda' | 'blog'; href: string; titulo: string; resumo: string } => g !== null);
+const guias: { tipo: 'ajuda' | 'blog' | 'modelo'; href: string; titulo: string; resumo: string }[] = [...modelosDoModulo, ...guiasConteudo];
 
 // Posição do módulo no caminho da obra (só para os cinco módulos da cadeia)
 const iCadeia = (CADEIA as readonly string[]).indexOf(m.slug);
@@ -57,13 +68,28 @@ const faqJsonLd =
         })),
       }
     : undefined;
+
+// A página do módulo como WebPage, ligada ao site e ao produto (achado 273). Sem dateModified: o site não tem data real de revisão por módulo.
+const paginaJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  '@id': `${BASE}/${m.slug}/#pagina`,
+  url: `${BASE}/${m.slug}/`,
+  name: m.nome,
+  description: m.descricao,
+  inLanguage: 'pt-BR',
+  isPartOf: { '@id': ID_SITE },
+  about: { '@id': ID_GEO },
+};
+const jsonLd = faqJsonLd ? [paginaJsonLd, faqJsonLd] : [paginaJsonLd];
 ---
 
 <Base
   classeBody="pg-modulo"
-  title={`${m.nome} | GEO`}
+  preloadImagem="/assets/vale-heroi.webp"
+  title={m.seoTitle ?? `${m.nome} | GEO`}
   description={m.descricao}
-  jsonLd={faqJsonLd}
+  jsonLd={jsonLd}
 >
   <section class="pg-cab pg-mod">
     <div class="wrap">
@@ -175,6 +201,8 @@ const faqJsonLd =
     </section>
   )}
 
+  {m.slug !== 'bussola' && <BussolaModulo slug={m.slug} nome={m.nome} />}
+
   <section class="sec sec-justa" aria-labelledby="h-quem">
     <div class="wrap g-5-7">
       <div>
@@ -248,7 +276,7 @@ const faqJsonLd =
           {guias.map((g) => (
             <li>
               <a href={g.href}>
-                <span class={`guia-tag guia-${g.tipo}`}>{g.tipo === 'ajuda' ? 'Ajuda' : 'Blog'}</span>
+                <span class={`guia-tag guia-${g.tipo}`}>{g.tipo === 'ajuda' ? 'Ajuda' : g.tipo === 'modelo' ? 'Modelo' : 'Blog'}</span>
                 <b>{g.titulo}</b>
                 <span class="guia-res">{g.resumo}</span>
               </a>
@@ -302,7 +330,6 @@ const faqJsonLd =
     titulo={`Veja ${m.nome} numa obra como as suas.`}
     descricao={`${m.resumo} Na demonstração, a gente mostra isso numa obra de exemplo.`}
   />
-</Base>
 
 <script>
   // "Tudo o que tem" fica recolhido; o link do indice e do endereco (#tudo) abre a lista
@@ -313,3 +340,4 @@ const faqJsonLd =
   addEventListener('hashchange', abrirLista);
   abrirLista();
 </script>
+</Base>

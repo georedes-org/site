@@ -10,6 +10,9 @@ import CorpoArtigo from '../../components/CorpoArtigo.astro';
 import { formatarDataBr } from '../../data/navegacao';
 import { ordenarPosts } from '../../data/conteudo';
 import { GUIAS } from '../../data/guias';
+import { BASE, ID_GEO, ID_ORG } from '../../data/entidade';
+import { RESPOSTAS_CURTAS } from '../../data/respostas-curtas';
+import '../../styles/resposta-curta.css';
 import { MODULOS_MENU, ICONES } from '../../data/navegacao';
 
 export async function getStaticPaths() {
@@ -26,6 +29,7 @@ interface Props {
 }
 
 const { post, todos } = Astro.props;
+const respostaCurta = RESPOSTAS_CURTAS[post.id];
 const { headings } = await render(post);
 const indice = headings.filter((h) => h.depth === 2);
 const htmlCorpo = post.rendered?.html ?? '';
@@ -75,12 +79,12 @@ const blogPostingSchema = {
         name: autorPessoa.nome,
         jobTitle: autorPessoa.cargo,
         ...(autorPessoa.url ? { url: autorPessoa.url } : {}),
-        worksFor: { '@id': 'https://georedes.com.br/#organizacao' },
+        worksFor: { '@id': ID_ORG },
       }
     : {
         '@type': 'Organization',
         name: post.data.autor,
-        url: 'https://georedes.com.br/',
+        parentOrganization: { '@id': ID_ORG },
       },
   ...(post.data.revisor
     ? {
@@ -92,13 +96,16 @@ const blogPostingSchema = {
         },
       }
     : {}),
+  isPartOf: { '@type': 'Blog', '@id': `${BASE}/blog/#blog`, name: 'Blog do GEO', url: `${BASE}/blog/` },
+  about: { '@id': ID_GEO },
   publisher: {
     '@type': 'Organization',
+    '@id': ID_ORG,
     name: 'georedes',
-    url: 'https://georedes.com.br/',
+    url: `${BASE}/`,
     logo: {
       '@type': 'ImageObject',
-      url: 'https://georedes.com.br/assets/georedes-logo.png',
+      url: `${BASE}/assets/georedes-logo.png`,
     },
   },
 };
@@ -158,6 +165,13 @@ const blogPostingSchema = {
               ))}
             </nav>
           </details>
+        )}
+
+        {respostaCurta && (
+          <aside class="resposta-curta" aria-label="Resposta curta">
+            <b>Resposta curta</b>
+            <p>{respostaCurta}</p>
+          </aside>
         )}
 
         <div class="prosa">
@@ -221,9 +235,9 @@ const blogPostingSchema = {
   </section>
 
   <CTA />
-</Base>
 
-<script>
-  import { iniciarArtigo } from '../../scripts/artigo';
-  iniciarArtigo();
-</script>
+  <script>
+    import { iniciarArtigo } from '../../scripts/artigo';
+    iniciarArtigo();
+  </script>
+</Base>

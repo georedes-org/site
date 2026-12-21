@@ -1,30 +1,9 @@
 ---
+import { IMPLANTACAO, MOSTRAR_PENDENTES } from '../data/empresa';
 import Base from '../layouts/Base.astro';
 import Migalha from '../components/Migalha.astro';
 import CTA from '../components/CTA.astro';
-
-const FAQS = [
-  {
-    p: 'Quanto tempo leva?',
-    r: 'Depende do tamanho da operação: quantas bases, equipes, contratos e obras em carteira. O prazo é combinado no diagnóstico, antes de começar.',
-  },
-  {
-    p: 'Precisamos de alguém de TI?',
-    r: 'Não para usar. O sistema web roda no navegador e o app é instalado pelo navegador. A instalação dedicada da empresa fica com o nosso time.',
-  },
-  {
-    p: 'O que acontece com as nossas planilhas?',
-    r: 'Obras, carteira, orçamento previsto e usuários entram por importação, conferida linha a linha. Depois disso, os dados entram e saem do GEO por planilha quando precisar.',
-  },
-  {
-    p: 'Dá para começar por uma base ou um contrato?',
-    r: 'Sim. É comum começar por uma parte da operação na fase acompanhada e ampliar depois. Isso é combinado no diagnóstico.',
-  },
-  {
-    p: 'Como os encarregados aprendem o app?',
-    r: 'O app foi desenhado para guiar: a tela Hoje mostra um botão com o próximo passo. No treinamento, os encarregados fazem um dia completo com uma obra da própria empresa.',
-  },
-];
+import { FAQS_IMPLANTACAO as FAQS } from '../data/paginas';
 
 const faqJsonLd = {
   '@context': 'https://schema.org',
@@ -42,7 +21,7 @@ const faqJsonLd = {
 
 <Base
   classeBody="pg-implantacao"
-  title="Implantação | GEO"
+  title="Implantação: diagnóstico, kits e treinamento | GEO"
   description="Como o GEO entra na operação: diagnóstico, configuração com seus kits e contratos, importação por planilha, treinamento e operação acompanhada."
   jsonLd={faqJsonLd}
 >
@@ -67,6 +46,22 @@ const faqJsonLd = {
   <section class="sec sec-topo" aria-labelledby="h-etapas">
     <div class="wrap">
       <h2 class="sr" id="h-etapas">Etapas da implantação</h2>
+      <dl class="imp-fatos">
+        <div>
+          <dt>Quanto tempo leva</dt>
+          <dd>{IMPLANTACAO.prazoTipico && <>{IMPLANTACAO.prazoTipico} </>}{!IMPLANTACAO.prazoTipico && MOSTRAR_PENDENTES && <><span class="vaga-txt">[material da equipe: prazo típico em semanas, por porte da operação]</span> </>}O prazo fica combinado no diagnóstico, antes de começar.</dd>
+        </div>
+        <div>
+          <dt>Quanto custa</dt>
+          <dd>A implantação é sem custo. Ajustes para a sua operação entram sem custo adicional na maioria dos casos.</dd>
+        </div>
+        {(IMPLANTACAO.esforcoCliente || MOSTRAR_PENDENTES) && (
+        <div>
+          <dt>O que pedimos da sua equipe</dt>
+          <dd>{IMPLANTACAO.esforcoCliente || <span class="vaga-txt">[material da equipe: horas do escritório e dos encarregados no diagnóstico e no treinamento]</span>}</dd>
+        </div>
+        )}
+      </dl>
       <ol class="etapas-imp">
         <li>
           <div class="et-cab"><span>1</span><h3>Diagnóstico</h3></div>
@@ -164,6 +159,9 @@ const faqJsonLd = {
         <p class="lede">
           <a class="sub" href="/ajuda/importar-obras-por-planilha/">Passo a passo da importação</a>
         </p>
+        <p class="lede">
+          Vindo de outro sistema? Veja <a class="sub" href="/geo-vs-gpm/#troca">como é a troca no meio do contrato</a>.
+        </p>
       </div>
       <div
         class="imp-mock"
@@ -244,3 +242,34 @@ const faqJsonLd = {
 
   <CTA />
 </Base>
+
+<style>
+  .imp-fatos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px 40px;
+    margin: 0 0 40px;
+    padding: 24px 0;
+    border-block: 1px solid var(--linha);
+  }
+  .imp-fatos dt {
+    font-weight: 600;
+    font-size: 15.5px;
+  }
+  .vaga-txt {
+    display: block;
+    color: var(--tinta-3);
+  }
+  .imp-fatos dd {
+    margin: 6px 0 0;
+    color: var(--tinta-2);
+    font-size: 15.5px;
+    line-height: 1.5;
+  }
+  @media (max-width: 960px) {
+    .imp-fatos {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 18px;
+    }
+  }
+</style>

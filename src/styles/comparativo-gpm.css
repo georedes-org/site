@@ -1,0 +1,66 @@
+/* Seção GEO x GPM da home (src/components/ComparativoGpm.astro). Só tokens do site; nada depende de inicio.css. */
+.cgpm { padding: 112px 0; }
+.cgpm-cab { display: grid; grid-template-columns: 7fr 5fr; gap: 64px; align-items: end; margin-bottom: 44px; }
+.cgpm-cab h2 { margin: 0; max-width: 20ch; font: 500 clamp(32px, 3.6vw, 52px)/1.05 var(--sans); letter-spacing: -0.03em; text-wrap: balance; }
+.cgpm-cab .lede { margin: 0; }
+
+/* Ícones de situação: âmbar só no GEO */
+.cgpm .ico { width: 18px; height: 18px; flex: none; }
+.cgpm .ico-sim circle { fill: var(--ambar); }
+.cgpm .ico-sim path { stroke: var(--tinta); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.cgpm td.gpm .ico-sim circle { fill: var(--tinta-2); }
+.cgpm td.gpm .ico-sim path { stroke: #fff; }
+.cgpm .ico-parcial circle { stroke: var(--tinta-2); stroke-width: 1.4; }
+.cgpm .ico-parcial path { fill: var(--tinta-2); }
+.cgpm .ico-nao-informado circle, .cgpm .ico-nao-informado path { stroke: var(--tinta-3); stroke-width: 1.4; stroke-linecap: round; }
+
+/* Tabela */
+.cgpm-tab { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+.cgpm-tab thead th { padding: 18px 24px 14px; border-bottom: 1px solid var(--tinta); vertical-align: bottom; text-align: left; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--tinta-3); }
+.cgpm-tab thead th:first-child { width: 24%; padding-left: 0; }
+.cgpm-tab thead th.geo { border-radius: 16px 16px 0 0; background: var(--nevoa); color: var(--tinta); }
+/* Marcas no cabeçalho: o símbolo do GEO como no topo do site e a logo do GPM sem alteração */
+.cgpm-marca { display: inline-flex; align-items: center; gap: 8px; height: 32px; font: 600 21px/1 var(--sans); letter-spacing: -0.01em; text-transform: none; color: var(--tinta); }
+.cgpm-marca .ic { display: inline-grid; place-items: center; width: 34px; height: 34px; color: var(--tinta); }
+.cgpm-marca .ic svg.geo-g { width: 34px; height: 34px; overflow: visible; }
+.cgpm-marca img { display: block; width: 74px; height: 32px; }
+.cgpm-tab tbody th { padding: 22px 24px 22px 0; border-bottom: 1px solid var(--linha); vertical-align: top; text-align: left; font-size: 17px; font-weight: 500; line-height: 1.35; letter-spacing: -0.01em; }
+.cgpm-tab td { position: relative; padding: 22px 24px 22px 54px; border-bottom: 1px solid var(--linha); vertical-align: top; }
+.cgpm-tab td .ico { position: absolute; left: 24px; top: 25px; }
+.cgpm-tab td.geo { background: var(--nevoa); font-size: 16px; line-height: 1.5; font-weight: 500; color: var(--tinta); }
+.cgpm-tab td.gpm { font-size: 15px; line-height: 1.55; color: var(--tinta-2); }
+.cgpm-tab td.gpm b { font-weight: 600; color: var(--tinta); }
+.cgpm-tab tbody tr:last-child td.geo { border-radius: 0 0 16px 16px; border-bottom-color: transparent; }
+
+/* Pé: ações e a linha de fonte */
+.cgpm-pe { display: grid; gap: 18px; margin-top: 40px; }
+.cgpm-acoes { display: flex; flex-wrap: wrap; gap: 12px; }
+.cgpm-fonte { margin: 0; max-width: 72ch; font-size: 13.5px; line-height: 1.5; color: var(--tinta-3); }
+.cgpm-fonte time { font-weight: 600; color: var(--tinta-2); }
+
+@media (max-width: 960px) {
+  .cgpm { padding: 72px 0; }
+  .cgpm-cab { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-bottom: 24px; }
+  /* No celular cada linha vira um bloco: o recurso, o GEO em destaque e o GPM logo abaixo */
+  .cgpm-tab, .cgpm-tab tbody, .cgpm-tab tr, .cgpm-tab th, .cgpm-tab td { display: block; width: auto; }
+  /* As duas marcas aparecem uma vez, acima das linhas */
+  .cgpm-tab thead { display: block; }
+  .cgpm-tab thead tr { display: flex; align-items: center; padding: 0 0 18px; }
+  .cgpm-tab thead th { padding: 0; border: 0; }
+  .cgpm-tab thead th:first-child { display: none; }
+  .cgpm-tab thead th.geo { padding: 8px 14px 8px 8px; border-radius: 12px; }
+  .cgpm-tab thead th.gpm { position: relative; margin-left: 36px; padding: 8px 12px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--linha); }
+  .cgpm-tab thead th.gpm::before { content: "x"; position: absolute; left: -23px; top: 50%; transform: translateY(-55%); font-size: 16px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--tinta-3); }
+  .cgpm-tab tbody tr { padding: 18px 0; border-top: 1px solid var(--linha); }
+  .cgpm-tab tbody tr:last-child { border-bottom: 1px solid var(--linha); }
+  .cgpm-tab tbody th { padding: 0 0 10px; border: 0; }
+  .cgpm-tab td { padding: 12px 14px 12px 42px; border: 0; }
+  .cgpm-tab td.gpm { padding-top: 10px; padding-bottom: 0; }
+  .cgpm-tab td .ico { left: 14px; top: 15px; }
+  .cgpm-tab td.gpm .ico { top: 13px; }
+  .cgpm-tab td.geo, .cgpm-tab tbody tr:last-child td.geo { border-radius: 12px; }
+  .cgpm-tab td::before { margin-right: 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--tinta-3); }
+  .cgpm-tab td.geo::before { content: "GEO"; color: var(--tinta); }
+  .cgpm-tab td.gpm::before { content: "GPM"; }
+  .cgpm-acoes .pill { flex: 1 1 100%; }
+}

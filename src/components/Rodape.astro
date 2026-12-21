@@ -24,9 +24,10 @@ const CNPJ = EMPRESA.cnpj;
       </a>
     </div>
     <div class="rod-g">
-      <h2><button class="rod-tog" type="button" aria-expanded="true" aria-controls="rod-plat" disabled>Plataforma<i aria-hidden="true"></i></button></h2>
+      <p class="rod-titulo"><button class="rod-tog" type="button" aria-expanded="true" aria-controls="rod-plat" disabled>Plataforma<i aria-hidden="true"></i></button></p>
       <ul id="rod-plat">
         <li><a href="/plataforma/">Visão geral</a></li>
+        <li><a href="/software-gestao-de-obras-eletricas/">Software de gestão de obras</a></li>
         <li><a href="/planejamento/">Planejamento</a></li>
         <li><a href="/programacao/">Programação</a></li>
         <li><a href="/acompanhamento/">Acompanhamento de campo</a></li>
@@ -36,7 +37,7 @@ const CNPJ = EMPRESA.cnpj;
       </ul>
     </div>
     <div class="rod-g">
-      <h2><button class="rod-tog" type="button" aria-expanded="true" aria-controls="rod-areas" disabled>Áreas<i aria-hidden="true"></i></button></h2>
+      <p class="rod-titulo"><button class="rod-tog" type="button" aria-expanded="true" aria-controls="rod-areas" disabled>Áreas<i aria-hidden="true"></i></button></p>
       <ul id="rod-areas">
         <li><a href="/almoxarifado/">Almoxarifado</a></li>
         <li><a href="/frota/">Frota</a></li>
@@ -50,7 +51,7 @@ const CNPJ = EMPRESA.cnpj;
     </div>
     <div class="rod-col">
     <div class="rod-g">
-      <h2><button class="rod-tog" type="button" aria-expanded="true" aria-controls="rod-campo" disabled>Campo e IA<i aria-hidden="true"></i></button></h2>
+      <p class="rod-titulo"><button class="rod-tog" type="button" aria-expanded="true" aria-controls="rod-campo" disabled>Campo e IA<i aria-hidden="true"></i></button></p>
       <ul id="rod-campo">
         <li><a href="/app-de-campo/">App de campo</a></li>
         <li><a href="/bussola/">Bússola</a></li>
@@ -58,7 +59,7 @@ const CNPJ = EMPRESA.cnpj;
       </ul>
     </div>
     <div class="rod-g">
-      <h2><button class="rod-tog" type="button" aria-expanded="true" aria-controls="rod-emp" disabled>Empresa<i aria-hidden="true"></i></button></h2>
+      <p class="rod-titulo"><button class="rod-tog" type="button" aria-expanded="true" aria-controls="rod-emp" disabled>Empresa<i aria-hidden="true"></i></button></p>
       <ul id="rod-emp">
         <li><a href="/sobre/">Sobre a georedes</a></li>
         <li><a href="/para-quem-e/">Para quem é</a></li>
@@ -69,12 +70,15 @@ const CNPJ = EMPRESA.cnpj;
     </div>
     </div>
     <div class="rod-g">
-      <h2><button class="rod-tog" type="button" aria-expanded="true" aria-controls="rod-rec" disabled>Recursos<i aria-hidden="true"></i></button></h2>
+      <p class="rod-titulo"><button class="rod-tog" type="button" aria-expanded="true" aria-controls="rod-rec" disabled>Recursos<i aria-hidden="true"></i></button></p>
       <ul id="rod-rec">
         <li><a href="/blog/">Blog</a></li>
+        <li><a href="/modelos/">Modelos gratuitos</a></li>
+        <li><a href="/geo-vs-planilha/">GEO x planilha</a></li>
         <li><a href="/ajuda/">Central de ajuda</a></li>
         <li><a href="/novidades/">Novidades</a></li>
         <li><a href="/glossario/">Glossário</a></li>
+        <li><a href="/blog/rss.xml">Feed do blog (RSS)</a></li>
         <li><a href="/entrar/">Entrar no GEO</a></li>
         <li><a class="st-sis" href="/status/">{STATUS_ATIVO && <i></i>}Status do sistema</a></li>
       </ul>
@@ -176,6 +180,26 @@ const CNPJ = EMPRESA.cnpj;
   });
   celular.addEventListener('change', ajustarRodape);
   ajustarRodape();
+
+  // Faixa pontilhada do rodape: a imagem (67 KB) so e pedida quando o rodape esta a ~1200 px de entrar na janela
+  const rodapeFaixa = document.querySelector<HTMLElement>('.rodape');
+  if (rodapeFaixa) {
+    const mostrarFaixa = () => rodapeFaixa.classList.add('com-faixa');
+    if (typeof IntersectionObserver === 'undefined') {
+      mostrarFaixa();
+    } else {
+      const io = new IntersectionObserver(
+        (entradas) => {
+          if (entradas.some((e) => e.isIntersecting)) {
+            mostrarFaixa();
+            io.disconnect();
+          }
+        },
+        { rootMargin: '1200px 0px' },
+      );
+      io.observe(rodapeFaixa);
+    }
+  }
 
   // Voltar ao topo, no celular: aparece depois de rolar uma tela e meia
   const volta = document.querySelector<HTMLButtonElement>('.topo-volta');

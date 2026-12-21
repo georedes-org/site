@@ -1,0 +1,7 @@
+﻿Seção;Descrição;Ponto;Unidade;Quantidade;Horas;Observação
+Efetivo;Encarregado (exemplo);;pessoa;1;8,00;
+Efetivo;Eletricista (exemplo);;pessoa;4;8,00;
+Equipamento;Caminhão com guindauto (exemplo);;un;1;8,00;Trabalhando
+Serviço;Kit TR 75 kVA (exemplo);14;un;1;;Apontado às 10:30
+Ocorrência;Sem sinal de celular (exemplo);;;;;Das 09:12 às 13:05, com registros guardados no tablet
+Pendência;Refazer a foto do ponto 6 (exemplo);6;;;;Foto reprovada: fora de foco

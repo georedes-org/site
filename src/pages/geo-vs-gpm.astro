@@ -4,11 +4,26 @@ import Base from '../layouts/Base.astro';
 import Migalha from '../components/Migalha.astro';
 import CTA from '../components/CTA.astro';
 import Logo from '../components/Logo.astro';
-import { COMPARATIVO, NOTA_GPM, DATA_CONSULTA, FONTE_GPM } from '../data/geo-vs-gpm';
+import {
+  ALEM_DO_GEO,
+  COMPARATIVO,
+  COMPARATIVO_POR_MODULO,
+  DATA_CONSULTA,
+  FONTE_GPM,
+  PAGINAS_GPM,
+  RAZAO_SOCIAL_GPM,
+  ROTULO_GPM,
+  TROCA,
+  montarFaqs,
+  type ChavePaginaGpm,
+  type GrupoComparativo,
+} from '../data/geo-vs-gpm';
 import { formatarDataBr } from '../data/navegacao';
 import { MINIATURAS_TELAS, type NomeMiniaturaTela } from '../data/telas';
 
 const dataConsulta = formatarDataBr(DATA_CONSULTA);
+const dataConsultaCurta = DATA_CONSULTA.split('-').reverse().join('/');
+const urlCurta = (chave: ChavePaginaGpm) => PAGINAS_GPM[chave].url.replace(/^https:\/\//, '').replace(/\/$/, '');
 
 interface Diferencial {
   rotulo: string;
@@ -16,6 +31,7 @@ interface Diferencial {
   texto: string;
   itens: string[];
   gpm: string;
+  fonte: ChavePaginaGpm[];
   tela: NomeMiniaturaTela;
   alt: string;
   link: { texto: string; href: string };
@@ -33,7 +49,8 @@ const DIFERENCIAIS: Diferencial[] = [
       'Conflitos e equipes livres marcados na agenda',
       'Reprogramar com motivo, sem mudar o valor congelado',
     ],
-    gpm: 'No site do GPM, a programação aparece por obra e atividade, na grade da semana.',
+    gpm: 'O site do GPM mostra a programação por equipe e por dia, com as atividades do croqui da obra. Na tela de exemplo, com dados fictícios, aparecem quantidades como "3 poste · 2 estrutura".',
+    fonte: ['obras'],
     tela: 'app-programacao',
     alt: 'Agenda de programação do GEO com as equipes na semana, conflitos e equipes livres marcados.',
     link: { texto: 'Como funciona a programação', href: '/programacao/' },
@@ -48,7 +65,8 @@ const DIFERENCIAIS: Diferencial[] = [
       'Foto reprovada vira "refazer foto" no app',
       'As Built por poste, com a série lida por QR',
     ],
-    gpm: 'No site do GPM, as fotos têm GPS, data e hora e são conferidas pelas regras do contrato ao fechar a OS.',
+    gpm: 'O site do GPM mostra fotos com GPS, data, hora e usuário em cada apontamento e o dossiê da obra em PDF. A OS só fecha quando cumpre as regras do contrato, como o número de fotos.',
+    fonte: ['obras', 'fieldService'],
     tela: 'app-fotos',
     alt: 'Fila de revisão de fotos do GEO, com fotos aprovadas e reprovadas por ponto.',
     link: { texto: 'Fotos e As Built', href: '/documentacao/' },
@@ -63,7 +81,8 @@ const DIFERENCIAIS: Diferencial[] = [
       'Perguntas em português, respostas com os dados reais',
       'Vê só o que o perfil da pessoa permite',
     ],
-    gpm: 'No site do GPM, a IA aparece em agentes para norma, abastecimento, inventário e painéis.',
+    gpm: 'O site do GPM descreve agentes de IA para norma, abastecimento, inventário e painéis, e o botão "Sugerir com IA", que completa os dias livres da programação. A decisão fica com a pessoa.',
+    fonte: ['solucoes', 'obras'],
     tela: 'bussola-chat',
     alt: 'Conversa com a Bússola, a assistente de IA do GEO, com uma tabela de resposta.',
     link: { texto: 'Conheça a Bússola', href: '/bussola/' },
@@ -78,7 +97,8 @@ const DIFERENCIAIS: Diferencial[] = [
       'Postes coloridos: a fazer, parcial ou feito',
       'Instalado pelo navegador, sem loja, em Android e iPhone',
     ],
-    gpm: 'No site do GPM, o app funciona sem sinal e mostra o roteiro do dia por prioridade.',
+    gpm: 'O site do GPM diz que o aplicativo registra a jornada, os checklists, a APR e as fotos sem sinal, e mostra o roteiro do dia com dados de trânsito.',
+    fonte: ['fieldService'],
     tela: 'tablet-hoje',
     alt: 'App de campo do GEO no tablet, na tela Hoje com o botão do próximo passo e as obras do dia.',
     link: { texto: 'Veja o app de campo', href: '/app-de-campo/' },
@@ -104,84 +124,120 @@ const DESTAQUES = [
   },
 ];
 
-const FAQS = [
+const FAQS = montarFaqs(dataConsulta);
+
+interface TabelaComparativo {
+  id: string;
+  titulo: string;
+  lede: string;
+  caption: string;
+  grupos: GrupoComparativo[];
+}
+
+const TABELAS: TabelaComparativo[] = [
   {
-    p: 'Qual é a diferença entre o GEO e o GPM?',
-    r: 'O GEO organiza a obra de rede elétrica por poste: cada poste do projeto é programado, executado no app e comprovado com as próprias fotos, com o valor congelado até a medição. A Bússola ajuda quem programa e o app guia a equipe, mesmo sem sinal. O GPM é uma plataforma de gestão de equipes de campo para vários segmentos.',
+    id: 'comparativo',
+    titulo: 'GEO x GPM, recurso por recurso.',
+    lede: 'Do GPM, só o que o site público dele mostra, com a página de onde cada informação saiu. Quando o site não fala de um recurso, a tabela diz "não informado no site".',
+    caption: 'Comparativo de recursos entre o GEO e o GPM',
+    grupos: COMPARATIVO,
   },
   {
-    p: 'O que é programar por poste?',
-    r: 'É escolher, na folha do projeto, quais postes e vãos cada equipe vai executar e em que período. O valor de cada poste fica congelado na programação, a equipe recebe exatamente esses postes no app e a medição sai poste a poste.',
-  },
-  {
-    p: 'O GEO cobra implantação?',
-    r: 'Não. Diagnóstico, configuração, treinamento e o acompanhamento das primeiras obras não têm custo. O preço do GEO depende do tamanho da operação e é proposto depois do diagnóstico.',
-  },
-  {
-    p: 'O GEO pode ser ajustado para a nossa operação?',
-    r: 'Sim. Cada empresa tem o seu ambiente e o seu software. Os ajustes para a operação entram sem custo adicional na maioria dos casos. Mudanças grandes são avaliadas antes, conforme o esforço.',
-  },
-  {
-    p: 'O GEO se integra com a telemetria que já usamos?',
-    r: 'Sim, sem custo adicional. O GEO se integra com os sistemas de telemetria da empresa, e o mapa da frota mostra a última posição, a velocidade e os eventos de condução de cada veículo.',
-  },
-  {
-    p: 'O app do GEO funciona sem internet?',
-    r: 'Sim. Abrir turno, fazer a APR, apontar os postes e tirar as fotos funcionam sem conexão. O que foi lançado sobe sozinho quando o sinal volta, na ordem e com a hora em que foi feito.',
-  },
-  {
-    p: 'Como fica a troca de sistema?',
-    r: 'Obras, carteira, orçamento previsto e usuários entram no GEO por planilha, conferida linha a linha antes de gravar. As primeiras obras rodam com o nosso time junto.',
-  },
-  {
-    p: 'De onde vêm as informações sobre o GPM?',
-    r: `Do site público da GPM Soluções (gpmsolucoes.com), consultado em ${dataConsulta}. O próprio site informa que os recursos variam conforme o módulo e o escopo contratado. Se algo estiver desatualizado, escreva para nós que corrigimos.`,
+    id: 'modulos',
+    titulo: 'Módulo a módulo.',
+    lede: 'Os módulos do GEO, um por linha, contra o que o site do GPM mostra para a mesma área. O módulo do GPM tem outro nome em vários casos, e a célula diz qual.',
+    caption: 'Comparativo por módulo entre o GEO e o GPM',
+    grupos: COMPARATIVO_POR_MODULO,
   },
 ];
 
-const ROTULO_GPM = {
-  sim: 'Tem',
-  parcial: 'Em parte',
-  'nao-informado': 'Não informado no site',
-} as const;
+// Números das notas de fonte de cada grupo, na ordem em que as páginas aparecem nas células.
+function fontesDoGrupo(grupo: GrupoComparativo): ChavePaginaGpm[] {
+  const vistas: ChavePaginaGpm[] = [];
+  for (const linha of grupo.linhas) {
+    for (const chave of linha.gpm.fonte) {
+      if (!vistas.includes(chave)) vistas.push(chave);
+    }
+  }
+  return vistas;
+}
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: FAQS.map((item) => ({
-    '@type': 'Question',
-    name: item.p,
-    acceptedAnswer: { '@type': 'Answer', text: item.r },
-  })),
-};
+const PAGINAS_LIDAS = Object.keys(PAGINAS_GPM) as ChavePaginaGpm[];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: FAQS.map((item) => ({
+      '@type': 'Question',
+      name: item.p,
+      acceptedAnswer: { '@type': 'Answer', text: item.r },
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': 'https://georedes.com.br/geo-vs-gpm/#pagina',
+    url: 'https://georedes.com.br/geo-vs-gpm/',
+    name: 'GEO x GPM: comparativo para obras de rede elétrica',
+    inLanguage: 'pt-BR',
+    dateModified: DATA_CONSULTA,
+    citation: PAGINAS_LIDAS.map((chave) => PAGINAS_GPM[chave].url),
+  },
+];
 ---
-
 
 <Base
   classeBody="pg-vs"
-  title="GEO x GPM: programação e evidências por poste | GEO"
-  description="GEO ou GPM? Compare programação e evidências por poste, Bússola para quem programa, app guiado sem sinal, telemetria integrada e implantação sem custo."
+  title="GEO x GPM: comparativo para obras de rede elétrica | GEO"
+  description="Compare o GEO e o GPM módulo a módulo, com a fonte e a data de cada informação do site do GPM, e veja como é a troca de sistema sem parar a operação."
   jsonLd={jsonLd}
 >
   <section class="pg-cab">
     <div class="wrap">
-      <Migalha itens={[{ rotulo: 'GEO x GPM' }]} />
+      <div class="so-tela"><Migalha itens={[{ rotulo: 'GEO x GPM' }]} /></div>
       <div class="pg-cab-g">
-        <div><h1>GEO x GPM: a obra, poste a poste.</h1></div>
+        <div>
+          <h1>GEO x GPM: a obra, poste a poste.</h1>
+          <p class="vs-conf">
+            <i aria-hidden="true"></i>
+            Última conferência no site do GPM: <time datetime={DATA_CONSULTA}>{dataConsultaCurta}</time>
+          </p>
+        </div>
         <div>
           <p class="lede">
             No GEO, cada poste do projeto é programado para uma equipe, executado no app e comprovado com as próprias fotos. A Bússola tira o peso de quem programa e o app guia a equipe, mesmo sem sinal.
           </p>
-          <div class="acoes">
+          <dl class="vs-quem">
+            <div>
+              <dt>GEO</dt>
+              <dd>Sistema de gestão de obras de rede elétrica da georedes (georedes.com.br).</dd>
+            </div>
+            <div>
+              <dt>GPM</dt>
+              <dd>Plataforma da GPM Soluções (gpmsolucoes.com), de Fortaleza (CE), para equipes de campo, com foco no setor elétrico.</dd>
+            </div>
+          </dl>
+          <div class="acoes so-tela">
             <a class="pill esc" href="/contato/">Agendar demonstração</a>
             <a class="pill cla" href="#comparativo">Ver o comparativo</a>
+            <button class="pill cla" type="button" data-imprimir hidden>Imprimir ou salvar em PDF</button>
           </div>
         </div>
       </div>
+      <nav class="vs-nav so-tela" aria-label="Nesta página">
+        <a href="#diferencas">Diferenças</a>
+        <a href="#comparativo">Recurso por recurso</a>
+        <a href="#modulos">Módulo a módulo</a>
+        <a href="#alem">Além do GEO</a>
+        <a href="#troca">Como é a troca</a>
+        <a href="#perguntas">Perguntas</a>
+        <a href="#metodo">Fonte e método</a>
+      </nav>
     </div>
   </section>
 
-  <section class="sec sec-topo" aria-labelledby="h-dif">
+  <section class="sec sec-topo" id="diferencas" aria-labelledby="h-dif">
     <div class="wrap">
       <h2 class="vh" id="h-dif">O que o GEO faz por poste</h2>
       <div class="vs-difs">
@@ -194,8 +250,19 @@ const jsonLd = {
               <ul>
                 {d.itens.map((item) => <li>{item}</li>)}
               </ul>
-              <p class="vs-dif-gpm"><span>GPM</span>{d.gpm}</p>
-              <a class="sub" href={d.link.href}>{d.link.texto}</a>
+              <p class="vs-dif-gpm">
+                <span>GPM</span>
+                <span class="vs-dif-gpm-t">
+                  {d.gpm}
+                  <em>
+                    Fonte:{' '}
+                    {d.fonte.map((chave, k) => (
+                      <>{k > 0 && ', '}<a href={PAGINAS_GPM[chave].url} rel="nofollow noopener" target="_blank">{PAGINAS_GPM[chave].rotulo}</a></>
+                    ))}
+                  </em>
+                </span>
+              </p>
+              <a class="sub so-tela" href={d.link.href}>{d.link.texto}</a>
             </div>
             <div class="vs-dif-img">
               <Image
@@ -227,57 +294,142 @@ const jsonLd = {
     </div>
   </section>
 
-  <section class="sec sec-justa" id="comparativo" aria-labelledby="h-cmp">
-    <div class="wrap">
-      <div class="cab-s">
-        <h2 class="h2" id="h-cmp">GEO x GPM, recurso por recurso.</h2>
-        <p class="lede">
-          Do GPM, só o que o site público dele mostra. Quando o site não fala de um recurso, a tabela diz "não informado no site".
+  {TABELAS.map((tabela) => (
+    <section class="sec sec-justa" id={tabela.id} aria-labelledby={`h-${tabela.id}`}>
+      <div class="wrap">
+        <div class="cab-s">
+          <h2 class="h2" id={`h-${tabela.id}`}>{tabela.titulo}</h2>
+          <p class="lede">{tabela.lede}</p>
+        </div>
+        <ul class="vs-leg" aria-label="Como ler a coluna do GPM">
+          <li><i class="ic ic-sim" aria-hidden="true"></i>{ROTULO_GPM.sim}: o site descreve o recurso</li>
+          <li><i class="ic ic-parcial" aria-hidden="true"></i>{ROTULO_GPM.parcial}: o site descreve algo próximo, e a célula explica</li>
+          <li><i class="ic ic-nao-informado" aria-hidden="true"></i>{ROTULO_GPM['nao-informado']}: o recurso não apareceu nas páginas listadas na fonte</li>
+        </ul>
+        <table class="vs-tab">
+          <caption class="vh">{tabela.caption}</caption>
+          <thead>
+            <tr>
+              <th scope="col" class="rec">{tabela.id === 'modulos' ? 'Módulo do GEO' : 'Recurso'}</th>
+              <th scope="col" class="geo">
+                <span><Logo somenteSimbolo maskId={`geo-marca-mascara-${tabela.id}`} /> GEO</span>
+              </th>
+              <th scope="col" class="gpm">GPM</th>
+            </tr>
+          </thead>
+          {tabela.grupos.map((grupo, gi) => {
+            const fontes = fontesDoGrupo(grupo);
+            const idBase = `f-${tabela.id}-${gi + 1}`;
+            return (
+              <tbody>
+                <tr class="grupo">
+                  <th scope="colgroup" colspan="3">{grupo.titulo}</th>
+                </tr>
+                {grupo.linhas.map((l) => (
+                  <tr>
+                    <th scope="row" class="rec">{l.href ? <a href={l.href}>{l.recurso}</a> : l.recurso}</th>
+                    <td class="geo" data-rotulo="GEO"><i class="ic ic-sim" aria-hidden="true"></i><span>{l.geo}</span></td>
+                    <td class="gpm" data-rotulo="GPM">
+                      <i class={`ic ic-${l.gpm.situacao}`} aria-hidden="true"></i>
+                      <span>
+                        <b>{ROTULO_GPM[l.gpm.situacao]}</b>
+                        {l.gpm.texto && <small>{l.gpm.texto}</small>}
+                        <span class="fn">
+                          Fonte:{' '}
+                          {l.gpm.fonte.map((chave, k) => (
+                            <>{k > 0 && ', '}<a href={`#${idBase}-${fontes.indexOf(chave) + 1}`} aria-label={`Fonte ${fontes.indexOf(chave) + 1}: ${PAGINAS_GPM[chave].rotulo}`}>{fontes.indexOf(chave) + 1}</a></>
+                          ))}
+                        </span>
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+                <tr class="fonte">
+                  <td colspan="3">
+                    <b>Fonte</b>, conferida em {dataConsultaCurta}, no site do GPM:
+                    <ol>
+                      {fontes.map((chave, k) => (
+                        <li id={`${idBase}-${k + 1}`}>
+                          <span class="n">{k + 1}</span>
+                          <a href={PAGINAS_GPM[chave].url} rel="nofollow noopener" target="_blank">{PAGINAS_GPM[chave].rotulo}</a>
+                          <small>{urlCurta(chave)}</small>
+                        </li>
+                      ))}
+                    </ol>
+                  </td>
+                </tr>
+              </tbody>
+            );
+          })}
+        </table>
+        <p class="vs-fonte">
+          Segundo o próprio site do GPM, funcionalidades, integrações e condições variam conforme o módulo, o projeto e o escopo contratado. Os números ao lado de cada célula do GPM remetem às páginas listadas na nota "Fonte" do grupo. Em "Não informado no site", são as páginas lidas em busca do recurso.
         </p>
       </div>
-      <table class="vs-tab">
-        <caption class="vh">Comparativo de recursos entre o GEO e o GPM</caption>
-        <thead>
-          <tr>
-            <th scope="col" class="rec">Recurso</th>
-            <th scope="col" class="geo">
-              <span><Logo somenteSimbolo maskId="geo-marca-mascara-vs" /> GEO</span>
-            </th>
-            <th scope="col" class="gpm">GPM</th>
-          </tr>
-        </thead>
-        {COMPARATIVO.map((grupo) => (
-          <tbody>
-            <tr class="grupo">
-              <th scope="colgroup" colspan="3">{grupo.titulo}</th>
-            </tr>
-            {grupo.linhas.map((l) => (
-              <tr>
-                <th scope="row" class="rec">{l.recurso}</th>
-                <td class="geo" data-rotulo="GEO"><i class="ic ic-sim" aria-hidden="true"></i><span>{l.geo}</span></td>
-                <td class="gpm" data-rotulo="GPM">
-                  <i class={`ic ic-${l.gpm.situacao}`} aria-hidden="true"></i>
-                  <span>
-                    <b>{ROTULO_GPM[l.gpm.situacao]}</b>
-                    {l.gpm.texto && <small>{l.gpm.texto}</small>}
-                  </span>
-                </td>
-              </tr>
-            ))}
-          </tbody>
+    </section>
+  ))}
+
+  <section class="sec sec-justa" id="alem" aria-labelledby="h-alem">
+    <div class="wrap">
+      <div class="cab-s">
+        <h2 class="h2" id="h-alem">O que o site do GPM mostra além do GEO.</h2>
+        <p class="lede">
+          O GEO foi feito para obras de rede elétrica. O GPM atende um conjunto maior de operações, e a comparação fica mais justa quando isso aparece.
+        </p>
+      </div>
+      <ul class="vs-alem">
+        {ALEM_DO_GEO.map((item) => (
+          <li>
+            <b>{item.titulo}</b>
+            <p>{item.texto}</p>
+            <small>
+              Fonte:{' '}
+              {item.fonte.map((chave, k) => (
+                <>{k > 0 && ', '}<a href={PAGINAS_GPM[chave].url} rel="nofollow noopener" target="_blank">{PAGINAS_GPM[chave].rotulo}</a></>
+              ))}
+            </small>
+          </li>
         ))}
-      </table>
-      <p class="vs-fonte">
-        Informações do GPM conferidas em <a class="sub" href={FONTE_GPM} rel="nofollow noopener" target="_blank">gpmsolucoes.com</a> em {dataConsulta}. Segundo o próprio site, os recursos do GPM variam conforme o módulo e o escopo contratado. GPM é marca da GPM Soluções e Sistemas Ltda.
-      </p>
-      <p class="vs-nota">{NOTA_GPM}</p>
+      </ul>
     </div>
   </section>
 
-  <section class="sec sec-justa" aria-labelledby="h-faq">
+  <section class="sec sec-justa" id="troca" aria-labelledby="h-troca">
+    <div class="wrap">
+      <div class="cab-s">
+        <h2 class="h2" id="h-troca">Como é a troca.</h2>
+        <p class="lede">
+          Trocar de sistema no meio de um contrato assusta pelo que pode ficar para trás. Aqui está o que entra no GEO, como a implantação acontece e o que fazer com o histórico. Se a obra ainda roda em planilha, veja <a class="sub" href="/geo-vs-planilha/">GEO x planilha e WhatsApp</a>.
+        </p>
+      </div>
+      <div class="vs-troca">
+        {TROCA.map((b, i) => (
+          <article>
+            <span class="n">{i + 1}</span>
+            <h3>{b.titulo}</h3>
+            <p>{b.texto}</p>
+            <ul>
+              {b.itens.map((item) => <li>{item}</li>)}
+            </ul>
+            {b.fonte && (
+              <small>
+                Fonte:{' '}
+                {b.fonte.map((chave, k) => (
+                  <>{k > 0 && ', '}<a href={PAGINAS_GPM[chave].url} rel="nofollow noopener" target="_blank">{PAGINAS_GPM[chave].rotulo}</a></>
+                ))}
+              </small>
+            )}
+            {b.link && <a class="sub so-tela" href={b.link.href}>{b.link.texto}</a>}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-justa" id="perguntas" aria-labelledby="h-faq">
     <div class="wrap g-5-7">
-      <div><h2 class="h2" id="h-faq">Perguntas sobre GEO e GPM</h2></div>
-      <div class="faq">
+      <div><h2 class="h2" id="h-faq">Perguntas de quem está avaliando.</h2></div>
+      <div class="faq vs-faq">
         {FAQS.map((q) => (
           <details>
             <summary>
@@ -291,11 +443,80 @@ const jsonLd = {
     </div>
   </section>
 
-  <CTA titulo="Compare com uma obra como as suas." descricao="Na demonstração, seguimos uma obra do PDF do projeto ao boletim de medição. Traga as perguntas que você faria a qualquer sistema." />
+  <section class="sec sec-justa" id="metodo" aria-labelledby="h-metodo">
+    <div class="wrap g-5-7">
+      <div>
+        <h2 class="h2" id="h-metodo">Fonte e método.</h2>
+        <p class="lede">Tudo o que esta página diz sobre o GPM vem do site público dele, lido em {dataConsulta}.</p>
+      </div>
+      <div class="vs-metodo">
+        <p>
+          Lemos as páginas abaixo, abertas ao público, sem entrar em área restrita. Não usamos material de venda, proposta, informação de cliente nem conversa com o GPM. Quando o site não fala de um recurso, a tabela diz "não informado no site" e não afirma que o GPM não tem o recurso.
+        </p>
+        <ul class="vs-paginas">
+          {PAGINAS_LIDAS.map((chave) => (
+            <li>
+              <a href={PAGINAS_GPM[chave].url} rel="nofollow noopener" target="_blank">{PAGINAS_GPM[chave].rotulo}</a>
+              <small>{urlCurta(chave)}</small>
+            </li>
+          ))}
+        </ul>
+        <p>
+          A razão social informada na <a class="sub" href={PAGINAS_GPM.privacidade.url} rel="nofollow noopener" target="_blank">política de privacidade do site do GPM</a> é {RAZAO_SOCIAL_GPM} Nomes e marcas citados pertencem aos seus titulares. Se algo estiver desatualizado ou impreciso, escreva pelo <a class="sub" href="/contato/">formulário de contato</a> e conferimos o site do GPM de novo. Início do site: <a class="sub" href={FONTE_GPM} rel="nofollow noopener" target="_blank">gpmsolucoes.com</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="so-tela">
+    <CTA titulo="Compare com uma obra como as suas." descricao="Na demonstração, seguimos uma obra do PDF do projeto ao boletim de medição. Traga as perguntas que você faria a qualquer sistema." />
+  </div>
+
+  <div class="so-impressao" aria-hidden="true">
+    <p>
+      GEO x GPM, comparativo para obras de rede elétrica. georedes.com.br/geo-vs-gpm/. Informações do GPM conferidas no site público dele em {dataConsultaCurta}. Funcionalidades, integrações e condições do GPM variam conforme o módulo, o projeto e o escopo contratado.
+    </p>
+  </div>
 </Base>
+
+<script>
+  // Botão que chama a impressão e FAQ aberto no papel. Sem JavaScript, o botão fica escondido e a impressão do navegador segue valendo.
+  const botao = document.querySelector<HTMLButtonElement>('[data-imprimir]');
+  if (botao) {
+    botao.hidden = false;
+    botao.addEventListener('click', () => window.print());
+  }
+  const abertosPorNos = new Set<HTMLDetailsElement>();
+  window.addEventListener('beforeprint', () => {
+    document.querySelectorAll<HTMLDetailsElement>('.vs-faq details').forEach((d) => {
+      if (!d.open) {
+        d.open = true;
+        abertosPorNos.add(d);
+      }
+    });
+  });
+  window.addEventListener('afterprint', () => {
+    abertosPorNos.forEach((d) => {
+      d.open = false;
+    });
+    abertosPorNos.clear();
+  });
+</script>
 
 <style>
   .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .so-impressao { display: none; }
+
+  .vs-conf { display: inline-flex; align-items: center; gap: 10px; margin: 24px 0 0; padding: 8px 16px 8px 14px; border-radius: 999px; background: var(--nevoa); box-shadow: inset 0 0 0 1px var(--linha); font-size: 14px; font-weight: 500; line-height: 1.35; color: var(--tinta-2); }
+  .vs-conf i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--verde); box-shadow: 0 0 0 4px rgba(47, 158, 91, 0.18); }
+  .vs-conf time { color: var(--tinta); font-weight: 600; }
+  .vs-quem { margin: 24px 0 0; padding: 0; display: grid; gap: 8px; }
+  .vs-quem div { display: flex; gap: 14px; align-items: baseline; font-size: 14.5px; line-height: 1.5; color: var(--tinta-2); }
+  .vs-quem dt { flex: none; min-width: 40px; font-weight: 600; color: var(--tinta); }
+  .vs-quem dd { margin: 0; }
+  .vs-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--linha); }
+  .vs-nav a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 999px; font-size: 14px; font-weight: 500; color: var(--tinta-2); box-shadow: inset 0 0 0 1px var(--linha); }
+  .vs-nav a:hover { background: var(--nevoa); color: var(--tinta); }
 
   .vs-difs { display: grid; gap: 96px; }
   .vs-dif { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; align-items: center; }
@@ -308,8 +529,11 @@ const jsonLd = {
   .vs-dif ul { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 10px; }
   .vs-dif li { display: flex; gap: 12px; font-size: 15.5px; font-weight: 500; }
   .vs-dif li::before { content: ""; flex: none; width: 18px; height: 18px; margin-top: 2px; border-radius: 50%; background: #F2A900 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='m2 5.2 2 2 4-4.4' fill='none' stroke='%23241900' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") center / 10px no-repeat; }
-  .vs-dif-gpm { display: flex; gap: 10px; align-items: baseline; margin: 24px 0 0; padding-top: 16px; border-top: 1px solid var(--linha); font-size: 14px; line-height: 1.5; color: var(--tinta-3); max-width: 52ch; }
-  .vs-dif-gpm span { flex: none; padding: 2px 8px; border-radius: 6px; background: var(--nevoa); font-size: 11.5px; font-weight: 600; letter-spacing: 0.04em; color: var(--tinta-2); }
+  .vs-dif-txt > .vs-dif-gpm { display: flex; gap: 10px; align-items: baseline; margin: 24px 0 0; padding-top: 16px; border-top: 1px solid var(--linha); font-size: 14px; line-height: 1.5; color: var(--tinta-3); max-width: 52ch; }
+  .vs-dif-gpm > span:first-child { flex: none; padding: 2px 8px; border-radius: 6px; background: var(--nevoa); font-size: 12px; font-weight: 600; letter-spacing: 0.04em; color: var(--tinta-2); }
+  .vs-dif-gpm-t em, .vs-alem small, .vs-troca small { display: block; margin-top: 6px; font-size: 13px; font-style: normal; color: var(--tinta-3); }
+  .vs-dif-gpm-t a, .vs-alem small a, .vs-troca small a, .vs-tab tr.fonte a, .vs-paginas a, .vs-tab tbody th.rec a { text-decoration: underline; text-decoration-color: rgba(16, 21, 18, 0.3); text-underline-offset: 3px; }
+  .vs-dif-gpm-t a:hover, .vs-alem small a:hover, .vs-troca small a:hover, .vs-tab tr.fonte a:hover, .vs-paginas a:hover, .vs-tab tbody th.rec a:hover { text-decoration-color: var(--ambar); }
   .vs-dif .sub { display: inline-block; margin-top: 18px; font-size: 15px; font-weight: 500; text-decoration: underline; text-decoration-color: rgba(16, 21, 18, 0.3); text-underline-offset: 3px; }
   .vs-dif .sub:hover { text-decoration-color: var(--ambar); }
   .vs-dif-img { border-radius: var(--r-cont); overflow: hidden; padding: 32px 32px 0; background: var(--nevoa); }
@@ -321,12 +545,16 @@ const jsonLd = {
   .vs-dest b::before { content: ""; display: block; width: 10px; height: 10px; margin-bottom: 18px; border-radius: 50%; background: var(--ambar); box-shadow: 0 0 0 5px rgba(242, 169, 0, 0.2); }
   .vs-dest p { margin: 8px 0 0; color: rgba(255, 255, 255, 0.72); font-size: 15.5px; line-height: 1.55; }
 
+  .vs-leg { list-style: none; display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 0 0 24px; padding: 0; font-size: 14px; line-height: 1.4; color: var(--tinta-2); }
+  .vs-leg li { display: flex; align-items: center; gap: 10px; }
+  .vs-leg .ic { flex: none; margin-top: 0; }
+
   .vs-tab { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 15.5px; line-height: 1.45; table-layout: fixed; }
   .vs-tab thead th { position: sticky; top: 0; z-index: 2; background: #fff; padding: 16px 20px; text-align: left; font-size: 13.5px; font-weight: 600; color: var(--tinta-3); border-bottom: 1px solid var(--tinta); }
   .vs-tab thead th.geo { color: var(--tinta); background: #F5F5F2; border-radius: 14px 14px 0 0; }
   .vs-tab thead th.geo span { display: inline-flex; align-items: center; gap: 8px; }
   .vs-tab thead th.geo :global(svg) { width: 20px; height: 20px; }
-  .vs-tab .rec { width: 26%; }
+  .vs-tab .rec { width: 22%; }
   .vs-tab tr.grupo th { padding: 32px 20px 10px; text-align: left; font-size: 12.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--tinta-3); border-bottom: 1px solid var(--linha); }
   .vs-tab tbody th.rec { padding: 18px 20px; text-align: left; font-weight: 500; vertical-align: top; border-bottom: 1px solid var(--linha); }
   .vs-tab td { padding: 18px 20px; vertical-align: top; border-bottom: 1px solid var(--linha); }
@@ -336,16 +564,48 @@ const jsonLd = {
   .vs-tab td.gpm b { display: block; font-weight: 500; }
   .vs-tab td.gpm small { display: block; margin-top: 2px; font-size: 14px; color: var(--tinta-2); }
   .vs-tab td.gpm .ic-nao-informado + span b { font-weight: 400; color: var(--tinta-3); }
+  .vs-tab td.gpm .fn { display: block; margin: 8px 0 0; padding: 0; font-size: 12.5px; line-height: 1.4; color: var(--tinta-3); }
+  .vs-tab td.gpm .fn a { display: inline-grid; place-items: center; min-width: 24px; min-height: 24px; padding: 0 6px; vertical-align: middle; border-radius: 5px; background: var(--nevoa); color: var(--tinta-2); font-weight: 600; text-align: center; }
+  .vs-tab td.gpm .fn a:hover { background: #ECEEE9; color: var(--tinta); }
+  .vs-tab tr.fonte td { padding: 14px 20px 22px; font-size: 13px; line-height: 1.45; color: var(--tinta-3); }
+  .vs-tab tr.fonte b { font-weight: 600; color: var(--tinta-2); }
+  .vs-tab tr.fonte ol { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 8px 0 0; padding: 0; }
+  .vs-tab tr.fonte li { display: inline-flex; align-items: baseline; gap: 6px; }
+  .vs-tab tr.fonte .n, .vs-troca .n { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 5px; background: var(--nevoa); font-size: 12px; font-weight: 600; color: var(--tinta-2); }
+  .vs-tab tr.fonte a { color: var(--tinta-2); }
 
   .ic { display: block; width: 18px; height: 18px; margin-top: 2px; border-radius: 50%; }
   .ic-sim { background: #F2A900 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='m2 5.2 2 2 4-4.4' fill='none' stroke='%23241900' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") center / 10px no-repeat; }
-  td.gpm .ic-sim { background-color: var(--tinta); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='m2 5.2 2 2 4-4.4' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E"); }
+  td.gpm .ic-sim, .vs-leg .ic-sim { background-color: var(--tinta); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='m2 5.2 2 2 4-4.4' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E"); }
   .ic-parcial { box-shadow: inset 0 0 0 1.5px var(--tinta); background: linear-gradient(90deg, var(--tinta) 50%, transparent 50%); }
   .ic-nao-informado { box-shadow: inset 0 0 0 1.5px #C9CCC6; background: linear-gradient(#C9CCC6, #C9CCC6) center / 8px 1.5px no-repeat; }
 
   .vs-fonte { margin: 24px 0 0; max-width: 80ch; font-size: 13.5px; line-height: 1.55; color: var(--tinta-3); }
 
-  .vs-nota { margin: 8px 0 0; max-width: 80ch; font-size: 13.5px; line-height: 1.55; color: var(--tinta-3); }
+  .vs-alem { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
+  .vs-alem li { grid-column: span 2; }
+  .vs-alem li:nth-child(n + 4) { grid-column: span 3; }
+  .vs-alem li { padding: 24px; border-radius: var(--r-card); box-shadow: inset 0 0 0 1px var(--linha); }
+  .vs-alem b { display: block; font-size: 17px; font-weight: 500; letter-spacing: -0.01em; }
+  .vs-alem p { margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: var(--tinta-2); }
+
+  .vs-troca { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .vs-troca article { padding: 28px; border-radius: var(--r-card); background: var(--nevoa); }
+  .vs-troca .n { background: var(--ambar); color: #241900; width: 26px; height: 26px; border-radius: 50%; font-size: 12.5px; }
+  .vs-troca h3 { margin: 16px 0 0; font-size: 21px; font-weight: 500; letter-spacing: -0.015em; }
+  .vs-troca p { margin: 10px 0 0; font-size: 15.5px; line-height: 1.6; color: var(--tinta-2); }
+  .vs-troca ul { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 10px; }
+  .vs-troca li { display: flex; gap: 12px; font-size: 15px; line-height: 1.5; font-weight: 500; }
+  .vs-troca li::before { content: ""; flex: none; width: 18px; height: 18px; margin-top: 2px; border-radius: 50%; background: #F2A900 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='m2 5.2 2 2 4-4.4' fill='none' stroke='%23241900' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") center / 10px no-repeat; }
+  .vs-troca .sub { display: inline-block; margin-top: 18px; font-size: 15px; font-weight: 500; text-decoration: underline; text-decoration-color: rgba(16, 21, 18, 0.3); text-underline-offset: 3px; }
+  .vs-troca .sub:hover { text-decoration-color: var(--ambar); }
+
+  .vs-metodo p { margin: 0; max-width: 62ch; font-size: 16px; line-height: 1.65; color: var(--tinta-2); }
+  .vs-metodo p + .vs-paginas, .vs-metodo .vs-paginas + p { margin-top: 24px; }
+  .vs-paginas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px; }
+  .vs-paginas li { padding-top: 12px; border-top: 1px solid var(--linha); font-size: 15px; font-weight: 500; }
+  .vs-paginas small { display: block; margin-top: 2px; font-size: 13px; font-weight: 400; color: var(--tinta-3); }
+  .vs-metodo .sub { color: var(--tinta); }
 
   @media (max-width: 960px) {
     .vs-dest { grid-template-columns: minmax(0, 1fr); gap: 12px; }
@@ -354,6 +614,14 @@ const jsonLd = {
     .vs-dif, .vs-dif.inv { grid-template-columns: minmax(0, 1fr); gap: 28px; }
     .vs-dif.inv .vs-dif-txt { order: 0; }
     .vs-dif-img { padding: 16px 16px 0; margin: 0 -16px; border-radius: 0; }
+    .vs-alem, .vs-troca, .vs-paginas { grid-template-columns: minmax(0, 1fr); }
+    .vs-alem li, .vs-alem li:nth-child(n + 4) { grid-column: auto; }
+    .vs-troca article { padding: 22px; }
+    .vs-nav { margin-top: 28px; }
+    .vs-leg { flex-direction: column; align-items: flex-start; gap: 8px; }
+  }
+
+  @media screen and (max-width: 960px) {
     .vs-tab, .vs-tab tbody, .vs-tab tr, .vs-tab th, .vs-tab td { display: block; width: auto; }
     .vs-tab thead { display: none; }
     .vs-tab .rec { width: auto; }
@@ -363,6 +631,77 @@ const jsonLd = {
     .vs-tab td { padding: 10px 12px; border: 0; border-radius: 10px; }
     .vs-tab td.geo { margin-bottom: 6px; }
     .vs-tab td::before { content: attr(data-rotulo); display: block; margin-bottom: 6px; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; color: var(--tinta-3); }
+    .vs-tab tr.fonte td { padding: 4px 0 0; }
+    .vs-tab tr.fonte td::before { display: none; }
     .vs-tab td > span { margin-top: -20px; }
+  }
+
+  /* Versão para imprimir: o comercial salva em PDF e manda. A4, sem menu, sem imagens, com as fontes e a data à vista. */
+  @page { size: A4; margin: 14mm 12mm; }
+  @media print {
+    :global(html), :global(body) { background: #fff !important; color: #000; }
+    :global(.topo), :global(.rodape), :global(.aviso), .so-tela, .vs-nav, .vs-dif-img { display: none !important; }
+    .so-impressao { display: block; margin-top: 14pt; padding-top: 8pt; border-top: 1px solid #888; font-size: 8.5pt; line-height: 1.4; color: #333; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+    .sec { padding: 14pt 0 0 !important; }
+    #comparativo, #troca { break-before: page; }
+    .pg-cab { padding: 0 !important; }
+    .pg-cab-g { grid-template-columns: minmax(0, 1fr) !important; gap: 8pt !important; margin-top: 0 !important; }
+    .pg-cab h1 { font-size: 26pt; max-width: none; }
+    .lede { font-size: 11pt !important; max-width: none !important; line-height: 1.45; }
+    .vs-conf { margin-top: 10pt; font-size: 10pt; background: #f0f0ee; }
+    .vs-quem div { font-size: 10pt; }
+    .wrap { width: 100% !important; }
+    .h2 { font-size: 18pt !important; max-width: none !important; }
+    .cab-s, .g-5-7 { grid-template-columns: minmax(0, 1fr) !important; gap: 6pt !important; margin-bottom: 10pt !important; }
+
+    .vs-difs { gap: 16pt; }
+    .vs-dif { break-inside: avoid; gap: 6pt !important; }
+    .vs-dif h3 { font-size: 15pt; max-width: none; margin-top: 8pt; }
+    .vs-dif-txt > p { font-size: 10.5pt; margin-top: 6pt; max-width: none; }
+    .vs-dif ul { margin-top: 8pt; gap: 4pt; }
+    .vs-dif li { font-size: 10pt; }
+    .vs-dif-txt > .vs-dif-gpm { margin-top: 10pt; padding-top: 6pt; font-size: 9.5pt; max-width: none; border-top-color: #aaa; }
+    .vs-dif-gpm-t a::after { content: " (" attr(href) ")"; font-size: 8pt; word-break: break-all; }
+    .vs-dest { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8pt; }
+    .vs-dest li { padding: 10pt; background: #fff; color: #000; border: 1px solid #999; break-inside: avoid; }
+    .vs-dest b { font-size: 11pt; }
+    .vs-dest b::before { display: none; }
+    .vs-dest p { color: #333; font-size: 9.5pt; }
+
+    .vs-leg { margin-bottom: 10pt; font-size: 9pt; gap: 4pt 16pt; }
+    .vs-tab { font-size: 8.5pt; line-height: 1.35; }
+    .vs-tab thead { display: table-header-group; }
+    .vs-tab thead th { position: static; padding: 6pt 8pt; font-size: 9pt; }
+    .vs-tab tr { break-inside: avoid; }
+    .vs-tab tr.grupo th { padding: 14pt 8pt 4pt; break-after: avoid; }
+    .vs-tab tbody th.rec, .vs-tab td { padding: 6pt 8pt; }
+    .vs-tab td > span { padding-left: 24px; margin-top: -17px; }
+    .vs-tab td.gpm small { font-size: 8.5pt; }
+    .vs-tab td.gpm .fn { font-size: 8pt; margin-top: 4pt; }
+    .vs-tab td.gpm .fn a { padding: 0 3px; background: #eee; }
+    .vs-tab tr.fonte td { padding: 4pt 8pt 8pt; font-size: 8pt; }
+    .vs-tab tr.fonte ol { gap: 2pt 14pt; margin-top: 3pt; }
+    .vs-fonte { font-size: 8.5pt; max-width: none; }
+
+    .vs-alem { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8pt; }
+    .vs-alem li, .vs-alem li:nth-child(n + 4) { grid-column: auto; padding: 9pt; break-inside: avoid; box-shadow: none; border: 1px solid #aaa; }
+    .vs-alem b { font-size: 10.5pt; }
+    .vs-alem p { font-size: 9pt; }
+    .vs-alem small a::after, .vs-troca small a::after { content: " (" attr(href) ")"; font-size: 7.5pt; word-break: break-all; }
+    .vs-troca { gap: 8pt; }
+    .vs-troca article { padding: 10pt; background: #f5f5f3; break-inside: avoid; }
+    .vs-troca h3 { font-size: 12pt; margin-top: 6pt; }
+    .vs-troca p { font-size: 9.5pt; }
+    .vs-troca li { font-size: 9pt; }
+    .faq summary { padding: 7pt 0; font-size: 10.5pt; }
+    .faq summary i { display: none; }
+    .faq details { break-inside: avoid; }
+    .faq details p { margin-bottom: 8pt; font-size: 9.5pt; max-width: none; }
+    .vs-metodo p { font-size: 9.5pt; max-width: none; }
+    .vs-paginas { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6pt 16pt; }
+    .vs-paginas li { font-size: 9pt; padding-top: 4pt; }
+    .vs-paginas small { font-size: 8pt; }
   }
 </style>

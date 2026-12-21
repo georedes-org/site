@@ -1,0 +1,187 @@
+---
+import Base from '../../layouts/Base.astro';
+import Migalha from '../../components/Migalha.astro';
+import CTA from '../../components/CTA.astro';
+import { MODELOS } from '../../data/modelos';
+import '../../styles/modelos.css';
+
+const URL_PAGINA = 'https://georedes.com.br/modelos/';
+const TITULO = 'Modelos gratuitos para obra de rede elétrica | GEO';
+const DESCRICAO =
+  'Modelos gratuitos de boletim de medição, APR, checklist de veículo e RDO, em folha A4 e CSV, mais uma calculadora de homem-hora. Sem cadastro.';
+
+// O que cada modelo vira dentro do GEO (só o que as páginas dos módulos já dizem)
+const NO_GEO: Record<string, string> = {
+  'boletim-de-medicao':
+    'A medição leva à cobrança o que a equipe apontou, pelo valor congelado na programação, com as fotos aprovadas.',
+  apr: 'A APR é feita no app antes de qualquer apontamento e assinada na tela por toda a equipe.',
+  'checklist-de-veiculo':
+    'O checklist diário é feito no app, com fotos, e cada pendência vira ordem de serviço, é resolvida na hora ou é descartada com justificativa.',
+  rdo: 'O relatório do dia vem montado no app, com obras, pontos feitos, ocorrências e pendências, para a equipe revisar e fechar.',
+  'calculadora-homem-hora':
+    'O turno de cada equipe e o apontamento por ponto ficam registrados, e o painel compara a produção com a meta.',
+};
+
+const FAQS = [
+  {
+    p: 'Os modelos são gratuitos?',
+    r: 'Sim. Não pedimos cadastro nem e-mail para imprimir a folha, baixar o CSV ou usar a calculadora.',
+  },
+  {
+    p: 'Posso usar o modelo no lugar do formulário da concessionária ou do contratante?',
+    r: 'Só se o contrato permitir. Quando a concessionária ou o contratante define o formulário, como costuma acontecer com a APR, vale o dele. Os nossos modelos servem de base quando o contrato não define um.',
+  },
+  {
+    p: 'O CSV abre no Excel?',
+    r: 'Abre. Os arquivos usam ponto e vírgula como separador e texto em UTF-8, que é o que o Excel em português espera. No Google Planilhas, use Arquivo, Importar.',
+  },
+  {
+    p: 'Posso alterar os modelos?',
+    r: 'Pode. Adapte colunas e campos à sua operação. As linhas de exemplo têm dados fictícios e precisam ser apagadas antes do uso.',
+  },
+  {
+    p: 'E se eu quiser fazer tudo isso sem planilha?',
+    r: 'É o que o GEO faz: o boletim de medição, a APR, o checklist de veículo e o relatório do dia nascem do que a equipe registra no app, ligados ao ponto da obra.',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    '@id': `${URL_PAGINA}#pagina`,
+    url: URL_PAGINA,
+    name: TITULO,
+    description: DESCRICAO,
+    inLanguage: 'pt-BR',
+    isPartOf: { '@type': 'WebSite', name: 'georedes', url: 'https://georedes.com.br/' },
+    publisher: { '@id': 'https://georedes.com.br/#organizacao' },
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: MODELOS.length,
+      itemListElement: MODELOS.map((m, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: m.nome,
+        url: `https://georedes.com.br/modelos/${m.slug}/`,
+      })),
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: FAQS.map((q) => ({
+      '@type': 'Question',
+      name: q.p,
+      acceptedAnswer: { '@type': 'Answer', text: q.r },
+    })),
+  },
+];
+---
+
+<Base title={TITULO} description={DESCRICAO} classeBody="pg-modelos" jsonLd={jsonLd}>
+  <section class="pg-cab">
+    <div class="wrap">
+      <Migalha itens={[{ rotulo: 'Modelos' }]} />
+      <div class="pg-cab-g">
+        <div><h1>Modelos gratuitos para obra de rede elétrica.</h1></div>
+        <div>
+          <p class="lede">
+            Boletim de medição, APR, checklist de veículo, RDO e uma calculadora de homem-hora. Cada modelo vem em folha A4, pronta para imprimir, e em CSV, para abrir na planilha. Sem cadastro.
+          </p>
+          <div class="acoes">
+            <a class="pill esc" href="#modelos">Ver os modelos</a>
+            <a class="pill cla" href="/software-gestao-de-obras-eletricas/">Ver o GEO</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-topo" id="modelos" aria-labelledby="h-modelos">
+    <div class="wrap">
+      <h2 class="sr" id="h-modelos">Os modelos</h2>
+      <ul class="md-grade">
+        {MODELOS.map((m, i) => (
+          <li>
+            <a class={`md-card${i === MODELOS.length - 1 ? ' larga' : ''}`} href={`/modelos/${m.slug}/`}>
+              <div>
+                <small>{m.formato}</small>
+                <h3>{m.nome}</h3>
+                <p>{m.chamada}</p>
+              </div>
+              <div class="md-card-rod">
+                <div class="campos"><b>O que tem:</b> {m.campos}.</div>
+                <span class="ir">Abrir o modelo</span>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec sec-justa" aria-labelledby="h-uso">
+    <div class="wrap g-5-7">
+      <div>
+        <h2 class="h2" id="h-uso">Feitos para a rotina de quem constrói rede.</h2>
+      </div>
+      <div>
+        <p class="lede md-primeiro">
+          Os modelos usam o vocabulário da obra de rede de distribuição: o ponto do projeto, que é o poste ou o vão, a equipe, o serviço e a foto que prova o serviço.
+        </p>
+        <p class="lede">
+          Imprima, copie, adapte. Se o seu contrato ou a concessionária exige um formulário próprio, como costuma acontecer com a APR, o do contrato vale. Os nossos servem de base quando nada é exigido.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-justa" aria-labelledby="h-geo">
+    <div class="wrap">
+      <div class="cab-s">
+        <h2 class="h2" id="h-geo">Quando o papel e a planilha deixam de bastar.</h2>
+        <p class="lede">
+          Os mesmos modelos, no GEO, saem do que a equipe registra no app e ficam ligados ao ponto da obra. Cada linha da tabela leva ao módulo correspondente.
+        </p>
+      </div>
+      <table class="md-tab-geo">
+        <caption class="sr">O que cada modelo vira dentro do GEO</caption>
+        <thead>
+          <tr><th scope="col">Modelo</th><th scope="col">No GEO, sem planilha</th><th scope="col">Módulo</th></tr>
+        </thead>
+        <tbody>
+          {MODELOS.map((m) => (
+            <tr>
+              <th scope="row">{m.nome}</th>
+              <td>{NO_GEO[m.slug]}</td>
+              <td><a href={m.geo.href}>{m.geo.nome}</a></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec sec-justa" aria-labelledby="h-faq">
+    <div class="wrap g-5-7">
+      <div><h2 class="h2" id="h-faq">Perguntas sobre os modelos</h2></div>
+      <div class="faq">
+        {FAQS.map((q) => (
+          <details>
+            <summary>
+              {q.p}
+              <i aria-hidden="true"></i>
+            </summary>
+            <p>{q.r}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTA
+    titulo="Veja o GEO com uma obra como as suas."
+    descricao="Na demonstração, seguimos uma obra do PDF do projeto ao boletim de medição, no escritório e no app da equipe."
+  />
+</Base>
