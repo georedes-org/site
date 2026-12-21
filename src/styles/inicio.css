@@ -139,7 +139,7 @@ body.inicio .cab2 .lede { margin: 0; justify-self: end; }
 .numeros dd { margin: 0; font: 500 clamp(36px, 3.6vw, 52px)/1 var(--sans); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .prova-mais { margin: 28px 0 0; font-size: 15px; }
 
-/* O dia da equipe (#campo): texto e passos; as telas estão em campo-piloto.css */
+/* O dia da equipe (#campo): texto e passos; os aparelhos estão em campo.css */
 .campo-g { display: grid; grid-template-columns: 1fr 1.35fr; gap: 56px; align-items: center; }
 .passos-dia { list-style: none; margin: 32px 0 0; padding: 0; counter-reset: d; display: grid; gap: 18px; }
 .passos-dia li { position: relative; padding-left: 42px; }
