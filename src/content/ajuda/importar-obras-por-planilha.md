@@ -39,3 +39,5 @@ As obras existentes são atualizadas pelo número. Se uma linha da planilha traz
 Depois de gravar, confira o resultado no painel de obras. Ele filtra por status, base, município, responsáveis, datas e valor, e mostra os totais do recorte: valor de projeto, material previsto e serviço previsto.
 
 O mesmo recurso de importar planilhas serve para cadastrar usuários: veja [Definir o que cada perfil de acesso vê e faz](/ajuda/perfis-de-acesso/). Depois que as obras entram, o levantamento do previsto acontece sobre o PDF do projeto, como descreve a página [Planejamento](/planejamento/). Para termos como carteira e obra, consulte o [glossário](/glossario/).
+
+O levantamento que vem depois da importação está explicado no post [Planejar pontos, vãos e kits em cima do PDF do projeto](/blog/planejar-sobre-o-projeto/); o termo [kit construtivo](/glossario/#t-kit-construtivo) está no glossário.

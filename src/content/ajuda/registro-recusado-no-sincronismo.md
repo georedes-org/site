@@ -35,3 +35,5 @@ O programador cancela a programação de uma obra e informa o motivo. Os itens v
 O app mostra o motivo à equipe, e o registro aparece no Sincronismo para o backoffice. Como nada se perde, quem resolve trabalha com o registro completo e segue o que a tela indica para aquele caso.
 
 Para entender o que o app faz sem conexão, veja [Trabalhar sem sinal no app de campo](/ajuda/trabalhar-sem-sinal/). Para o cancelamento em si, veja [Reprogramar ou cancelar uma programação com motivo](/ajuda/reprogramar-com-motivo/). A visão geral da Administração está em [Administração](/administracao/).
+
+O post [Como o app de campo trabalha sem sinal do começo ao fim](/blog/campo-sem-sinal/) mostra de onde vem esse registro, do aparelho ao servidor.

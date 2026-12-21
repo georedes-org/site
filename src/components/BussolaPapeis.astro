@@ -4,14 +4,15 @@
 import '../styles/bussola-bloco.css';
 import { CONVERSAS, idDaPergunta, type Papel } from '../data/bussola';
 
-interface Props { itens: Papel[]; id: string }
-const { itens, id } = Astro.props;
+// compacto: janela de altura fixa, com a conversa rolando dentro dela (home). Sem ele, a caixa cresce até a altura final da conversa.
+interface Props { itens: Papel[]; id: string; compacto?: boolean }
+const { itens, id, compacto = false } = Astro.props;
 const info = (p: Papel) => CONVERSAS[p.conv];
 const href = (q: string) => `/bussola/perguntas/#${idDaPergunta(q) ?? ''}`.replace(/#$/, '');
 const primeira = itens[0];
 ---
 
-<div class="bp" data-bp>
+<div class:list={['bp', { 'bp--compacto': compacto }]} data-bp>
   <div class="bp-abas" role="tablist" aria-label="Escolha o seu papel">
     {itens.map((p, k) => (
       <button role="tab" class="bp-aba" aria-selected={k === 0 ? 'true' : 'false'} data-c={`${p.conv}|${info(p).altura}|${info(p).alturaM}|${info(p).classe ?? ''}`}>{p.rotulo}</button>

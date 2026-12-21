@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Migalha from '../components/Migalha.astro';
 import CTA from '../components/CTA.astro';
 import { EMPRESA, PESSOAS, MOSTRAR_PENDENTES } from '../data/empresa';
+import { DEFINICAO, ID_GEO, ID_ORG } from '../data/entidade';
 
 // Dados vazios em src/data/empresa.ts não aparecem em produção. Num build de revisão
 // (PUBLIC_MOSTRAR_PENDENTES=1) viram <span class="ph">, espaço reservado para material da equipe.
@@ -25,16 +26,10 @@ const sobreSchema = {
   '@type': 'AboutPage',
   name: 'Sobre a georedes e o GEO',
   url: 'https://georedes.com.br/sobre/',
-  mainEntity: {
-    '@type': 'Organization',
-    '@id': 'https://georedes.com.br/#organizacao',
-    name: 'georedes',
-    alternateName: ['GEO', 'GEO da georedes'],
-    url: 'https://georedes.com.br/',
-    description: descricaoCurta,
-    disambiguatingDescription:
-      'Sistema de gestão de obras de rede elétrica. Não é o Laboratório GeoRedes da UnB, o GeoRede (saneamento) nem a GeoReDUS (dados urbanos).',
-  },
+  description: DEFINICAO,
+  // A Organization e o SoftwareApplication estão no grafo que o SEO.astro emite em toda página.
+  mainEntity: { '@id': ID_ORG },
+  about: { '@id': ID_GEO },
 };
 
 const parecidos = [
@@ -132,8 +127,8 @@ const parecidos = [
           <div>
             <dt>Encarregado de dados</dt>
             <dd>
-              {EMPRESA.encarregado && <span>{EMPRESA.encarregado}</span>}
-              {!EMPRESA.encarregado && MOSTRAR_PENDENTES && <span class="ph">material da equipe: nome e e-mail</span>}
+              {(EMPRESA.encarregado || EMPRESA.emailEncarregado) && <span>{[EMPRESA.encarregado, EMPRESA.emailEncarregado].filter(Boolean).join(' · ')}</span>}
+              {!(EMPRESA.encarregado || EMPRESA.emailEncarregado) && MOSTRAR_PENDENTES && <span class="ph">material da equipe: nome e e-mail</span>}
               <a class="sub" href="/privacidade/">Política de privacidade</a>
             </dd>
           </div>

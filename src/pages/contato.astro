@@ -1,6 +1,8 @@
 ---
+import { FORMULARIO, CONTATO_DIRETO, MOSTRAR_PENDENTES } from '../data/empresa';
 import Base from '../layouts/Base.astro';
 import Migalha from '../components/Migalha.astro';
+import { STATUS_ATIVO } from '../data/status';
 
 const organizationSchema = {
   '@context': 'https://schema.org',
@@ -28,7 +30,7 @@ const organizationSchema = {
 ---
 
 <Base
-  title="Agendar demonstração | GEO"
+  title="Agendar demonstração com uma obra como a sua | GEO"
   description="Veja o GEO com uma obra parecida com as da sua empresa, do PDF do projeto ao boletim de medição."
   classeBody="pg-contato"
   jsonLd={organizationSchema}
@@ -68,17 +70,17 @@ const organizationSchema = {
           </a>
           <a href="/status/">
             <b>Status do sistema</b>
-            <span>Como acompanhar a disponibilidade e o que fazer se algo não funcionar.</span>
+            <span>{STATUS_ATIVO ? 'Como acompanhar a disponibilidade e o que fazer se algo não funcionar.' : 'O que fazer se algo não funcionar e como avisamos as manutenções.'}</span>
           </a>
         </div>
       </div>
 
-      <form class="form" data-envio novalidate>
+      <form class="form" data-envio action={FORMULARIO.destino || undefined} method="post" novalidate>
         <h3>Agendar demonstração</h3>
         <div class="dois">
           <label>
             Nome
-            <input type="text" name="nome" autocomplete="name" required />
+            <input type="text" name="nome" autocomplete="name" required data-erro="Informe o seu nome." />
           </label>
           <label>
             Cargo
@@ -87,12 +89,12 @@ const organizationSchema = {
         </div>
         <label>
           Empresa
-          <input type="text" name="empresa" autocomplete="organization" required />
+          <input type="text" name="empresa" autocomplete="organization" required data-erro="Informe o nome da empresa." />
         </label>
         <div class="dois">
           <label>
             E-mail da empresa
-            <input type="email" name="email" autocomplete="email" placeholder="voce@empresa.com.br" required />
+            <input type="email" name="email" autocomplete="email" placeholder="voce@empresa.com.br" required data-erro="Informe o e-mail da empresa." data-erro-formato="Use um e-mail como voce@empresa.com.br." />
           </label>
           <label>
             Telefone ou WhatsApp
@@ -127,25 +129,56 @@ const organizationSchema = {
           <textarea name="msg" placeholder="Ex.: temos duas bases e trabalhamos com linha viva."></textarea>
         </label>
         <label class="ck">
-          <input type="checkbox" name="lgpd" required />
+          <input type="checkbox" name="lgpd" required data-erro="Marque a autorização para podermos responder." />
           <span>
             Concordo com o uso destes dados para o contato sobre a demonstração, conforme a{' '}
             <a class="sub" href="/privacidade/">política de privacidade</a>.
           </span>
         </label>
-        <p class="form-msg" hidden></p>
+        <div class="form-falha" role="alert" tabindex="-1" hidden>
+          <b>O pedido não foi enviado.</b>
+          <span data-motivo></span>
+          {CONTATO_DIRETO && <span>Se preferir, escreva para {CONTATO_DIRETO}.</span>}
+          {!CONTATO_DIRETO && MOSTRAR_PENDENTES && <span>Se preferir, escreva para <span class="ph">material da equipe: e-mail ou WhatsApp do comercial</span>.</span>}
+        </div>
+        <p class="form-msg" role="alert" hidden></p>
         <button class="pill esc" type="submit">Pedir demonstração</button>
         <small>Respondemos pelo e-mail informado.</small>
-        <div class="form-ok" hidden tabindex="-1">
-          <b>Pedido recebido.</b>
-          <span>Vamos responder no e-mail informado para combinar o dia da demonstração.</span>
+        <div class="form-ok" role="status" hidden tabindex="-1">
+          <svg class="ok-i" viewBox="0 0 28 28" aria-hidden="true">
+            <circle cx="14" cy="14" r="13" fill="#2F9E5B" />
+            <path d="M8.5 14.4l3.8 3.8 7.2-7.7" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <b>Pedido enviado.</b>
+          <span>Vamos responder em <strong data-email></strong> para combinar o dia da demonstração.</span>
+          <small>{FORMULARIO.prazoResposta && <>Prazo de resposta: {FORMULARIO.prazoResposta}. </>}{!FORMULARIO.prazoResposta && MOSTRAR_PENDENTES && <>Prazo de resposta: <span class="ph">material da equipe: prazo do comercial</span>. </>}Enquanto isso, veja <a href="/plataforma/">a plataforma</a> ou <a href="/implantacao/">como é a implantação</a>.</small>
         </div>
       </form>
     </div>
   </section>
-</Base>
+
+<script>
+  import { voltaRecua } from '../scripts/volta-recua';
+  voltaRecua(document.querySelectorAll('form[data-envio] button[type="submit"]'));
+</script>
 
 <script>
   import { iniciarFormularioEnvio } from '../scripts/form-envio';
   iniciarFormularioEnvio();
 </script>
+</Base>
+
+<style>
+  /* Celular: o formulario sobe para logo depois do titulo; o "o que acontece depois" e os links de suporte vem abaixo dele.
+     Antes o formulario so comecava em y=1095 a 390 px (1208 a 360 px), depois de 1,6 telas de texto. */
+  @media (max-width: 960px) {
+    .contato-g { gap: 0; }
+    .contato-txt { display: contents; }
+    .contato-txt h1 { order: 1; }
+    .contato-txt .lede { order: 2; margin: 14px 0 26px; }
+    .contato-g .form { order: 3; }
+    .contato-txt h2 { order: 4; margin-top: 44px; }
+    .contato-txt .depois-l { order: 5; }
+    .contato-txt .outros { order: 6; margin-top: 36px; }
+  }
+</style>

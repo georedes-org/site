@@ -32,3 +32,20 @@
   .bp-palco .bu--vazio, .bm-palco .bu--vazio { min-height: var(--bu-hm, var(--bu-h, 520px)) !important; }
 }
 @media (prefers-reduced-motion: reduce) { .bp-aba { transition: none; } }
+
+/* Compacto (home): a janela tem altura fixa e a conversa rola dentro dela, presa embaixo como num chat. Antes a caixa
+   reservava a altura final da conversa (até 1.590 px) e ficava quase toda em branco enquanto a conversa tocava.
+   Os !important vencem a reserva que o bussola.js e a troca de aba põem no style (min-height da caixa e do corpo). */
+.bp--compacto { --bp-jan: 540px; }
+.bp--compacto .bp-info { position: static; }
+.bp--compacto .bp-card:not([hidden]) { display: grid; gap: 16px; }
+.bp--compacto .bp-palco { padding: 24px 24px 56px; }
+.bp--compacto .bp-palco .bu { display: flex; flex-direction: column; height: var(--bp-jan); min-height: 0 !important; overflow: hidden; }
+.bp--compacto .bp-palco .bu > * { flex: none; }
+.bp--compacto .bp-palco .bu > .bu-corpo { flex: 1 1 0; min-height: 0 !important; display: flex; flex-direction: column-reverse; overflow-y: auto; scrollbar-width: thin; -webkit-mask-image: linear-gradient(transparent, #000 28px); mask-image: linear-gradient(transparent, #000 28px); }
+.bp--compacto .bp-palco .bu-fio { flex: none; }
+.bp--compacto .bp-palco .bu--fone { max-width: 360px; }
+@media (max-width: 700px) {
+  .bp--compacto { --bp-jan: 500px; }
+  .bp--compacto .bp-palco { padding: 16px 12px 44px; }
+}

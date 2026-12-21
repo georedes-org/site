@@ -7,11 +7,14 @@
 .abertura .txt { padding-bottom: 340px; }
 .abertura .vale { position: absolute; z-index: -2; left: 0; right: 0; bottom: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; image-rendering: pixelated; -webkit-mask-image: linear-gradient(#000 86%, transparent); mask-image: linear-gradient(#000 86%, transparent); animation: sobe linear both; animation-timeline: scroll(root); animation-range: 0 900px; }
 @keyframes sobe { to { transform: translateY(70px); } }
-.abertura::before { content: ""; position: absolute; z-index: -1; inset: 0; background: radial-gradient(46% 40% at 50% 34%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.75) 45%, rgba(255, 255, 255, 0) 100%); }
+.abertura::before { content: ""; position: absolute; z-index: -1; inset: 0; background: radial-gradient(54% 46% at 50% 38%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.78) 50%, rgba(255, 255, 255, 0) 100%); }
 body.com-aviso .abertura .txt { padding-top: 172px; }
 .abertura .txt { padding-top: 136px; text-align: center; display: flex; flex-direction: column; align-items: center; }
 .abertura h1 { margin: 0; font: 500 clamp(40px, 5.6vw, 82px)/1.02 var(--sans); letter-spacing: -0.032em; }
 .abertura p { margin: 22px 0 0; max-width: 44ch; font-size: 18px; color: var(--tinta-2); text-wrap: balance; }
+/* Definicao de uma frase: o nome do produto e o da empresa aparecem em texto, com o publico e o tipo de rede */
+.abertura p.def { max-width: 56ch; font-size: 19px; line-height: 1.5; color: var(--tinta); text-wrap: pretty; }
+.abertura p.def dfn { font-style: normal; font-weight: 600; }
 .abertura .acoes { display: flex; gap: 10px; margin-top: 32px; }
 
 /* A janela do produto sobre a borda da paisagem */
@@ -30,14 +33,21 @@ body.com-aviso .abertura .txt { padding-top: 172px; }
 .toast-demo.on { opacity: 1; transform: translate(-50%, 0); }
 .t-prog .ag-bar.novo.cresce { animation: desenha 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 @keyframes desenha { from { clip-path: inset(-6px 100% -6px -6px); } to { clip-path: inset(-6px -6px -6px -6px); } }
-.produto .nota { margin: 26px auto 0; text-align: center; font-size: 14px; color: var(--tinta-3); }
+/* Legenda e "Pausar animações" numa linha só, discretos, logo abaixo da janela (antes o botão era uma pílula solta embaixo da legenda) */
+.legenda-demo { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 6px; margin-top: 16px; }
+.produto .nota { margin: 0; font-size: 14px; color: var(--tinta-3); }
+.legenda-demo .pausa-anim { margin: 0; }
 
 /* Como funciona: abas com as telas de cada etapa */
-.como { padding: 120px 0 120px; }
+/* Respiro entre secoes: um unico espaco (--respiro) acima de cada bloco. Antes cada bloco tinha 120 px em cima e 120 embaixo, e dois
+   brancos seguidos somavam 240 px (144 px no celular) de pagina vazia. */
+body.inicio { --respiro: clamp(64px, 8vw, 112px); }
+.como { padding: var(--respiro) 0 0; }
 .como h2 { text-wrap: balance; margin: 0; font: 500 clamp(32px, 3.4vw, 50px)/1.06 var(--sans); letter-spacing: -0.028em; }
 .como .lede { margin: 16px 0 0; max-width: 56ch; font-size: 18px; color: var(--tinta-2); }
 .abas-como { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 48px; }
-.abas-como button { position: relative; text-align: left; padding: 16px 16px 18px; border: 0; border-radius: 14px; background: transparent; font: inherit; color: var(--tinta-3); cursor: pointer; overflow: hidden; transition: background 0.2s, color 0.2s; }
+/* Conteúdo das abas alinhado no topo: o botão centraliza na vertical, e a aba com descrição em duas linhas subia o número ~11 px */
+.abas-como button { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; position: relative; text-align: left; padding: 16px 16px 18px; border: 0; border-radius: 14px; background: transparent; font: inherit; color: var(--tinta-3); cursor: pointer; overflow: hidden; transition: background 0.2s, color 0.2s; }
 .abas-como button:hover { background: var(--nevoa); color: var(--tinta-2); }
 .abas-como button[aria-selected="true"] { background: var(--nevoa); color: var(--tinta); }
 .abas-como .n { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; font-size: 12px; font-weight: 600; box-shadow: inset 0 0 0 1.5px currentColor; margin-bottom: 10px; }
@@ -49,6 +59,10 @@ body.com-aviso .abertura .txt { padding-top: 172px; }
 .abas-como.auto button[aria-selected="true"] .prog::after { animation: corre 7s linear both; }
 @keyframes corre { from { transform: scaleX(0); } }
 .palco-como { position: relative; margin-top: 20px; border-radius: 24px; overflow: hidden; padding: 48px 40px 0; background: var(--nevoa); }
+.como-pausa { position: absolute; z-index: 3; top: 10px; right: 14px; height: 32px; padding: 0 14px; border: 0; border-radius: 999px; background: #fff; box-shadow: 0 0 0 1px var(--linha); font: 500 13px/1 var(--sans); color: var(--tinta-2); cursor: pointer; }
+.como-pausa:hover { color: var(--tinta); box-shadow: 0 0 0 1px #CFD2CC; }
+/* Área de toque de 44 px sem aumentar a pílula */
+.como-pausa::after { content: ""; position: absolute; inset: -6px -4px; }
 .palco-como .painel { padding-bottom: 48px; animation: entra 0.45s ease both; }
 @keyframes entra { from { opacity: 0; transform: translateY(8px); } }
 
@@ -66,14 +80,14 @@ body.com-aviso .abertura .txt { padding-top: 172px; }
 .turno time { font-variant-numeric: tabular-nums; color: var(--tinta); font-weight: 500; }
 
 /* Bussola */
-.bus { padding: 40px 0 120px; }
+.bus { padding: var(--respiro) 0 0; }
 .bus h2 { margin: 0; font: 500 clamp(32px, 3.4vw, 50px)/1.06 var(--sans); letter-spacing: -0.028em; text-wrap: balance; max-width: 20ch; }
-.bus .lede { margin: 16px 0 40px; max-width: 62ch; font-size: 18px; color: var(--tinta-2); }
+.bus .lede { max-width: 62ch; font-size: 18px; color: var(--tinta-2); }
+.bus .cab2 { margin-bottom: 32px; }
 
 /* Secoes da pagina inicial */
-body.inicio .sec { padding: 120px 0; }
-body.inicio .sec.vivo { padding: 100px 0 40px; }
-body.inicio .sec h2, .fecho h2 { margin: 0; font: 500 clamp(32px, 3.4vw, 50px)/1.06 var(--sans); letter-spacing: -0.028em; text-wrap: balance; max-width: 20ch; }
+body.inicio .sec { padding: var(--respiro) 0 0; }
+body.inicio .sec h2, .fecho h2 { margin: 0; font: 500 clamp(32px, 3.4vw, 50px)/1.06 var(--sans); letter-spacing: -0.028em; text-wrap: balance; max-width: 22ch; }
 body.inicio .sec .lede, .fecho .lede { margin: 16px 0 0; max-width: 50ch; font-size: 18px; color: var(--tinta-2); }
 .cab2 { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: end; }
 body.inicio .cab2 .lede { margin: 0; justify-self: end; }
@@ -84,8 +98,10 @@ body.inicio .cab2 .lede { margin: 0; justify-self: end; }
 .cmp-row { display: grid; grid-template-columns: 1fr 1fr; }
 .cmp-row > div { display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 0 28px; border-top: 1px solid #ECEDE9; font-size: 17px; }
 .cmp .h { min-height: 56px; border-top: 0; font-size: 13.5px; font-weight: 600; color: #666D68; }
-.cmp .h.geo { color: #101512; gap: 10px; }
-.cmp .h.geo svg { width: 22px; height: 22px; }
+/* Símbolo do GEO no mesmo tamanho do cabeçalho do logotipo e da tabela GEO x GPM: a 22 px os pontos viravam um disco cinza */
+.cmp .h.geo { gap: 10px; font-size: 15px; letter-spacing: -0.01em; color: var(--tinta); }
+.cmp .h.geo .ic { display: inline-grid; place-items: center; width: 34px; height: 34px; color: var(--tinta); }
+.cmp .h.geo svg.geo-g { width: 34px; height: 34px; overflow: visible; }
 .cmp .antes { color: #666D68; }
 .cmp .antes::before { content: ""; flex: none; width: 18px; height: 18px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px #C9CCC6; background: linear-gradient(45deg, transparent 46%, #C9CCC6 46% 54%, transparent 54%); }
 .cmp .geo:not(.h) { font-weight: 600; letter-spacing: -0.01em; }
@@ -94,41 +110,55 @@ body.inicio .cab2 .lede { margin: 0; justify-self: end; }
   .cmp::before { display: none; }
   .cmp-row { grid-template-columns: 1fr; }
   .cmp-row.cmp-cab { display: none; }
-  .cmp-row > div { min-height: 0; padding: 0; border: 0; font-size: 15.5px; }
+  /* Ícone na primeira linha (centralizado, ele ficava entre as linhas dos itens que quebram) e lista mais perto do título */
+  .cmp { margin-top: 28px; }
+  .cmp-row > div { align-items: flex-start; min-height: 0; padding: 0; border: 0; font-size: 15.5px; line-height: 1.4; }
+  .cmp .antes::before, .cmp .geo:not(.h)::before { margin-top: 1px; }
   .cmp .antes { padding-top: 18px; border-top: 1px solid #ECEDE9; font-size: 14.5px; }
   .cmp .geo:not(.h) { padding: 6px 0 18px; }
 }
 
-/* Chamada para o comparativo GEO x GPM, no fim de "O que muda na operacao" */
-.vs-chamada { display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: "rot b seta" "rot r seta"; gap: 4px 28px; align-items: center; margin-top: 40px; padding: 26px 32px; border-radius: 18px; background: var(--tinta); color: #fff; transition: background 0.2s; }
-.vs-chamada:hover { background: #1B231E; }
-.vs-chamada .rot { grid-area: rot; align-self: center; padding: 6px 12px; border-radius: 999px; background: var(--ambar); color: #241900; font-size: 12.5px; font-weight: 600; }
-.vs-chamada b { grid-area: b; font-size: 19px; font-weight: 500; letter-spacing: -0.01em; }
-.vs-chamada .r { grid-area: r; font-size: 15px; color: rgba(255, 255, 255, 0.7); }
-.vs-chamada .seta { grid-area: seta; display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px; border-radius: 999px; background: #fff; color: var(--tinta); font-size: 15px; font-weight: 500; white-space: nowrap; }
-.vs-chamada .seta i { font-style: normal; transition: transform 0.2s; }
-.vs-chamada:hover .seta i { transform: translateX(3px); }
-@media (max-width: 960px) {
-  .vs-chamada { grid-template-columns: minmax(0, 1fr); grid-template-areas: "rot" "b" "r" "seta"; gap: 8px; margin-top: 28px; padding: 24px 20px; }
-  .vs-chamada .rot { justify-self: start; }
-  .vs-chamada .seta { justify-self: start; margin-top: 8px; }
-}
+/* Prova de uso: espacos reservados (.vaga) ate a equipe entregar o material. Nada aqui e dado inventado. */
+.vaga { color: var(--tinta-3); font: 400 14px/1.45 var(--sans); background: repeating-linear-gradient(135deg, #F5F6F3 0 9px, #F0F1EC 9px 18px); outline: 1.5px dashed #B7BDB6; outline-offset: -1.5px; border-radius: 8px; }
+.vaga-txt { color: var(--tinta-3); font-style: normal; }
+.prova-faixa { padding: 8px 0 24px; }
+.logos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+.logos .vaga { display: grid; place-items: center; height: 56px; }
+.vaga-nota { margin: 14px 0 0; text-align: center; font-size: 13.5px; }
+.prova-g { display: grid; grid-template-columns: 1.25fr 1fr; gap: 72px; margin-top: 56px; align-items: start; }
+.citacao { margin: 0; }
+.citacao blockquote { margin: 0; }
+.citacao .vaga-citacao { margin: 0; padding: 32px; min-height: 200px; border-radius: 16px; font: 500 clamp(22px, 2vw, 28px)/1.28 var(--sans); letter-spacing: -0.02em; text-wrap: pretty; }
+.citacao figcaption { display: flex; align-items: center; gap: 14px; margin-top: 22px; }
+.citacao .vaga-foto { flex: none; width: 52px; height: 52px; border-radius: 50%; }
+.citacao figcaption b { display: block; font-weight: 500; font-size: 16px; }
+.citacao figcaption small { display: block; margin-top: 2px; font-size: 14px; }
+.numeros { margin: 0; }
+.numeros > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 24px; align-items: center; padding: 22px 0; border-top: 1px solid var(--tinta); }
+.numeros dt { margin: 0; font-size: 15px; line-height: 1.45; }
+.numeros dd { margin: 0; font: 500 clamp(36px, 3.6vw, 52px)/1 var(--sans); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.prova-mais { margin: 28px 0 0; font-size: 15px; }
 
-/* App de campo no tablet */
+/* O dia da equipe (#campo): texto e passos; as telas estão em campo-piloto.css */
 .campo-g { display: grid; grid-template-columns: 1fr 1.35fr; gap: 56px; align-items: center; }
 .passos-dia { list-style: none; margin: 32px 0 0; padding: 0; counter-reset: d; display: grid; gap: 18px; }
 .passos-dia li { position: relative; padding-left: 42px; }
 .passos-dia li::before { counter-increment: d; content: counter(d); position: absolute; left: 0; top: 0; width: 26px; height: 26px; border-radius: 50%; background: var(--nevoa); font: 600 12.5px/26px var(--sans); text-align: center; }
 .passos-dia b { display: block; font-weight: 500; font-size: 17px; }
 .passos-dia span { color: var(--tinta-2); font-size: 15px; }
-.palco-tablet { border-radius: 24px; overflow: hidden; padding: 40px 32px 56px; background: #fff url("/assets/vale-heroi.webp") 50% 100% / cover no-repeat; image-rendering: pixelated; }
-.palco-tablet .tablet { image-rendering: auto; }
 
 /* Feed "Agora na operacao": a altura e fixa e o evento mais antigo sai pela base; o degrade mostra que o corte e de proposito */
-.av-feed .av-lista { -webkit-mask-image: linear-gradient(#000 calc(100% - 48px), transparent); mask-image: linear-gradient(#000 calc(100% - 48px), transparent); }
 
 /* Tablet deitado (acima de 960 px, sem mouse): os links do fim do blog com area de toque maior */
 @media (hover: none) and (min-width: 961px) { .bh-mais a { padding: 4px 0; } }
+
+/* Celular: "Agendar demonstracao" sempre a mao depois da abertura. A inicial tem ~12.000 px no celular e o formulario fica no fim */
+.barra-cta { display: none; }
+@media (max-width: 960px) {
+  .barra-cta { display: inline-flex; position: fixed; z-index: 29; left: 16px; right: 72px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); height: 48px; opacity: 0; visibility: hidden; transform: translateY(8px); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14), 0 14px 30px -12px rgba(16, 21, 18, 0.55); transition: opacity 0.18s ease, transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s linear 0.22s; }
+  .barra-cta.on { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+}
+@media (prefers-reduced-motion: reduce) { .barra-cta { transition: none; } }
 
 /* Atalho Ctrl+K nas dez areas */
 .tk { display: flex; align-items: center; gap: 10px; margin-top: 18px; font-size: 14.5px; color: #6E756F; }
@@ -136,21 +166,15 @@ body.inicio .cab2 .lede { margin: 0; justify-self: end; }
 .tk b { font-weight: 400; color: #9AA09B; }
 @media (hover: none), (max-width: 960px) { .tk { display: none; } }
 
-/* Implantacao (etapas da home) */
-body.inicio .passos { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; counter-reset: p; }
-body.inicio .passos li { position: relative; padding-top: 24px; border-top: 1px solid var(--tinta); }
-body.inicio .passos li::before { counter-increment: p; content: counter(p); position: absolute; top: -12px; left: 0; width: 22px; height: 22px; border-radius: 50%; background: var(--tinta); color: #fff; font: 600 11.5px/22px var(--sans); text-align: center; }
-body.inicio .passos li.agora::before { background: var(--ambar); color: #241900; }
-body.inicio .passos li.agora { border-top-color: var(--ambar); }
-body.inicio .passos b { display: block; font-weight: 500; font-size: 19px; line-height: 1.55; letter-spacing: -0.01em; }
-body.inicio .passos span { display: block; margin-top: 6px; color: var(--tinta-2); font-size: 15px; line-height: 1.55; }
-
 /* Do blog do GEO */
 .bh-g { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 48px; }
 .bh-post { display: flex; flex-direction: column; gap: 6px; min-width: 0; color: inherit; }
-.bh-img { display: block; aspect-ratio: 1740 / 990; overflow: hidden; border-radius: 14px; background: #F5F6F3; box-shadow: inset 0 0 0 1px #E9EAE6; margin-bottom: 12px; }
-.bh-img img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 100% 0; transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
-.bh-post:hover .bh-img img { transform: scale(1.03); }
+/* Miniatura: a tela ampliada numa janela que entra pelo canto e sai pelas bordas, a partir do ponto --fx/--fy (FOCO_TELAS na inicial).
+   As tres ficam com o mesmo tratamento e o texto da tela legivel (~10 px no computador). */
+.bh-img { position: relative; display: block; aspect-ratio: 1740 / 990; overflow: hidden; border-radius: 14px; background: #ECEEEA; box-shadow: inset 0 0 0 1px #E3E5E0; margin-bottom: 12px; }
+.bh-jan { position: absolute; left: 18px; top: 18px; right: 0; bottom: 0; overflow: hidden; border-radius: 10px 0 0 0; background: #fff; box-shadow: 0 0 0 1px rgba(16, 21, 18, 0.07), 0 12px 32px -12px rgba(16, 21, 18, 0.3); transition: left 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), top 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.bh-jan img { display: block; width: 230%; max-width: none; height: auto; transform: translate(calc(var(--fx, 0%) * -1), calc(var(--fy, 0%) * -1)); }
+@media (hover: hover) and (min-width: 961px) { .bh-post:hover .bh-jan { left: 12px; top: 12px; } }
 .bh-post small { display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: #6B736D; }
 .bh-post small i { width: 3px; height: 3px; border-radius: 50%; background: currentColor; }
 .bh-post b { font-size: 20px; font-weight: 500; line-height: 1.25; letter-spacing: -0.01em; }
@@ -162,13 +186,21 @@ body.inicio .passos span { display: block; margin-top: 6px; color: var(--tinta-2
 
 /* Perguntas frequentes na inicial */
 .faq-g { display: grid; grid-template-columns: 0.7fr 1.3fr; gap: 56px; align-items: start; }
+/* Coluna da esquerda: o titulo e, embaixo, o caminho para quem nao achou a resposta (antes, ~500 px vazios). Acompanha a lista ao rolar. */
+.faq-lado { position: sticky; top: 32px; }
+.faq-mais { max-width: 400px; margin-top: 36px; padding: 24px; border-radius: 16px; background: var(--nevoa); }
+.faq-mais p { margin: 0; font-size: 15.5px; line-height: 1.55; color: var(--tinta-2); }
+.faq-mais b { display: block; margin-bottom: 4px; font-size: 17px; font-weight: 500; color: var(--tinta); }
+.faq-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; margin-top: 18px; }
+.faq-ajuda { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; text-decoration: underline; text-decoration-color: rgba(16, 21, 18, 0.3); text-underline-offset: 3px; }
+.faq-ajuda:hover { text-decoration-color: var(--ambar); }
 body.inicio .faq summary { font-size: 17.5px; line-height: 1.55; }
 body.inicio .faq summary i { width: 26px; height: 26px; display: grid; place-items: center; background: var(--nevoa); box-shadow: none; font-style: normal; }
 body.inicio .faq summary i::before, body.inicio .faq summary i::after { display: none; }
 body.inicio .faq details[open] summary i { transform: rotate(45deg); background: var(--tinta); color: #fff; }
 
 /* Fecho com formulario */
-.fecho { padding: 40px 0 120px; text-align: center; }
+.fecho { padding: var(--respiro) 0; text-align: center; }
 .fecho p { margin: 16px auto 0; max-width: 48ch; font-size: 18px; color: var(--tinta-2); }
 .fecho-g { display: grid; grid-template-columns: 1fr 460px; gap: 64px; align-items: center; text-align: left; padding: 64px; border-radius: 24px; background: var(--tinta) url("/assets/vale-heroi.webp") 50% 100% / 100% auto no-repeat; image-rendering: pixelated; color: #fff; position: relative; overflow: hidden; isolation: isolate; }
 .fecho-g::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, var(--tinta) 45%, rgba(14, 20, 17, 0.72) 100%); }
@@ -184,7 +216,9 @@ body.inicio .faq details[open] summary i { transform: rotate(45deg); background:
 /* Formulario de demonstracao da inicial */
 body.inicio .form-demo { display: grid; gap: 14px; padding: 26px; border-radius: 18px; }
 body.inicio .form-demo label { font-size: 13px; }
-body.inicio .form-demo input, body.inicio .form-demo select { height: 44px; border-radius: 10px; border-color: #D9DCD6; font-size: 15px; }
+body.inicio .form-demo input, body.inicio .form-demo select { height: 44px; border-radius: 10px; font-size: 15px; }
+/* A cor da borda so vale fora do erro: antes esta regra (0,2,2) vencia .form label.erro input (0,2,2, mais cedo) e o campo errado nao ficava vermelho */
+body.inicio .form-demo label:not(.erro) input:not([type="checkbox"]), body.inicio .form-demo label:not(.erro) select { border-color: #D9DCD6; }
 body.inicio .form-demo .ck { font-size: 13px; color: #4A524D; }
 body.inicio .form-demo .ck input { width: 18px; height: 18px; min-width: 18px; padding: 0; accent-color: #101412; }
 body.inicio .form-demo .ck a { text-decoration: underline; text-underline-offset: 2px; }
@@ -192,16 +226,16 @@ body.inicio .form-demo .pill { height: 46px; }
 body.inicio .form-demo small.pe { font-size: 12.5px; color: #6B736D; }
 body.inicio .form-demo .form-ok { gap: 6px; border-radius: 12px; }
 
-/* Mocks grandes abaixo da dobra na inicial: adia layout/pintura fora da tela sem mudar visual nem interacao */
-body.inicio #vivo { content-visibility: auto; contain-intrinsic-size: auto 628px; }
-body.inicio #como { content-visibility: auto; contain-intrinsic-size: auto 1046px; }
-body.inicio #campo { content-visibility: auto; contain-intrinsic-size: auto 553px; }
-body.inicio #bussola { content-visibility: auto; contain-intrinsic-size: auto 1560px; }
-body.inicio #areas-todas { content-visibility: auto; contain-intrinsic-size: auto 757px; }
+/* Mocks grandes abaixo da dobra na inicial: adia layout/pintura fora da tela sem mudar visual nem interacao.
+   Alturas reservadas = alturas medidas em 1440 e 390 px depois dos blocos A a D */
+body.inicio #como { content-visibility: auto; contain-intrinsic-size: auto 1176px; }
+body.inicio #campo { content-visibility: auto; contain-intrinsic-size: auto 800px; }
+body.inicio #bussola { content-visibility: auto; contain-intrinsic-size: auto 955px; }
+body.inicio #areas-todas { content-visibility: auto; contain-intrinsic-size: auto 869px; }
 
 @media (prefers-reduced-motion: reduce) {
   .abertura .vale { animation: none; }
-  .bh-img img { transition: none; }
+  .bh-jan { transition: none; }
 }
 
 @media (max-width: 960px) {
@@ -209,36 +243,66 @@ body.inicio #areas-todas { content-visibility: auto; contain-intrinsic-size: aut
   .abertura h1 { font-size: 38px; text-wrap: balance; }
   .abertura h1 br { display: none; }
   .abertura p { font-size: 16.5px; }
+  .abertura p.def { font-size: 16.5px; line-height: 1.5; }
   .abertura .acoes { flex-direction: column; width: 100%; max-width: 320px; }
-  .abertura { height: 700px; min-height: 0; }
-  .abertura .txt { padding-bottom: 0; }
+  .abertura { height: auto; min-height: 700px; }
+  /* 268 px em vez de 332: o topo da paisagem e céu claro, e ficavam ~110 px de branco entre os botões e os morros */
+  .abertura .txt { padding-bottom: 268px; }
   .abertura .vale { height: 360px; top: auto; object-position: 36% 100%; }
   .abertura::before { background: none; }
   .produto { margin-top: -60px; }
-  .bus { padding: 24px 0 72px; }
-  body.inicio .sec { padding: 72px 0; }
+  /* A janela do produto com margem e moldura, como foto do produto: de ponta a ponta, as bordas dela ficavam cortadas */
+  .produto .escala-caixa { margin-inline: 16px; border-radius: 10px; background: #fff; box-shadow: 0 0 0 1px rgba(16, 21, 18, 0.08), 0 18px 40px -16px rgba(16, 21, 18, 0.45); overflow: hidden; }
+  .legenda-demo { margin-top: 12px; padding: 0 16px; }
   .cab2, .campo-g, .faq-g, .fecho-g { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .prova-g { grid-template-columns: minmax(0, 1fr); gap: 36px; margin-top: 32px; }
+  .logos { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .logos .vaga { height: 48px; }
+  .logos li:nth-child(n + 4) { display: none; }
+  .numeros dd { font-size: 34px; }
+  .citacao .vaga-citacao { padding: 22px; min-height: 0; font-size: 20px; }
+  .vaga-nota { text-align: left; }
   body.inicio .cab2 .lede { justify-self: start; }
-  body.inicio .passos { grid-template-columns: 1fr 1fr; gap: 32px 16px; }
-  .palco-tablet { padding: 20px 8px 32px; margin: 0 -16px; border-radius: 0; background-size: 260% auto; }
   /* .fecho-g e o proprio .wrap: largura total da tela, sem margem negativa que o desloca para a esquerda */
-  .fecho-g { padding: 36px 16px 40px; width: auto; margin: 0; border-radius: 0; background-size: 240% auto; }
+  .fecho-g { padding: 36px 16px 72px; width: auto; margin: 0; border-radius: 0; background-size: 240% auto; }
+  /* O ceu claro da foto comecava no meio do formulario, numa emenda reta. O escuro agora cobre o ceu e a paisagem aparece so embaixo. */
+  .fecho-g::before { background: linear-gradient(180deg, var(--tinta) calc(100% - 300px), rgba(14, 20, 17, 0.6) 100%); }
   body.inicio .form-demo input, body.inicio .form-demo select { font-size: 16px; }
   .bh-mais { gap: 0 24px; }
-  .bh-mais a { padding: 10px 0; }
-  .como { padding: 80px 0; }
-  .fecho { padding: 24px 0 80px; }
+  .bh-mais a { display: inline-flex; align-items: center; min-height: 44px; }
   .abas-como { grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 28px; }
-  .abas-como button { padding: 12px 12px 14px; }
+  /* Número e título na mesma linha: as quatro abas ocupavam ~180 px em duas linhas de 86 px */
+  .abas-como button { flex-direction: row; align-items: center; gap: 10px; min-height: 52px; padding: 10px 12px 12px; }
+  .abas-como .n { flex: none; margin-bottom: 0; }
   .abas-como small { display: none; }
-  .abas-como b { font-size: 15.5px; }
-  .palco-como { padding: 24px 0 0; margin-left: -16px; margin-right: -16px; border-radius: 0; }
-  .palco-como .painel { padding-bottom: 24px; }
-  .turno { margin: 0 16px; }
-  .bh-g { grid-template-columns: minmax(0, 1fr); gap: 32px; margin-top: 28px; }
-  body.inicio #vivo { contain-intrinsic-size: auto 1132px; }
-  body.inicio #como { contain-intrinsic-size: auto 1119px; }
-  body.inicio #campo { contain-intrinsic-size: auto 1146px; }
-  body.inicio #bussola { contain-intrinsic-size: auto 2100px; }
-  body.inicio #areas-todas { contain-intrinsic-size: auto 544px; }
+  .abas-como b { font-size: 15.5px; line-height: 1.25; }
+  /* A tela de celular fica a 16 px das bordas, sobre o fundo do palco (antes encostava nas duas bordas da tela) */
+  .palco-como { padding: 20px 16px 0; margin-left: -16px; margin-right: -16px; border-radius: 0; }
+  .palco-como .painel { padding-bottom: 20px; }
+  /* Blog no celular: lista de linhas (miniatura, categoria e data, titulo), sem o resumo. Eram 3 cartoes de ~530 px (1.600 px no total) */
+  .bh-g { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 28px; }
+  .bh-post { display: grid; grid-template-columns: 112px minmax(0, 1fr); grid-template-areas: "img meta" "img tit"; gap: 4px 14px; align-content: center; padding: 16px 0; border-top: 1px solid var(--linha); }
+  .bh-post:last-child { border-bottom: 1px solid var(--linha); }
+  .bh-img { grid-area: img; margin: 0; aspect-ratio: 16 / 10; border-radius: 10px; }
+  .bh-jan { left: 8px; top: 8px; border-radius: 6px 0 0 0; }
+  .bh-jan img { width: 330%; }
+  /* No celular nao ha coluna vazia, e a demonstracao e a Central de ajuda estao logo abaixo (links do blog e formulario) */
+  .faq-lado { position: static; }
+  .faq-mais { display: none; }
+  .bh-post small { grid-area: meta; align-self: end; }
+  .bh-post b { grid-area: tit; align-self: start; font-size: 17px; }
+  .bh-post span.r { display: none; }
+  body.inicio #como { contain-intrinsic-size: auto 1198px; }
+  body.inicio #campo { contain-intrinsic-size: auto 1428px; }
+  body.inicio #bussola { contain-intrinsic-size: auto 1302px; }
+  body.inicio #areas-todas { contain-intrinsic-size: auto 903px; }
 }
+
+/* Celular deitado (844 x 390): a abertura nao fica com o minimo de 700 px, os dois botoes ficam lado a lado e o respiro de cima encolhe.
+   O resto (altura reservada para a paisagem e a janela do produto) segue como no celular em pe. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .abertura { min-height: 0; }
+  body.com-aviso .abertura .txt { padding-top: 148px; }
+  .abertura .acoes { flex-direction: row; justify-content: center; width: auto; max-width: none; margin-top: 24px; }
+}
+
