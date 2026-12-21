@@ -35,3 +35,5 @@ A foto reprovada sai da medição e volta como pendência no app da equipe, com 
 O ranking por equipe mostra a qualidade das fotos de cada uma nos últimos 30 dias.
 
 Terminada a revisão, siga para [Gerar uma medição parcial ou por ciclo](/ajuda/gerar-medicao/). Para o conjunto da documentação técnica, que inclui o book de fotos e o As Built, abra [Fotos e As Built](/documentacao/).
+
+Para entender por que cada foto sai com carimbo e passa por revisão antes de medir, leia o post [Foto com carimbo e revisão antes de medir](/blog/foto-com-carimbo/).

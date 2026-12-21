@@ -35,6 +35,7 @@ export interface ModuloPergunta {
 export interface Modulo {
   slug: string;
   nome: string;
+  seoTitle?: string;
   grupo: string;
   tela: string;
   icone: string;

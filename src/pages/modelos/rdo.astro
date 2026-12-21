@@ -1,0 +1,209 @@
+---
+import ModeloPagina from '../../components/ModeloPagina.astro';
+
+const lin = (n: number) => Array.from({ length: n });
+
+const paraQueServe = [
+  'O RDO, relatório diário de obra, é o registro do que aconteceu na obra naquele dia: quem trabalhou, com que equipamentos, o que foi executado em cada ponto, o que atrapalhou e o que ficou para amanhã.',
+  'Para a empreiteira, é a memória da obra. Quando alguém pergunta, meses depois, por que um ponto atrasou ou o que a equipe fez numa terça-feira de chuva, a resposta está no RDO daquele dia. Dependendo do contrato, ele também acompanha a medição.',
+];
+
+const passos = [
+  {
+    t: 'Cabeçalho e tempo',
+    d: 'Obra, contrato, data, equipe, encarregado e horário do turno. Marque o tempo de manhã e à tarde, porque a chuva muda o que dá para fazer.',
+  },
+  {
+    t: 'Efetivo e equipamentos',
+    d: 'Liste as funções, com a quantidade de pessoas e as horas, e os veículos e equipamentos com a situação do dia: trabalhando, parado ou quebrado.',
+  },
+  {
+    t: 'Serviços executados',
+    d: 'Uma linha por ponto e serviço, com unidade e quantidade, na mesma linguagem do boletim de medição. O que ficou parcial vai com a quantidade feita e uma observação.',
+  },
+  {
+    t: 'Ocorrências',
+    d: 'Registre o que atrapalhou ou mudou o dia, com a hora de início e de fim: chuva, espera de desligamento, falta de material, visita da fiscalização, incidente.',
+  },
+  {
+    t: 'Pendências e assinaturas',
+    d: 'Deixe escrito o que fica para o dia seguinte, como uma foto a refazer. O encarregado assina e, quando o contrato pede, a fiscalização também.',
+  },
+];
+
+const faqs = [
+  {
+    p: 'Qual a diferença entre RDO e diário de obra?',
+    r: 'Na prática, são o mesmo registro. Diário de obra é o nome mais comum, e RDO é a sigla de relatório diário de obra.',
+  },
+  {
+    p: 'O RDO precisa ser feito todos os dias?',
+    r: 'O nome diz que sim: um registro por dia de trabalho. Em obra com várias equipes, vale fazer um por equipe ou por frente, conforme o contrato.',
+  },
+  {
+    p: 'Quem assina o RDO?',
+    r: 'O responsável da empreiteira, em geral o encarregado ou o engenheiro da obra, e a fiscalização quando o contrato pede.',
+  },
+  {
+    p: 'O que não pode faltar no RDO?',
+    r: 'Data, equipe, efetivo, serviços executados por ponto, ocorrências e pendências. Com isso dá para reconstruir o dia.',
+  },
+];
+
+const geo = {
+  titulo: 'No GEO, o relatório do dia já vem montado.',
+  texto:
+    'No fim do dia, a equipe encontra o relatório pronto para revisar, em vez de um formulário em branco.',
+  itens: [
+    {
+      t: 'Obras, pontos e ocorrências',
+      d: 'O relatório vem montado com as obras do dia, os pontos feitos, as ocorrências e as pendências. A equipe revisa e fecha o turno.',
+    },
+    {
+      t: 'Pessoas e veículo vêm do turno',
+      d: 'Ao abrir o turno, veículo e pessoas já vêm do último turno, e a equipe só confere.',
+    },
+    {
+      t: 'Funciona sem sinal',
+      d: 'O que foi lançado fica no aparelho e sobe sozinho, uma vez só, na ordem e com a hora em que foi feito.',
+    },
+    {
+      t: 'O escritório vê o dia enquanto ele acontece',
+      d: 'No Boletim das Equipes, o escritório vê turnos, APRs pendentes e o realizado contra a meta, sem esperar o papel chegar.',
+    },
+  ],
+  links: [
+    { texto: 'App de campo', href: '/app-de-campo/' },
+    { texto: 'Fechar o dia, passo a passo', href: '/ajuda/fechar-o-dia/' },
+    { texto: 'Acompanhamento de campo', href: '/acompanhamento/' },
+  ],
+};
+---
+
+<ModeloPagina
+  slug="rdo"
+  titulo="Modelo de RDO, relatório diário de obra, A4 e CSV | GEO"
+  descricao="Modelo gratuito de RDO para obra de rede elétrica: efetivo, equipamentos, serviços por ponto, ocorrências, pendências e assinaturas. Folha A4 e CSV."
+  h1="Modelo de RDO, o relatório diário de obra."
+  lede="Uma folha A4 e uma planilha em CSV para registrar o dia da obra: efetivo, equipamentos, serviços executados por ponto, ocorrências e o que fica para amanhã."
+  nomeCurto="RDO"
+  nomeDoc="Modelo de RDO, relatório diário de obra"
+  orientacao="retrato"
+  csv={{
+    arquivo: 'rdo.csv',
+    colunas: 'Seção, Descrição, Ponto, Unidade, Quantidade, Horas e Observação',
+    uso: 'Cada linha é um item do dia, e a coluna Seção diz se é efetivo, equipamento, serviço, ocorrência ou pendência.',
+  }}
+  paraQueServe={paraQueServe}
+  passos={passos}
+  faqs={faqs}
+  geo={geo}
+  cta={{
+    titulo: 'Veja o relatório do dia montado no app.',
+    descricao: 'Na demonstração, seguimos o dia de uma equipe até o fechamento do turno, com o relatório já pronto para revisar.',
+  }}
+>
+  <Fragment slot="folha">
+    <div class="fo-cab">
+      <h2 class="fo-t">Relatório diário de obra (RDO)</h2>
+      <span class="fo-m">Modelo gratuito da georedes · georedes.com.br/modelos/rdo/</span>
+    </div>
+    <div class="fo-campos c4">
+      <div class="fo-c l2"><span>Obra (número e nome)</span></div>
+      <div class="fo-c"><span>Contrato</span></div>
+      <div class="fo-c"><span>Data</span></div>
+      <div class="fo-c"><span>Equipe</span></div>
+      <div class="fo-c"><span>Encarregado</span></div>
+      <div class="fo-c"><span>Início do turno</span></div>
+      <div class="fo-c"><span>Fim do turno</span></div>
+    </div>
+    <ul class="fo-op fo-tipo">
+      <li><b>Tempo, manhã:</b></li>
+      <li><i class="cx"></i>Bom</li>
+      <li><i class="cx"></i>Chuva</li>
+      <li><i class="cx"></i>Impraticável</li>
+      <li><b>Tarde:</b></li>
+      <li><i class="cx"></i>Bom</li>
+      <li><i class="cx"></i>Chuva</li>
+      <li><i class="cx"></i>Impraticável</li>
+    </ul>
+
+    <div class="fo-campos c2 fo-lado">
+      <div>
+        <p class="fo-sec">Efetivo</p>
+        <table class="fo-tab baixa">
+          <colgroup><col /><col style="width: 14mm" /><col style="width: 16mm" /></colgroup>
+          <thead><tr><th scope="col">Função</th><th scope="col">Qtd.</th><th scope="col">Horas</th></tr></thead>
+          <tbody>{lin(5).map(() => <tr><td></td><td></td><td></td></tr>)}</tbody>
+        </table>
+      </div>
+      <div>
+        <p class="fo-sec">Equipamentos e veículos</p>
+        <table class="fo-tab baixa">
+          <colgroup><col /><col style="width: 26mm" /><col style="width: 16mm" /></colgroup>
+          <thead><tr><th scope="col">Tipo ou placa</th><th scope="col">Situação</th><th scope="col">Horas</th></tr></thead>
+          <tbody>{lin(5).map(() => <tr><td></td><td></td><td></td></tr>)}</tbody>
+        </table>
+      </div>
+    </div>
+
+    <p class="fo-sec">Serviços executados</p>
+    <table class="fo-tab baixa">
+      <colgroup><col style="width: 16mm" /><col /><col style="width: 12mm" /><col style="width: 20mm" /><col style="width: 54mm" /></colgroup>
+      <thead><tr><th scope="col">Ponto</th><th scope="col">Serviço</th><th scope="col">Un.</th><th scope="col">Quantidade</th><th scope="col">Observação</th></tr></thead>
+      <tbody>{lin(7).map(() => <tr><td></td><td></td><td></td><td></td><td></td></tr>)}</tbody>
+    </table>
+
+    <p class="fo-sec">Ocorrências</p>
+    <table class="fo-tab baixa">
+      <colgroup><col style="width: 16mm" /><col style="width: 16mm" /><col /></colgroup>
+      <thead><tr><th scope="col">Início</th><th scope="col">Fim</th><th scope="col">O que aconteceu</th></tr></thead>
+      <tbody>{lin(4).map(() => <tr><td></td><td></td><td></td></tr>)}</tbody>
+    </table>
+
+    <p class="fo-sec">Pendências para o dia seguinte</p>
+    <div class="fo-linha-livre"></div>
+    <div class="fo-linha-livre"></div>
+    <ul class="fo-op fo-tipo">
+      <li><b>APR do dia:</b></li>
+      <li><i class="cx"></i>Feita</li>
+      <li><i class="cx"></i>Não feita</li>
+      <li><b>Fotos tiradas (quantidade):</b> ______</li>
+    </ul>
+    <div class="fo-assin a2 curta">
+      <div class="fo-a"><span>Encarregado (nome e assinatura)</span></div>
+      <div class="fo-a"><span>Fiscalização, se o contrato pedir (nome e assinatura)</span></div>
+    </div>
+  </Fragment>
+
+  <Fragment slot="exemplo">
+    <dl class="md-ex-ctx">
+      <div><dt>Obra</dt><dd>7000001, Jardim das Acácias</dd></div>
+      <div><dt>Equipe</dt><dd>FIC-02</dd></div>
+      <div><dt>Data</dt><dd>Terça, 24/11/2026</dd></div>
+      <div><dt>Turno</dt><dd>Aberto às 06:52, APR às 06:58</dd></div>
+    </dl>
+    <div class="md-exemplo">
+      <table>
+        <caption>Exemplo com dados fictícios, no formato da planilha em CSV.</caption>
+        <thead>
+          <tr>
+            <th scope="col">Seção</th>
+            <th scope="col">Descrição</th>
+            <th scope="col">Ponto</th>
+            <th scope="col" class="num">Quantidade</th>
+            <th scope="col">Observação</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Efetivo</td><td>Encarregado</td><td></td><td class="num">1 pessoa</td><td>8 horas</td></tr>
+          <tr><td>Efetivo</td><td>Eletricistas</td><td></td><td class="num">4 pessoas</td><td>8 horas</td></tr>
+          <tr><td>Equipamento</td><td>Caminhão com guindauto</td><td></td><td class="num">1</td><td>Trabalhando</td></tr>
+          <tr><td>Serviço</td><td>Kit TR 75 kVA</td><td>14</td><td class="num">1 un</td><td>Apontado às 10:30, com fotos às 07:31, 09:58 e 10:42</td></tr>
+          <tr><td>Ocorrência</td><td>Sem sinal de celular</td><td></td><td class="num"></td><td>Das 09:12 às 13:05, com os 3 registros guardados no tablet</td></tr>
+          <tr><td>Pendência</td><td>Refazer a foto do ponto 6</td><td>6</td><td class="num"></td><td>Reprovada na sexta, 20/11: fora de foco</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </Fragment>
+</ModeloPagina>

@@ -1,0 +1,460 @@
+---
+import Base from '../layouts/Base.astro';
+import Migalha from '../components/Migalha.astro';
+import CTA from '../components/CTA.astro';
+import { MODULOS } from '../data/modulos';
+import { GRUPOS_MODULOS, MODULOS_MENU } from '../data/navegacao';
+import '../styles/software.css';
+import { FAQS_SOFTWARE as FAQS, type Pergunta } from '../data/paginas';
+
+const URL_PAGINA = 'https://georedes.com.br/software-gestao-de-obras-eletricas/';
+const TITULO = 'Software de gestão de obras de rede elétrica | GEO';
+const DESCRICAO =
+  'O GEO, da georedes, é o software de gestão de obras de rede elétrica para empreiteiras: do PDF do projeto à medição, no escritório e no app de campo.';
+const DEFINICAO =
+  'O GEO, da georedes, é o software de gestão de obras de rede elétrica para empreiteiras e prestadoras que constroem e mantêm rede de distribuição.';
+
+interface Passo {
+  titulo: string;
+  href: string;
+  texto: string;
+  exemplo: string;
+}
+
+// Exemplo único: a linha do tempo dos dados fictícios (obra 7000001, FIC-02, pontos 14 a 16)
+const CAMINHO: Passo[] = [
+  {
+    titulo: 'Planejar sobre o PDF do projeto',
+    href: '/planejamento/',
+    texto:
+      'O levantador abre o PDF do projeto e marca pontos, vãos e kits construtivos direto na folha. O previsto da obra, com valor, nasce dali.',
+    exemplo: 'A 7000001, Jardim das Acácias, tem 25 pontos e previsto de R$ 214.380,00.',
+  },
+  {
+    titulo: 'Programar a equipe',
+    href: '/programacao/',
+    texto:
+      'O programador escolhe pontos e vãos, período e equipe, confere a projeção da meta e confirma. Nesse momento o valor dos serviços fica congelado.',
+    exemplo:
+      'Sexta, 20/11, 11:42: a FIC-02 é programada nos pontos 14 a 16, de 24 a 26/11. Valor congelado: R$ 23.418,00.',
+  },
+  {
+    titulo: 'Executar no app de campo',
+    href: '/app-de-campo/',
+    texto:
+      'A equipe recebe o dia no tablet, abre o turno, faz a APR e só então aponta o que foi feito, ponto a ponto.',
+    exemplo: 'Terça, 24/11: turno aberto às 06:52, APR concluída às 06:58, ponto 14 apontado às 10:30.',
+  },
+  {
+    titulo: 'Comprovar com fotos e As Built',
+    href: '/documentacao/',
+    texto:
+      'Cada ponto tem o seu book de fotos, com carimbo de obra, ponto, data e GPS. A medição aprova ou reprova cada foto antes de medir.',
+    exemplo:
+      'Fotos do ponto 14 às 07:31, 09:58 e 10:42. O sinal caiu às 09:12 e voltou às 13:05; os 3 registros guardados subiram com a hora em que foram feitos.',
+  },
+  {
+    titulo: 'Medir',
+    href: '/medicao/',
+    texto:
+      'O serviço concluído e ainda não medido entra na fila A medir, a obra mais valiosa primeiro. A medição, parcial ou por ciclo, usa o valor congelado na programação.',
+    exemplo: 'O ponto 14 entra na medição pelo valor congelado de R$ 9.946,00.',
+  },
+  {
+    titulo: 'Fechar e cobrar',
+    href: '/medicao/',
+    texto:
+      'O fechamento consolida a obra, e o relatório detalhado monta o orçado × executado × faturado, com as fotos aprovadas se você quiser.',
+    exemplo:
+      'Na 7000001, de R$ 214.380,00 previstos, R$ 96.200,00 foram medidos e R$ 38.420,00 aguardam medição.',
+  },
+];
+
+const ESCRITORIO = [
+  { papel: 'Levantador e projetista', faz: 'Marca pontos, vãos e kits sobre o PDF do projeto, com a Bússola na leitura dos pontos.' },
+  { papel: 'Programador e supervisor', faz: 'Programa as equipes na agenda, reprograma com motivo e acompanha o dia pelo Boletim das Equipes.' },
+  { papel: 'Medição', faz: 'Revisa as fotos, mede por ciclo ou parcialmente, estorna com justificativa e monta o relatório detalhado.' },
+  { papel: 'Almoxarife', faz: 'Atende solicitações, entrega com número de série, registra devoluções e confere o saldo de cada obra.' },
+  { papel: 'Segurança do trabalho', faz: 'Faz inspeções, trata desvios com responsável e prazo e acompanha os painéis de acidentalidade.' },
+  { papel: 'Diretoria e gestão', faz: 'Acompanha produção contra meta, carteira, medição, frota e segurança nos painéis.' },
+];
+
+const EQUIPE = [
+  {
+    papel: 'Encarregado da equipe',
+    faz: 'Abre o turno, faz a APR, segue o próximo passo, aponta por ponto, tira as fotos pedidas, registra ocorrências e fecha o dia com o relatório já montado.',
+  },
+  {
+    papel: 'Programador e supervisor, no app',
+    faz: 'Vê a situação de cada equipe agora, lança a visita prévia e pede As Built e book.',
+  },
+];
+
+const AREAS = GRUPOS_MODULOS.map((grupo) => ({
+  grupo,
+  linhas: MODULOS_MENU.filter((m) => m.grupo === grupo).map((m) => ({
+    slug: m.slug,
+    nome: m.nome,
+    resolve: MODULOS.find((x) => x.slug === m.slug)?.resumo ?? m.resumo,
+  })),
+}));
+
+// Só o que está na lista "Pode" de frases-para-o-site.md
+const BUSSOLA = [
+  {
+    t: 'Remarcar equipes.',
+    d: 'A Bússola mostra, campo a campo, o que era e o que passa a ser, e pede o motivo. O valor congelado da programação não muda.',
+  },
+  {
+    t: '"Por que essa obra atrasou?"',
+    d: 'Ela cruza o que foi programado, o que a equipe apontou no turno e o que o almoxarifado separou, e mostra de onde vem a diferença.',
+  },
+  {
+    t: 'Planos em passos.',
+    d: 'Um pedido grande vira um plano, e cada gravação passa pela sua mão.',
+  },
+  {
+    t: 'Projeto em PDF.',
+    d: 'No Planejamento, a Bússola lê a folha e você revisa antes de criar.',
+  },
+  {
+    t: 'Painéis com o recorte.',
+    d: 'O botão "Analisar com a Bússola" leva o período e os filtros da tela que você está olhando.',
+  },
+  {
+    t: 'Etapas à vista.',
+    d: 'Cada resposta mostra o que foi consultado e quanto tempo levou.',
+  },
+];
+
+const IMPLANTACAO = [
+  { t: 'Diagnóstico', d: 'Como a operação funciona hoje: contratos, bases, equipes, planilhas e o caminho do projeto à medição.' },
+  { t: 'Configuração', d: 'Kits construtivos, contratos com o valor de cada serviço, perfis de acesso e obras importadas por planilha.' },
+  { t: 'Treinamento', d: 'Escritório e encarregados aprendem com as obras da própria empresa, cada um na sua parte do sistema.' },
+  { t: 'Operação acompanhada', d: 'As primeiras obras rodam com o nosso time junto, do planejamento à primeira medição.' },
+];
+
+function textoDaResposta(q: Pergunta): string {
+  const lista = q.itens ? q.itens.map((item, i) => `${i + 1}. ${item}`).join(' ') : '';
+  return [q.r, lista, q.fim].filter(Boolean).join(' ');
+}
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': `${URL_PAGINA}#pagina`,
+    url: URL_PAGINA,
+    name: TITULO,
+    description: DESCRICAO,
+    inLanguage: 'pt-BR',
+    isPartOf: { '@type': 'WebSite', name: 'georedes', url: 'https://georedes.com.br/' },
+    publisher: { '@id': 'https://georedes.com.br/#organizacao' },
+    about: {
+      '@type': 'SoftwareApplication',
+      name: 'GEO',
+      applicationCategory: 'BusinessApplication',
+      operatingSystem: 'Web',
+      description: DEFINICAO,
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: FAQS.map((q) => ({
+      '@type': 'Question',
+      name: q.p,
+      acceptedAnswer: { '@type': 'Answer', text: textoDaResposta(q) },
+    })),
+  },
+];
+---
+
+<Base title={TITULO} description={DESCRICAO} classeBody="pg-software" jsonLd={jsonLd}>
+  <section class="pg-cab">
+    <div class="wrap">
+      <Migalha itens={[{ rotulo: 'Software de gestão de obras' }]} />
+      <div class="pg-cab-g">
+        <div><h1>Software de gestão de obras de rede elétrica.</h1></div>
+        <div>
+          <p class="sw-def">{DEFINICAO}</p>
+          <p class="lede">
+            Ele leva a obra do PDF do projeto até a medição: o escritório planeja, programa e mede, e a equipe executa e comprova no app, com ou sem sinal.
+          </p>
+          <div class="acoes">
+            <a class="pill esc" href="/contato/">Agendar demonstração</a>
+            <a class="pill cla" href="/plataforma/">Ver a plataforma</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-topo" aria-labelledby="h-ficha">
+    <div class="wrap">
+      <h2 class="sr" id="h-ficha">O GEO em uma ficha</h2>
+      <dl class="sw-ficha">
+        <div>
+          <dt>Para quem</dt>
+          <dd>Empreiteiras e prestadoras de serviço de rede elétrica</dd>
+        </div>
+        <div>
+          <dt>Do projeto à medição</dt>
+          <dd>Planejamento, programação, campo, fotos e As Built, medição e fechamento</dd>
+        </div>
+        <div>
+          <dt>Onde roda</dt>
+          <dd>Sistema web no escritório e app de campo instalado pelo navegador, otimizado para tablet</dd>
+        </div>
+        <div>
+          <dt>Como é oferecido</dt>
+          <dd>Como serviço, com instalação e banco de dados próprios para cada empresa</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="sec sec-justa" aria-labelledby="h-quem">
+    <div class="wrap g-5-7">
+      <div>
+        <h2 class="h2" id="h-quem">Para empreiteiras e prestadoras de rede de distribuição.</h2>
+        <p class="lede">
+          O GEO foi desenhado em torno do ponto do projeto: o poste, o vão e o kit construtivo que a equipe vai executar. Se a sua empresa constrói ou mantém rede de distribuição, é nesse vocabulário que o sistema fala.
+        </p>
+      </div>
+      <div>
+        <ul class="sw-quando">
+          <li>Você programa equipes por obra, por ponto e por período.</li>
+          <li>Você mede por contrato e precisa de foto e de registro para sustentar a cobrança.</li>
+          <li>Você controla material, frota e segurança do trabalho por obra e por equipe.</li>
+          <li>Hoje você junta tudo isso em planilhas, grupos de mensagem e papel. <a class="sub" href="/geo-vs-planilha/">Veja a comparação</a></li>
+        </ul>
+        <p class="sw-nota">
+          Para outros tipos de obra, vale conversar no diagnóstico antes de supor que o GEO serve.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-justa" id="caminho" aria-labelledby="h-caminho">
+    <div class="wrap">
+      <div class="cab-s">
+        <h2 class="h2" id="h-caminho">Do PDF do projeto à medição, em seis passos.</h2>
+        <p class="lede">
+          Cada passo alimenta o seguinte: o que foi planejado vira programação, a programação vira o dia da equipe e o que a equipe apontou vira medição. A coluna da direita acompanha a obra 7000001, com dados fictícios.
+        </p>
+      </div>
+      <ol class="sw-caminho">
+        {CAMINHO.map((c) => (
+          <li>
+            <div>
+              <h3><a href={c.href}>{c.titulo}</a></h3>
+              <p>{c.texto}</p>
+            </div>
+            <div class="sw-ex"><small>Exemplo com dados fictícios</small>{c.exemplo}</div>
+          </li>
+        ))}
+      </ol>
+      <p class="sw-caminho-nota">
+        A plataforma tem onze etapas em quatro fases; <a class="sub" href="/plataforma/#caminho">veja todas na página da plataforma</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="sec sec-justa" aria-labelledby="h-papeis">
+    <div class="wrap">
+      <div class="cab-s">
+        <h2 class="h2" id="h-papeis">O escritório e a equipe no mesmo sistema.</h2>
+        <p class="lede">
+          Quem está na mesa e quem está no poste enxerga a mesma obra. O escritório trabalha no sistema web; a equipe, no app.
+        </p>
+      </div>
+      <div class="sw-papeis">
+        <div class="sw-painel">
+          <header>
+            <h3>No escritório</h3>
+            <span>Sistema web</span>
+          </header>
+          <dl>
+            {ESCRITORIO.map((e) => (
+              <div>
+                <dt>{e.papel}</dt>
+                <dd>{e.faz}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <div class="sw-painel">
+          <header>
+            <h3>Na equipe, em campo</h3>
+            <span>App, com ou sem sinal</span>
+          </header>
+          <dl>
+            {EQUIPE.map((e) => (
+              <div>
+                <dt>{e.papel}</dt>
+                <dd>{e.faz}</dd>
+              </div>
+            ))}
+          </dl>
+          <p class="sw-regra-app">
+            <b>Sem APR concluída no dia, o app não deixa apontar serviço.</b> A tela Hoje tem um único botão com o próximo passo, e o app é instalado pelo navegador, sem loja.
+          </p>
+        </div>
+      </div>
+      <p class="mais-l"><a class="sub" href="/para-quem-e/">Quem usa o quê, perfil por perfil</a></p>
+    </div>
+  </section>
+
+  <section class="sec sec-justa" aria-labelledby="h-areas">
+    <div class="wrap">
+      <div class="cab-s">
+        <h2 class="h2" id="h-areas">O que o GEO cobre, área por área.</h2>
+        <p class="lede">
+          Cada área tem a sua página. Todas usam o mesmo login e os mesmos perfis de acesso.
+        </p>
+      </div>
+      <table class="sw-areas">
+        <caption class="sr">Áreas do GEO e o que cada uma resolve</caption>
+        <thead>
+          <tr><th scope="col">Área</th><th scope="col">O que resolve</th></tr>
+        </thead>
+        {AREAS.map((g) => (
+          <tbody>
+            <tr class="grupo"><th scope="colgroup" colspan="2">{g.grupo}</th></tr>
+            {g.linhas.map((l) => (
+              <tr>
+                <th scope="row"><a href={`/${l.slug}/`}>{l.nome}</a></th>
+                <td>{l.resolve}</td>
+              </tr>
+            ))}
+          </tbody>
+        ))}
+      </table>
+    </div>
+  </section>
+
+  <section class="sec sec-justa" aria-labelledby="h-bussola">
+    <div class="wrap">
+      <div class="sw-bus">
+        <div>
+          <h2 class="h2" id="h-bussola">E, por cima de tudo, a Bússola.</h2>
+          <p class="lede">
+            A Bússola é a assistente de IA do GEO. Ela conhece a sua operação e segue duas regras: só vê o que o seu perfil permite, e nada é gravado sem a sua confirmação.
+          </p>
+          <ul class="sw-bus-lista">
+            {BUSSOLA.map((b) => (
+              <li><b>{b.t}</b> {b.d}</li>
+            ))}
+          </ul>
+          <p class="mais-l">
+            <a class="sub" href="/bussola/">Conheça a Bússola</a>
+            <a class="sub" href="/seguranca-e-dados/">Regras de confiança</a>
+          </p>
+        </div>
+        <div
+          class="sw-chat"
+          role="img"
+          aria-label="Exemplo com dados fictícios: a pergunta 'O que está esperando medição?' e a resposta da Bússola, com 30 serviços em 5 obras, R$ 98.655,00, e a obra 7000002 como a mais antiga, há 12 dias."
+        >
+          <div class="sw-chat-cab">
+            <b>Bússola</b>
+            <span>Sexta, 20/11/2026 · dados fictícios</span>
+          </div>
+          <div class="sw-chat-corpo" aria-hidden="true">
+            <div class="sw-pergunta">O que está esperando medição?</div>
+            <div class="sw-resposta">
+              <p>São 30 serviços em 5 obras, R$ 98.655,00 no total. A mais antiga é a 7000002, parada há 12 dias.</p>
+              <table>
+                <thead>
+                  <tr><th>Obra</th><th>A medir</th><th>Espera</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>7000001</td><td>R$ 38.420,00</td><td>9 dias</td></tr>
+                  <tr><td>7000003</td><td>R$ 27.105,00</td><td>4 dias</td></tr>
+                  <tr class="antiga"><td>7000002</td><td>R$ 19.880,00</td><td>12 dias</td></tr>
+                  <tr><td>7000005</td><td>R$ 8.940,00</td><td>2 dias</td></tr>
+                  <tr><td>7000004</td><td>R$ 4.310,00</td><td>1 dia</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="sw-chat-pe" aria-hidden="true">Vê só o que o seu perfil permite. Nada é gravado sem a sua confirmação.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-justa" aria-labelledby="h-imp">
+    <div class="wrap">
+      <div class="cab-s">
+        <h2 class="h2" id="h-imp">Entra na operação com o nosso time junto.</h2>
+        <p class="lede">
+          Cada empresa recebe a própria instalação do GEO, configurada com os seus kits construtivos, contratos, perfis e equipes. As primeiras obras rodam com o nosso time ao lado.
+        </p>
+      </div>
+      <ol class="passos">
+        {IMPLANTACAO.map((i) => (
+          <li>
+            <b>{i.t}</b>
+            <span>{i.d}</span>
+          </li>
+        ))}
+      </ol>
+      <ul class="sw-imp-fatos">
+        <li><b>O prazo sai do diagnóstico</b>Depende de quantas bases, equipes, contratos e obras em carteira a empresa tem, e é combinado antes de começar.</li>
+        <li><b>Os seus dados entram por planilha</b>Obras, carteira, orçamento previsto e usuários são importados e conferidos linha a linha.</li>
+        <li><b>Dá para começar por uma parte</b>É comum começar por uma base ou um contrato e ampliar depois.</li>
+      </ul>
+      <p class="mais-l"><a class="sub" href="/implantacao/">Como é a implantação</a></p>
+    </div>
+  </section>
+
+  <section class="sec sec-justa" aria-labelledby="h-cmp">
+    <div class="wrap g-5-7">
+      <div>
+        <h2 class="h2" id="h-cmp">Comparando com o que você já usa.</h2>
+        <p class="lede">Duas comparações que quem avalia o GEO costuma pedir.</p>
+      </div>
+      <div class="outros sw-cmp">
+        <a href="/geo-vs-planilha/">
+          <b>GEO x planilha e WhatsApp</b>
+          <span>A mesma obra, tarefa a tarefa: o que se perde na planilha e como cada tarefa fica no GEO.</span>
+        </a>
+        <a href="/geo-vs-gpm/">
+          <b>GEO x GPM</b>
+          <span>Programação e evidência por poste, recurso por recurso. Do GPM, só o que o site público dele mostra.</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-justa" aria-labelledby="h-faq">
+    <div class="wrap g-5-7">
+      <div><h2 class="h2" id="h-faq">Perguntas sobre o software de gestão de obras elétricas</h2></div>
+      <div class="faq">
+        {FAQS.map((q) => (
+          <details>
+            <summary>
+              {q.p}
+              <i aria-hidden="true"></i>
+            </summary>
+            <p>{q.r}</p>
+            {q.itens && (
+              <ol class="sw-criterios">
+                {q.itens.map((item) => <li>{item}</li>)}
+              </ol>
+            )}
+            {q.fim && <p>{q.fim}</p>}
+            {q.link && <p><a class="sub" href={q.link.href}>{q.link.texto}</a></p>}
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTA
+    titulo="Veja o GEO com uma obra como as suas."
+    descricao="Na demonstração, seguimos uma obra do PDF do projeto ao boletim de medição, no escritório e no app da equipe."
+  />
+</Base>

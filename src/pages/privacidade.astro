@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import Migalha from '../components/Migalha.astro';
+import IdentidadeLegal from '../components/IdentidadeLegal.astro';
+import { EMPRESA, MOSTRAR_PENDENTES } from '../data/empresa';
 ---
 
 <Base
@@ -47,18 +49,20 @@ import Migalha from '../components/Migalha.astro';
       </aside>
 
       <div class="prosa">
-        <aside class="nota">
-          <p>
-            Modelo de texto para revisão jurídica antes da publicação. As bases legais indicadas são as mais comuns e precisam ser confirmadas com o jurídico e com a realidade de cada tratamento. Os trechos entre colchetes dependem de dados da empresa e ainda precisam ser preenchidos.
-          </p>
-        </aside>
+        {MOSTRAR_PENDENTES && (
+          <aside class="nota">
+            <p>
+              Modelo de texto para revisão jurídica antes da publicação. As bases legais indicadas são as mais comuns e precisam ser confirmadas com o jurídico e com a realidade de cada tratamento. Os trechos marcados dependem de dados da empresa e ainda precisam ser preenchidos.
+            </p>
+          </aside>
+        )}
 
         <h2 id="s1">1. Quem é quem no tratamento dos dados</h2>
         <p>
           O GEO é usado por empresas, e quem decide sobre os seus dados depende de onde eles foram informados. Três palavras da LGPD ajudam a entender isso: <strong>titular</strong> é a pessoa a quem os dados se referem, <strong>controlador</strong> é quem decide por que e como os dados são tratados, e <strong>operador</strong> é quem trata os dados em nome do controlador.
         </p>
         <p>
-          Quando este texto diz nós, fala de [razão social a definir], CNPJ [CNPJ a definir], com sede em [endereço a definir], empresa que oferece o GEO.
+          Quando este texto diz nós, fala <IdentidadeLegal de />, empresa que oferece o GEO.
         </p>
         <h3>Dados lançados no GEO</h3>
         <p>
@@ -297,7 +301,7 @@ import Migalha from '../components/Migalha.astro';
             <strong>Seus dados estão no GEO porque você trabalha ou presta serviço para uma empresa cliente.</strong> Faça o pedido à empresa, que é a controladora. Se o pedido chegar até nós, repassamos à empresa responsável, porque só ela pode decidir sobre esses dados.
           </li>
           <li>
-            <strong>Você enviou dados pelo formulário do site.</strong> Escreva ao encarregado, em [e-mail do encarregado a definir]. Para proteger você, podemos pedir informações que confirmem a sua identidade antes de atender o pedido.
+            <strong>Você enviou dados pelo formulário do site.</strong> {EMPRESA.emailEncarregado ? <>Escreva ao encarregado, em {EMPRESA.emailEncarregado}.</> : <>Escreva ao encarregado pela <a href="/contato/">página de contato</a>, dizendo que o assunto é de dados pessoais.</>}{!EMPRESA.emailEncarregado && MOSTRAR_PENDENTES && <> <span class="ph">material da equipe: e-mail do encarregado</span></>} Para proteger você, podemos pedir informações que confirmem a sua identidade antes de atender o pedido.
           </li>
         </ul>
         <p>Respondemos nos prazos previstos na LGPD e na regulamentação da ANPD.</p>
@@ -329,9 +333,12 @@ import Migalha from '../components/Migalha.astro';
         <h2 id="s14">14. Encarregado e contato</h2>
         <p>O encarregado pelo tratamento de dados pessoais é o canal de comunicação entre você, nós e a ANPD.</p>
         <ul>
-          <li><strong>Encarregado:</strong> [nome do encarregado a definir]</li>
-          <li><strong>E-mail:</strong> [e-mail do encarregado a definir]</li>
-          <li><strong>Empresa:</strong> [razão social a definir], CNPJ [CNPJ a definir], [endereço a definir]</li>
+          {EMPRESA.encarregado && <li><strong>Encarregado:</strong> {EMPRESA.encarregado}</li>}
+          {!EMPRESA.encarregado && MOSTRAR_PENDENTES && <li><strong>Encarregado:</strong> <span class="ph">material da equipe: nome do encarregado</span></li>}
+          {EMPRESA.emailEncarregado && <li><strong>E-mail:</strong> {EMPRESA.emailEncarregado}</li>}
+          {!EMPRESA.emailEncarregado && MOSTRAR_PENDENTES && <li><strong>E-mail:</strong> <span class="ph">material da equipe: e-mail do encarregado</span></li>}
+          {!EMPRESA.emailEncarregado && <li><strong>Canal:</strong> a <a href="/contato/">página de contato</a>, indicando que o assunto é de dados pessoais</li>}
+          <li><strong>Empresa:</strong> <IdentidadeLegal /></li>
         </ul>
         <p>
           Se você usa o GEO por uma empresa cliente, fale primeiro com ela, como explica a <a href="#s10">seção 10</a>. Para outros assuntos, use a <a href="/contato/">página de contato</a>.
@@ -350,9 +357,9 @@ import Migalha from '../components/Migalha.astro';
       </aside>
     </div>
   </section>
-</Base>
 
-<script>
-  import { iniciarIndiceLeitura } from '../scripts/indice-leitura';
-  iniciarIndiceLeitura();
-</script>
+  <script>
+    import { iniciarIndiceLeitura } from '../scripts/indice-leitura';
+    iniciarIndiceLeitura();
+  </script>
+</Base>
