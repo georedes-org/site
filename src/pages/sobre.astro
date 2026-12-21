@@ -1,0 +1,197 @@
+---
+import Base from '../layouts/Base.astro';
+import Migalha from '../components/Migalha.astro';
+import CTA from '../components/CTA.astro';
+import { EMPRESA, PESSOAS, MOSTRAR_PENDENTES } from '../data/empresa';
+import { DEFINICAO, ID_GEO, ID_ORG } from '../data/entidade';
+
+// Dados vazios em src/data/empresa.ts não aparecem em produção. Num build de revisão
+// (PUBLIC_MOSTRAR_PENDENTES=1) viram <span class="ph">, espaço reservado para material da equipe.
+// Antes de publicar: `grep -r "material da equipe" dist` precisa voltar vazio.
+
+const dadosLegais = [
+  { rotulo: 'Razão social', valor: EMPRESA.razaoSocial, falta: 'razão social' },
+  { rotulo: 'CNPJ', valor: EMPRESA.cnpj, falta: 'CNPJ' },
+  { rotulo: 'Sede', valor: EMPRESA.sede, falta: 'cidade, estado e endereço' },
+  { rotulo: 'Começou em', valor: EMPRESA.inicio, falta: 'ano' },
+].filter((d) => d.valor !== '' || MOSTRAR_PENDENTES);
+const contatoDireto = [EMPRESA.email, EMPRESA.telefone].filter(Boolean).join(' · ');
+const mostrarPessoas = PESSOAS.length > 0 || MOSTRAR_PENDENTES;
+
+const descricaoCurta =
+  'O GEO é o sistema de gestão de obras de rede elétrica da georedes, para empreiteiras e prestadoras que constroem e mantêm rede de distribuição.';
+
+const sobreSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: 'Sobre a georedes e o GEO',
+  url: 'https://georedes.com.br/sobre/',
+  description: DEFINICAO,
+  // A Organization e o SoftwareApplication estão no grafo que o SEO.astro emite em toda página.
+  mainEntity: { '@id': ID_ORG },
+  about: { '@id': ID_GEO },
+};
+
+const parecidos = [
+  {
+    nome: 'Laboratório GeoRedes',
+    tipo: 'Pesquisa acadêmica',
+    texto: 'Laboratório de pesquisa da Universidade de Brasília (UnB).',
+  },
+  {
+    nome: 'GeoRede',
+    tipo: 'Software de saneamento',
+    texto: 'Sistema para redes de saneamento, não para rede elétrica.',
+  },
+  {
+    nome: 'GeoReDUS',
+    tipo: 'Dados urbanos',
+    texto: 'Plataforma de dados urbanos.',
+  },
+  {
+    nome: 'GEOBRA',
+    tipo: 'ERP',
+    texto: 'Outro sistema de gestão que também tem GEO no nome.',
+  },
+];
+---
+
+<Base
+  title="Sobre a georedes e o GEO | gestão de obras de rede elétrica"
+  description={descricaoCurta}
+  classeBody="pg-sobre"
+  jsonLd={sobreSchema}
+>
+  <section class="pg-cab">
+    <div class="wrap">
+      <Migalha itens={[{ rotulo: 'Sobre' }]} />
+      <div class="pg-cab-g">
+        <div>
+          <h1>Sobre a georedes e o GEO</h1>
+        </div>
+        <div>
+          <p class="lede">
+            O GEO é o sistema de gestão de obras de rede elétrica da georedes. É feito para empreiteiras e prestadoras que constroem e mantêm rede de distribuição, do projeto em PDF à medição, no escritório e no app de campo.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sobre-palco" aria-labelledby="h-ficha">
+    <div class="wrap">
+      <h2 class="sr" id="h-ficha">Ficha da empresa e do produto</h2>
+      <div class="sobre-ficha">
+        <div class="sobre-card">
+        <p class="sobre-rot">O GEO em uma ficha</p>
+        <dl class="sobre-lista">
+          <div>
+            <dt>Produto</dt>
+            <dd>GEO, de Gestão de Equipes e Operações</dd>
+          </div>
+          <div>
+            <dt>O que faz</dt>
+            <dd>
+              Planejamento, programação, acompanhamento de campo, medição, almoxarifado, frota, segurança do trabalho e financeiro, com a <a class="sub" href="/bussola/">Bússola</a>, a assistente de IA do GEO.
+            </dd>
+          </div>
+          <div>
+            <dt>Para quem</dt>
+            <dd>Empreiteiras e prestadoras de serviço de rede elétrica. <a class="sub" href="/para-quem-e/">Quem usa o quê</a></dd>
+          </div>
+          <div>
+            <dt>Como é oferecido</dt>
+            <dd>
+              Como serviço (SaaS), com instalação e banco de dados próprios para cada empresa. <a class="sub" href="/seguranca-e-dados/">Segurança e dados</a>
+            </dd>
+          </div>
+        </dl>
+        </div>
+        <div class="sobre-card sobre-legal">
+        <p class="sobre-rot">Dados da empresa</p>
+        <dl class="sobre-lista">
+          {dadosLegais.map((d) => (
+            <div>
+              <dt>{d.rotulo}</dt>
+              <dd>{d.valor || <span class="ph">material da equipe: {d.falta}</span>}</dd>
+            </div>
+          ))}
+          <div>
+            <dt>Contato</dt>
+            <dd>
+              <a class="sub" href="/contato/">Formulário de contato</a>
+              {contatoDireto && <span>{contatoDireto}</span>}
+              {!contatoDireto && MOSTRAR_PENDENTES && <span class="ph">material da equipe: e-mail e telefone</span>}
+            </dd>
+          </div>
+          <div>
+            <dt>Encarregado de dados</dt>
+            <dd>
+              {(EMPRESA.encarregado || EMPRESA.emailEncarregado) && <span>{[EMPRESA.encarregado, EMPRESA.emailEncarregado].filter(Boolean).join(' · ')}</span>}
+              {!(EMPRESA.encarregado || EMPRESA.emailEncarregado) && MOSTRAR_PENDENTES && <span class="ph">material da equipe: nome e e-mail</span>}
+              <a class="sub" href="/privacidade/">Política de privacidade</a>
+            </dd>
+          </div>
+        </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-confundir">
+    <div class="wrap g-5-7">
+      <div>
+        <h2 class="h2" id="h-confundir">Não confundir com o Laboratório GeoRedes da UnB</h2>
+        <p class="lede">
+          O nome lembra outros projetos. O GEO da georedes não é nenhum deles: é um produto comercial para a obra de rede elétrica.
+        </p>
+        <p class="sobre-teste">
+          <b>Como ter certeza:</b> o endereço é georedes.com.br e o assunto é programar equipes, registrar a obra em campo e medir com foto.
+        </p>
+      </div>
+      <ul class="quem-lista sobre-parecidos">
+        {parecidos.map((p) => (
+          <li>
+            <b>{p.nome}</b>
+            <em>{p.tipo}</em>
+            <span>{p.texto}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  {mostrarPessoas && (
+  <section class="sec sec-justa" aria-labelledby="h-quem">
+    <div class="wrap">
+      <div class="sobre-quem-cab">
+        <h2 class="h2" id="h-quem">Quem faz o GEO</h2>
+        <p class="lede">
+          Quem responde pelo produto e pela implantação. {EMPRESA.trajetoria || <span class="ph">material da equipe: uma frase sobre a trajetória no setor elétrico</span>}
+        </p>
+      </div>
+      <ul class="sobre-pessoas">
+        {PESSOAS.length > 0
+          ? PESSOAS.map((p) => (
+              <li>
+                {p.foto ? <img src={p.foto} alt="" width="72" height="72" loading="lazy" /> : <span class="ph-foto" aria-hidden="true"></span>}
+                <b>{p.nome}, {p.cargo}</b>
+                <span>{p.trajetoria}</span>
+                {p.linkedin && <a class="sub" href={p.linkedin} rel="me noopener">LinkedIn</a>}
+              </li>
+            ))
+          : [1, 2, 3].map(() => (
+              <li>
+                <span class="ph-foto" aria-hidden="true"></span>
+                <b><span class="ph">material da equipe: nome e cargo</span></b>
+                <span><span class="ph">material da equipe: trajetória em duas linhas</span></span>
+                <span><span class="ph">material da equipe: link do LinkedIn</span></span>
+              </li>
+            ))}
+      </ul>
+    </div>
+  </section>
+  )}
+
+  <CTA titulo="Quer conhecer o GEO por dentro?" />
+</Base>

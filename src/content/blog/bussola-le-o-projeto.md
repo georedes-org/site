@@ -4,7 +4,7 @@ seoTitle: "A Bússola lê os pontos numerados do projeto | Blog do GEO"
 description: "No planejamento, a Bússola lê os pontos numerados do PDF. Você revisa pontos e vãos, informa as metragens e só grava após confirmação."
 resumo: "No planejamento, a Bússola lê os pontos numerados do PDF. Você revisa, aceita ou descarta cada ponto e vão, informa as metragens, e só depois da sua confirmação ela grava."
 date: "2026-11-21"
-categoria: "Produto"
+categoria: "Bússola"
 leitura: 4
 autor: "Time de produto do GEO"
 tela: "bussola-chat"

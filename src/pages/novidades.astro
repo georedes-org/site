@@ -3,12 +3,13 @@ import Base from '../layouts/Base.astro';
 import Migalha from '../components/Migalha.astro';
 import Tela from '../components/Tela.astro';
 import CTA from '../components/CTA.astro';
-import { EM_DESENVOLVIMENTO, NOVIDADES } from '../data/novidades';
+import { NOVIDADES } from '../data/novidades';
+import { formatarDataBr } from '../data/navegacao';
 ---
 
 <Base
-  title="Novidades | GEO"
-  description="O que mudou no GEO: recursos novos, melhorias e o que está em desenvolvimento."
+  title="Novidades do sistema e do app de campo | GEO"
+  description="O que mudou no GEO, no sistema web e no app de campo, do mais recente para o mais antigo: recursos novos e melhorias."
   classeBody="pg-novidades"
 >
   <section class="pg-cab">
@@ -31,8 +32,8 @@ import { EM_DESENVOLVIMENTO, NOVIDADES } from '../data/novidades';
     <div class="wrap nov-g">
       <ol class="nov-lista">
         {NOVIDADES.map((item) => (
-          <li class="nov">
-            <time datetime={item.dataIso}>{item.dataTexto}</time>
+          <li class={item.dataIso ? 'nov' : 'nov nov-s'}>
+            {item.dataIso && <time datetime={item.dataIso}>{formatarDataBr(item.dataIso)}</time>}
             <div>
               <span class={`tag ${item.tagTipo}`}>{item.tagTexto}</span>
               <h2>{item.titulo}</h2>
@@ -50,18 +51,22 @@ import { EM_DESENVOLVIMENTO, NOVIDADES } from '../data/novidades';
 
       <aside class="nov-lado">
         <div class="dev">
-          <h2>Em desenvolvimento</h2>
-          <p>Ainda não estão no sistema. Entram nesta página quando forem lançados.</p>
+          <h2>Onde mais acompanhar</h2>
           <ul>
-            {EM_DESENVOLVIMENTO.map((item) => (
-              <li>
-                <b>{item.titulo}</b>
-                {item.descricao && <span>{item.descricao}</span>}
-              </li>
-            ))}
+            <li>
+              <b>Mural de comunicados</b>
+              <span>Dentro do GEO: as novidades e os avisos de manutenção chegam por lá.</span>
+            </li>
+            <li>
+              <b><a class="sub" href="/blog/">Blog</a></b>
+              <span>Os recursos maiores ganham um artigo com o passo a passo.</span>
+            </li>
+            <li>
+              <b><a class="sub" href="/ajuda/">Central de ajuda</a></b>
+              <span>Cada tela explicada, no escritório e no app de campo.</span>
+            </li>
           </ul>
         </div>
-        <p class="nov-nota">As datas desta página são de exemplo.</p>
       </aside>
     </div>
   </section>

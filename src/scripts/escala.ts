@@ -5,18 +5,44 @@
 const largurasVistas = new WeakMap<HTMLElement, number>();
 const cvIgnorado = new WeakSet<Element>();
 
-function ajustarCaixa(caixa: HTMLElement): void {
-  const cv = caixa.closest('[data-cv]');
-  if (cv && cvIgnorado.has(cv)) return;
-  const esc = caixa.querySelector<HTMLElement>('.escala');
-  if (!esc) return;
-  const W = Number(esc.dataset.w || 1160);
-  const H = Number(esc.dataset.h || 660);
-  const cs = getComputedStyle(caixa);
-  const cw =
-    caixa.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0);
-  if (cw <= 0) return;
+// Cada ajuste tem duas fases: medir (so leituras) e aplicar (so escritas). Ajustar varias caixas de uma vez le todas
+// primeiro e escreve depois; antes, cada caixa escrevia e a seguinte lia, e o navegador refazia o layout a cada uma
+// (reflow forcado de ~250 ms na home, achado 129).
+interface Ajuste {
+  caixa: HTMLElement;
+  esc: HTMLElement;
+  /** largura util da caixa; ausente quando a tela e a versao de celular (sem escala) */
+  cw?: number;
+  W?: number;
+  H?: number;
+}
 
+function medirCaixa(caixa: HTMLElement, cwConhecida?: number): Ajuste | null {
+  const cv = caixa.closest('[data-cv]');
+  if (cv && cvIgnorado.has(cv)) return null;
+  const esc = caixa.querySelector<HTMLElement>('.escala');
+  if (!esc) return null;
+  // Em celular a tela e a versao de celular (tamanho de verdade): nada de escala. Vale tambem antes de ela chegar.
+  if (esc.dataset.modo === 'celular' || (esc.dataset.srcM && matchMedia('(max-width: 640px)').matches)) {
+    return { caixa, esc };
+  }
+  let cw = cwConhecida;
+  if (cw === undefined) {
+    const cs = getComputedStyle(caixa);
+    cw = caixa.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0);
+  }
+  if (cw <= 0) return null;
+  return { caixa, esc, cw, W: Number(esc.dataset.w || 1160), H: Number(esc.dataset.h || 660) };
+}
+
+function aplicarAjuste({ caixa, esc, cw, W, H }: Ajuste): void {
+  if (cw === undefined || W === undefined || H === undefined) {
+    esc.style.width = '';
+    esc.style.transform = '';
+    esc.style.marginLeft = '';
+    caixa.style.height = '';
+    return;
+  }
   largurasVistas.set(caixa, cw);
   esc.style.width = `${W}px`;
   const k = Math.min(1, cw / W);
@@ -25,8 +51,17 @@ function ajustarCaixa(caixa: HTMLElement): void {
   caixa.style.height = `${H * k}px`;
 }
 
+function ajustarCaixas(caixas: ArrayLike<HTMLElement>, cwConhecida?: (c: HTMLElement) => number | undefined): void {
+  const ajustes: Ajuste[] = [];
+  for (const c of Array.from(caixas)) {
+    const a = medirCaixa(c, cwConhecida?.(c));
+    if (a) ajustes.push(a);
+  }
+  ajustes.forEach(aplicarAjuste);
+}
+
 export function ajustarEscalas(): void {
-  document.querySelectorAll<HTMLElement>('.escala-caixa').forEach(ajustarCaixa);
+  ajustarCaixas(document.querySelectorAll<HTMLElement>('.escala-caixa'));
 }
 
 let iniciado = false;
@@ -53,7 +88,7 @@ export function iniciarEscalas(): void {
                 const sec = entrada.target;
                 requestAnimationFrame(() => {
                   cvIgnorado.delete(sec);
-                  sec.querySelectorAll<HTMLElement>('.escala-caixa').forEach(ajustarCaixa);
+                  ajustarCaixas(sec.querySelectorAll<HTMLElement>('.escala-caixa'));
                 });
               }
             })
@@ -67,7 +102,7 @@ export function iniciarEscalas(): void {
             cvIgnorado.add(sec);
           } else {
             cvIgnorado.delete(sec);
-            sec.querySelectorAll<HTMLElement>('.escala-caixa').forEach(ajustarCaixa);
+            ajustarCaixas(sec.querySelectorAll<HTMLElement>('.escala-caixa'));
           }
         });
       });
@@ -75,20 +110,17 @@ export function iniciarEscalas(): void {
 
     window.addEventListener('resize', ajustarEscalas);
     if (typeof ResizeObserver !== 'undefined') {
+      // O ResizeObserver ja entrega a largura util (contentRect): nao precisa ler o estilo de cada caixa
       const ro = new ResizeObserver((entries) => {
+        const mudadas = new Map<HTMLElement, number>();
         for (const entry of entries) {
           const caixa = entry.target as HTMLElement;
           const cv = caixa.closest('[data-cv]');
           if (cv && cvIgnorado.has(cv)) continue;
-          const cs = getComputedStyle(caixa);
-          const cw =
-            caixa.clientWidth -
-            (parseFloat(cs.paddingLeft) || 0) -
-            (parseFloat(cs.paddingRight) || 0);
-          if (cw > 0 && largurasVistas.get(caixa) !== cw) {
-            ajustarCaixa(caixa);
-          }
+          const cw = Math.round(entry.contentRect.width); // igual ao clientWidth, que arredonda (sem padding lateral nas caixas)
+          if (cw > 0 && largurasVistas.get(caixa) !== cw) mudadas.set(caixa, cw);
         }
+        if (mudadas.size) ajustarCaixas(Array.from(mudadas.keys()), (c) => mudadas.get(c));
       });
       document.querySelectorAll<HTMLElement>('.escala-caixa').forEach((c) => ro.observe(c));
     }

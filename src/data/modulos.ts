@@ -35,6 +35,7 @@ export interface ModuloPergunta {
 export interface Modulo {
   slug: string;
   nome: string;
+  seoTitle?: string;
   grupo: string;
   tela: string;
   icone: string;
@@ -43,6 +44,7 @@ export interface Modulo {
   descricao: string;
   resumo: string;
   legenda_tela?: string;
+  tela_extra?: { nome: string; titulo: string; texto: string; legenda: string };
   blocos: ModuloBloco[];
   fluxo: ModuloFluxo | null;
   quem: ModuloQuem[];
@@ -68,7 +70,6 @@ export const SLUGS_MODULOS_DINAMICOS = new Set<string>([
   'chamados',
   'comunicacao',
   'automacoes',
-  'bussola',
   'painel',
   'acompanhamento',
   'administracao',

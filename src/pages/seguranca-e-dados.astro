@@ -1,30 +1,9 @@
 ---
+import { STATUS_ATIVO } from '../data/status';
 import Base from '../layouts/Base.astro';
 import Migalha from '../components/Migalha.astro';
 import CTA from '../components/CTA.astro';
-
-const FAQS = [
-  {
-    pergunta: 'Outra empresa pode ver os nossos dados?',
-    resposta:
-      'Não. Cada empresa tem a sua própria instalação do GEO, com os dados separados. Não é um ambiente compartilhado entre empresas.',
-  },
-  {
-    pergunta: 'A Bússola pode alterar dados sozinha?',
-    resposta:
-      'Não. Ela só grava algo depois que a pessoa confirma num cartão de confirmação, e só vê o que o perfil da pessoa permite.',
-  },
-  {
-    pergunta: 'Quem decide o que cada pessoa vê?',
-    resposta:
-      'O administrador do GEO na sua empresa, nos perfis de acesso, com permissões por módulo e ação. Usuários de campo usam o app; usuários administrativos usam o sistema web.',
-  },
-  {
-    pergunta: 'O que acontece se o tablet for perdido?',
-    resposta:
-      'O acesso é por usuário. O administrador pode desativar o usuário no GEO. O que já tinha sido sincronizado está no servidor da empresa.',
-  },
-];
+import { FAQS_SEGURANCA as FAQS } from '../data/paginas';
 
 const faqSchema = {
   '@context': 'https://schema.org',
@@ -41,8 +20,8 @@ const faqSchema = {
 ---
 
 <Base
-  title="Segurança e dados | GEO"
-  description="Instalação dedicada por empresa, acesso por perfil, Bússola que só grava depois da confirmação, sincronismo sem perda e histórico de quem fez o quê."
+  title="Segurança e dados: instalação dedicada por empresa | GEO"
+  description="Instalação dedicada por empresa, acesso por perfil, Bússola que só grava depois da confirmação, sincronismo com reenvio e histórico de quem fez o quê."
   classeBody="pg-seguranca"
   jsonLd={faqSchema}
 >
@@ -105,19 +84,19 @@ const faqSchema = {
           <a class="sub" href="/administracao/">Administração de usuários e perfis</a>
         </p>
       </div>
-      <div
-        class="matriz"
-        role="img"
-        aria-label="Exemplo de perfil de acesso: o perfil Programação lê e escreve na programação, lê obras e medição, não vê o financeiro."
-      >
+      <div class="matriz">
         <div class="mz-cab">
           <b>Perfil: Programação</b>
           <span>12 pessoas</span>
         </div>
+        <div class="mz-rola tabela-rola">
         <table>
+          <caption class="sr">
+            Exemplo de perfil de acesso: o perfil Programação lê, escreve e executa na programação, lê e escreve no almoxarifado, só lê obras, boletim e medição, e não vê o financeiro.
+          </caption>
           <thead>
             <tr>
-              <th>Módulo</th>
+              <th scope="col">Módulo</th>
               <th>Ler</th>
               <th>Escrever</th>
               <th>Executar</th>
@@ -133,6 +112,7 @@ const faqSchema = {
             <tr><td>Financeiro</td><td class="n">não</td><td class="n">não</td><td class="n">não</td><td class="n">não</td></tr>
           </tbody>
         </table>
+        </div>
         <div class="mz-pe">Exemplo de configuração. Cada empresa monta os seus perfis.</div>
       </div>
     </div>
@@ -166,7 +146,7 @@ const faqSchema = {
   <section class="sec sec-justa" aria-labelledby="h-sinc">
     <div class="wrap g-6-6">
       <div>
-        <h2 class="h2" id="h-sinc">Sem sinal, sem perda.</h2>
+        <h2 class="h2" id="h-sinc">Sem sinal, o registro espera.</h2>
         <p class="lede">
           O app guarda no aparelho o que precisa para o dia e o que a equipe lança. Quando a conexão volta, envia uma vez só, na ordem, com a hora em que foi feito. A sessão não cai por falta de rede: só termina quando a pessoa sai.
         </p>
@@ -174,7 +154,7 @@ const faqSchema = {
       <div>
         <h2 class="h2 h2-p">E quando o servidor recusa algo?</h2>
         <p class="lede">
-          Por exemplo, a programação foi cancelada enquanto a equipe estava sem sinal. O app mostra o motivo e o caso vai para o backoffice resolver na tela de sincronismo, com o que aconteceu, o que fazer e o reenvio. Nenhum dado se perde.
+          Por exemplo, a programação foi cancelada enquanto a equipe estava sem sinal. O app mostra o motivo e o caso vai para o backoffice resolver na tela de sincronismo, com o que aconteceu, o que fazer e o reenvio. O registro fica guardado até alguém resolver o caso.
         </p>
         <p class="lede">
           <a class="sub" href="/ajuda/registro-recusado-no-sincronismo/">Como tratar um registro recusado</a>
@@ -193,16 +173,19 @@ const faqSchema = {
           </p>
         </div>
         <div>
-          <b>Registro feito em campo, em campo</b>
+          <b>O registro de campo se faz em campo</b>
           <p>
             Supervisores não abrem turno nem preenchem APR pela web. A foto sai com carimbo de obra, ponto, data e GPS.
           </p>
         </div>
         <div>
-          <b>Status do sistema</b>
+          <b>{STATUS_ATIVO ? 'Status do sistema' : 'Quando algo falha'}</b>
           <p>
-            Alimentado por um monitor independente e visível até na tela de entrada.{' '}
-            <a class="sub" href="/status/">Ver o status</a>
+            {STATUS_ATIVO ? (
+              <>Lido de um monitor independente. <a class="sub" href="/status/">Ver o status</a></>
+            ) : (
+              <>Se algo não funcionar, abra um chamado no tópico Suporte. As manutenções programadas saem antes no mural de comunicados, dentro do GEO.</>
+            )}
           </p>
         </div>
         <div>

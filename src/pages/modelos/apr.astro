@@ -1,0 +1,225 @@
+---
+import ModeloPagina from '../../components/ModeloPagina.astro';
+
+const ETAPAS = Array.from({ length: 6 });
+const PARTICIPANTES = Array.from({ length: 6 });
+
+const paraQueServe = [
+  'A APR, Análise Preliminar de Risco, é a análise que a equipe faz antes de executar o serviço: qual é a atividade, que riscos ela traz, quais medidas de controle se aplicam e quem participa, com a assinatura de todos.',
+  'Feita antes, ela é a primeira barreira de segurança do dia. Feita depois, ou não feita, vira só um papel. Por isso o modelo tem espaço para as condições do dia, para a decisão de executar ou não e para a assinatura de cada participante.',
+];
+
+const passos = [
+  {
+    t: 'Cabeçalho e condições do dia',
+    d: 'Anote empresa, obra, ponto, data, equipe e a atividade. Marque as condições do dia que valem, como linha viva, desligamento, via com trânsito ou chuva.',
+  },
+  {
+    t: 'Etapas da tarefa',
+    d: 'Divida o serviço nas etapas, na ordem em que serão feitas. Uma etapa por linha, curta e com verbo: sinalizar a área, posicionar o poste.',
+  },
+  {
+    t: 'Riscos e medidas de controle',
+    d: 'Para cada etapa, escreva os riscos que ela traz e a medida de controle que elimina ou reduz cada um.',
+  },
+  {
+    t: 'EPI e EPC',
+    d: 'Indique, em cada etapa, o equipamento de proteção individual e o coletivo que a medida exige.',
+  },
+  {
+    t: 'Decisão e assinaturas',
+    d: 'Leia a análise com a equipe, tire as dúvidas e registre se há condição de executar. Todos os participantes assinam antes de começar. Se alguém discorda ou a condição mudou, a análise é refeita.',
+  },
+];
+
+const faqs = [
+  {
+    p: 'A APR é obrigatória?',
+    r: 'Depende do contrato e das normas de segurança que valem para o serviço, como a NR-10 nas instalações elétricas. É comum que concessionárias e contratantes peçam a APR antes do serviço. Confirme com o seu técnico de segurança e com o contrato.',
+  },
+  {
+    p: 'Quem assina a APR?',
+    r: 'Todos os integrantes da equipe que vão executar a tarefa e o responsável pela análise, em geral o encarregado, conforme o procedimento da empresa.',
+  },
+  {
+    p: 'Quando a APR precisa ser refeita?',
+    r: 'Quando a atividade ou as condições do local mudam, como a chegada de chuva, a troca da tarefa ou a entrada de outra equipe. O procedimento da empresa e o da concessionária definem o detalhe.',
+  },
+  {
+    p: 'A APR pode ser digital?',
+    r: 'Pode, quando o contrato e a concessionária aceitam. No GEO, a APR é feita no app e assinada na tela.',
+  },
+];
+
+const geo = {
+  titulo: 'No GEO, a APR vem antes de qualquer apontamento.',
+  texto:
+    'A equipe faz a APR no app, antes de executar. Sem APR concluída no dia, o app não deixa apontar serviço.',
+  itens: [
+    {
+      t: 'Riscos e medidas já vêm marcados',
+      d: 'A APR abre com os riscos e as medidas das condições do dia marcados para a equipe conferir, e todos assinam na tela.',
+    },
+    {
+      t: 'Sem APR, sem apontamento',
+      d: 'Uma APR concluída libera os serviços do dia. Sem ela, nada é apontado, e a regra se repete a cada dia de trabalho.',
+    },
+    {
+      t: 'Funciona sem sinal, e o escritório acompanha',
+      d: 'A APR se conclui sem conexão e sobe quando o sinal volta. O Boletim das Equipes mostra as APRs pendentes e as equipes programadas que não abriram turno.',
+    },
+  ],
+  links: [
+    { texto: 'Segurança do trabalho', href: '/seguranca-do-trabalho/' },
+    { texto: 'A APR em passos no tablet', href: '/blog/apr-no-tablet/' },
+    { texto: 'App de campo', href: '/app-de-campo/' },
+  ],
+};
+---
+
+<ModeloPagina
+  slug="apr"
+  titulo="Modelo de APR (Análise Preliminar de Risco), A4 e CSV | GEO"
+  descricao="Modelo gratuito de APR para obra de rede elétrica: etapas, riscos, medidas, EPI/EPC e assinaturas, em A4 e CSV. O padrão da concessionária manda."
+  h1="Modelo de APR para obra de rede elétrica."
+  lede="Uma folha A4 e uma planilha em CSV para a Análise Preliminar de Risco: as etapas da tarefa, os riscos, as medidas de controle, o EPI e o EPC, e as assinaturas da equipe."
+  nomeCurto="APR"
+  nomeDoc="Modelo de APR, Análise Preliminar de Risco"
+  orientacao="retrato"
+  csv={{ arquivo: 'apr.csv', colunas: 'Nº, Etapa da tarefa, Riscos, Medidas de controle e EPI/EPC' }}
+  aviso={{
+    titulo: 'O padrão da concessionária manda.',
+    texto:
+      'Se o contrato ou a concessionária exige um formulário próprio de APR, use o dele. Este modelo serve de base quando nada é exigido, e não substitui a análise do técnico de segurança nem o procedimento de trabalho da sua empresa.',
+  }}
+  paraQueServe={paraQueServe}
+  passos={passos}
+  faqs={faqs}
+  geo={geo}
+  cta={{
+    titulo: 'Veja a APR no tablet da equipe.',
+    descricao: 'Na demonstração, seguimos o turno de uma equipe: abertura, APR assinada na tela e o primeiro apontamento.',
+  }}
+>
+  <Fragment slot="folha">
+    <div class="fo-cab">
+      <h2 class="fo-t">Análise Preliminar de Risco (APR)</h2>
+      <span class="fo-m">Modelo gratuito da georedes · georedes.com.br/modelos/apr/</span>
+    </div>
+    <div class="fo-campos c3">
+      <div class="fo-c l2"><span>Empresa</span></div>
+      <div class="fo-c"><span>Data</span></div>
+      <div class="fo-c l2"><span>Obra e local (número da obra e ponto)</span></div>
+      <div class="fo-c"><span>Equipe</span></div>
+      <div class="fo-c l2"><span>Atividade ou tarefa</span></div>
+      <div class="fo-c"><span>Nº da ordem ou da permissão de trabalho</span></div>
+    </div>
+    <p class="fo-sec">Condições do dia</p>
+    <ul class="fo-op">
+      <li><i class="cx"></i>Linha viva</li>
+      <li><i class="cx"></i>Com desligamento</li>
+      <li><i class="cx"></i>Trabalho em altura</li>
+      <li><i class="cx"></i>Via com trânsito</li>
+      <li><i class="cx"></i>Chuva ou vento forte</li>
+      <li><i class="cx"></i>Outra: ______________</li>
+    </ul>
+    <p class="fo-sec">Análise</p>
+    <table class="fo-tab alta">
+      <colgroup>
+        <col style="width: 8mm" />
+        <col style="width: 34mm" />
+        <col style="width: 44mm" />
+        <col />
+        <col style="width: 38mm" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th scope="col" class="n">Nº</th>
+          <th scope="col">Etapa da tarefa</th>
+          <th scope="col">Riscos</th>
+          <th scope="col">Medidas de controle</th>
+          <th scope="col">EPI / EPC</th>
+        </tr>
+      </thead>
+      <tbody>
+        {ETAPAS.map((_, i) => (
+          <tr><td class="n">{i + 1}</td><td></td><td></td><td></td><td></td></tr>
+        ))}
+      </tbody>
+    </table>
+    <ul class="fo-op fo-tipo">
+      <li><b>Há condição de executar?</b></li>
+      <li><i class="cx"></i>Sim</li>
+      <li><i class="cx"></i>Não. Motivo: ______________________________________</li>
+    </ul>
+    <p class="fo-sec">Participantes</p>
+    <table class="fo-tab">
+      <colgroup>
+        <col />
+        <col style="width: 48mm" />
+        <col style="width: 62mm" />
+      </colgroup>
+      <thead>
+        <tr><th scope="col">Nome</th><th scope="col">Função</th><th scope="col">Assinatura</th></tr>
+      </thead>
+      <tbody>
+        {PARTICIPANTES.map(() => (
+          <tr><td></td><td></td><td></td></tr>
+        ))}
+      </tbody>
+    </table>
+    <div class="fo-assin a2 curta">
+      <div class="fo-a"><span>Responsável pela análise (nome e assinatura)</span></div>
+      <div class="fo-a"><span>Técnico de segurança, se houver (nome e assinatura)</span></div>
+    </div>
+    <p class="fo-aviso">
+      O padrão da concessionária manda. Se o contrato ou a concessionária exige um formulário próprio de APR, use o dele. Este modelo é uma base e não substitui a análise do técnico de segurança nem o procedimento de trabalho da empresa.
+    </p>
+  </Fragment>
+
+  <Fragment slot="exemplo">
+    <dl class="md-ex-ctx">
+      <div><dt>Obra e local</dt><dd>7000001, ponto 16</dd></div>
+      <div><dt>Equipe</dt><dd>FIC-02</dd></div>
+      <div><dt>Atividade</dt><dd>Instalar poste DT 11 m</dd></div>
+      <div><dt>Condições do dia</dt><dd>Via com trânsito</dd></div>
+    </dl>
+    <div class="md-exemplo">
+      <table>
+        <caption>Exemplo com dados fictícios, ilustrativo e incompleto. Cada APR nasce da análise da tarefa real.</caption>
+        <thead>
+          <tr>
+            <th scope="col">Nº</th>
+            <th scope="col">Etapa da tarefa</th>
+            <th scope="col">Riscos</th>
+            <th scope="col">Medidas de controle</th>
+            <th scope="col">EPI / EPC</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>Sinalizar e isolar a área</td>
+            <td>Atropelamento e presença de terceiros na área</td>
+            <td>Cones, fita de isolamento e sinaleiro quando houver trânsito</td>
+            <td>Colete refletivo, cones e fita</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Confirmar a condição da rede</td>
+            <td>Contato com parte energizada</td>
+            <td>Seguir o procedimento da concessionária para o serviço, com ou sem desligamento</td>
+            <td>EPI previstos no procedimento</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>Posicionar e fixar o poste</td>
+            <td>Queda de carga e esmagamento</td>
+            <td>Isolar o raio de operação do equipamento e usar operador habilitado</td>
+            <td>Capacete, luvas e calçado de segurança</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </Fragment>
+</ModeloPagina>

@@ -1,0 +1,25 @@
+/* Telas do produto para celular (<= 640 px): tamanho de verdade, sem reduzir. Proposta P1-01.
+   Fragmentos em src/mocks-celular/*.html, servidos em /telas/<nome>.m.html; layout do GEO no celular (direcao A, 390 px). */
+.mf { display: flex; flex-direction: column; width: 100%; max-width: 420px; margin: 0 auto; overflow: hidden; border: 1px solid var(--gf-borda); border-radius: 20px;
+  background: var(--gf-fundo-tela); color: var(--gf-texto-1); font-family: var(--gf-fonte-ui); font-size: 15px; line-height: 1.35; font-feature-settings: "cv11", "ss03";
+  box-shadow: 0 18px 40px -18px rgb(22 24 30 / 0.35), 0 2px 6px rgb(22 24 30 / 0.06); }
+.mf * { box-sizing: border-box; }
+.mf-ico { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.mf-topo { display: flex; align-items: center; gap: 12px; height: 52px; padding: 0 16px; border-bottom: 1px solid var(--gf-borda-sutil); }
+.mf-topo b { font-size: 16px; font-weight: 600; }
+.mf-topo .mf-ico:last-child { margin-left: auto; }
+.mf-abas { display: flex; gap: 20px; height: 44px; padding: 0 16px; border-bottom: 1px solid var(--gf-borda-sutil); }
+.mf-abas span { display: flex; align-items: center; border-bottom: 2px solid transparent; color: var(--gf-texto-2); font-size: 14px; }
+.mf-abas span[data-sel="true"] { border-color: var(--gf-texto-1); color: var(--gf-texto-1); font-weight: 600; }
+.mf-abas small { margin-left: 6px; color: var(--gf-texto-3); font-size: 13px; font-weight: 400; }
+.mf-num { font-family: var(--gf-fonte-mono); font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.mf-val { font-weight: 600; font-variant-numeric: tabular-nums; }
+.mf-sub { color: var(--gf-texto-2); font-size: 13px; }
+.mf-atraso { display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 8px; border-radius: 6px; background: var(--gf-st-atrasada-fundo); color: var(--gf-st-atrasada-texto); font-size: 13px; font-weight: 600; }
+.mf-atraso .mf-ico { width: 14px; height: 14px; }
+.mf-btn { display: flex; align-items: center; justify-content: center; height: 44px; padding: 0 16px; border: 1px solid var(--gf-borda-forte); border-radius: 10px; background: var(--gf-fundo-tela); font-size: 14px; font-weight: 600; }
+.mf-btn--prim { border-color: var(--gf-fundo-contraste); background: var(--gf-fundo-contraste); color: var(--gf-texto-inverso); }
+.mf-nota { display: flex; gap: 8px; align-items: flex-start; color: var(--gf-texto-2); font-size: 13px; }
+.mf-nota .mf-ico { width: 16px; height: 16px; margin-top: 1px; }
+.mf-rodape { padding: 12px 16px; border-top: 1px solid var(--gf-borda-sutil); color: var(--gf-texto-2); font-size: 13px; }
+.mf-rodape b { color: var(--gf-texto-1); font-weight: 600; font-variant-numeric: tabular-nums; }

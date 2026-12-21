@@ -1,0 +1,116 @@
+/* Página /software-gestao-de-obras-eletricas/. Usa as variáveis de tokens.css e as classes de base.css e paginas.css. */
+
+.pg-software .pg-cab h1 { max-width: 14ch; }
+
+/* A frase de definição: a que as pessoas e as IAs citam */
+.sw-def { margin: 0; padding-left: 22px; border-left: 3px solid var(--ambar); font: var(--peso-t) clamp(21px, 1.9vw, 26px)/1.35 var(--display); letter-spacing: -0.015em; color: var(--tinta); }
+.pg-cab .sw-def + .lede { margin-top: 18px; }
+
+/* Ficha: quatro fatos que respondem "o que é, para quem, onde, como" */
+.sw-ficha { margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 32px; }
+.sw-ficha > div { padding: 22px 0 8px; border-top: 1px solid var(--tinta); }
+.sw-ficha dt { font-size: 13px; font-weight: 600; letter-spacing: 0.02em; color: var(--tinta-3); }
+.sw-ficha dd { margin: 8px 0 0; font-size: 16px; line-height: 1.5; color: var(--tinta); }
+
+/* Para quem é */
+.sw-quando { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linha); }
+.sw-quando li { padding: 16px 0 16px 30px; position: relative; border-bottom: 1px solid var(--linha); font-size: 16.5px; line-height: 1.5; }
+.sw-quando li::before { content: ""; position: absolute; left: 4px; top: 24px; width: 9px; height: 9px; border-radius: 50%; background: var(--ambar); }
+.sw-nota { margin: 20px 0 0; max-width: 60ch; font-size: 15px; line-height: 1.55; color: var(--tinta-3); }
+
+/* O caminho da obra, com a obra de exemplo ao lado */
+.sw-caminho { list-style: none; margin: 0; padding: 0; counter-reset: sw; border-top: 1px solid var(--tinta); }
+.sw-caminho > li { display: grid; grid-template-columns: 56px minmax(0, 6fr) minmax(0, 5fr); gap: 0 32px; padding: 28px 0; border-bottom: 1px solid var(--linha); counter-increment: sw; }
+.sw-caminho > li::before { content: counter(sw); display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--tinta); color: #fff; font: 600 14px/1 var(--sans); }
+.sw-caminho h3 { margin: 0; font: var(--peso-t) 24px/1.2 var(--display); letter-spacing: -0.015em; }
+.sw-caminho h3 a { text-decoration: underline; text-decoration-color: rgba(16, 21, 18, 0.25); text-underline-offset: 4px; }
+.sw-caminho h3 a:hover { text-decoration-color: var(--ambar); }
+.sw-caminho p { margin: 10px 0 0; max-width: 52ch; color: var(--tinta-2); font-size: 16px; line-height: 1.55; }
+.sw-ex { align-self: start; padding: 14px 16px 15px; border-radius: calc(var(--r-card) - 4px); background: var(--nevoa); font-size: 14.5px; line-height: 1.5; color: var(--tinta); font-variant-numeric: tabular-nums; }
+.sw-ex small { display: block; margin-bottom: 4px; font-size: 12px; font-weight: 600; letter-spacing: 0.03em; color: var(--tinta-3); }
+.sw-caminho-nota { margin: 18px 0 0; font-size: 14px; color: var(--tinta-3); }
+
+/* Comparações */
+.sw-cmp { margin-top: 0; }
+
+/* Critérios da pergunta "qual o melhor programa" */
+.faq .sw-criterios { margin: -8px 0 20px; padding-left: 22px; max-width: 62ch; color: var(--tinta-2); }
+.faq .sw-criterios li + li { margin-top: 6px; }
+.faq details > p + p { margin-top: -6px; }
+
+/* Escritório e equipe */
+.sw-papeis { display: grid; grid-template-columns: 7fr 5fr; gap: 20px; align-items: start; }
+.sw-painel { padding: 32px; border-radius: var(--r-cont); background: var(--nevoa); }
+.sw-painel header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; padding-bottom: 18px; border-bottom: 1px solid var(--tinta); }
+.sw-painel h3 { margin: 0; font: var(--peso-t) 24px/1.2 var(--display); letter-spacing: -0.015em; }
+.sw-painel header span { font-size: 14px; color: var(--tinta-3); }
+.sw-painel dl { margin: 0; }
+.sw-painel dl > div { padding: 15px 0; border-bottom: 1px solid #DDE0DA; }
+.sw-painel dl > div:last-child { border-bottom: 0; padding-bottom: 0; }
+.sw-painel dt { font-weight: 600; font-size: 16px; }
+.sw-painel dd { margin: 4px 0 0; font-size: 15px; line-height: 1.5; color: var(--tinta-2); }
+.sw-regra-app { margin: 18px 0 0; padding-top: 18px; border-top: 1px solid var(--tinta); font-size: 15px; line-height: 1.55; color: var(--tinta-2); }
+.sw-regra-app b { color: var(--tinta); font-weight: 600; }
+
+/* Tabela das áreas */
+.sw-areas { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.45; }
+.sw-areas thead th { padding: 0 0 12px; text-align: left; font-size: 13px; font-weight: 600; color: var(--tinta-3); border-bottom: 1px solid var(--tinta); }
+.sw-areas tr.grupo th { padding: 36px 0 10px; text-align: left; font-size: 12.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--tinta-3); border-bottom: 1px solid var(--linha); }
+.sw-areas tbody th[scope="row"] { width: 30%; padding: 15px 20px 15px 0; text-align: left; font-weight: 600; vertical-align: top; border-bottom: 1px solid var(--linha); }
+.sw-areas tbody th[scope="row"] a { text-decoration: underline; text-decoration-color: rgba(16, 21, 18, 0.25); text-underline-offset: 3px; }
+.sw-areas tbody th[scope="row"] a:hover { text-decoration-color: var(--ambar); }
+.sw-areas td { padding: 15px 0; color: var(--tinta-2); vertical-align: top; border-bottom: 1px solid var(--linha); }
+
+/* A Bússola: segundo argumento */
+.sw-bus { display: grid; grid-template-columns: 6fr 6fr; gap: 56px; align-items: start; padding: 56px; border-radius: var(--r-cont); background: var(--nevoa); }
+.sw-bus .h2 { max-width: 16ch; }
+.sw-bus-lista { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--tinta); }
+.sw-bus-lista li { padding: 14px 0; border-bottom: 1px solid #DDE0DA; font-size: 15.5px; line-height: 1.5; color: var(--tinta-2); }
+.sw-bus-lista b { color: var(--tinta); font-weight: 600; }
+.sw-bus .mais-l { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 8px 24px; }
+
+/* A conversa de exemplo, desenhada como o cartão do produto */
+.sw-chat { position: sticky; top: 24px; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px rgba(16, 21, 18, 0.09), 0 30px 60px -30px rgba(16, 21, 18, 0.3); font: 14px/1.45 "Inter", system-ui, sans-serif; overflow: hidden; }
+.sw-chat-cab { display: flex; justify-content: space-between; gap: 12px; padding: 13px 18px; border-bottom: 1px solid #ECEDE9; }
+.sw-chat-cab b { font-size: 15px; }
+.sw-chat-cab span { color: #6E756F; font-size: 12.5px; }
+.sw-chat-corpo { display: grid; gap: 14px; padding: 18px; }
+.sw-pergunta { justify-self: end; max-width: 85%; padding: 10px 14px; border-radius: 14px 14px 4px 14px; background: var(--tinta); color: #fff; }
+.sw-resposta { display: grid; gap: 12px; }
+.sw-resposta p { margin: 0; }
+.sw-resposta table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.sw-resposta th { padding: 7px 8px; text-align: left; font-weight: 500; font-size: 12px; color: #6E756F; background: #F8F8F6; }
+.sw-resposta th:not(:first-child), .sw-resposta td:not(:first-child) { text-align: right; }
+.sw-resposta td { padding: 8px; border-top: 1px solid #ECEDE9; }
+.sw-resposta tr.antiga td { font-weight: 600; }
+.sw-resposta tr.antiga td:last-child { color: #9A2F22; }
+.sw-chat-pe { padding: 10px 18px; border-top: 1px solid #ECEDE9; background: #F8F8F6; color: #6E756F; font-size: 12.5px; }
+
+/* Implantação */
+.sw-imp-fatos { margin: 40px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; }
+.sw-imp-fatos li { padding: 18px 0 0; border-top: 1px solid var(--linha); font-size: 15.5px; line-height: 1.5; color: var(--tinta-2); }
+.sw-imp-fatos b { display: block; margin-bottom: 4px; color: var(--tinta); font-weight: 600; font-size: 16px; }
+
+@media (max-width: 960px) {
+  .pg-software .pg-cab h1 { max-width: none; }
+  .sw-ficha { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sw-caminho > li { grid-template-columns: 40px minmax(0, 1fr); gap: 0 16px; padding: 24px 0; }
+  .sw-ex { grid-column: 2; margin-top: 16px; }
+  .sw-papeis { grid-template-columns: minmax(0, 1fr); }
+  .sw-cmp { grid-template-columns: minmax(0, 1fr); }
+  .sw-painel { padding: 24px 20px; }
+  .sw-bus { grid-template-columns: minmax(0, 1fr); gap: 36px; padding: 28px 20px; }
+  .sw-chat { position: static; }
+  .sw-imp-fatos { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .sw-imp-fatos li { padding: 16px 0 12px; }
+  .sw-areas, .sw-areas tbody, .sw-areas tr, .sw-areas th, .sw-areas td { display: block; }
+  .sw-areas thead { display: none; }
+  .sw-areas tr.grupo th { padding: 28px 0 8px; }
+  .sw-areas tbody th[scope="row"] { width: auto; padding: 14px 0 2px; border: 0; }
+  .sw-areas td { padding: 0 0 14px; }
+}
+
+@media (max-width: 560px) {
+  .sw-ficha { grid-template-columns: minmax(0, 1fr); }
+  .sw-chat-cab { flex-direction: column; gap: 2px; }
+}

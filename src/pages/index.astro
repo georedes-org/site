@@ -1,25 +1,27 @@
 ---
+import { FORMULARIO, CONTATO_DIRETO, MOSTRAR_PENDENTES } from '../data/empresa';
+import { LOGOS, CASO_FRASE, DEPOIMENTO, NUMEROS, CASO_LINK } from '../data/prova';
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Estrutura from '../layouts/Estrutura.astro';
 import Logo from '../components/Logo.astro';
+import BussolaPapeis from '../components/BussolaPapeis.astro';
+import PausaAnimacoes from '../components/PausaAnimacoes.astro';
+import { PAPEIS } from '../data/bussola';
 import { POSTS_INICIO, formatarDataBr } from '../data/navegacao';
 import '../styles/inicio.css';
 import '../styles/prumo.css';
+import '../styles/campo.css';
 
 import imgBussolaChat from '../assets/telas/bussola-chat.jpg';
 import imgAppAutomacao from '../assets/telas/app-automacao.jpg';
 import imgAppBoletim from '../assets/telas/app-boletim.jpg';
 
+import ComparativoGpm from '../components/ComparativoGpm.astro';
+import Confianca from '../components/Confianca.astro';
 import mockPlanejamento from '../mocks/app-planejamento.html?raw';
 import mockProgramacao from '../mocks/app-programacao.html?raw';
-import mockAoVivo from '../mocks/ao-vivo.html?raw';
-import mockCampoCelulares from '../mocks/campo-celulares.html?raw';
-import mockFotos from '../mocks/app-fotos.html?raw';
-import mockMedicao from '../mocks/app-medicao.html?raw';
-import mockTabletHoje from '../mocks/tablet-hoje.html?raw';
-import mockBussolaChat from '../mocks/bussola-chat.html?raw';
-import mockTourAreas from '../mocks/tour-areas.html?raw';
+import { FAQS_HOME as FAQS } from '../data/paginas';
 
 // Evita duplicar blocos <style> identicos quando o mesmo mock entra mais de uma vez na inicial
 const estilosVistos = new Set<string>();
@@ -33,14 +35,6 @@ const dedupEstilos = (html: string): string =>
 
 const htmlPlanejamento = dedupEstilos(mockPlanejamento);
 const htmlProgramacaoDemo = dedupEstilos(mockProgramacao);
-const htmlAoVivo = dedupEstilos(mockAoVivo);
-const htmlProgramacaoComo = dedupEstilos(mockProgramacao);
-const htmlCampoCelulares = dedupEstilos(mockCampoCelulares);
-const htmlFotos = dedupEstilos(mockFotos);
-const htmlMedicao = dedupEstilos(mockMedicao);
-const htmlTabletHoje = dedupEstilos(mockTabletHoje);
-const htmlBussolaChat = dedupEstilos(mockBussolaChat);
-const htmlTourAreas = dedupEstilos(mockTourAreas);
 
 const imagensTelas: Record<string, ImageMetadata> = {
   'bussola-chat': imgBussolaChat,
@@ -48,68 +42,23 @@ const imagensTelas: Record<string, ImageMetadata> = {
   'app-boletim': imgAppBoletim,
 };
 
+// Miniaturas do blog: cada tela entra ampliada numa janela, a partir deste ponto (em % da imagem de 1740 x 990), para mostrar
+// a parte que conta o assunto do artigo em vez da tela inteira reduzida a 22% (texto ilegível).
+const FOCO_TELAS: Record<string, [number, number]> = {
+  'bussola-chat': [26.3, 16], // o cartão da Bússola, do cabeçalho ao resumo da folha
+  'app-automacao': [5.2, 18.2], // o fluxo: agenda, dados do GEO e a Bússola resumindo
+  'app-boletim': [5.2, 7.6], // título, indicadores do dia e as primeiras equipes
+};
+
 const COMPARACAO: Array<[string, string]> = [
   ['Planilhas, grupos de mensagem e papel', 'Um sistema, ligado à ficha da obra'],
   ['O retorno do campo chega dias depois', 'Boletim do dia, na hora'],
-  ['O aplicativo trava sem sinal', 'O dia inteiro funciona sem sinal'],
+  ['O aplicativo trava sem sinal', 'Turno, APR, apontamento e foto funcionam sem sinal'],
   ['Planejamento refeito à mão', 'Pontos e kits marcados no PDF'],
   ['O preço muda até a cobrança', 'Valor congelado ao programar'],
-  ['Glosa por falta de evidência', 'Foto com carimbo, revisada antes de medir'],
+  ['Boletim de medição glosado por falta de foto', 'Foto com carimbo, revisada antes de medir'],
   ['Material sem rastro', 'Saldo de material por obra'],
   ['APR feita depois, ou não feita', 'Sem APR, nada é apontado'],
-];
-
-interface FaqItem {
-  pergunta: string;
-  respostaTexto: string;
-  link?: { texto: string; href: string };
-  aberta?: boolean;
-}
-
-const FAQS: FaqItem[] = [
-  {
-    pergunta: 'O app funciona mesmo sem internet na obra?',
-    respostaTexto:
-      'Sim. Abrir turno, fazer a APR, apontar os pontos e tirar as fotos funcionam sem conexão. O que foi lançado sobe sozinho quando o sinal volta, uma vez só, na ordem e com a hora em que foi feito.',
-    aberta: true,
-  },
-  {
-    pergunta: 'Precisa instalar pela loja de aplicativos?',
-    respostaTexto:
-      'Não. O app é instalado pelo navegador, em Android e iPhone, e foi pensado para o tablet do encarregado.',
-  },
-  {
-    pergunta: 'Como fica o valor do serviço na medição?',
-    respostaTexto:
-      'Ao programar, o valor fica congelado. É ele que conta no realizado e na medição, mesmo se a data ou a equipe mudarem.',
-  },
-  {
-    pergunta: 'A Bússola pode alterar dados sozinha?',
-    respostaTexto:
-      'Não. Ela só vê o que a pessoa pode ver e só grava depois que a pessoa confirma.',
-  },
-  {
-    pergunta: 'Os nossos dados ficam junto com os de outras empresas?',
-    respostaTexto:
-      'Não. Cada empresa tem a sua própria instalação do GEO, com os dados separados.',
-    link: { texto: 'Segurança e dados', href: '/seguranca-e-dados/' },
-  },
-  {
-    pergunta: 'O GEO conversa com outros sistemas?',
-    respostaTexto:
-      'Os dados entram e saem por planilha, conferida linha a linha antes de gravar. As automações chamam outros sistemas por HTTP, e a pessoa pode autorizar assistentes de IA externos a consultar o GEO com as mesmas permissões dela.',
-  },
-  {
-    pergunta: 'Como é a implantação?',
-    respostaTexto:
-      'Diagnóstico da operação, configuração com os seus kits, contratos e perfis, treinamento do escritório e dos encarregados, e as primeiras obras acompanhadas pelo nosso time.',
-    link: { texto: 'Ver a implantação', href: '/implantacao/' },
-  },
-  {
-    pergunta: 'Quanto custa?',
-    respostaTexto:
-      'Depende do tamanho da operação: bases, equipes em campo e áreas que a empresa vai usar. A proposta é feita depois do diagnóstico.',
-  },
 ];
 
 const jsonLd: Array<Record<string, unknown>> = [
@@ -133,10 +82,10 @@ const jsonLd: Array<Record<string, unknown>> = [
     '@type': 'SoftwareApplication',
     name: 'GEO',
     applicationCategory: 'BusinessApplication',
-    operatingSystem: 'Web, Android',
+    operatingSystem: 'Web, Android, iOS',
     url: 'https://georedes.com.br/',
     description:
-      'O GEO organiza obras de rede elétrica das prestadoras, do projeto à medição: o escritório planeja e acompanha, e a equipe executa e registra no app, mesmo sem sinal.',
+      'GEO, da georedes, é o sistema de gestão de obras de rede elétrica para empreiteiras que constroem e mantêm rede de distribuição, do projeto à medição. O escritório planeja e acompanha; a equipe executa e registra no app, mesmo sem sinal.',
     publisher: {
       '@type': 'Organization',
       name: 'georedes',
@@ -161,8 +110,8 @@ const jsonLd: Array<Record<string, unknown>> = [
 <Estrutura
   inicio={true}
   preloadImagem="/assets/vale-heroi.webp"
-  title="GEO | Gestão de obras de rede elétrica"
-  description="O GEO organiza obras de rede elétrica, do projeto à medição: o escritório planeja e acompanha, e a equipe executa e registra no app, mesmo sem sinal."
+  title="GEO, da georedes | Gestão de obras de rede elétrica"
+  description="GEO, da georedes: gestão de obras de rede elétrica para empreiteiras de rede de distribuição. Do projeto à medição, com app de campo que roda sem sinal."
   jsonLd={jsonLd}
 >
   <section class="abertura" aria-labelledby="h1">
@@ -178,7 +127,10 @@ const jsonLd: Array<Record<string, unknown>> = [
     />
     <div class="wrap txt">
       <h1 id="h1">A obra de rede elétrica,<br /> do&nbsp;projeto à medição.</h1>
-      <p>O escritório planeja e acompanha. A equipe executa e registra no app, mesmo sem sinal.</p>
+      <p class="def">
+        <dfn>GEO</dfn>, da georedes, é o sistema de gestão de obras de rede elétrica para empreiteiras que constroem e mantêm rede de distribuição.
+        O escritório planeja e acompanha; a equipe executa e registra no app, mesmo sem sinal.
+      </p>
       <div class="acoes">
         <a class="pill esc" href="/contato/">Agendar demonstração</a>
         <a class="pill cla" href="/plataforma/">Conhecer a plataforma</a>
@@ -186,9 +138,11 @@ const jsonLd: Array<Record<string, unknown>> = [
     </div>
   </section>
 
+  <a class="pill esc barra-cta" href="/contato/" data-barra-cta>Agendar demonstração</a>
+
   <section class="produto" aria-label="A tela de planejamento">
-    <div class="escala-caixa">
-      <div class="escala">
+    <div class="escala-caixa" style="--w:1160;--h:660">
+      <div class="escala" data-w="1160" data-h="660">
         <div class="demo">
           <div class="tela-demo t-plan on">
             <Fragment set:html={htmlPlanejamento} />
@@ -230,22 +184,56 @@ const jsonLd: Array<Record<string, unknown>> = [
         </div>
       </div>
     </div>
-    <p class="nota">Planejamento da obra 7000001. Dados fictícios.</p>
-  </section>
-
-  <section class="sec vivo" id="vivo" aria-labelledby="h-vivo" data-cv>
-    <div class="wrap">
-      <div class="cab2">
-        <h2 id="h-vivo">Um dia na operação.</h2>
-        <p class="lede">
-          Do campo ao escritório, cada registro aparece para quem precisa, na hora em que acontece. Exemplo com dados fictícios.
-        </p>
-      </div>
-      <div style="margin-top:44px">
-        <Fragment set:html={htmlAoVivo} />
-      </div>
+    <script is:inline>
+      // Mesma conta de src/scripts/escala.ts, feita já na leitura da página: sem isto a demonstração aparece em tamanho
+      // natural (cortada pela caixa) até o módulo da página carregar. O módulo repete a conta e chega ao mesmo resultado.
+      (() => {
+        const c = document.currentScript.previousElementSibling;
+        const e = c && c.firstElementChild;
+        if (!e || !c.clientWidth) return;
+        const k = Math.min(1, c.clientWidth / 1160);
+        e.style.width = '1160px';
+        e.style.transform = 'scale(' + k + ')';
+        e.style.marginLeft = (c.clientWidth - 1160 * k) / 2 + 'px';
+        c.style.height = 660 * k + 'px';
+      })();
+    </script>
+    <div class="legenda-demo">
+      <p class="nota">Planejamento da obra 7000001. Dados fictícios.</p>
+      <PausaAnimacoes />
     </div>
   </section>
+
+  <Confianca />
+
+  <ComparativoGpm secaoId="gpm" />
+
+  {LOGOS.length > 0 && (
+  <section class="prova-faixa" aria-label="Empresas que usam o GEO">
+    <div class="wrap">
+      <ul class="logos">
+        {LOGOS.map((l) => <li><img src={l.src} alt={l.nome} width={l.largura} height={l.altura} loading="lazy" decoding="async" /></li>)}
+      </ul>
+    </div>
+  </section>
+  )}
+
+  {LOGOS.length === 0 && MOSTRAR_PENDENTES && (
+  <section class="prova-faixa" aria-label="Empresas que usam o GEO">
+    <div class="wrap">
+      <ul class="logos">
+        <li class="vaga">[logo]</li>
+        <li class="vaga">[logo]</li>
+        <li class="vaga">[logo]</li>
+        <li class="vaga">[logo]</li>
+        <li class="vaga">[logo]</li>
+      </ul>
+      <p class="vaga-nota">
+        <span class="vaga-txt">[material da equipe: logos das empresas que usam o GEO, com autorização por escrito. Sem logo autorizado, esta faixa sai]</span>
+      </p>
+    </div>
+  </section>
+  )}
 
   <section class="como" id="como" aria-labelledby="h-como" data-cv>
     <div class="wrap">
@@ -258,7 +246,7 @@ const jsonLd: Array<Record<string, unknown>> = [
           <span class="n">1</span><b>Programar a equipe</b><small>O valor de cada ponto fica congelado.</small><i class="prog"></i>
         </button>
         <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">
-          <span class="n">2</span><b>Executar no campo</b><small>APR, serviço e foto, mesmo sem sinal.</small><i class="prog"></i>
+          <span class="n">2</span><b>Executar no campo</b><small>Análise de risco (APR), serviço e foto, sem sinal.</small><i class="prog"></i>
         </button>
         <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">
           <span class="n">3</span><b>Revisar as fotos</b><small>Só a foto aprovada vai para a medição.</small><i class="prog"></i>
@@ -268,45 +256,38 @@ const jsonLd: Array<Record<string, unknown>> = [
         </button>
       </div>
       <div class="palco-como">
+        <button class="como-pausa" type="button" aria-pressed="false" hidden>Pausar</button>
         <div class="painel" role="tabpanel" id="p1" aria-labelledby="t1">
-          <div class="escala-caixa">
-            <div class="escala">
-              <Fragment set:html={htmlProgramacaoComo} />
-            </div>
+          <div class="escala-caixa" style="--w:1160;--h:660;--hm:620">
+            <div class="escala" data-src="/telas/app-programacao.html" data-src-m="/telas/app-programacao.m.html" aria-busy="true"></div>
           </div>
         </div>
         <div class="painel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
           <div class="campo-g">
             <div class="turno">
-              <h3>O turno da FIC-02, 20 de novembro</h3>
+              <h3>O turno da FIC-02, 24 de novembro</h3>
               <ol>
                 <li><time>06:52</time><span>Turno aberto no app pelo encarregado</span></li>
                 <li><time>06:58</time><span>APR concluída, apontamento liberado</span></li>
                 <li class="off"><time>09:12</time><span>Sinal cai na Rua das Acácias</span></li>
+                <li class="off"><time>10:30</time><span>Serviço apontado no ponto 14</span></li>
                 <li class="off"><time>10:42</time><span>Foto do ponto 14 com carimbo</span></li>
-                <li class="off"><time>11:30</time><span>Serviço apontado no ponto 14</span></li>
                 <li class="ok"><time>13:05</time><span>Sinal volta e os 3 registros sobem, com a hora em que foram feitos</span></li>
               </ol>
             </div>
-            <div class="escala-caixa fone-caixa">
-              <div class="escala" data-w="640" data-h="660">
-                <Fragment set:html={htmlCampoCelulares} />
-              </div>
+            <div class="escala-caixa fone-caixa" style="--w:640;--h:660;--hm:624">
+              <div class="escala" data-w="640" data-h="660" data-src="/telas/campo-celulares.html" data-src-m="/telas/campo-celulares-hoje.m.html" aria-busy="true"></div>
             </div>
           </div>
         </div>
         <div class="painel" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
-          <div class="escala-caixa">
-            <div class="escala">
-              <Fragment set:html={htmlFotos} />
-            </div>
+          <div class="escala-caixa" style="--w:1160;--h:660;--hm:720">
+            <div class="escala" data-src="/telas/app-fotos.html" data-src-m="/telas/app-fotos.m.html" aria-busy="true"></div>
           </div>
         </div>
         <div class="painel" role="tabpanel" id="p4" aria-labelledby="t4" hidden>
-          <div class="escala-caixa">
-            <div class="escala">
-              <Fragment set:html={htmlMedicao} />
-            </div>
+          <div class="escala-caixa" style="--w:1160;--h:660;--hm:640">
+            <div class="escala" data-src="/telas/app-medicao.html" data-src-m="/telas/app-medicao.m.html" aria-busy="true"></div>
           </div>
         </div>
       </div>
@@ -325,7 +306,7 @@ const jsonLd: Array<Record<string, unknown>> = [
         <div class="cmp-row cmp-cab" role="row">
           <div class="h" role="columnheader">Como costuma ser</div>
           <div class="h geo" role="columnheader">
-            <Logo somenteSimbolo maskId="geo-marca-mascara-cmp" />
+            <span class="ic"><Logo somenteSimbolo /></span>
             Com o GEO
           </div>
         </div>
@@ -336,50 +317,120 @@ const jsonLd: Array<Record<string, unknown>> = [
           </div>
         ))}
       </div>
-      <a class="vs-chamada" href="/geo-vs-gpm/">
-        <span class="rot">Comparativo</span>
-        <b>Avaliando o GPM? Veja o GEO x GPM, recurso por recurso.</b>
-        <span class="r">Programação e evidências por poste, a Bússola para quem programa e o app guiado sem sinal. Implantação sem custo.</span>
-        <span class="seta">Ver o comparativo <i aria-hidden="true">→</i></span>
-      </a>
     </div>
   </section>
+
+  {DEPOIMENTO && (
+  <section class="sec prova" id="prova" aria-labelledby="h-prova">
+    <div class="wrap">
+      <div class="cab2">
+        <h2 id="h-prova">O GEO na obra de quem usa.</h2>
+        {CASO_FRASE && <p class="lede">{CASO_FRASE}</p>}
+      </div>
+      <div class="prova-g">
+        <figure class="citacao">
+          <blockquote><p>{DEPOIMENTO.texto}</p></blockquote>
+          <figcaption>
+            {DEPOIMENTO.foto && <img src={DEPOIMENTO.foto} alt="" width="56" height="56" loading="lazy" />}
+            <span><b>{DEPOIMENTO.nome}</b><small>{DEPOIMENTO.cargo}, {DEPOIMENTO.empresa}</small></span>
+          </figcaption>
+        </figure>
+        {NUMEROS.length > 0 && (
+          <dl class="numeros">
+            {NUMEROS.map((n) => <div><dt>{n.rotulo}</dt><dd>{n.valor}</dd></div>)}
+          </dl>
+        )}
+      </div>
+      {CASO_LINK && <p class="prova-mais"><a href={CASO_LINK}>Ler o caso completo</a></p>}
+    </div>
+  </section>
+  )}
+
+  {!DEPOIMENTO && MOSTRAR_PENDENTES && (
+  <section class="sec prova" id="prova" aria-labelledby="h-prova">
+    <div class="wrap">
+      <div class="cab2">
+        <h2 id="h-prova">O GEO na obra de quem usa.</h2>
+        <p class="lede">
+          <span class="vaga-txt">[material da equipe: uma frase com o nome da empresa, a obra e o que mudou na medição]</span>
+        </p>
+      </div>
+      <div class="prova-g">
+        <figure class="citacao">
+          <blockquote>
+            <p class="vaga vaga-citacao">
+              [material da equipe: depoimento de gestor ou diretor de uma empresa cliente, em até três linhas, com autorização por escrito. Vale mais quando cita um número ou um serviço (medição, APR, material)]
+            </p>
+          </blockquote>
+          <figcaption>
+            <span class="vaga vaga-foto" aria-hidden="true"></span>
+            <span>
+              <b class="vaga-txt">[nome]</b>
+              <small class="vaga-txt">[cargo, empresa]</small>
+            </span>
+          </figcaption>
+        </figure>
+        <dl class="numeros">
+          <div>
+            <dt class="vaga-txt">[material da equipe: o que o número mede, ex.: obras em carteira no GEO]</dt>
+            <dd class="vaga-txt">[00]</dd>
+          </div>
+          <div>
+            <dt class="vaga-txt">[material da equipe: ex.: dias entre concluir o serviço e medir, antes e depois]</dt>
+            <dd class="vaga-txt">[00 → 00]</dd>
+          </div>
+          <div>
+            <dt class="vaga-txt">[material da equipe: ex.: equipes de campo usando o app no mês, com a data da medição]</dt>
+            <dd class="vaga-txt">[00]</dd>
+          </div>
+        </dl>
+      </div>
+      <p class="prova-mais"><span class="vaga-txt">[material da equipe: link para o caso completo, se existir]</span></p>
+    </div>
+  </section>
+  )}
 
   <section class="sec campo" id="campo" aria-labelledby="h-campo" data-cv>
     <div class="wrap campo-g">
       <div>
-        <h2 id="h-campo">O dia da equipe, guiado no tablet.</h2>
+        <h2 id="h-campo">O dia da equipe, guiado no app.</h2>
         <p class="lede">
-          O app vem preenchido, mostra o próximo passo e nunca trava por falta de sinal. É instalado pelo navegador, sem loja, em Android e iPhone.
+          O app vem preenchido, mostra o próximo passo e continua funcionando sem sinal: o que a equipe lança fica no aparelho e sobe quando a conexão volta. É instalado pelo navegador, sem loja, em Android e iPhone.
         </p>
         <ol class="passos-dia">
           <li><b>Hoje</b><span>O próximo passo e as obras do dia, com as condições e as pendências.</span></li>
-          <li><b>Abrir turno e APR</b><span>Veículo e pessoas já vêm do último turno. A APR assinada libera os serviços.</span></li>
+          <li><b>Abrir turno e APR</b><span>Veículo e pessoas já vêm do último turno. A Análise Preliminar de Risco (APR) assinada libera os serviços.</span></li>
           <li><b>Pontos e fotos</b><span>O projeto com os pontos coloridos e as fotos com carimbo.</span></li>
-          <li><b>Fechar o dia</b><span>O relatório diário vem montado para revisar.</span></li>
+          <li><b>Fechar o dia</b><span>O relatório diário, o diário de obra da equipe, vem montado para revisar.</span></li>
         </ol>
       </div>
-      <div class="palco-tablet">
-        <div class="escala-caixa">
-          <div class="escala" data-w="1080" data-h="740">
-            <Fragment set:html={htmlTabletHoje} />
+      {/* a tela do tablet inteira, sem aparelho, reduzida para caber; os números marcam na tela os passos da lista (no celular, a tela Hoje do celular) */}
+      <div class="campo-tela">
+        <div class="campo-quadro">
+          <div class="escala-caixa" style="--w:1010;--h:670;--hm:624">
+            <div class="escala" data-w="1010" data-h="670" data-src="/telas/tablet-hoje.html" data-src-m="/telas/campo-celulares-hoje.m.html" aria-busy="true"></div>
           </div>
+          {/* cada número fica na borda esquerda do seu trecho, na altura do rótulo, em % da tela (1010 x 670): "Próximo passo", linha da APR, "Ponto 14 no projeto", linha "Fechar o dia" */}
+          <ol class="campo-pinos" aria-hidden="true">
+            <li style="--x:24.36%;--y:18.33%">1</li>
+            <li style="--x:24.36%;--y:53.73%">2</li>
+            <li style="--x:58.02%;--y:50.60%">3</li>
+            <li style="--x:24.36%;--y:80.15%">4</li>
+          </ol>
         </div>
       </div>
     </div>
   </section>
 
   <section class="bus" id="bussola" aria-labelledby="h-bus" data-cv>
-    <div class="wrap bus-g">
-      <div class="bus-txt">
-        <h2 id="h-bus">Pergunte à Bússola em vez de pedir relatório.</h2>
+    <div class="wrap">
+      <div class="cab2">
+        <h2 id="h-bus">A Bússola responde e faz. Você confirma.</h2>
         <p class="lede">
-          A assistente do GEO lê projetos e fotos, responde com os números da operação e propõe o próximo passo. Ela vê só o que você pode ver e só grava depois que você confirma.
+          Escolha o seu papel. Cada conversa termina com algo feito no GEO. A Bússola vê só o que o seu perfil permite e só grava depois que você confirma.
         </p>
       </div>
-      <div class="bus-palco">
-        <Fragment set:html={htmlBussolaChat} />
-      </div>
+      <BussolaPapeis itens={PAPEIS} id="home" compacto />
     </div>
   </section>
 
@@ -396,74 +447,22 @@ const jsonLd: Array<Record<string, unknown>> = [
           </div>
         </div>
       </div>
-      <Fragment set:html={htmlTourAreas} />
-    </div>
-  </section>
-
-  <section class="sec" id="implantacao" aria-labelledby="h-impl">
-    <div class="wrap">
-      <div class="cab2">
-        <h2 id="h-impl">Implantação acompanhada, com a sua operação.</h2>
-        <p class="lede">
-          Uma instalação só da sua empresa, configurada com os seus kits, perfis e obras.
-        </p>
-      </div>
-      <ol class="passos">
-        <li><b>Diagnóstico</b><span>Contratos, kits, equipes, planilhas e relatórios de hoje.</span></li>
-        <li><b>Configuração</b><span>Kits, status, checklists e perfis. Obras importadas por planilha.</span></li>
-        <li><b>Treinamento</b><span>Escritório e encarregados, cada um na sua parte.</span></li>
-        <li class="agora"><b>Operação acompanhada</b><span>As primeiras obras rodam com a nossa equipe junto.</span></li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="sec" id="novidades" aria-labelledby="h-nov" data-secao="blog">
-    <div class="wrap">
-      <div class="cab2">
-        <h2 id="h-nov">Do blog do GEO.</h2>
-        <p class="lede">
-          Como funciona a obra de rede elétrica do projeto à medição, escrito pelo time de produto.
-        </p>
-      </div>
-      <div class="bh-g">
-        {POSTS_INICIO.map((post) => {
-          const img = imagensTelas[post.tela];
-          return (
-            <a class="bh-post" href={`/blog/${post.slug}/`}>
-              <span class="bh-img">
-                {img && (
-                  <Image
-                    src={img}
-                    format="webp"
-                    widths={[480, 800]}
-                    sizes="(max-width: 960px) calc(100vw - 32px), 380px"
-                    alt=""
-                    loading="lazy"
-                  />
-                )}
-              </span>
-              <small>
-                {post.categoria}
-                <i></i>
-                {formatarDataBr(post.data)}
-              </small>
-              <b>{post.titulo}</b>
-              <span class="r">{post.resumo}</span>
-            </a>
-          );
-        })}
-      </div>
-      <p class="bh-mais">
-        <a href="/blog/">Todos os artigos do blog</a>
-        <a href="/novidades/">O que mudou no GEO</a>
-        <a href="/ajuda/">Central de ajuda</a>
-      </p>
+      <div class="tela-slot tela-slot--tour" data-src="/telas/tour-areas.html" aria-busy="true"></div>
     </div>
   </section>
 
   <section class="sec" id="perguntas" aria-labelledby="h-faq">
     <div class="wrap faq-g">
-      <h2 id="h-faq">Perguntas frequentes.</h2>
+      <div class="faq-lado">
+        <h2 id="h-faq">Perguntas frequentes.</h2>
+        <div class="faq-mais">
+          <p><b>Ficou alguma dúvida?</b> Pergunte na demonstração. Respondemos com uma obra parecida com as suas.</p>
+          <div class="faq-acoes">
+            <a class="pill esc" href="#contato">Pedir demonstração</a>
+            <a class="faq-ajuda" href="/ajuda/">Central de ajuda</a>
+          </div>
+        </div>
+      </div>
       <div class="faq">
         {FAQS.map((item) => (
           <details open={item.aberta}>
@@ -486,6 +485,54 @@ const jsonLd: Array<Record<string, unknown>> = [
     </div>
   </section>
 
+  <section class="sec" id="novidades" aria-labelledby="h-nov" data-secao="blog">
+    <div class="wrap">
+      <div class="cab2">
+        <h2 id="h-nov">Do blog do GEO.</h2>
+        <p class="lede">
+          Como funciona a obra de rede elétrica do projeto à medição, escrito pelo time de produto.
+        </p>
+      </div>
+      <div class="bh-g">
+        {POSTS_INICIO.map((post) => {
+          const img = imagensTelas[post.tela];
+          const [fx, fy] = FOCO_TELAS[post.tela] ?? [0, 0];
+          return (
+            <a class="bh-post" href={`/blog/${post.slug}/`}>
+              <span class="bh-img" style={`--fx:${fx}%;--fy:${fy}%`}>
+                {img && (
+                  <span class="bh-jan">
+                    <Image
+                      src={img}
+                      format="webp"
+                      widths={[880, 1320, 1740]}
+                      sizes="(max-width: 960px) 340px, 840px"
+                      alt=""
+                      loading="lazy"
+                    />
+                  </span>
+                )}
+              </span>
+              <small>
+                {post.categoria}
+                <i></i>
+                {formatarDataBr(post.data)}
+              </small>
+              <b>{post.titulo}</b>
+              <span class="r">{post.resumo}</span>
+            </a>
+          );
+        })}
+      </div>
+      <p class="bh-mais">
+        <a href="/blog/">Todos os artigos do blog</a>
+        <a href="/modelos/">Modelos gratuitos</a>
+        <a href="/novidades/">O que mudou no GEO</a>
+        <a href="/ajuda/">Central de ajuda</a>
+      </p>
+    </div>
+  </section>
+
   <section class="fecho" id="contato" aria-labelledby="h-fecho">
     <div class="wrap fecho-g">
       <div>
@@ -504,11 +551,11 @@ const jsonLd: Array<Record<string, unknown>> = [
         </p>
       </div>
 
-      <form class="form form-demo" data-envio novalidate>
+      <form class="form form-demo" data-envio action={FORMULARIO.destino || undefined} method="post" novalidate>
         <div class="dois">
           <label>
             Nome
-            <input type="text" name="nome" autocomplete="name" placeholder="Seu nome" required />
+            <input type="text" name="nome" autocomplete="name" placeholder="Seu nome" required data-erro="Informe o seu nome." />
           </label>
           <label>
             Cargo
@@ -524,6 +571,7 @@ const jsonLd: Array<Record<string, unknown>> = [
               autocomplete="organization"
               placeholder="Nome da prestadora"
               required
+              data-erro="Informe o nome da empresa."
             />
           </label>
           <label>
@@ -545,6 +593,8 @@ const jsonLd: Array<Record<string, unknown>> = [
               autocomplete="email"
               placeholder="voce@empresa.com.br"
               required
+              data-erro="Informe o e-mail da empresa."
+              data-erro-formato="Use um e-mail como voce@empresa.com.br."
             />
           </label>
           <label>
@@ -553,30 +603,53 @@ const jsonLd: Array<Record<string, unknown>> = [
           </label>
         </div>
         <label class="ck">
-          <input type="checkbox" name="lgpd" required />
+          <input type="checkbox" name="lgpd" required data-erro="Marque a autorização para podermos responder." />
           <span>
             Concordo com o uso destes dados para o contato sobre a demonstração, conforme a{' '}
             <a href="/privacidade/">política de privacidade</a>.
           </span>
         </label>
-        <p class="form-msg" hidden></p>
+        <div class="form-falha" role="alert" tabindex="-1" hidden>
+          <b>O pedido não foi enviado.</b>
+          <span data-motivo></span>
+          {CONTATO_DIRETO && <span>Se preferir, escreva para {CONTATO_DIRETO}.</span>}
+          {!CONTATO_DIRETO && MOSTRAR_PENDENTES && <span>Se preferir, escreva para <span class="ph">material da equipe: e-mail ou WhatsApp do comercial</span>.</span>}
+        </div>
+        <p class="form-msg" role="alert" hidden></p>
         <button class="pill esc" type="submit">Pedir demonstração</button>
         <small class="pe">Respondemos pelo e-mail informado.</small>
-        <div class="form-ok" hidden tabindex="-1">
-          <b>Pedido recebido.</b>
-          <span>Vamos responder no e-mail informado para combinar o dia da demonstração.</span>
+        <div class="form-ok" role="status" hidden tabindex="-1">
+          <svg class="ok-i" viewBox="0 0 28 28" aria-hidden="true">
+            <circle cx="14" cy="14" r="13" fill="#2F9E5B" />
+            <path d="M8.5 14.4l3.8 3.8 7.2-7.7" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <b>Pedido enviado.</b>
+          <span>Vamos responder em <strong data-email></strong> para combinar o dia da demonstração.</span>
+          <small>{FORMULARIO.prazoResposta && <>Prazo de resposta: {FORMULARIO.prazoResposta}. </>}{!FORMULARIO.prazoResposta && MOSTRAR_PENDENTES && <>Prazo de resposta: <span class="ph">material da equipe: prazo do comercial</span>. </>}Enquanto isso, veja <a href="/plataforma/">a plataforma</a> ou <a href="/implantacao/">como é a implantação</a>.</small>
         </div>
       </form>
     </div>
   </section>
-</Estrutura>
+
+<script>
+  import { iniciarBarraCta } from '../scripts/cta-fixo';
+  import { voltaRecua } from '../scripts/volta-recua';
+
+  iniciarBarraCta();
+  voltaRecua(document.querySelectorAll('#contato button[type="submit"]'));
+</script>
 
 <script>
   import { ajustarEscalas, iniciarEscalas } from '../scripts/escala';
+  import { iniciarTelasSobDemanda } from '../scripts/tela-sob-demanda';
+  import { iniciarFormularioEnvio } from '../scripts/form-envio';
+  import { animacoesPausadas, aguardarRetomada, aoMudarPausa } from '../scripts/pausa-animacoes';
 
   iniciarEscalas();
+  iniciarTelasSobDemanda();
 
-  // Abas do "como funciona": trocam sozinhas a cada 7 s ate a pessoa escolher uma
+  // Abas do "como funciona". A troca automatica so roda no computador (mouse), com a secao na tela e sem pausa:
+  // no celular ela empurrava o texto de baixo ~600 px enquanto a pessoa lia (o painel 2 tem 869 px e os outros 270 px).
   const lista = document.querySelector<HTMLElement>('.abas-como');
   if (lista) {
     const abas = Array.from(lista.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
@@ -593,30 +666,68 @@ const jsonLd: Array<Record<string, unknown>> = [
       if (foco) abas[i]?.focus();
     };
 
+    const secao = document.querySelector<HTMLElement>('#como');
+    const botaoPausa = document.querySelector<HTMLButtonElement>('.como-pausa');
+    const podeGirar =
+      window.matchMedia('(min-width: 961px) and (hover: hover) and (pointer: fine)').matches &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     let atual = 0;
     let timer: ReturnType<typeof setInterval> | undefined;
-    const calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const parar = () => {
+    let emTela = false;
+    let emUso = false; // mouse ou foco nas abas ou nas telas
+    let pausado = false; // botao Pausar
+    let escolheu = false; // a pessoa clicou numa aba: nunca mais troca sozinha
+
+    const rodar = () => {
       clearInterval(timer);
-      lista.classList.remove('auto');
-    };
-    if (!calmo) {
-      lista.classList.add('auto');
+      const gira = podeGirar && emTela && !emUso && !pausado && !escolheu && !animacoesPausadas();
+      lista.classList.toggle('auto', gira);
+      if (!gira) return;
       timer = setInterval(() => {
         atual = (atual + 1) % abas.length;
         mostrar(atual);
       }, 7000);
+    };
+
+    if (podeGirar && secao) {
+      aoMudarPausa(rodar);
+      new IntersectionObserver(
+        (es) => {
+          emTela = es[0]?.isIntersecting ?? false;
+          rodar();
+        },
+        { threshold: 0.4 },
+      ).observe(secao);
+      // pausa so com o mouse sobre as abas ou as telas (a secao inteira cobre a janela e nunca giraria) ou com o foco nelas
+      [lista, document.querySelector<HTMLElement>('.palco-como')].forEach((alvo) => {
+        alvo?.addEventListener('pointerenter', () => ((emUso = true), rodar()));
+        alvo?.addEventListener('pointerleave', () => ((emUso = false), rodar()));
+        alvo?.addEventListener('focusin', () => ((emUso = true), rodar()));
+        alvo?.addEventListener('focusout', () => ((emUso = false), rodar()));
+      });
+      if (botaoPausa) {
+        botaoPausa.hidden = false;
+        botaoPausa.addEventListener('click', () => {
+          pausado = !pausado;
+          botaoPausa.setAttribute('aria-pressed', String(pausado));
+          botaoPausa.textContent = pausado ? 'Continuar' : 'Pausar';
+          rodar();
+        });
+      }
     }
     abas.forEach((t, i) =>
       t.addEventListener('click', () => {
-        parar();
+        escolheu = true;
+        rodar();
         atual = i;
         mostrar(i);
       }),
     );
     lista.addEventListener('keydown', (e) => {
       if (!['ArrowRight', 'ArrowLeft'].includes(e.key)) return;
-      parar();
+      escolheu = true;
+      rodar();
       atual = (atual + (e.key === 'ArrowRight' ? 1 : abas.length - 1)) % abas.length;
       mostrar(atual, true);
     });
@@ -639,7 +750,11 @@ const jsonLd: Array<Record<string, unknown>> = [
     const btPlan = plan.querySelector<HTMLElement>('[data-demo="programar"]');
     if (!p14 || !p15 || !barra || !btProg || !btPlan) return;
 
-    const espera = (ms: number) => new Promise<void>((ok) => setTimeout(ok, ms));
+    // "Pausar animações": cada espera termina e só segue quando as animações não estão pausadas
+    const espera = async (ms: number) => {
+      await new Promise<void>((ok) => setTimeout(ok, ms));
+      await aguardarRetomada();
+    };
     const ponto = (el: Element): [number, number] => {
       const r = el.getBoundingClientRect();
       const d = demo.getBoundingClientRect();
@@ -743,37 +858,6 @@ const jsonLd: Array<Record<string, unknown>> = [
     ).observe(demo);
   })();
 
-  // Validacao do formulario de demonstracao
-  document.querySelectorAll<HTMLFormElement>('form[data-envio]').forEach((f) => {
-    f.addEventListener('submit', (e) => {
-      e.preventDefault();
-      let ok = true;
-      f.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('[required]').forEach(
-        (c) => {
-          const vale =
-            c instanceof HTMLInputElement && c.type === 'checkbox'
-              ? c.checked
-              : c.value.trim() !== '' && c.checkValidity();
-          c.closest('label')?.classList.toggle('erro', !vale);
-          if (!vale) ok = false;
-        },
-      );
-      const msg = f.querySelector<HTMLElement>('.form-msg');
-      if (!ok) {
-        if (msg) {
-          msg.hidden = false;
-          msg.textContent = 'Preencha os campos marcados para enviar.';
-          msg.className = 'form-msg erro';
-        }
-        f.querySelector<HTMLElement>('.erro input, .erro select, .erro textarea')?.focus();
-        return;
-      }
-      f.classList.add('enviado');
-      const conf = f.querySelector<HTMLElement>('.form-ok');
-      if (conf) {
-        conf.hidden = false;
-        conf.focus?.();
-      }
-    });
-  });
+  iniciarFormularioEnvio();
 </script>
+</Estrutura>

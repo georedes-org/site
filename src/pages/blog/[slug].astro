@@ -2,13 +2,18 @@
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Migalha from '../../components/Migalha.astro';
-import Logo from '../../components/Logo.astro';
+import Autoria from '../../components/Autoria.astro';
 import Tela from '../../components/Tela.astro';
 import CTA from '../../components/CTA.astro';
 import CartaoPost from '../../components/CartaoPost.astro';
 import CorpoArtigo from '../../components/CorpoArtigo.astro';
 import { formatarDataBr } from '../../data/navegacao';
 import { ordenarPosts } from '../../data/conteudo';
+import { GUIAS } from '../../data/guias';
+import { BASE, ID_GEO, ID_ORG } from '../../data/entidade';
+import { RESPOSTAS_CURTAS } from '../../data/respostas-curtas';
+import '../../styles/resposta-curta.css';
+import { MODULOS_MENU, ICONES } from '../../data/navegacao';
 
 export async function getStaticPaths() {
   const todos = ordenarPosts(await getCollection('blog'));
@@ -24,6 +29,7 @@ interface Props {
 }
 
 const { post, todos } = Astro.props;
+const respostaCurta = RESPOSTAS_CURTAS[post.id];
 const { headings } = await render(post);
 const indice = headings.filter((h) => h.depth === 2);
 const htmlCorpo = post.rendered?.html ?? '';
@@ -33,8 +39,24 @@ const relacionados = [
   ...todos.filter((x) => x.id !== post.id && x.data.categoria !== post.data.categoria),
 ].slice(0, 3);
 
+// "Continue no GEO": módulos e passos a passo que o mapa de guias já liga a este artigo
+const modulosDoPost = Object.entries(GUIAS)
+  .filter(([, refs]) => refs.some((r) => r.tipo === 'blog' && r.slug === post.id))
+  .map(([slug]) => MODULOS_MENU.find((x) => x.slug === slug))
+  .filter((x): x is (typeof MODULOS_MENU)[number] => x !== undefined)
+  .slice(0, 2);
+const slugsAjuda = [
+  ...new Set(
+    modulosDoPost.flatMap((x) => (GUIAS[x.slug] ?? []).filter((r) => r.tipo === 'ajuda').map((r) => r.slug)),
+  ),
+].slice(0, 3);
+const ajudaTodos = await getCollection('ajuda');
+const passosAjuda = slugsAjuda.map((id) => ajudaTodos.find((a) => a.id === id)).filter((a): a is NonNullable<typeof a> => a !== undefined);
+
 const siteUrl = Astro.site ?? new URL('https://georedes.com.br');
 const canonicalUrl = new URL(`/blog/${post.id}/`, siteUrl).toString();
+
+const autorPessoa = post.data.autorPessoa;
 
 const blogPostingSchema = {
   '@context': 'https://schema.org',
@@ -42,7 +64,7 @@ const blogPostingSchema = {
   headline: post.data.title,
   description: post.data.description,
   datePublished: post.data.date,
-  dateModified: post.data.date,
+  dateModified: post.data.atualizado ?? post.data.date,
   inLanguage: 'pt-BR',
   mainEntityOfPage: {
     '@type': 'WebPage',
@@ -51,18 +73,39 @@ const blogPostingSchema = {
   url: canonicalUrl,
   image: 'https://georedes.com.br/og-georedes.png',
   articleSection: post.data.categoria,
-  author: {
-    '@type': 'Organization',
-    name: post.data.autor,
-    url: 'https://georedes.com.br/',
-  },
+  author: autorPessoa
+    ? {
+        '@type': 'Person',
+        name: autorPessoa.nome,
+        jobTitle: autorPessoa.cargo,
+        ...(autorPessoa.url ? { url: autorPessoa.url } : {}),
+        worksFor: { '@id': ID_ORG },
+      }
+    : {
+        '@type': 'Organization',
+        name: post.data.autor,
+        parentOrganization: { '@id': ID_ORG },
+      },
+  ...(post.data.revisor
+    ? {
+        reviewedBy: {
+          '@type': 'Person',
+          name: post.data.revisor.nome,
+          jobTitle: post.data.revisor.cargo,
+          ...(post.data.revisor.url ? { url: post.data.revisor.url } : {}),
+        },
+      }
+    : {}),
+  isPartOf: { '@type': 'Blog', '@id': `${BASE}/blog/#blog`, name: 'Blog do GEO', url: `${BASE}/blog/` },
+  about: { '@id': ID_GEO },
   publisher: {
     '@type': 'Organization',
+    '@id': ID_ORG,
     name: 'georedes',
-    url: 'https://georedes.com.br/',
+    url: `${BASE}/`,
     logo: {
       '@type': 'ImageObject',
-      url: 'https://georedes.com.br/assets/georedes-logo.png',
+      url: `${BASE}/assets/georedes-logo.png`,
     },
   },
 };
@@ -79,20 +122,18 @@ const blogPostingSchema = {
   <article class="art">
     <header class="art-cab">
       <div class="wrap estreita">
-        <Migalha itens={[{ rotulo: 'Blog', href: '/blog/' }, { rotulo: post.data.categoria }]} />
+        <Migalha itens={[{ rotulo: 'Blog', href: '/blog/' }, { rotulo: post.data.title }]} />
         <p class="art-cat">{post.data.categoria}</p>
         <h1>{post.data.title}</h1>
         <p class="lede">{post.data.resumo}</p>
-        <div class="art-meta">
-          <span class="autor">
-            <span class="av">
-              <Logo somenteSimbolo maskId="geo-marca-mascara-autor" />
-            </span>
-            {post.data.autor}
-          </span>
-          <time datetime={post.data.date}>{formatarDataBr(post.data.date)}</time>
-          <span>{post.data.leitura} min de leitura</span>
-        </div>
+        <Autoria
+          autor={post.data.autor}
+          autorPessoa={post.data.autorPessoa}
+          revisor={post.data.revisor}
+          data={post.data.date}
+          atualizado={post.data.atualizado}
+          leitura={post.data.leitura}
+        />
       </div>
     </header>
 
@@ -110,8 +151,57 @@ const blogPostingSchema = {
         </nav>
       </aside>
 
-      <div class="prosa">
-        <CorpoArtigo html={htmlCorpo} />
+      <div class="art-col">
+        {indice.length > 0 && (
+          <details class="art-indice-m">
+            <summary>
+              Nesta página
+              <span>{indice.length} seções</span>
+              <i aria-hidden="true"></i>
+            </summary>
+            <nav aria-label="Seções do artigo (celular)">
+              {indice.map((h) => (
+                <a href={`#${h.slug}`}>{h.text}</a>
+              ))}
+            </nav>
+          </details>
+        )}
+
+        {respostaCurta && (
+          <aside class="resposta-curta" aria-label="Resposta curta">
+            <b>Resposta curta</b>
+            <p>{respostaCurta}</p>
+          </aside>
+        )}
+
+        <div class="prosa">
+          <CorpoArtigo html={htmlCorpo} />
+        </div>
+
+        {modulosDoPost.length > 0 && (
+          <aside class="art-fim" aria-labelledby="h-fim">
+            <h2 id="h-fim">Continue no GEO</h2>
+            <div class="art-fim-mods">
+              {modulosDoPost.map((x) => (
+                <a href={`/${x.slug}/`}>
+                  <i><svg class="ico-s" viewBox="0 0 20 20" aria-hidden="true" set:html={ICONES[x.slug] ?? ''} /></i>
+                  <b>{x.nome}</b>
+                  <span>{x.resumo}</span>
+                </a>
+              ))}
+            </div>
+            {passosAjuda.length > 0 && (
+              <>
+                <p class="art-fim-tit">Passo a passo na central de ajuda</p>
+                <ul class="art-fim-ajuda">
+                  {passosAjuda.map((a) => (
+                    <li><a href={`/ajuda/${a.id}/`}>{a.data.title}</a></li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </aside>
+        )}
       </div>
 
       <aside class="art-lado">
@@ -145,9 +235,9 @@ const blogPostingSchema = {
   </section>
 
   <CTA />
-</Base>
 
-<script>
-  import { iniciarArtigo } from '../../scripts/artigo';
-  iniciarArtigo();
-</script>
+  <script>
+    import { iniciarArtigo } from '../../scripts/artigo';
+    iniciarArtigo();
+  </script>
+</Base>

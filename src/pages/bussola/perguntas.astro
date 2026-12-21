@@ -1,0 +1,75 @@
+---
+// /bussola/perguntas/ (proposta P6-06): perguntas por área, cada uma com a resposta em uma linha e a marca do que a Bússola faz.
+import Base from '../../layouts/Base.astro';
+import Migalha from '../../components/Migalha.astro';
+import CTA from '../../components/CTA.astro';
+import { MODULOS } from '../../data/modulos';
+import { AREAS, PERGUNTAS_PUBLICAS } from '../../data/bussola';
+import '../../styles/bussola-pagina.css';
+
+const slugDaTela = new Map(MODULOS.map((m) => [m.nome, m.slug]));
+const rotulo = { consulta: 'Só consulta', cartao: 'Com cartão de confirmação', limite: 'Ela não faz' } as const;
+const areas = AREAS.map((a) => ({ ...a, itens: PERGUNTAS_PUBLICAS.filter((q) => q.area === a.id) })).filter((a) => a.itens.length > 0);
+const total = PERGUNTAS_PUBLICAS.length;
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: PERGUNTAS_PUBLICAS.map((q) => ({ '@type': 'Question', name: q.p, acceptedAnswer: { '@type': 'Answer', text: q.r } })),
+};
+const descricao = `${total} perguntas que a Bússola, a assistente de IA do GEO, responde, com a resposta em uma linha e a marca do que ela só consulta ou faz com cartão.`;
+---
+
+<Base classeBody="pg-modulo pg-bussola" title="O que perguntar à Bússola: perguntas por área | GEO" description={descricao} jsonLd={faqLd}>
+  <section class="pg-cab pg-mod">
+    <div class="wrap">
+      <Migalha itens={[{ rotulo: 'Plataforma', href: '/plataforma/' }, { rotulo: 'Bússola', href: '/bussola/' }, { rotulo: 'Perguntas' }]} />
+      <div class="pg-cab-g">
+        <div>
+          <h1>O que dá para perguntar à Bússola</h1>
+        </div>
+        <div>
+          <p class="lede">{total} perguntas, por área, como o diretor, o programador, o almoxarife e o técnico de segurança fazem. Cada uma traz a resposta em uma linha e diz se a Bússola só consulta, se prepara um cartão para você confirmar ou se não faz.</p>
+          <div class="acoes">
+            <a class="pill esc" href="/contato/">Agendar demonstração</a>
+            <a class="pill cla" href="/bussola/">Ver a Bússola em conversa</a>
+          </div>
+        </div>
+      </div>
+      <ul class="bq-nav" aria-label="Áreas" style="margin-top:40px">
+        {areas.map((a) => (<li><a href={`#${a.id}`}>{a.rotulo}</a></li>))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec sec-justa" aria-label="Perguntas por área">
+    <div class="wrap">
+      {areas.map((a) => (
+        <div class="bq-area" id={a.id}>
+          <div class="bq-g">
+            <div>
+              <h2>{a.rotulo}</h2>
+              <p class="lede">{a.intro}</p>
+            </div>
+            <div class="bq-lista">
+              {a.itens.map((q) => {
+                const slug = q.tela ? slugDaTela.get(q.tela) : undefined;
+                return (
+                  <article class="bq" id={q.id}>
+                    <h3>{q.p}</h3>
+                    <p>{q.r}</p>
+                    <div class="bq-m">
+                      <span class={`bq-tag bq-tag--${q.tipo}`}>{rotulo[q.tipo]}</span>
+                      {slug && <a href={`/${slug}/`}>{q.tela}</a>}
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <CTA titulo="Teste estas perguntas com os dados da sua operação." descricao="Na demonstração, a Bússola responde com o seu perfil e prepara os cartões que você confirma." />
+</Base>

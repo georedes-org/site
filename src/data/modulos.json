@@ -2,6 +2,7 @@
   {
     "slug": "planejamento",
     "nome": "Planejamento",
+    "seoTitle": "Planejamento de obra de rede elétrica sobre o PDF | GEO",
     "grupo": "Obras",
     "tela": "app-planejamento",
     "icone": "map",
@@ -163,6 +164,7 @@
   {
     "slug": "programacao",
     "nome": "Programação",
+    "seoTitle": "Programação de equipes de campo por semana | GEO",
     "grupo": "Obras",
     "tela": "app-programacao",
     "icone": "calendar-check",
@@ -320,6 +322,7 @@
   {
     "slug": "acompanhamento",
     "nome": "Acompanhamento de campo",
+    "seoTitle": "Acompanhamento de campo das equipes de rede elétrica | GEO",
     "grupo": "Obras",
     "tela": "app-boletim",
     "icone": "activity",
@@ -457,6 +460,7 @@
   {
     "slug": "documentacao",
     "nome": "Fotos e As Built",
+    "seoTitle": "Relatório fotográfico de obra com carimbo e as built | GEO",
     "grupo": "Obras",
     "tela": "app-fotos",
     "icone": "camera",
@@ -622,6 +626,7 @@
   {
     "slug": "medicao",
     "nome": "Medição e fechamento",
+    "seoTitle": "Boletim de medição de obra de rede elétrica | GEO",
     "grupo": "Obras",
     "tela": "app-medicao",
     "icone": "ruler",
@@ -781,6 +786,7 @@
   {
     "slug": "app-de-campo",
     "nome": "App de campo",
+    "seoTitle": "App de campo para obra elétrica, com ou sem sinal | GEO",
     "grupo": "Campo",
     "tela": "tablet-hoje",
     "icone": "tablet",
@@ -945,6 +951,7 @@
   {
     "slug": "almoxarifado",
     "nome": "Almoxarifado",
+    "seoTitle": "Almoxarifado de obra: saldo de material por obra | GEO",
     "grupo": "Campo",
     "tela": "app-almox",
     "icone": "package",
@@ -1106,6 +1113,7 @@
   {
     "slug": "frota",
     "nome": "Frota",
+    "seoTitle": "Checklist de veículo e frota para equipes de campo | GEO",
     "grupo": "Campo",
     "tela": "app-frota",
     "icone": "truck",
@@ -1268,6 +1276,7 @@
   {
     "slug": "seguranca-do-trabalho",
     "nome": "Segurança do trabalho",
+    "seoTitle": "APR digital para obra de rede elétrica | GEO",
     "grupo": "Campo",
     "tela": "app-seguranca",
     "icone": "shield-check",
@@ -1431,6 +1440,7 @@
   {
     "slug": "financeiro",
     "nome": "Financeiro",
+    "seoTitle": "Financeiro: compra e pagamento com aprovação | GEO",
     "grupo": "Gestão",
     "tela": "app-financeiro",
     "icone": "wallet",
@@ -1438,6 +1448,12 @@
     "lede": "Pedidos de compra e de pagamento seguem em etapas até a aprovação, e o aprovador pode decidir pelo link do e-mail, sem entrar no sistema. O módulo guarda também o preço de cada serviço por contrato, que alimenta kits, orçamento e medição.",
     "resumo": "Pedidos de compra e pagamento, aprovação por e-mail e contratos.",
     "legenda_tela": "Painel do financeiro: pedido × autorizado e fila de decisão. Dados fictícios.",
+    "tela_extra": {
+      "nome": "app-aprovacoes",
+      "titulo": "Tudo o que espera a sua decisão, numa fila só.",
+      "texto": "Pedidos de pagamento e de compra, solicitações de material, abastecimentos e descontos em folha chegam à mesma lista. Você escolhe o item, vê o pedido ao lado e decide ali, sem abrir uma tela por área. Cada pessoa vê só o que o perfil dela pode aprovar, e ninguém aprova o próprio pedido.",
+      "legenda": "Central de aprovações: a fila única de pendências, com o pedido ao lado. Dados fictícios."
+    },
     "blocos": [
       {
         "titulo": "Pedidos de compra e de pagamento em etapas",
@@ -1572,6 +1588,7 @@
   {
     "slug": "departamento-pessoal",
     "nome": "Departamento Pessoal",
+    "seoTitle": "Departamento pessoal: quadro e desconto em folha | GEO",
     "grupo": "Gestão",
     "tela": "app-pessoal",
     "icone": "users",
@@ -1695,6 +1712,7 @@
   {
     "slug": "chamados",
     "nome": "Chamados",
+    "seoTitle": "Chamados internos com protocolo e prazo | GEO",
     "grupo": "Gestão",
     "tela": "app-chamados",
     "icone": "life-buoy",
@@ -1799,6 +1817,7 @@
   {
     "slug": "comunicacao",
     "nome": "Comunicação",
+    "seoTitle": "Comunicados com prova de leitura para equipes | GEO",
     "grupo": "Gestão",
     "tela": "app-comunicacao",
     "icone": "megaphone",
@@ -1904,6 +1923,7 @@
   {
     "slug": "automacoes",
     "nome": "Automações",
+    "seoTitle": "Automações sem código para as rotinas da obra | GEO",
     "grupo": "Inteligência",
     "tela": "app-automacao",
     "icone": "workflow",
@@ -2054,6 +2074,7 @@
   {
     "slug": "bussola",
     "nome": "Bússola",
+    "seoTitle": "Bússola: assistente de IA para gestão de obras | GEO",
     "grupo": "Inteligência",
     "tela": "bussola-chat",
     "icone": "compass",
@@ -2194,6 +2215,7 @@
   {
     "slug": "administracao",
     "nome": "Administração",
+    "seoTitle": "Administração: perfis de acesso por tela | GEO",
     "grupo": "Gestão",
     "tela": "app-admin",
     "icone": "settings",
@@ -2318,6 +2340,7 @@
   {
     "slug": "painel",
     "nome": "Painéis da diretoria",
+    "seoTitle": "Painéis da diretoria: produção × meta e carteira | GEO",
     "grupo": "Inteligência",
     "tela": "app-painel",
     "icone": "layout-dashboard",

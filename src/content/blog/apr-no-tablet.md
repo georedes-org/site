@@ -4,7 +4,7 @@ seoTitle: "APR em passos no tablet antes do apontamento | GEO"
 description: "Sem APR concluída no dia, a equipe não aponta serviço. Veja os passos da APR no tablet e o que ocorre quando não há condição de executar."
 resumo: "Sem APR concluída no dia, a equipe não aponta serviço. Veja os passos da APR no tablet e o que acontece quando a equipe registra que não há condição de executar."
 date: "2026-08-18"
-categoria: "Segurança"
+categoria: "Campo e segurança"
 leitura: 4
 autor: "Time de produto do GEO"
 tela: "tablet-hoje"

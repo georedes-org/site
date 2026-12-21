@@ -1,0 +1,239 @@
+---
+import ModeloPagina from '../../components/ModeloPagina.astro';
+
+// A mesma lista do CSV em public/modelos/checklist-de-veiculo.csv
+const GRUPOS = [
+  {
+    grupo: 'Documentos e obrigatórios',
+    itens: [
+      'Documento do veículo em dia',
+      'CNH do condutor válida e compatível com o veículo',
+      'Extintor com carga e dentro da validade',
+      'Triângulo, macaco e chave de roda',
+      'Kit de primeiros socorros',
+    ],
+  },
+  {
+    grupo: 'Parte externa e pneus',
+    itens: [
+      'Pneus: calibragem e desgaste',
+      'Estepe em condição de uso',
+      'Faróis, lanternas e setas',
+      'Luz de freio e luz de ré',
+      'Para-brisa, vidros e retrovisores',
+      'Lataria: avarias novas',
+    ],
+  },
+  {
+    grupo: 'Motor e fluidos',
+    itens: [
+      'Nível do óleo do motor',
+      'Nível da água do radiador',
+      'Fluido de freio',
+      'Vazamentos sob o veículo',
+      'Nível de combustível',
+    ],
+  },
+  {
+    grupo: 'Cabine',
+    itens: [
+      'Cintos de segurança',
+      'Freios: pedal e freio de mão',
+      'Buzina e alarme de ré',
+      'Limpador e lavador do para-brisa',
+      'Painel sem luz de alerta acesa',
+    ],
+  },
+  {
+    grupo: 'Equipamentos da equipe',
+    itens: [
+      'Cones, fita e sinalização de obra',
+      'Escadas e ferramentas fixadas, carga amarrada',
+      'EPI e EPC da equipe presentes',
+      'Equipamento especial (cesto, guindauto): comandos e travas, se houver',
+    ],
+  },
+];
+
+const paraQueServe = [
+  'O checklist de veículo é a inspeção rápida que se faz antes de a equipe sair para a obra: o veículo está em condição de rodar e de trabalhar? Ele cobre documentos, pneus, luzes, fluidos, cabine e o que a equipe leva para o serviço.',
+  'Numa equipe de rede elétrica, o caminhão carrega material, ferramenta e sinalização, e a equipe depende dele para trabalhar. O problema registrado no dia em que aparece custa menos do que o descoberto no meio da obra, e fica com o nome de quem viu.',
+];
+
+const passos = [
+  {
+    t: 'Preencha o cabeçalho',
+    d: 'Placa, prefixo, equipe, condutor, data e hora, odômetro e nível de combustível. O odômetro de cada dia mostra o uso do veículo.',
+  },
+  {
+    t: 'Percorra o veículo na mesma ordem toda vez',
+    d: 'Documentos, parte externa e pneus, motor e fluidos, cabine e equipamentos da equipe. Uma ordem fixa evita pular item.',
+  },
+  {
+    t: 'Marque OK, Não OK ou N/A',
+    d: 'N/A é para o que o veículo não tem, como o cesto num carro comum. Não deixe item em branco.',
+  },
+  {
+    t: 'Registre o que está Não OK',
+    d: 'Descreva o problema na lista de pendências e fotografe quando der. Diga o que precisa ser feito e quem resolve.',
+  },
+  {
+    t: 'Decida e assine',
+    d: 'Marque se o veículo está liberado, liberado com restrição ou não liberado. O condutor e quem libera assinam.',
+  },
+];
+
+const faqs = [
+  {
+    p: 'Com que frequência fazer o checklist de veículo?',
+    r: 'O checklist de saída se faz todos os dias, antes de a equipe sair. A manutenção preventiva segue o plano do fabricante e da sua frota, que é outro controle.',
+  },
+  {
+    p: 'Quem deve fazer o checklist?',
+    r: 'Quem conduz o veículo, normalmente o encarregado ou o motorista da equipe. Quem libera é o supervisor ou o gestor de frota, conforme a regra da empresa.',
+  },
+  {
+    p: 'O que fazer com um item Não OK?',
+    r: 'Registrar na lista de pendências, fotografar quando der e decidir, com quem libera, se o veículo sai, sai com restrição ou fica. A pendência só fecha quando alguém resolve ou descarta com justificativa.',
+  },
+];
+
+const geo = {
+  titulo: 'No GEO, o checklist é feito no app, com fotos.',
+  texto: 'A equipe faz o checklist diário do veículo no tablet, e cada pendência chega ao gestor de frota sem planilha.',
+  itens: [
+    {
+      t: 'Checklist no app, com fotos',
+      d: 'Quando a frota exige, o checklist do veículo vem antes de abrir o turno. A equipe responde no tablet e anexa as fotos.',
+    },
+    {
+      t: 'A pendência vira ordem de serviço',
+      d: 'Na web, cada pendência vira ordem de serviço, é resolvida na hora ou é descartada com justificativa.',
+    },
+    {
+      t: 'Cada veículo tem a sua ficha',
+      d: 'Manutenções, preventiva, pneus, seguro, sinistros, condutores, documentos e odômetro ficam na ficha do veículo, com atalhos para os problemas.',
+    },
+  ],
+  links: [
+    { texto: 'Frota', href: '/frota/' },
+    { texto: 'App de campo', href: '/app-de-campo/' },
+  ],
+};
+---
+
+<ModeloPagina
+  slug="checklist-de-veiculo"
+  titulo="Modelo de checklist de veículo para equipes de campo | GEO"
+  descricao="Modelo gratuito de checklist de veículo para equipes de obra: documentos, pneus, luzes, fluidos, cabine e equipamentos. Folha A4 para imprimir e CSV."
+  h1="Modelo de checklist de veículo para equipes de campo."
+  lede="Uma folha A4 e uma planilha em CSV para a inspeção diária do veículo antes de a equipe sair para a obra, com a lista de pendências e a decisão de liberar ou não."
+  nomeCurto="Checklist de veículo"
+  nomeDoc="Modelo de checklist de veículo"
+  orientacao="retrato"
+  csv={{
+    arquivo: 'checklist-de-veiculo.csv',
+    colunas: 'Grupo, Item, Situação (OK, Não OK ou N/A) e Observação',
+    exemplos: false,
+    uso: 'Cada linha é um item da inspeção: faça uma cópia da planilha por dia e preencha a coluna Situação.',
+  }}
+  paraQueServe={paraQueServe}
+  passos={passos}
+  faqs={faqs}
+  geo={geo}
+  cta={{
+    titulo: 'Veja o checklist do veículo no app.',
+    descricao: 'Na demonstração, seguimos o dia de uma equipe, do checklist do veículo à abertura do turno.',
+  }}
+>
+  <Fragment slot="folha">
+    <div class="fo-cab">
+      <h2 class="fo-t">Checklist de veículo</h2>
+      <span class="fo-m">Modelo gratuito da georedes · georedes.com.br/modelos/checklist-de-veiculo/</span>
+    </div>
+    <div class="fo-campos c4">
+      <div class="fo-c"><span>Placa</span></div>
+      <div class="fo-c"><span>Prefixo ou veículo</span></div>
+      <div class="fo-c"><span>Equipe</span></div>
+      <div class="fo-c"><span>Data e hora</span></div>
+      <div class="fo-c l2"><span>Condutor</span></div>
+      <div class="fo-c"><span>Odômetro (km)</span></div>
+      <div class="fo-c"><span>Nível de combustível</span></div>
+    </div>
+    <table class="fo-tab compacta fo-gap">
+      <colgroup>
+        <col />
+        <col style="width: 12mm" />
+        <col style="width: 14mm" />
+        <col style="width: 12mm" />
+        <col style="width: 62mm" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th scope="col">Item</th>
+          <th scope="col" class="ok">OK</th>
+          <th scope="col" class="ok">Não OK</th>
+          <th scope="col" class="ok">N/A</th>
+          <th scope="col">Observação</th>
+        </tr>
+      </thead>
+      {GRUPOS.map((g) => (
+        <tbody>
+          <tr class="grupo"><th scope="colgroup" colspan="5">{g.grupo}</th></tr>
+          {g.itens.map((item) => (
+            <tr><td>{item}</td><td></td><td></td><td></td><td></td></tr>
+          ))}
+        </tbody>
+      ))}
+    </table>
+    <p class="fo-sec">Pendências encontradas (descreva e anexe foto, se der)</p>
+    <div class="fo-linha-livre"></div>
+    <div class="fo-linha-livre"></div>
+    <ul class="fo-op fo-tipo">
+      <li><b>Veículo:</b></li>
+      <li><i class="cx"></i>Liberado</li>
+      <li><i class="cx"></i>Liberado com restrição</li>
+      <li><i class="cx"></i>Não liberado</li>
+    </ul>
+    <div class="fo-assin a2 curta">
+      <div class="fo-a"><span>Condutor (nome e assinatura)</span></div>
+      <div class="fo-a"><span>Quem libera, supervisor ou gestor de frota (nome e assinatura)</span></div>
+    </div>
+  </Fragment>
+
+  <Fragment slot="exemplo">
+    <div class="md-exemplo">
+      <table>
+        <caption>Exemplo com dados fictícios: como registrar uma inspeção com itens Não OK.</caption>
+        <thead>
+          <tr>
+            <th scope="col">Item</th>
+            <th scope="col">Situação</th>
+            <th scope="col">Observação</th>
+            <th scope="col">Decisão</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Pneus: calibragem e desgaste</td>
+            <td>OK</td>
+            <td>Sem observação</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>Luz de freio e luz de ré</td>
+            <td>Não OK</td>
+            <td>Luz de freio direita apagada. Trocar a lâmpada na base antes da saída.</td>
+            <td>Liberado depois da troca</td>
+          </tr>
+          <tr>
+            <td>Para-brisa, vidros e retrovisores</td>
+            <td>Não OK</td>
+            <td>Trinca pequena no canto, fora do campo de visão do condutor. Fotografada e aberta como pendência.</td>
+            <td>Liberado com restrição</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </Fragment>
+</ModeloPagina>
