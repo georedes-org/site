@@ -358,3 +358,10 @@
 .bu-reg-f h3{padding:0 16px;font-size:14px;font-weight:600;letter-spacing:-.022em}
 .bu-reg-f .bu-acoes{padding:0 16px}
 .bu .bu-reg[data-e=lista] [data-v]:not([data-v~=lista]),.bu .bu-reg[data-e=ficha] [data-v]:not([data-v~=ficha]){display:none!important}
+/* celular (.bu--fone) com altura de celular (760 px, 372 de largura): a conversa rola dentro do aparelho em vez de esticá-lo.
+   Antes ele crescia com a conversa e passava de 1.300 px de altura. bussola.js leva a rolagem até a mensagem nova. */
+.bu--fone{box-sizing:border-box;display:flex;flex-direction:column;height:var(--bu-h,760px)}
+.bu--fone>*{flex:none}
+.bu--fone>.bu-corpo{flex:1 1 auto;min-height:0;overflow-y:auto;scrollbar-width:none}
+.bu--fone>.bu-corpo::-webkit-scrollbar{display:none}
+@media (max-width:640px){.bu--fone{height:var(--bu-hm,var(--bu-h,760px))}}

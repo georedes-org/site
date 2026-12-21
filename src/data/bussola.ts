@@ -23,7 +23,7 @@ export const CONVERSAS: Record<string, ConversaInfo> = {
   'papel-diretoria': { id: 'papel-diretoria', altura: 1151, alturaM: 1344 },
   'papel-programacao': { id: 'papel-programacao', altura: 1226, alturaM: 1633 },
   'papel-medicao': { id: 'papel-medicao', altura: 1590, alturaM: 2017 },
-  'papel-campo': { id: 'papel-campo', altura: 1073, alturaM: 1073, classe: 'bu--fone' },
+  'papel-campo': { id: 'papel-campo', altura: 760, alturaM: 760, classe: 'bu--fone' },
   'papel-almoxarifado': { id: 'papel-almoxarifado', altura: 966, alturaM: 1230 },
   'papel-seguranca': { id: 'papel-seguranca', altura: 1101, alturaM: 1444 },
   'cena-agenda': { id: 'cena-agenda', altura: 1308, alturaM: 1504 },

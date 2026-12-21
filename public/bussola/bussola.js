@@ -26,9 +26,12 @@
     const botao = (n, t) => { ctl.innerHTML = ic(n, t); ctl.hidden = false; };
     const fases = async (f) => {
       const l = f.dataset.fases.split(',').map((x) => x.split(':'));
-      for (const [nome, ms] of l) { if (cancela) return; f.dataset.e = nome; if (ms) await w(+ms); }
+      for (const [nome, ms] of l) { if (cancela) return; f.dataset.e = nome; rola(); if (ms) await w(+ms); }
     };
-    const entra = (x) => { x.classList.remove('bu-fora'); x.classList.add('bu-entra'); };
+    // no celular (.bu--fone) a conversa rola dentro do aparelho, que tem altura de celular: cada mensagem nova leva a rolagem até o fim.
+    // Rola só o corpo da conversa (scrollTo no elemento), nunca a página.
+    const rola = () => { if (corpo !== el && corpo.scrollHeight > corpo.clientHeight) corpo.scrollTo({ top: corpo.scrollHeight, behavior: reduz ? 'auto' : 'smooth' }); };
+    const entra = (x) => { x.classList.remove('bu-fora'); x.classList.add('bu-entra'); rola(); };
     const digita = async (p) => {
       const txt = (p.querySelector('p') || p).textContent.trim();
       if (comp) {
@@ -84,6 +87,7 @@
       todasFases.forEach((f) => { f.dataset.e = f.dataset.fases.split(',').pop().split(':')[0]; });
       if (comp) { comp.textContent = ''; comp.classList.remove('is-vez'); }
       corpo.style.minHeight = '';
+      rola();
       el.removeAttribute('aria-busy'); tocando = false;
       if (!reduz) botao('refaz', 'Repetir');
       el.dispatchEvent(new CustomEvent('bussola:fim'));
@@ -102,7 +106,8 @@
       if (tocando || reduz) return;
       tocando = tocou = true; cancela = false;
       el.setAttribute('aria-busy', 'true');
-      corpo.style.minHeight = reserva() + 'px';
+      // a reserva evita empurrar a página; quando a conversa rola dentro de uma caixa de altura fixa (celular), não é preciso
+      if (getComputedStyle(corpo).overflowY === 'visible') corpo.style.minHeight = reserva() + 'px';
       passos.forEach((p) => p.classList.add('bu-fora'));
       todasFases.forEach((f) => { f.dataset.e = f.dataset.fases.split(',')[0].split(':')[0]; });
       botao('pula', 'Pular');
