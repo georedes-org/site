@@ -3,7 +3,6 @@
 // Regra: nunca escrever que o GPM "não tem" algo. Quando o site não fala, a célula diz "Não informado no site".
 // Toda célula do GPM aponta para a página do site dele que a sustenta (campo `fonte`). Em "Não informado",
 // `fonte` lista as páginas lidas em busca do recurso. Mudou o texto de uma célula? Reconfira a página e a data.
-// A tabela de frases e trechos que o jurídico revisa fica em i-propostas/v2/gpm-revisao-juridica.md (repositório de propostas).
 
 import { MODULOS } from './modulos';
 
