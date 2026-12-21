@@ -4,7 +4,7 @@ seoTitle: "Como o app de campo trabalha sem sinal | Blog do GEO"
 description: "O dia da equipe roda no aparelho. Quando o sinal volta, tudo sobe uma vez só, na ordem e na hora feita. Recusas vão para o backoffice."
 resumo: "O dia inteiro da equipe roda no aparelho. Quando a conexão volta, tudo sobe uma vez só, na ordem, com a hora em que foi feito. O que o servidor recusa vai para o backoffice."
 date: "2026-09-01"
-categoria: "Campo"
+categoria: "Campo e segurança"
 leitura: 4
 autor: "Time de produto do GEO"
 tela: "campo-celulares"

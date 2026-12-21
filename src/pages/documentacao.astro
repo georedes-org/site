@@ -4,6 +4,23 @@ import Migalha from '../components/Migalha.astro';
 import Tela from '../components/Tela.astro';
 import CTA from '../components/CTA.astro';
 import { ICONES } from '../data/navegacao';
+import modulosRaw from '../data/modulos.json';
+import { getEntry } from 'astro:content';
+import { GUIAS } from '../data/guias';
+import { BASE, ID_GEO, ID_SITE } from '../data/entidade';
+
+// "Guias e artigos": o mesmo mapa de src/data/guias.ts que as páginas de módulo usam.
+const guias = (
+  await Promise.all(
+    (GUIAS.documentacao ?? []).map(async (g) => {
+      const e = await getEntry(g.tipo, g.slug);
+      return e ? { tipo: g.tipo, href: `/${g.tipo}/${g.slug}/`, titulo: e.data.title, resumo: e.data.resumo } : null;
+    }),
+  )
+).filter((g): g is { tipo: 'ajuda' | 'blog'; href: string; titulo: string; resumo: string } => g !== null);
+
+// Mesmo seoTitle que o módulo tem em src/data/modulos.json (esta página tem modelo próprio).
+const seoTitle = (modulosRaw as Array<{ slug: string; seoTitle?: string }>).find((m) => m.slug === 'documentacao')?.seoTitle ?? 'Fotos e As Built | GEO';
 
 const BLOCOS = [
   {
@@ -189,13 +206,28 @@ const faqSchema = {
     },
   })),
 };
+
+// Mesma WebPage que PaginaModulo.astro emite para os outros módulos (achado 273)
+const modDoc = (modulosRaw as Array<{ slug: string; nome: string; descricao: string }>).find((m) => m.slug === 'documentacao');
+const paginaSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  '@id': `${BASE}/documentacao/#pagina`,
+  url: `${BASE}/documentacao/`,
+  name: modDoc?.nome ?? 'Fotos e As Built',
+  ...(modDoc?.descricao ? { description: modDoc.descricao } : {}),
+  inLanguage: 'pt-BR',
+  isPartOf: { '@id': ID_SITE },
+  about: { '@id': ID_GEO },
+};
 ---
 
 <Base
-  title="Fotos e As Built | GEO"
+  title={seoTitle}
   description="Book de fotos por ponto com carimbo de obra, data e GPS, revisão antes de medir e ficha As Built ponto a ponto no GEO."
   classeBody="pg-modulo"
-  jsonLd={faqSchema}
+  preloadImagem="/assets/vale-heroi.webp"
+  jsonLd={[paginaSchema, faqSchema]}
 >
   <section class="pg-cab pg-mod">
     <div class="wrap">
@@ -367,6 +399,30 @@ const faqSchema = {
       </div>
     </div>
   </section>
+
+  {guias.length > 0 && (
+    <section class="sec sec-justa" aria-labelledby="h-guias">
+      <div class="wrap g-5-7">
+        <div>
+          <h2 class="h2" id="h-guias">Guias e artigos</h2>
+          <p class="lede">
+            Do passo a passo na tela ao porquê da regra. <a class="sub" href="/ajuda/">Toda a central de ajuda</a>
+          </p>
+        </div>
+        <ul class="guias">
+          {guias.map((g) => (
+            <li>
+              <a href={g.href}>
+                <span class={`guia-tag guia-${g.tipo}`}>{g.tipo === 'ajuda' ? 'Ajuda' : 'Blog'}</span>
+                <b>{g.titulo}</b>
+                <span class="guia-res">{g.resumo}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
 
   <CTA />
 </Base>

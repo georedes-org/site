@@ -41,3 +41,5 @@ No sistema web, o acompanhamento de campo mostra cada turno de cada equipe, com 
 Cada cartão do boletim traz a situação da equipe agora, a meta do dia (o que falta ou a indicação de meta batida), o programado, o executado e os componentes da equipe.
 
 O acompanhamento também alerta quando um turno fica esquecido e quando o sistema encerra um turno. Os detalhes estão em [Acompanhamento de campo](/acompanhamento/).
+
+Para ver o boletim pelo lado do escritório, leia o post [O Boletim das Equipes: a foto do dia da operação](/blog/boletim-das-equipes/).

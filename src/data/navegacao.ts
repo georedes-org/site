@@ -43,6 +43,8 @@ export const ICONES: Record<string, string> = {
   ajuda: '<circle cx="10" cy="10" r="7"/><path d="M8 8a2 2 0 1 1 2.8 1.8c-.5.3-.8.7-.8 1.2M10 13.5v.1"/>',
   novidades: '<path d="M10 2.5v3M10 14.5v3M2.5 10h3M14.5 10h3M4.7 4.7l2.1 2.1M13.2 13.2l2.1 2.1M4.7 15.3l2.1-2.1M13.2 6.8l2.1-2.1"/>',
   glossario: '<path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H16v12H5.5A1.5 1.5 0 0 0 4 16.5z"/><path d="M4 16.5A1.5 1.5 0 0 0 5.5 18H16v-3"/>',
+  modelos: '<path d="M5 2.5h7l3 3v12H5z"/><path d="M10 8v6M7.5 11.5 10 14l2.5-2.5"/>',
+  comparativo: '<rect x="3" y="4" width="6" height="12" rx="1.5"/><rect x="11" y="4" width="6" height="12" rx="1.5"/>',
   status: '<circle cx="10" cy="10" r="7"/><path d="M6.5 10h2l1-2.5 1.5 5 1-2.5h1.5"/>',
 };
 
@@ -70,10 +72,12 @@ export const GRUPOS_MODULOS: Array<ModuloNav['grupo']> = ['Obras', 'Gestão', 'C
 
 export const RECURSOS_MENU: RecursoNav[] = [
   { chave: 'blog', nome: 'Blog', descricao: 'Artigos sobre a operação da obra', href: '/blog/' },
+  { chave: 'modelos', nome: 'Modelos gratuitos', descricao: 'Boletim, APR, RDO e calculadora de HH', href: '/modelos/' },
   { chave: 'ajuda', nome: 'Central de ajuda', descricao: 'Passo a passo de cada tela', href: '/ajuda/' },
   { chave: 'novidades', nome: 'Novidades', descricao: 'O que mudou no GEO', href: '/novidades/' },
   { chave: 'glossario', nome: 'Glossário', descricao: 'Os termos do setor e do sistema', href: '/glossario/' },
-  { chave: 'status', nome: 'Status do sistema', descricao: 'Situação agora e histórico', href: '/status/' },
+  { chave: 'comparativo', nome: 'GEO x planilha', descricao: 'Tarefa a tarefa, com o WhatsApp', href: '/geo-vs-planilha/' },
+  { chave: 'status', nome: 'Status do sistema', descricao: 'Como acompanhar a disponibilidade', href: '/status/' },
 ];
 
 export const POSTS_INICIO: PostResumo[] = [
@@ -82,7 +86,7 @@ export const POSTS_INICIO: PostResumo[] = [
     titulo: 'A Bússola lê os pontos numerados do projeto',
     resumo:
       'No planejamento, a Bússola lê os pontos numerados do PDF. Você revisa, aceita ou descarta cada ponto e vão, informa as metragens, e só depois da sua confirmação ela grava.',
-    categoria: 'Produto',
+    categoria: 'Bússola',
     data: '2026-11-21',
     tela: 'bussola-chat',
   },
@@ -91,7 +95,7 @@ export const POSTS_INICIO: PostResumo[] = [
     titulo: 'Monte um resumo semanal de desvios por e-mail, sem programar',
     resumo:
       'Passo a passo no editor visual de Automações: toda segunda às 7h, o GEO lista os desvios em aberto, a Bússola resume e o e-mail chega aos supervisores.',
-    categoria: 'Tutorial',
+    categoria: 'Bússola',
     data: '2026-11-10',
     tela: 'app-automacao',
   },
@@ -100,7 +104,7 @@ export const POSTS_INICIO: PostResumo[] = [
     titulo: 'O Boletim das Equipes: a foto do dia da operação',
     resumo:
       'Situação de cada equipe agora, meta do dia, APR pendente e equipe programada que não abriu turno, numa só tela. Veja como ler o boletim às 14h05 de uma sexta-feira.',
-    categoria: 'Operação',
+    categoria: 'Gestão',
     data: '2026-10-27',
     tela: 'app-boletim',
   },

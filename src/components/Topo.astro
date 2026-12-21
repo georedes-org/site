@@ -1,5 +1,6 @@
 ---
 import Logo from './Logo.astro';
+import { STATUS_ATIVO } from '../data/status';
 import {
   GRUPOS_MODULOS,
   ICONES,
@@ -16,14 +17,14 @@ function eAtual(href: string): 'page' | undefined {
 }
 
 // No menu do celular, a secao Plataforma ja abre quando a pagina atual e a visao geral ou um modulo
-const emPlataforma =
-  atual === '/plataforma/' || MODULOS_MENU.some((m) => atual === `/${m.slug}/`);
+const moduloAtual = MODULOS_MENU.find((m) => atual === `/${m.slug}/`);
+const emPlataforma = atual === '/plataforma/' || Boolean(moduloAtual);
 ---
 
 <header class="topo">
   <div class="aviso" role="region" aria-label="Novidade">
     <em>Novo</em>
-    <span>A Bússola lê o projeto em PDF<span class="lg"> e marca os pontos para o projetista revisar</span>.</span>
+    <span>A Bússola lê o <span class="mc">projeto em </span>PDF<span class="lg"> e marca os pontos para o projetista revisar</span>.</span>
     <a href="/blog/bussola-le-o-projeto/">Ver<span class="lg"> como funciona</span></a>
     <button type="button" aria-label="Fechar o aviso">×</button>
   </div>
@@ -51,13 +52,14 @@ const emPlataforma =
         </svg>
       </button>
       <div class="mods-cel">
-        <button class="mods-gat" type="button" aria-expanded={emPlataforma ? 'true' : 'false'} aria-controls="mods-cel">
+        <button class="mods-gat" type="button" aria-expanded="false" aria-controls="mods-cel">
           Plataforma
+          {emPlataforma && <span class="mods-atual">{moduloAtual ? moduloAtual.nome : 'Visão geral'}</span>}
           <svg viewBox="0 0 10 10" aria-hidden="true">
             <path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
           </svg>
         </button>
-        <div class="mods-painel" id="mods-cel" hidden={!emPlataforma}>
+        <div class="mods-painel" id="mods-cel" hidden>
           <a class="mod" href="/plataforma/" aria-current={eAtual('/plataforma/')}>Visão geral</a>
           {GRUPOS_MODULOS.map((grupo) => (
             <>
@@ -129,9 +131,10 @@ const emPlataforma =
     </div>
     <div class="mm-pe">
       <a href="/plataforma/">Visão geral da plataforma</a>
+      <a href="/software-gestao-de-obras-eletricas/">Software de gestão de obras elétricas</a>
       <a href="/ajuda/instalar-o-app/">Instalar o app de campo</a>
       <a href="/novidades/">Novidades</a>
-      <a href="/status/"><i></i>Status do sistema</a>
+      <a href="/status/">{STATUS_ATIVO && <i></i>}Status do sistema</a>
     </div>
   </div>
 
@@ -179,6 +182,13 @@ const emPlataforma =
   if (topo && botaoMenu && navPrincipal) {
     const calmo = window.matchMedia('(prefers-reduced-motion: reduce)');
     const estaAberto = () => topo.classList.contains('aberto') && !topo.classList.contains('fechando');
+    // Com o menu aberto, o resto da pagina fica inerte: Tab nao sai do menu, o leitor de tela nao le o fundo
+    // e o toque no fundo cai no "tocar fora fecha". Sem isso, Tab ia para o rodape e deixava o menu aberto fora da vista.
+    const fundo = () => Array.from(document.querySelectorAll<HTMLElement>('.aviso, main, .rodape, .topo-volta'));
+    const focaveis = () =>
+      [topo.querySelector<HTMLElement>('.logo'), ...navPrincipal.querySelectorAll<HTMLElement>('a[href], button'), botaoMenu].filter(
+        (el): el is HTMLElement => el !== null && el.offsetParent !== null,
+      );
     // Abre com o mesmo movimento do menu Plataforma do desktop; ao fechar, espera a animacao terminar
     const alternar = (abrir: boolean) => {
       if (!abrir && topo.classList.contains('aberto') && !calmo.matches) {
@@ -195,6 +205,10 @@ const emPlataforma =
       }
       botaoMenu.setAttribute('aria-expanded', String(abrir));
       botaoMenu.textContent = abrir ? 'Fechar' : 'Menu';
+      document.body.classList.toggle('menu-aberto', abrir);
+      fundo().forEach((el) => el.toggleAttribute('inert', abrir));
+      // Foco no primeiro item do menu (o 0 e o logo)
+      if (abrir) focaveis()[1]?.focus({ preventScroll: true });
     };
     botaoMenu.addEventListener('click', () => alternar(!estaAberto()));
     document.addEventListener('keydown', (e) => {
@@ -203,9 +217,33 @@ const emPlataforma =
         botaoMenu.focus();
       }
     });
+    // Tab e Shift+Tab giram dentro do menu: do ultimo item (botao Fechar) volta ao logo, e o contrario
+    topo.addEventListener('keydown', (e) => {
+      if (e.key !== 'Tab' || !estaAberto()) return;
+      const itens = focaveis();
+      const primeiro = itens[0];
+      const ultimo = itens[itens.length - 1];
+      if (e.shiftKey && document.activeElement === primeiro) {
+        e.preventDefault();
+        ultimo.focus();
+      } else if (!e.shiftKey && document.activeElement === ultimo) {
+        e.preventDefault();
+        primeiro.focus();
+      }
+    });
     // Fecha ao tocar fora do cabecalho
     document.addEventListener('click', (e) => {
       if (estaAberto() && !topo.contains(e.target as Node)) alternar(false);
+    });
+    // Girar o aparelho ou alargar a janela ate o menu do desktop nao pode deixar a pagina inerte
+    window.matchMedia('(min-width: 1180px)').addEventListener('change', (ev) => {
+      if (ev.matches && topo.classList.contains('aberto')) {
+        topo.classList.remove('aberto', 'fechando');
+        botaoMenu.setAttribute('aria-expanded', 'false');
+        botaoMenu.textContent = 'Menu';
+        document.body.classList.remove('menu-aberto');
+        fundo().forEach((el) => el.removeAttribute('inert'));
+      }
     });
 
     // Secao Plataforma do menu do celular: abre os modulos nos mesmos grupos do desktop

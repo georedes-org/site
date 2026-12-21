@@ -5,6 +5,7 @@ import Base from '../layouts/Base.astro';
 <Base
   title="Página não encontrada | GEO"
   description="Esta página não existe ou mudou de endereço."
+  canonical="/"
   classeBody="pg-404"
   noindex={true}
 >
@@ -13,7 +14,7 @@ import Base from '../layouts/Base.astro';
       <p class="e404-n">Ponto 404</p>
       <h1>Este ponto não está no projeto.</h1>
       <p class="lede">
-        A página que você procurou não existe ou mudou de endereço. Use a busca da central de ajuda ou volte para um destes lugares.
+        A página que você procurou não existe ou mudou de endereço. Volte para um destes lugares.
       </p>
       <div class="e404-l">
         <a class="rel" href="/">
@@ -46,6 +47,26 @@ import Base from '../layouts/Base.astro';
           </i>
           <b>Central de ajuda</b>
           <span>Passo a passo das telas</span>
+        </a>
+        <a class="rel" href="/blog/">
+          <i>
+            <svg class="ico-s" viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M4 4h12v12H4z" />
+              <path d="M7 8h6M7 11h6M7 14h3" />
+            </svg>
+          </i>
+          <b>Blog</b>
+          <span>Como a obra de rede elétrica anda, do projeto à medição</span>
+        </a>
+        <a class="rel" href="/contato/">
+          <i>
+            <svg class="ico-s" viewBox="0 0 20 20" aria-hidden="true">
+              <rect x="3" y="5" width="14" height="10" rx="2" />
+              <path d="m4 6.5 6 4.5 6-4.5" />
+            </svg>
+          </i>
+          <b>Contato</b>
+          <span>Agendar uma demonstração</span>
         </a>
       </div>
     </div>

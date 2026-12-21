@@ -5,18 +5,44 @@ import Migalha from '../../components/Migalha.astro';
 import CTA from '../../components/CTA.astro';
 import CartaoPost from '../../components/CartaoPost.astro';
 import { ordenarPosts } from '../../data/conteudo';
+import { ID_ORG } from '../../data/entidade';
 
 const posts = ordenarPosts(await getCollection('blog'));
 const categorias = Array.from(new Set(posts.map((p) => p.data.categoria))).sort((a, b) =>
   a.localeCompare(b, 'pt-BR'),
 );
 const [destaque, ...restantes] = posts;
+
+// Um filtro que devolve um artigo só é ruído: a barra só aparece com 2 ou mais assuntos que tenham 2 ou mais artigos.
+const MIN_POR_FILTRO = 2;
+const contagem = new Map<string, number>();
+posts.forEach((p) => contagem.set(p.data.categoria, (contagem.get(p.data.categoria) ?? 0) + 1));
+const filtros = categorias.filter((c) => (contagem.get(c) ?? 0) >= MIN_POR_FILTRO);
+const mostrarFiltros = filtros.length >= 2;
+
+const base = 'https://georedes.com.br';
+const blogJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  '@id': `${base}/blog/#blog`,
+  name: 'Blog do GEO',
+  url: `${base}/blog/`,
+  inLanguage: 'pt-BR',
+  publisher: { '@type': 'Organization', '@id': ID_ORG, name: 'georedes', url: `${base}/` },
+  blogPost: posts.map((p) => ({
+    '@type': 'BlogPosting',
+    headline: p.data.title,
+    url: `${base}/blog/${p.id}/`,
+    datePublished: p.data.date,
+  })),
+};
 ---
 
 <Base
-  title="Blog | GEO"
-  description="Artigos do time do GEO sobre a obra de rede elétrica, do projeto à medição."
+  title="Blog: obra de rede elétrica, do projeto à medição | GEO"
+  description="Artigos sobre a obra de rede elétrica, do projeto à medição: programação, APR, fotos com carimbo, medição e app de campo sem sinal."
   classeBody="pg-blog"
+  jsonLd={blogJsonLd}
 >
   <section class="pg-cab">
     <div class="wrap">
@@ -27,7 +53,7 @@ const [destaque, ...restantes] = posts;
         </div>
         <div>
           <p class="lede">
-            Como funciona a obra de rede elétrica do projeto à medição, e o que o GEO faz em cada etapa. Escrito pelo time de produto, com exemplos de dados fictícios.
+            Como funciona a obra de rede elétrica do projeto à medição, e o que o GEO faz em cada etapa. Os exemplos usam dados fictícios.
           </p>
         </div>
       </div>
@@ -51,12 +77,15 @@ const [destaque, ...restantes] = posts;
         </div>
       )}
 
-      <div class="filtros" role="group" aria-label="Filtrar por assunto">
-        <button type="button" aria-pressed="true" data-filtro="">Todos</button>
-        {categorias.map((cat) => (
-          <button type="button" aria-pressed="false" data-filtro={cat}>{cat}</button>
-        ))}
-      </div>
+      <h2 class="blog-mais">{mostrarFiltros ? 'Todos os artigos' : 'Mais artigos'}</h2>
+      {mostrarFiltros && (
+        <div class="filtros" role="group" aria-label="Filtrar por assunto">
+          <button type="button" aria-pressed="true" data-filtro="">Todos ({posts.length})</button>
+          {filtros.map((cat) => (
+            <button type="button" aria-pressed="false" data-filtro={cat}>{cat} ({contagem.get(cat)})</button>
+          ))}
+        </div>
+      )}
 
       <div class="posts" data-lista>
         {restantes.map((post) => (
@@ -77,9 +106,9 @@ const [destaque, ...restantes] = posts;
   </section>
 
   <CTA />
-</Base>
 
-<script>
-  import { iniciarFiltrosBlog } from '../../scripts/blog-filtros';
-  iniciarFiltrosBlog();
-</script>
+  <script>
+    import { iniciarFiltrosBlog } from '../../scripts/blog-filtros';
+    iniciarFiltrosBlog();
+  </script>
+</Base>

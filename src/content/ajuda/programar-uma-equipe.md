@@ -47,3 +47,5 @@ A equipe recebe a programação no app, também sem sinal, com aviso quando ela 
 A agenda abre em tabela, semana ou mês. Ela marca conflito quando duas programações caem nos mesmos dias e turnos e destaca as equipes livres no período. Arrastar a barra muda o dia ou a equipe, e esticar pelas pontas muda a duração. Dá para desfazer.
 
 Para mudar ou cancelar uma programação depois de confirmada, veja [Reprogramar ou cancelar uma programação com motivo](/ajuda/reprogramar-com-motivo/). A página [Programação](/programacao/) mostra o painel e o restante da agenda.
+
+Dois posts explicam o porquê: [O preço do serviço não muda depois de programado](/blog/valor-congelado/), sobre o [valor congelado](/glossario/#t-valor-congelado) ao programar, e [Planejar pontos, vãos e kits em cima do PDF do projeto](/blog/planejar-sobre-o-projeto/), sobre o levantamento que vem antes.

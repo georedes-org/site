@@ -1,0 +1,122 @@
+---
+// Seção GEO x GPM da home: tabela curta com o que pesa na obra de rede.
+// Regra de /geo-vs-gpm/: do GPM, só o que o site público dele diz, na data da conferência, e nunca "não tem".
+// A fonte aparece uma vez, no pé da seção; a página de origem de cada linha fica no comparativo completo.
+// A situação de cada linha vem de src/data/geo-vs-gpm.ts, pelo nome do recurso (o build falha se o nome sumir de lá).
+// Mudou o texto curto do GPM? Confira a célula correspondente no arquivo de dados.
+// Logo do GPM: o PNG do cabeçalho do site público (gpmsolucoes.com/assets/img/logo-gpm-solucoes.01464a6908.png, baixado em
+// 20/12/2026), sem alteração de cor ou forma.
+import '../styles/comparativo-gpm.css';
+import Logo from './Logo.astro';
+import logoGpm from '../assets/marcas/gpm-solucoes.png';
+import { COMPARATIVO, DATA_CONSULTA, type Situacao } from '../data/geo-vs-gpm';
+
+interface Props {
+  secaoId?: string;
+}
+const { secaoId } = Astro.props;
+
+const LINHAS = COMPARATIVO.flatMap((g) => g.linhas);
+function situacao(recurso: string): Situacao {
+  const l = LINHAS.find((x) => x.recurso === recurso);
+  if (!l) throw new Error(`ComparativoGpm: recurso "${recurso}" não está em geo-vs-gpm.ts`);
+  return l.gpm.situacao;
+}
+const ROTULO: Record<Situacao, string> = { sim: 'Sim', parcial: 'Com diferenças', 'nao-informado': 'Não informado' };
+
+const [ano, mes, dia] = DATA_CONSULTA.split('-');
+const dataCurta = `${dia}/${mes}/${ano}`;
+
+const TABELA = [
+  {
+    recurso: 'Planejamento sobre o PDF do projeto',
+    nome: 'Pontos no PDF do projeto',
+    geo: 'Cada poste vira um ponto na folha do projeto, com kit, vão e orçamento na hora.',
+    gpm: 'Carteira de obras importada, cada obra no mapa, com mão de obra e materiais previstos.',
+  },
+  {
+    recurso: 'IA que lê o projeto',
+    nome: 'IA que lê o projeto',
+    geo: 'A Bússola lê os postes numerados do PDF e marca cada um para o projetista revisar.',
+    gpm: 'IA para norma, abastecimento, inventário, painéis e programação.',
+  },
+  {
+    recurso: 'Preço travado por poste',
+    nome: 'Preço travado por poste',
+    geo: 'O valor de cada poste fica congelado ao programar e vale até a medição.',
+    gpm: 'Boletim de medição a partir do que foi apontado, com regras por contrato.',
+  },
+  {
+    recurso: 'Revisão foto a foto',
+    nome: 'Foto aprovada antes de medir',
+    geo: 'A medição aprova ou reprova cada foto, e a reprovada volta para a equipe com o motivo.',
+    gpm: 'O app confere as regras do contrato, como o número de fotos, para fechar a OS, e a vistoria de qualidade acompanha as pendências até a correção.',
+  },
+  {
+    recurso: 'Próximo passo num botão',
+    nome: 'Próximo passo no app',
+    geo: 'A tela Hoje mostra um botão com o próximo passo e as obras na ordem programada.',
+    gpm: 'Roteiro do dia, com dados de trânsito e prioridade por tipo de serviço.',
+  },
+  {
+    recurso: 'O dia inteiro sem sinal',
+    nome: 'O dia inteiro sem sinal',
+    geo: 'Turno, APR, postes e fotos ficam no aparelho e sobem na ordem quando o sinal volta.',
+    gpm: 'Jornada, checklists, APR, fotos e apontamentos sem sinal, sincronizados com o horário original quando a conexão volta.',
+  },
+].map((l) => ({ ...l, situacao: situacao(l.recurso) }));
+
+const ICONE: Record<Situacao, string> = {
+  sim: '<circle cx="8" cy="8" r="7"/><path d="m4.8 8.2 2.2 2.2 4.2-4.6" fill="none"/>',
+  parcial: '<circle cx="8" cy="8" r="6.4" fill="none"/><path d="M8 1.6a6.4 6.4 0 0 1 0 12.8z" stroke="none"/>',
+  'nao-informado': '<circle cx="8" cy="8" r="6.4" fill="none"/><path d="M5 8h6" fill="none"/>',
+};
+---
+
+<section class="cgpm" id={secaoId} aria-labelledby="h-gpm">
+  <div class="wrap">
+    <div class="cgpm-cab">
+      <h2 id="h-gpm">GEO x GPM no que pesa na obra de rede.</h2>
+      <p class="lede">
+        Os dois sistemas atendem empresas que prestam serviço às distribuidoras de energia. O que os separa está no tratamento de cada poste, do PDF do projeto à foto que libera a medição.
+      </p>
+    </div>
+    <table class="cgpm-tab">
+      <thead>
+        <tr>
+          <th scope="col"><span class="sr">Recurso</span></th>
+          <th scope="col" class="geo">
+            <span class="cgpm-marca cgpm-marca-geo"><span class="ic"><Logo somenteSimbolo /></span>GEO</span>
+          </th>
+          <th scope="col" class="gpm">
+            <span class="cgpm-marca cgpm-marca-gpm"><img src={logoGpm.src} width="74" height="32" alt="GPM" decoding="async" /></span>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        {TABELA.map((l) => (
+          <tr>
+            <th scope="row">{l.nome}</th>
+            <td class="geo">
+              <svg class="ico ico-sim" viewBox="0 0 16 16" aria-hidden="true" set:html={ICONE.sim} />
+              <span>{l.geo}</span>
+            </td>
+            <td class="gpm">
+              <svg class={`ico ico-${l.situacao}`} viewBox="0 0 16 16" aria-hidden="true" set:html={ICONE[l.situacao]} />
+              <span><b>{ROTULO[l.situacao]}.</b> {l.gpm}</span>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <div class="cgpm-pe">
+      <div class="cgpm-acoes">
+        <a class="pill esc" href="/geo-vs-gpm/">Ver o comparativo completo</a>
+        <a class="pill cla" href="/geo-vs-gpm/#troca">Como é a troca de sistema</a>
+      </div>
+      <p class="cgpm-fonte">
+        As informações sobre o GPM vêm do site público da empresa (gpmsolucoes.com), consultado em <time datetime={DATA_CONSULTA}>{dataCurta}</time>. A página de origem de cada linha está no comparativo completo.
+      </p>
+    </div>
+  </div>
+</section>

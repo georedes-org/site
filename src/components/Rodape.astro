@@ -1,5 +1,12 @@
 ---
 import Logo from './Logo.astro';
+import { STATUS_ATIVO } from '../data/status';
+
+import { EMPRESA, MOSTRAR_PENDENTES as mostrarPendentes, TEM_IDENTIDADE as temIdentidade } from '../data/empresa';
+// Dados legais vêm de src/data/empresa.ts. Enquanto vazios, a linha não aparece em produção;
+// num build de revisão (PUBLIC_MOSTRAR_PENDENTES=1) ela aparece com os espaços marcados.
+const RAZAO_SOCIAL = EMPRESA.razaoSocial;
+const CNPJ = EMPRESA.cnpj;
 ---
 
 <footer class="rodape">
@@ -16,10 +23,11 @@ import Logo from './Logo.astro';
         <i aria-hidden="true">→</i>
       </a>
     </div>
-    <div>
-      <h2>Plataforma</h2>
-      <ul>
+    <div class="rod-g">
+      <p class="rod-titulo"><button class="rod-tog" type="button" aria-expanded="true" aria-controls="rod-plat" disabled>Plataforma<i aria-hidden="true"></i></button></p>
+      <ul id="rod-plat">
         <li><a href="/plataforma/">Visão geral</a></li>
+        <li><a href="/software-gestao-de-obras-eletricas/">Software de gestão de obras</a></li>
         <li><a href="/planejamento/">Planejamento</a></li>
         <li><a href="/programacao/">Programação</a></li>
         <li><a href="/acompanhamento/">Acompanhamento de campo</a></li>
@@ -28,9 +36,9 @@ import Logo from './Logo.astro';
         <li><a href="/painel/">Painéis da diretoria</a></li>
       </ul>
     </div>
-    <div>
-      <h2>Áreas</h2>
-      <ul>
+    <div class="rod-g">
+      <p class="rod-titulo"><button class="rod-tog" type="button" aria-expanded="true" aria-controls="rod-areas" disabled>Áreas<i aria-hidden="true"></i></button></p>
+      <ul id="rod-areas">
         <li><a href="/almoxarifado/">Almoxarifado</a></li>
         <li><a href="/frota/">Frota</a></li>
         <li><a href="/seguranca-do-trabalho/">Segurança do trabalho</a></li>
@@ -41,40 +49,53 @@ import Logo from './Logo.astro';
         <li><a href="/administracao/">Administração</a></li>
       </ul>
     </div>
-    <div>
-      <h2>Campo e IA</h2>
-      <ul>
+    <div class="rod-col">
+    <div class="rod-g">
+      <p class="rod-titulo"><button class="rod-tog" type="button" aria-expanded="true" aria-controls="rod-campo" disabled>Campo e IA<i aria-hidden="true"></i></button></p>
+      <ul id="rod-campo">
         <li><a href="/app-de-campo/">App de campo</a></li>
         <li><a href="/bussola/">Bússola</a></li>
         <li><a href="/automacoes/">Automações</a></li>
       </ul>
-      <h2 class="h3b">Empresa</h2>
-      <ul>
+    </div>
+    <div class="rod-g">
+      <p class="rod-titulo"><button class="rod-tog" type="button" aria-expanded="true" aria-controls="rod-emp" disabled>Empresa<i aria-hidden="true"></i></button></p>
+      <ul id="rod-emp">
+        <li><a href="/sobre/">Sobre a georedes</a></li>
         <li><a href="/para-quem-e/">Para quem é</a></li>
         <li><a href="/implantacao/">Implantação</a></li>
         <li><a href="/seguranca-e-dados/">Segurança e dados</a></li>
         <li><a href="/contato/">Contato</a></li>
       </ul>
     </div>
-    <div>
-      <h2>Recursos</h2>
-      <ul>
+    </div>
+    <div class="rod-g">
+      <p class="rod-titulo"><button class="rod-tog" type="button" aria-expanded="true" aria-controls="rod-rec" disabled>Recursos<i aria-hidden="true"></i></button></p>
+      <ul id="rod-rec">
         <li><a href="/blog/">Blog</a></li>
+        <li><a href="/modelos/">Modelos gratuitos</a></li>
+        <li><a href="/geo-vs-planilha/">GEO x planilha</a></li>
         <li><a href="/ajuda/">Central de ajuda</a></li>
         <li><a href="/novidades/">Novidades</a></li>
         <li><a href="/glossario/">Glossário</a></li>
+        <li><a href="/blog/rss.xml">Feed do blog (RSS)</a></li>
         <li><a href="/entrar/">Entrar no GEO</a></li>
-        <li><a class="st-sis" href="/status/"><i></i>Status do sistema</a></li>
+        <li><a class="st-sis" href="/status/">{STATUS_ATIVO && <i></i>}Status do sistema</a></li>
       </ul>
     </div>
   </div>
   <div class="base">
     <div class="wrap">
-      <span>© 2026 GEO. Obras, equipes e valores deste site são fictícios.</span>
+      <span class="rod-id">
+        © 2026 GEO. Obras, equipes e valores deste site são fictícios.
+        {temIdentidade && <span class="rod-legal">{RAZAO_SOCIAL} · CNPJ {CNPJ}</span>}
+        {!temIdentidade && mostrarPendentes && (
+          <span class="rod-legal"><span class="ph">material da equipe: razão social</span> · CNPJ <span class="ph">material da equipe: CNPJ</span></span>
+        )}
+      </span>
       <span class="links">
         <a href="/termos/">Termos de uso</a>
         <a href="/privacidade/">Privacidade</a>
-        <a href="/status/">Status</a>
       </span>
     </div>
   </div>
@@ -89,7 +110,7 @@ import Logo from './Logo.astro';
 <script>
   // Tabelas do texto, filtros do blog e abas do tour: quando passam da largura, degrade na borda que tem mais (rola-esq, rola-dir). A tabela que rola vira regiao com nome e foco, para rolar pelo teclado; a que
   // cabe fica fora da ordem do Tab.
-  document.querySelectorAll<HTMLElement>('.tabela-rola, .filtros, .tour-lista').forEach((el) => {
+  document.querySelectorAll<HTMLElement>('.tabela-rola, .filtros, .tour-lista, .docs-nav').forEach((el) => {
     const tabela = el.classList.contains('tabela-rola');
     const ver = () => {
       const fim = el.scrollWidth - el.clientWidth;
@@ -135,6 +156,49 @@ import Logo from './Logo.astro';
     addEventListener('scroll', agendar, { passive: true });
     addEventListener('resize', agendar);
     cruzar();
+  }
+
+  // Rodape no celular: cada grupo vira uma linha de 56 px que abre e fecha. No desktop o botao fica desligado
+  // (fora do Tab) e a lista sempre aberta. Sem JavaScript, tudo continua aberto.
+  const celular = window.matchMedia('(max-width: 960px)');
+  const grupos = [...document.querySelectorAll<HTMLElement>('.rodape .rod-g')];
+  const definir = (g: HTMLElement, abrir: boolean) => {
+    g.querySelector('.rod-tog')?.setAttribute('aria-expanded', String(abrir));
+    g.querySelector<HTMLElement>('ul')!.hidden = !abrir;
+  };
+  const ajustarRodape = () => {
+    grupos.forEach((g) => {
+      g.querySelector<HTMLButtonElement>('.rod-tog')!.disabled = !celular.matches;
+      definir(g, !celular.matches);
+    });
+  };
+  grupos.forEach((g) => {
+    g.querySelector('.rod-tog')?.addEventListener('click', (e) => {
+      const aberto = (e.currentTarget as HTMLElement).getAttribute('aria-expanded') === 'true';
+      definir(g, !aberto);
+    });
+  });
+  celular.addEventListener('change', ajustarRodape);
+  ajustarRodape();
+
+  // Faixa pontilhada do rodape: a imagem (67 KB) so e pedida quando o rodape esta a ~1200 px de entrar na janela
+  const rodapeFaixa = document.querySelector<HTMLElement>('.rodape');
+  if (rodapeFaixa) {
+    const mostrarFaixa = () => rodapeFaixa.classList.add('com-faixa');
+    if (typeof IntersectionObserver === 'undefined') {
+      mostrarFaixa();
+    } else {
+      const io = new IntersectionObserver(
+        (entradas) => {
+          if (entradas.some((e) => e.isIntersecting)) {
+            mostrarFaixa();
+            io.disconnect();
+          }
+        },
+        { rootMargin: '1200px 0px' },
+      );
+      io.observe(rodapeFaixa);
+    }
   }
 
   // Voltar ao topo, no celular: aparece depois de rolar uma tela e meia

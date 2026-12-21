@@ -4,7 +4,7 @@ seoTitle: "Saldo de material por obra: do pedido à devolução | GEO"
 description: "Do pedido à devolução, cada material tem rastro. O saldo por obra é o que foi entregue, menos o que foi aplicado e o que voltou, como novo ou sucata."
 resumo: "Do pedido à devolução, cada material tem rastro. O saldo por obra é o que foi entregue, menos o que foi aplicado e o que voltou, como novo ou sucata."
 date: "2026-10-13"
-categoria: "Almoxarifado"
+categoria: "Gestão"
 leitura: 4
 autor: "Time de produto do GEO"
 tela: "app-almox"
